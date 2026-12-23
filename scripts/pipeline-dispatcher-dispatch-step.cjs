@@ -6,6 +6,13 @@ const path = require('path');
 const TASKS_DIR = '.github/pipeline/tasks';
 const DISPATCH_LABEL = 'pipeline/ready';
 const STALLED_READY_LABEL = 'pipeline/stalled-ready-issue';
+// Marks stalled-ready alerts that assigning the ready issue must not close.
+const KEEP_WHEN_ASSIGNED = '<!-- stalled-ready: keep-when-assigned -->';
+const ORPHANED_DRAFT = '<!-- stalled-ready: orphaned-draft -->';
+const HEARTBEAT_LABEL = 'pipeline/heartbeat';
+const DISCOVERY_WORKFLOWS = ['pipeline-discovery.yml', 'supply-chain-live-discovery.yml'];
+const GITHUB_INACTIVITY_LIMIT_DAYS = 60;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 module.exports = async function runDispatcherDispatchStep({ github, context, core = null }) {
   const DEFAULTS = {
@@ -19,11 +26,19 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
     readyIssueWarnMinutes: 60,
     readyIssueStallMinutes: 180,
     readyIssuePriorityStallMinutes: { P0: 60 },
+    readyIssueAssignedStallMinutes: 4320,
+    discoveryQuietDays: 7,
+    repoInactivityWarnDays: 45,
   };
 
   function parsePositiveInt(value, fallback) {
     const parsed = Number.parseInt(value, 10);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+  }
+
+  // Like parsePositiveInt, but 0 is kept: it switches the check off.
+  function parseLimit(value, fallback) {
+    return Number.parseInt(value, 10) === 0 ? 0 : parsePositiveInt(value, fallback);
   }
 
   function parsePriorityStallMinutes(value) {
@@ -69,6 +84,18 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
         readyIssuePriorityStallMinutes: parsePriorityStallMinutes(
           cfg?.ready_issue?.stall_minutes_by_priority
         ),
+        readyIssueAssignedStallMinutes: parseLimit(
+          cfg?.ready_issue?.assigned_stall_minutes,
+          DEFAULTS.readyIssueAssignedStallMinutes
+        ),
+        discoveryQuietDays: parseLimit(
+          cfg?.supervision?.discovery_quiet_days,
+          DEFAULTS.discoveryQuietDays
+        ),
+        repoInactivityWarnDays: parseLimit(
+          cfg?.supervision?.repo_inactivity_warn_days,
+          DEFAULTS.repoInactivityWarnDays
+        ),
         _source: cfg._source || 'file',
         _reason: cfg._reason,
         _path: cfg._path,
@@ -94,6 +121,9 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
   console.log(`  staleLockMinutes:     ${config.staleLockMinutes}  (scheduling.stale_lock_minutes)`);
   console.log(`  readyIssueWarnMin:    ${config.readyIssueWarnMinutes}  (ready_issue.warn_minutes)`);
   console.log(`  readyIssueStallMin:   ${config.readyIssueStallMinutes}  (ready_issue.stall_minutes)`);
+  console.log(`  assignedStallMin:     ${config.readyIssueAssignedStallMinutes}  (ready_issue.assigned_stall_minutes; 0 = off)`);
+  console.log(`  discoveryQuietDays:   ${config.discoveryQuietDays}  (supervision.discovery_quiet_days; 0 = off)`);
+  console.log(`  repoInactivityDays:   ${config.repoInactivityWarnDays}  (supervision.repo_inactivity_warn_days; 0 = off)`);
   console.log('──────────────────────────────────────────────────────────');
 
   function loadTasks() {
@@ -249,9 +279,80 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
     removeOpenStalledReadyIssue(alertIssue.number);
   }
 
-  function stalledReadyIssueBody(task, readyIssue, ageMinutes, thresholdMinutes) {
+  // Returns the task branch and article path when the branch holds an article
+  // that main lacks, null when it holds none (or is gone), and undefined when
+  // the lookup failed. Never throws: a failed lookup only skips the check.
+  async function findOrphanedDraft(task) {
+    const branch = task.output?.branch;
+    if (!branch) return null;
+
+    try {
+      const { data } = await github.rest.repos.compareCommitsWithBasehead({
+        owner: context.repo.owner,
+        repo: context.repo.repo,
+        basehead: `main...${branch}`,
+      });
+      // The diff starts at the merge base, so a squash-merged article still shows
+      // up in it. The checkout of main tells whether the article is published.
+      const article = (data.files || []).find((file) =>
+        file.status !== 'removed' &&
+        file.filename.startsWith('site/src/content/') &&
+        !fs.existsSync(file.filename)
+      );
+      return article ? { branch, path: article.filename } : null;
+    } catch (error) {
+      if (error.status === 404) return null;
+      emitWarning(`Could not compare main...${branch} for ${task.task_id}: ${error.message}`);
+      return undefined;
+    }
+  }
+
+  function stalledReadyIssueSummary(task, orphan, assigned) {
+    if (orphan) {
+      return {
+        intro: [
+          KEEP_WHEN_ASSIGNED,
+          ORPHANED_DRAFT,
+          `Branch \`${orphan.branch}\` holds a finished article for \`${task.task_id}\` (\`${orphan.path}\`), but it has no open PR, so nobody can review it.`,
+        ],
+        action: [
+          'To put it into review, check out the branch and open the PR with the task runner, which validates the article first:',
+          '',
+          '```bash',
+          `git fetch origin && git checkout ${orphan.branch}`,
+          `node scripts/pipeline-run-task.mjs --task ${task.task_id} --open-pr`,
+          '```',
+          '',
+          'If the runner says the task must be locked, run it with `--lock`, then commit and push the task file before `--open-pr`. This alert closes on its own once an open PR covers the task.',
+        ],
+      };
+    }
+
+    if (assigned) {
+      return {
+        intro: [
+          KEEP_WHEN_ASSIGNED,
+          `The \`${DISPATCH_LABEL}\` Issue for \`${task.task_id}\` is assigned but no PR has appeared.`,
+        ],
+        action: [
+          'Please check that the assignee is still working on it, or unassign it so another worker can pick it up. This alert closes on its own once an open PR covers the task.',
+        ],
+      };
+    }
+
+    return {
+      intro: [
+        `The dispatcher found a valid \`${DISPATCH_LABEL}\` Issue for \`${task.task_id}\`, but no worker has consumed it.`,
+      ],
+      action: [
+        'This is a supervision failure, not an article-generation failure. Route the ready issue to a drafting worker, or assign it to signal active human ownership. The dispatcher will keep dispatching other eligible work.',
+      ],
+    };
+  }
+
+  function stalledReadyIssueBody(task, readyIssue, ageMinutes, thresholdMinutes, { intro, action }) {
     return [
-      `The dispatcher found a valid \`${DISPATCH_LABEL}\` Issue for \`${task.task_id}\`, but no worker has consumed it.`,
+      ...intro,
       '',
       '| Field | Value |',
       '|---|---|',
@@ -269,7 +370,7 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
       '- the task is still `pending` in `draft` stage',
       '- duplicate ready issues were reconciled separately',
       '',
-      'This is a supervision failure, not an article-generation failure. Route the ready issue to a drafting worker, or assign it to signal active human ownership. The dispatcher will keep dispatching other eligible work.',
+      ...action,
     ].join('\n');
   }
 
@@ -283,17 +384,35 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
       `${task.task_id} has open ready Issue #${readyIssue.number} with no covering PR after ${Math.round(ageMinutes)} minutes.`
     );
 
-    if (readyIssueHasAssignee(readyIssue)) {
+    const existingAlert = await findStalledReadyIssue(task.task_id);
+    const orphan = ageMinutes >= stallThreshold ? await findOrphanedDraft(task) : undefined;
+    const assigned = !orphan && readyIssueHasAssignee(readyIssue);
+    const assignedStall = config.readyIssueAssignedStallMinutes;
+
+    if (assigned && (!assignedStall || ageMinutes < assignedStall)) {
       console.log(`Ready Issue #${readyIssue.number} is assigned; treating it as actively owned.`);
-      await closeStalledReadyIssue(task.task_id, `${task.task_id} ready Issue #${readyIssue.number} is assigned`);
+      const alertBody = String(existingAlert?.body || '');
+      if (orphan === null && alertBody.includes(ORPHANED_DRAFT)) {
+        await closeStalledReadyIssue(
+          task.task_id,
+          `branch \`${task.output?.branch}\` no longer holds an unpublished article for ${task.task_id}`
+        );
+      } else if (!alertBody.includes(KEEP_WHEN_ASSIGNED)) {
+        await closeStalledReadyIssue(task.task_id, `${task.task_id} ready Issue #${readyIssue.number} is assigned`);
+      }
       return;
     }
 
     if (ageMinutes < stallThreshold) return;
 
     const title = `[PIPELINE ALERT] Stalled ready issue — ${task.task_id}`;
-    const body = stalledReadyIssueBody(task, readyIssue, ageMinutes, stallThreshold);
-    const existingAlert = await findStalledReadyIssue(task.task_id);
+    const body = stalledReadyIssueBody(
+      task,
+      readyIssue,
+      ageMinutes,
+      assigned ? assignedStall : stallThreshold,
+      stalledReadyIssueSummary(task, orphan, assigned)
+    );
 
     if (existingAlert) {
       console.log(`Refreshing stalled-ready alert #${existingAlert.number} for ${task.task_id}`);
@@ -502,8 +621,170 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
     }
   }
 
+  // `--open-pr` closes the ready issue while the task on main stays pending, so
+  // neither reconciliation above visits such a task. A task that still has an
+  // open ready issue was just checked and needs no second PR lookup.
+  async function reconcileStalledReadyAlerts() {
+    for (const alert of [...openStalledReadyIssues]) {
+      const taskId = String(alert.title || '').match(/TASK-\d{4}-\d{4}/)?.[0];
+      if (!taskId || findOpenPipelineIssue(taskId)) continue;
+
+      const task = taskIndex.get(taskId);
+      if (task?.status !== 'pending' || effectiveStage(task) !== 'draft') {
+        await closeStalledReadyIssue(
+          taskId,
+          task
+            ? `${taskId} is no longer ready for pickup (status=${task.status}, stage=${task.stage})`
+            : `${taskId} no longer exists`
+        );
+        continue;
+      }
+
+      const coveringPr = await loadOpenPrForTask(task);
+      if (coveringPr) {
+        await closeStalledReadyIssue(taskId, `${taskId} is now covered by open PR #${coveringPr.number}`);
+      }
+    }
+  }
+
+  function isoDate(millis) {
+    return new Date(millis).toISOString().slice(0, 10);
+  }
+
+  // Each signal is { key, text }. Keys hold only stable facts, so a rewrite
+  // happens when a fact changes and not because another hour has passed.
+  // `complete` is false when a temporary refusal hid the workflow states.
+  async function collectDiscoverySignals() {
+    const signals = [];
+    let paused = false;
+    let complete = true;
+
+    try {
+      const { data } = await github.rest.actions.listRepoWorkflows({
+        owner: context.repo.owner,
+        repo: context.repo.repo,
+        per_page: 100,
+      });
+      for (const { path: workflowPath, state } of data.workflows) {
+        const file = path.basename(workflowPath);
+        if (state === 'active' || !DISCOVERY_WORKFLOWS.includes(file)) continue;
+        if (state === 'disabled_manually') paused = true;
+        signals.push({
+          key: `${file}=${state}`,
+          text: state === 'disabled_manually'
+            ? `\`${file}\` is paused: someone turned it off by hand. If that is still intended, nothing needs fixing.`
+            : `\`${file}\` is not running (state \`${state}\`).`,
+        });
+      }
+    } catch (error) {
+      // A token without actions:read is refused on every run, so the other
+      // checks decide alone. Any other 403 (a rate limit) is temporary: an
+      // existing heartbeat stays as it is until the states are readable again.
+      if (error.status !== 403) throw error;
+      complete = /not accessible by integration/i.test(error.message);
+      console.log(`Heartbeat: workflow states are not readable (${error.message}); skipping that check.`);
+    }
+
+    const created = allTasks.map((task) => Date.parse(task.created)).filter(Number.isFinite);
+    const newest = created.length ? Math.max(...created) : null;
+    if (newest !== null && now.getTime() - newest >= config.discoveryQuietDays * DAY_MS) {
+      signals.push({
+        key: `newest-task=${isoDate(newest)}`,
+        text: `No new task since ${isoDate(newest)}${paused ? ', as expected while discovery is paused' : ''} (reported after ${config.discoveryQuietDays} quiet days).`,
+      });
+    }
+    return { signals, complete };
+  }
+
+  async function collectInactivitySignals() {
+    const { data } = await github.rest.repos.get({
+      owner: context.repo.owner,
+      repo: context.repo.repo,
+    });
+    const pushedAt = Date.parse(data.pushed_at);
+    const idleDays = Math.floor((now.getTime() - pushedAt) / DAY_MS);
+    if (!(idleDays >= config.repoInactivityWarnDays)) return [];
+
+    const daysLeft = GITHUB_INACTIVITY_LIMIT_DAYS - idleDays;
+    const limitDate = isoDate(pushedAt + GITHUB_INACTIVITY_LIMIT_DAYS * DAY_MS);
+    return [{
+      key: `last-push=${isoDate(pushedAt)}`,
+      text: `The last push was on ${isoDate(pushedAt)}. GitHub disables scheduled workflows, this dispatcher included, after ${GITHUB_INACTIVITY_LIMIT_DAYS} days without repository activity: ${daysLeft > 0 ? `${daysLeft} days left as of ${isoDate(now)} (limit reached ${limitDate})` : `that limit passed on ${limitDate}`}.`,
+    }];
+  }
+
+  async function superviseHeartbeat() {
+    const repo = { owner: context.repo.owner, repo: context.repo.repo };
+    try {
+      const discovery = config.discoveryQuietDays
+        ? await collectDiscoverySignals()
+        : { signals: [], complete: true };
+      const signals = [
+        ...discovery.signals,
+        ...(config.repoInactivityWarnDays ? await collectInactivitySignals() : []),
+      ];
+      const { data: openIssues } = await github.rest.issues.listForRepo({
+        ...repo,
+        state: 'open',
+        labels: HEARTBEAT_LABEL,
+        per_page: 5,
+      });
+      const existing = openIssues.find((issue) => !issue.pull_request);
+
+      if (existing && !discovery.complete) {
+        console.log(`Heartbeat: leaving Issue #${existing.number} as it is; workflow states are unknown.`);
+        return;
+      }
+
+      if (signals.length === 0) {
+        if (!existing) return;
+        await github.rest.issues.createComment({
+          ...repo,
+          issue_number: existing.number,
+          body: 'Auto-closing: the dispatcher no longer sees any of the conditions listed above.',
+        });
+        await github.rest.issues.update({
+          ...repo,
+          issue_number: existing.number,
+          state: 'closed',
+          state_reason: 'completed',
+        });
+        console.log(`Heartbeat clear; closed Issue #${existing.number}.`);
+        return;
+      }
+
+      const marker = `<!-- heartbeat: ${signals.map((signal) => signal.key).join(' ')} -->`;
+      if (String(existing?.body || '').includes(marker)) return;
+
+      const body = [
+        marker,
+        'The dispatcher itself is running. It noticed the following:',
+        '',
+        ...signals.map((signal) => `- ${signal.text}`),
+        '',
+        'This issue is updated when these facts change and closes on its own when none of them applies.',
+      ].join('\n');
+
+      if (existing) {
+        await github.rest.issues.update({ ...repo, issue_number: existing.number, body });
+      } else {
+        await github.rest.issues.create({
+          ...repo,
+          title: '[PIPELINE HEARTBEAT] Discovery or repository activity is quiet',
+          body,
+          labels: [HEARTBEAT_LABEL],
+        });
+      }
+      console.log(`Heartbeat: ${signals.map((signal) => signal.key).join(', ')}`);
+    } catch (error) {
+      emitWarning(`Heartbeat check failed: ${error.message}. Dispatch continues.`);
+    }
+  }
+
+  await superviseHeartbeat();
   await reconcilePrBackedTasks();
   await reconcileOpenPipelineIssues();
+  await reconcileStalledReadyAlerts();
 
   const recentFailed = allTasks
     .filter((t) => t.status === 'failed')
