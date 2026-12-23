@@ -5,7 +5,7 @@
   "priority": "P0",
   "status": "pending",
   "created": "2026-06-29T19:48:50.384Z",
-  "updated": "2026-07-02T01:29:25.226Z",
+  "updated": "2026-12-23T23:12:37.000Z",
   "source": "auto_discovery",
   "submitted_by": "pipeline-discovery",
   "locked_by": null,
@@ -54,7 +54,7 @@
   ],
   "output": {
     "file_pattern": "site/src/content/zero-days/simplehelp-simplehelp-cve-2026-48558.md",
-    "branch": "pipeline/TASK-2026-0390",
+    "branch": "cl/project-thread-r5fonx",
     "pr": true
   },
   "discovery": {
@@ -85,6 +85,14 @@
       "to": "pending",
       "agent": "dispatcher",
       "note": "Dispatched as Issue #1350"
+    },
+    {
+      "timestamp": "2026-12-23T23:12:37.000Z",
+      "action": "refreshed",
+      "from": "pending",
+      "to": "pending",
+      "agent": "kernel-k",
+      "note": "Draft from pipeline/TASK-2026-0390 re-verified to 2026-12-23 and moved to a batch branch."
     }
   ]
 }
