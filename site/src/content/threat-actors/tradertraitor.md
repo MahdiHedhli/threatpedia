@@ -208,6 +208,13 @@ sources:
     publicationDate: "2026-10-08"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://www.trmlabs.com/resources/blog/north-korea-stole-76-of-all-crypto-hack-value-in-2026-with-just-two-attacks"
+    publisher: "TRM Labs"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026"
     publisher: "TRM Labs"
     publisherType: research
@@ -338,7 +345,7 @@ The FBI states that North Korea is responsible for the Bybit and Binance thefts.
 
 The FBI's 2024 to 2026 statements cited here do not use the name [APT38](/threat-actors/apt38/). Older thefts credited to Lazarus or APT38 should therefore not be assumed to be TraderTraitor's work.
 
-**Other 2026 thefts.** North Korean attribution alone does not mean TraderTraitor. TRM Labs said on October 30 that it had not definitively attributed the [Bitget theft](/incidents/bitget-hot-wallet-theft-2026/), although some laundering wallets overlap with earlier thefts that point to the group. It counts the April theft from [Drift Protocol](/incidents/drift-protocol-dprk-exploit-2026/) as North Korean without naming TraderTraitor.
+**Other 2026 thefts.** North Korean attribution alone does not mean TraderTraitor. TRM Labs said on October 30 that it had not definitively attributed the [Bitget theft](/incidents/bitget-hot-wallet-theft-2026/), although some laundering wallets overlap with earlier thefts that point to the group. In a post of April 30, it attributed the theft from [Drift Protocol](/incidents/drift-protocol-dprk-exploit-2026/) to a North Korean group that it assesses as distinct from TraderTraitor.
 
 ## MITRE ATT&CK Profile
 
@@ -388,6 +395,7 @@ T1657 - Financial Theft: Cryptocurrency theft is the group's main purpose.
 - [LayerZero Labs: LayerZero Labs KelpDAO Incident Report](https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report) — LayerZero Labs, 2026-05-20
 - [SentinelOne: Don't Call Us, We'll Call Your APIs | TraderTraitor Backdoors Resurface on Victim With No Crypto Ties](https://www.sentinelone.com/labs/dont-call-us-well-call-your-apis-tradertraitor-backdoors-resurface-on-victim-with-no-crypto-ties/) — SentinelOne, 2026-09-18
 - [Zscaler ThreatLabz: Suspected TraderTraitor Group Uses Trojanized Terraform Provider to Deliver Cross-Platform Malware](https://www.zscaler.com/blogs/security-research/suspected-tradertraitor-group-uses-trojanized-terraform-provider-deliver) — Zscaler ThreatLabz, 2026-10-08
+- [TRM Labs: North Korea Stole 76% of All Crypto Hack Value in 2026 — With Just Two Attacks](https://www.trmlabs.com/resources/blog/north-korea-stole-76-of-all-crypto-hack-value-in-2026-with-just-two-attacks) — TRM Labs, 2026-04-30
 - [TRM Labs: North Korea Has Stolen USD 12.8 Billion in Crypto, USD 7.4 Billion of It in 2026](https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026) — TRM Labs, 2026-10-30
 - [Binance: 29 October 2026 Binance Security Incident: Initial Findings and Response Update](https://www.binance.com/en/blog/community/3229153443759566763) — Binance, 2026-11-03
 - [The Hacker News: Safe{Wallet} Confirms North Korean TraderTraitor Hackers Stole $1.5 Billion in Bybit Heist](https://thehackernews.com/2025/03/safewallet-confirms-north-korean.html) — The Hacker News, 2025-03-07
