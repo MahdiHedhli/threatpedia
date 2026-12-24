@@ -6,8 +6,8 @@ attackType: Law Enforcement Disruption
 severity: high
 sector: Online Abuse / Cybercrime Infrastructure
 geography: United States / France
-threatActor: Unknown
-attributionConfidence: A4
+threatActor: "CFake site administrator (convicted in Paris)"
+attributionConfidence: A1
 reviewStatus: draft_ai
 confidenceGrade: B
 generatedBy: penfold-bot
@@ -36,117 +36,111 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2026-06-12"
-    accessDate: "2026-06-18"
-    archived: false
-  - url: "https://www.justice.gov/usao-nj/media/1445611/dl?inline="
-    publisher: "U.S. Attorney's Office for the District of New Jersey"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-06-12"
-    accessDate: "2026-06-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-06/2026-06-12%20-%20CP%20Cfake%20plateforme%20de%20deepfakes.pdf"
     publisher: "Paris Prosecutor's Office"
     publisherType: government
     reliability: R1
     publicationDate: "2026-06-12"
-    accessDate: "2026-06-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://actu.orange.fr/societe/fait-divers/un-informaticien-parisien-condamne-a-un-an-de-prison-ferme-pour-avoir-gere-le-plus-important-site-de-deepfakes-pornographiques-magic-CNT000002qpjpA.html"
+    publisher: "Orange Actualités"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-07-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.biondi.legal/actualites/deepfakes-pornographiques-un-an-de-prison-ferme-pour-ladministrateur-du-site-cfake"
+    publisher: "Biondi Legal"
+    publisherType: community
+    reliability: R3
+    publicationDate: "2026-07-08"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1583.001
     techniqueName: Domains
     tactic: Resource Development
-    attack-version: v19.0
-    confidence: probable
-    evidence: U.S. and French authorities said CFAKE.com and SOCFAKE.com were the public-facing domains for the service, and the DOJ seizure order targeted those domain names as the infrastructure used to publish the deepfake content.
+    attack-version: "v19"
+    confidence: possible
+    evidence: The U.S. Department of Justice seized two domain names used to operate the service.
 atlasMappings: []
 framework-mappings: []
 ---
 
 ## Summary
 
-On June 12, 2026, the U.S. Department of Justice and Homeland Security seized the domains CFAKE.com and SOCFAKE.com, which were being used to publish non-consensual nude digital forgeries of women. The DOJ said the sites hosted thousands of forged images and videos and were being taken offline under the TAKE IT DOWN Act.
+In June 2026, U.S. and French authorities shut down CFake, a long-running website that published sexual deepfakes of women without their consent. The U.S. Department of Justice seized its two domain names, CFAKE and SOCFAKE, on June 11 under a warrant based on the TAKE IT DOWN Act. French authorities had arrested the site's administrator in Nice the day before.
 
-The Paris prosecutor's office separately reported that a man suspected of administering the CFake site was presented to prosecutors on June 12, 2026, with pretrial detention requested and a July 7, 2026 trial date set. French prosecutors said the platform had existed since 2007, had published more than 300,000 images and 7,000 videos, and had drawn roughly 4 million views per month from 200,000 user accounts. The communiqué said investigators identified the administrator as Cyrille B, arrested him on June 10, 2026, and seized his computer equipment and 34.7 ether.
+In July 2026, a Paris criminal court convicted the administrator and sentenced him to two years in prison, one of them suspended, and a fine of EUR 10,000. The court awarded EUR 5,000 in damages to each of 13 civil parties.
 
-This incident is best understood as a cyber-enabled abuse and platform-disruption case. The public record supports the seizure of the service's infrastructure and the arrest of an identified operator, but it does not establish a broader criminal group or campaign name.
+French prosecutors put the number of people depicted at about 14,000.
 
 ## Technical Analysis
 
-The official DOJ affidavit describes CFAKE as a pornographic website that published digital forgeries of identifiable individuals without their consent. The affidavit says the domains were used to reach the CFAKE site, which hosted thousands of deepfake images depicting female celebrities nude and in sex acts.
+This was a case of image-based abuse carried out through a website, not a computer intrusion. The Paris prosecutor's office said the platform had existed since 2007 and carried more than 300,000 images and about 7,000 videos, with roughly 50 items added each day. It had about 200,000 user accounts, drew nearly 4 million views a month, and earned money from advertising.
 
-The same affidavit says the site was designed as an interactive computer service and that users could browse content by tags that included terms such as "rape," "forced," and "degradation." It also explains why seizure was necessary: the domain names could otherwise be re-registered or continue supporting the abusive service.
-
-The Paris communiqué adds that the platform had been operating since 2007, publishing about 50 new items per day, and that the service generated roughly 4 million monthly views. Those figures make the case notable not only for the content abuse itself but also for the scale and durability of the underlying web infrastructure.
-
-The DOJ press release frames the seizure as an application of the new TAKE IT DOWN Act. In practice, that makes the event a law-enforcement disruption of a cyber-enabled abuse platform rather than a malware intrusion or a traditional data breach.
+In the United States, a federal judge found probable cause that the domains were being used to commit crimes under the TAKE IT DOWN Act. That law, enacted in May 2025, makes it a federal crime to publish sexually explicit digital forgeries of an identifiable adult without consent under certain conditions. In France, the administrator was prosecuted under two provisions: one on running an online platform that enables illegal transactions, and one on complicity in distributing sexual deepfakes made without consent.
 
 ## Attack Chain
 
-### Stage 1: Domain-based platform is established
+### Stage 1: Operation of the Site
 
-According to the DOJ affidavit, CFAKE.com was registered in 2007 and SOCFAKE.com was registered in 2025. Both domains resolved to the same service and acted as the public entry points for the platform.
+The administrator ran the platform from 2007. He told the court it had drifted toward sexual material posted by its users.
 
-### Stage 2: Non-consensual content is published at scale
+### Stage 2: Publication and Revenue
 
-The French prosecutor's office said the service hosted more than 300,000 images and 7,000 videos and added roughly 50 new uploads per day. The DOJ said the service was used to publish thousands of nude digital forgeries without consent.
+Users uploaded material to the site, and advertising produced income for its operator.
 
-### Stage 3: The service is monetized and operated through accounts
+### Stage 3: Investigation and Seizure
 
-French prosecutors said the site had about 200,000 user accounts and generated around 4 million views per month. They also said the operator derived illicit revenue from advertising on the platform.
-
-### Stage 4: Cross-border investigation and seizure
-
-The DOJ said it transmitted information to Paris on May 5, 2026. French prosecutors later said the suspect was arrested on June 10. On June 12, U.S. authorities seized the domains while the Paris prosecutor's office moved forward with its own proceedings.
+Italy's Postal and Cybersecurity Police first flagged the site to U.S. investigators. The Justice Department passed information to Paris on May 5, 2026, and the arrest and domain seizures followed in June.
 
 ## Impact Assessment
 
-The confirmed harm in the public record is large. French prosecutors said the service affected 14,000 victims from many countries, and the DOJ affidavit says the content was created without the depicted individuals' consent and with predictable psychological, financial, and reputational harm.
+The harm fell on the people depicted. Prosecutors counted about 14,000 victims from many countries, and the court recognized moral harm to each of the 13 who joined the case as civil parties.
 
-The scale of the platform also matters operationally. Hundreds of thousands of images, thousands of videos, and millions of monthly views indicate a mature abuse service rather than an isolated upload site. The seizure therefore removed a repeatable publishing channel, not just one piece of content.
-
-The financial impact is visible in the French communiqué as well. Prosecutors said they seized 34.7 ether from the operator's residence, describing it as proceeds from the site's advertising revenue.
-
-The incident also has broader policy significance because the DOJ explicitly tied the seizure to the TAKE IT DOWN Act. That makes the case a practical example of how the law can be used against non-consensual intimate imagery infrastructure, not just against individual posts.
+Investigators seized the administrator's computer equipment and 34.7 ether, worth about EUR 48,500, which prosecutors described as advertising income from the site.
 
 ## Attribution
 
-The broader threat actor remains Unknown in the corpus. The public sources identify an administrator of the CFake platform, but they do not establish a named criminal group or a larger campaign structure.
+The Paris prosecutor's office identified the administrator only as Cyrille B., an IT specialist from Nice with no criminal record. According to Orange Actualités, he admitted the facts from the time he was taken into custody and said in court that the site ran on its own and gave him extra income. The Justice Department's release does not name him.
 
-The Paris prosecutor's office identified the suspect as Cyrille B and said he was an informatician based in Nice who had not previously been known to the justice system. That identification is enough to describe an operator of the platform, but not enough to convert the event into a group-attributed campaign.
+The two sentencing reports used here do not say whether he appealed.
 
 ## Timeline
 
-### 2007-04-27 - CFAKE domain registered
+### 2026-05-05 — U.S. Information Sent to Paris
 
-The DOJ affidavit says CFAKE.com was registered on or about April 27, 2007.
+The Justice Department's Computer Crime and Intellectual Property Section sends information to French prosecutors.
 
-### 2025-05-14 - SOCFAKE domain registered
+### 2026-06-10 — Arrest in Nice
 
-The DOJ affidavit says SOCFAKE.com was registered on or about May 14, 2025.
+The administrator is arrested and his home is searched.
 
-### 2026-05-05 - DOJ sends information to Paris
+### 2026-06-11 — Domains Seized
 
-The Paris prosecutor's office said the DOJ's CCIPS section sent spontaneous information to Paris on May 5, 2026.
+U.S. authorities take control of the two domain names. The French statement gives the date as June 12.
 
-### 2026-06-10 - Suspect arrested in Nice
+### 2026-06-12 — Case Announced
 
-French prosecutors said the identified administrator was arrested in Nice on June 10, 2026.
+Both countries publish statements, and French prosecutors request pretrial detention.
 
-### 2026-06-12 - Domains seized and case publicly announced
+### 2026-07-08 — Sentence Reported
 
-U.S. authorities seized the domains CFAKE.com and SOCFAKE.com, and the Paris prosecutor's office announced its own action against the suspected administrator.
+The conviction and sentence are reported after a trial scheduled for July 7.
 
 ## Remediation & Mitigation
 
-Platform operators should treat non-consensual intimate imagery as an abuse and legal-risk issue, not just a moderation problem. High-volume abuse services need fast takedown paths, domain-level escalation channels, and preservation of server and account records for law-enforcement requests.
+People depicted in such material can report it to the police and ask platforms to remove it. The TAKE IT DOWN Act in the United States and Article 226-8-1 of the French Penal Code both make publication without consent a crime.
 
-Investigators and trust-and-safety teams should preserve evidence on domain registrations, revenue flows, administrator accounts, and hosting relationships as soon as an abuse service is identified. The DOJ affidavit shows why domain seizure matters: the same service can otherwise be re-registered and brought back online.
-
-Victim-support teams should prioritize rapid removal, documentation, and reporting workflows that align with emerging legal authorities such as the TAKE IT DOWN Act. The public record for this case shows that legal seizure and victim harm reduction can move together when the abusive service is still active.
+Hosting companies, registrars, and advertising networks should act quickly on verified reports of non-consensual sexual imagery and preserve account, payment, and server records for investigators.
 
 ## Sources & References
 
 - [U.S. Department of Justice: United States Seizes Domain Names Publishing Nude Digital Forgeries of Famous Women](https://www.justice.gov/opa/pr/united-states-seizes-domain-names-publishing-nude-digital-forgeries-famous-women) — U.S. Department of Justice, 2026-06-12
-- [U.S. Attorney's Office for the District of New Jersey: Seizure affidavit and warrant packet](https://www.justice.gov/usao-nj/media/1445611/dl?inline=) — U.S. Attorney's Office for the District of New Jersey, 2026-06-12
-- [Paris Prosecutor's Office: CFake platform communiqué](https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-06/2026-06-12%20-%20CP%20Cfake%20plateforme%20de%20deepfakes.pdf) — Paris Prosecutor's Office, 2026-06-12
+- [Paris Prosecutor's Office: CFake press release of June 12, 2026](https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-06/2026-06-12%20-%20CP%20Cfake%20plateforme%20de%20deepfakes.pdf) — Paris Prosecutor's Office, 2026-06-12
+- [Orange Actualités: Un informaticien parisien condamné à un an de prison ferme pour avoir géré le plus important site de deepfakes pornographiques](https://actu.orange.fr/societe/fait-divers/un-informaticien-parisien-condamne-a-un-an-de-prison-ferme-pour-avoir-gere-le-plus-important-site-de-deepfakes-pornographiques-magic-CNT000002qpjpA.html) — Orange Actualités, 2026-07-08
+- [Biondi Legal: Deepfakes pornographiques : un an de prison ferme pour l'administrateur du site CFake](https://www.biondi.legal/actualites/deepfakes-pornographiques-un-an-de-prison-ferme-pour-ladministrateur-du-site-cfake) — Biondi Legal, 2026-07-08

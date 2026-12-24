@@ -1,6 +1,6 @@
 ---
 eventId: TP-2026-0062
-title: Dutch FIOD Disrupts Sanctions-Evasion Hosting Infrastructure
+title: Dutch FIOD Seizes 800 Servers in Suspected Sanctions-Evasion Case
 date: 2026-05-22
 attackType: Law Enforcement Disruption
 severity: high
@@ -35,123 +35,139 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2026-05-22"
-    accessDate: "2026-06-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://therecord.media/dutch-authorities-arrest-suspects-over-russian-cyber-operations
+    publisher: The Record
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://krebsonsecurity.com/2026/05/netherlands-seizes-800-servers-arrests-2-for-aiding-cyberattacks/
+    publisher: KrebsOnSecurity
+    publisherType: research
+    reliability: R2
+    publicationDate: "2026-05-25"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.securityweek.com/admins-of-bulletproof-hosting-service-used-by-russian-hackers-arrested-in-netherlands/
     publisher: SecurityWeek
     publisherType: media
     reliability: R2
     publicationDate: "2026-05-26"
-    accessDate: "2026-06-04"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://webhosting.today/2026/05/25/dutch-authorities-dismantle-stark-industries-the-rebrand-didnt-save-it/
     publisher: WebHosting.today
     publisherType: media
-    reliability: R2
+    reliability: R3
     publicationDate: "2026-05-25"
-    accessDate: "2026-06-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.datacenterdynamics.com/en/news/colo-provider-mirhosting-sees-equipment-disconnected-at-netherlands-data-center/
+    publisher: DatacenterDynamics
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-18"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1583.004
     techniqueName: "Server"
     tactic: Resource Development
-    attack-version: v19.0
-    confidence: probable
-    evidence: FIOD reported seizure of more than 800 servers tied to a web-hosting company alleged to support sanctioned entities.
-  - techniqueId: T1090
-    techniqueName: "Proxy"
-    tactic: Command and Control
-    attack-version: v19.0
+    attack-version: "v19"
     confidence: possible
-    evidence: Public reporting described the infrastructure as bulletproof hosting used to keep customer servers online and obscure abuse detection.
+    evidence: FIOD reported seizing more than 800 servers in a case about a hosting company that it says facilitated cyberattacks and disinformation.
 ---
 
 ## Summary
 
-On May 22, 2026, the Dutch Fiscal Information and Investigation Service, FIOD, announced the arrest of two suspects in an investigation into alleged violations of Dutch sanctions law. FIOD said the arrests occurred on May 18 and involved searches at business premises in Enschede and Almere, plus two data centers in Dronten and Schiphol-Rijk.
+On May 18, 2026, the Dutch Fiscal Information and Investigation Service (FIOD) arrested two men and seized more than 800 servers in an investigation into suspected violations of sanctions law. It announced the case on May 22.
 
-The operation seized administrative records, laptops, phones, and more than 800 servers. FIOD described the investigation as focused on a web-hosting company that allegedly made economic resources available, directly or indirectly, to entities sanctioned by the European Union.
+FIOD alleges that, around the time the European Union sanctioned a web-hosting company in May 2025, much of that company's infrastructure was moved to a new Dutch company acting as a front. FIOD named neither the companies nor the suspects. News organizations identified the sanctioned company as Stark Industries Solutions and the Dutch companies as WorkTitans and MIRhosting.
 
-Public reporting connected the case to infrastructure associated with Stark Industries, WorkTitans, THE.Hosting, and Mirhosting. Those links are considered secondary-source context because FIOD did not name the companies or suspects in its public statement.
+MIRhosting has denied the allegations. No conviction has been reported.
 
 ## Technical Analysis
 
-FIOD stated that the investigated hosting company was founded on February 10, 2022, two weeks before Russia's invasion of Ukraine. According to FIOD, the company was later used to facilitate destabilizing activity directed at the European Union, including interference, cyberattacks, and disinformation.
+FIOD says the sanctioned hosting company was founded on February 10, 2022, two weeks before Russia's full-scale invasion of Ukraine, and was used for interference, cyberattacks, and disinformation aimed at the European Union. The EU listed it on May 20, 2025.
 
-FIOD said the hosting company was added to the European Union sanctions list on May 20, 2025. Around the same period, a substantial part of the sanctioned company's technical infrastructure was allegedly moved to a newly established Dutch company.
+According to FIOD, the 57-year-old suspect, from Amsterdam, is the director and indirect sole shareholder of the new Dutch company. The 39-year-old suspect, from The Hague, is the director and sole shareholder of a second company that is said to have connected the first one's servers to the internet.
 
-The investigation further alleged that the new Dutch company functioned as a front for the sanctioned entities. FIOD also described a second Dutch company as having a facilitating role by keeping the first company's servers connected to the internet.
+WebHosting.today reported the sequence of the move. A network number, AS44477, passed to PQ Hosting Plus in Moldova on May 16, 2025, four days before the sanctions. On May 29, the brand THE.Hosting was announced, and address ranges moved to AS209847 under WorkTitans. The outlet cited GreyNoise, which found the same network fingerprints on both networks later that year.
 
-SecurityWeek, citing FIOD and reporting by de Volkskrant, identified the broader infrastructure as tied to Stark Industries and associated hosting entities. SecurityWeek reported that the services were used by Russia-aligned threat actors, while WebHosting.today framed the case as an attempted rebrand and infrastructure migration after sanctions pressure.
+Press reports connect the infrastructure to denial-of-service attacks attributed to NoName057(16) and to Reliable Recent News, a site linked to the Doppelgänger disinformation campaign. FIOD's statement names no group.
 
 ## Attack Chain
 
-### Stage 1: Sanctioned Hosting Provider Supports Destabilizing Activity
+This was a hosting and sanctions case, not a single intrusion. The stages follow FIOD's allegations.
 
-FIOD reported that the investigated hosting provider supported activity directed against the European Union, including cyberattacks and disinformation. The public record does not provide a complete list of campaigns, victims, or customers.
+### Stage 1: Hosting
 
-### Stage 2: EU Sanctions Create Operational Pressure
+A company founded in 2022 provides infrastructure used for cyberattacks and disinformation.
 
-The European Union sanctioned the hosting company on May 20, 2025. FIOD stated that technical infrastructure was then moved to a new Dutch company around the same period.
+### Stage 2: Transfer Around the Sanctions
 
-### Stage 3: Front Company and Connectivity Provider Allegedly Preserve Operations
+Much of the infrastructure moves to a new Dutch company at about the time of the EU listing.
 
-FIOD alleged that the new Dutch company acted as a cover for sanctioned entities. It also alleged that another Dutch company helped keep the servers connected to the internet.
+### Stage 3: Continued Connectivity
 
-### Stage 4: Dutch Searches and Server Seizure
+A second Dutch company keeps the servers online.
 
-On May 18, 2026, authorities arrested two suspects and searched locations in Enschede, Almere, Dronten, and Schiphol-Rijk. The operation seized more than 800 servers and supporting material.
+### Stage 4: Seizure
+
+FIOD searches three business premises in Enschede and Almere and two data centers in Dronten and Schiphol-Rijk, and takes the servers, business records, laptops, and phones.
 
 ## Impact Assessment
 
-The immediate operational impact was disruption of a large hosting footprint allegedly connected to sanctions evasion and destabilizing activity against the European Union. Seizing more than 800 servers may have removed or exposed infrastructure used by multiple customers or downstream operators.
+FIOD took more than 800 servers. KrebsOnSecurity quoted a notice telling customers that data on the seized machines was lost and could not be recovered.
 
-For defenders, the case highlights the infrastructure layer behind cyberattacks and influence operations. Bulletproof hosting, reseller structures, and front-company arrangements can make abuse reporting and takedown coordination more difficult, even when the downstream activity appears in separate campaigns.
+DatacenterDynamics reported in June 2026 that the data center operator nLighten had ended its relationship with MIRhosting. Power to equipment of MIRhosting's colocation customers at an nLighten site in Amsterdam had been cut on June 2, and the hosting company AlexHost said its servers in the Netherlands went offline.
 
-Available documentation does not provide a verified victim count or a complete technical inventory of seized systems. The seizure is therefore treated as an infrastructure disruption rather than attributing specific intrusions to the arrested suspects.
+FIOD did not publish a list of attacks, victims, or customers tied to the servers. An address in the companies' ranges does not by itself show malicious use.
 
 ## Attribution
 
-FIOD did not publicly name a single threat actor or operator group responsible for the broader activity. The agency described suspected sanctions evasion and alleged support for sanctioned entities.
+The companies were named by de Volkskrant and Correctiv, whose reporting The Record and SecurityWeek cite. Being named in press coverage is not a finding of guilt.
 
-Secondary reporting connected the case to Stark Industries, WorkTitans, THE.Hosting, and Mirhosting. SecurityWeek also reported links to Russia-aligned activity and cited prior reporting that Stark Industries infrastructure was used by groups including NoName057(16). Those links remain contextual and are not expanded into direct campaign attribution.
+MIRhosting said it only supplied space, power, and network connections, had no access to customer data, was cooperating with the authorities, and had suspended services to WorkTitans. Its operator told KrebsOnSecurity that the move to THE.Hosting was not meant to evade sanctions, and that hardware and customers had moved before they took effect. The Record said WorkTitans did not answer its questions, and KrebsOnSecurity said the same of its owner.
+
+FIOD calls the two men suspects; KrebsOnSecurity wrote that they face charges of violating sanctions law. A search on December 24, 2026, found no later public report on a trial or on their custody.
 
 ## Timeline
 
-### 2022-02-10
+### 2022-02-10 — Hosting Company Founded
 
-FIOD reported that the investigated hosting company was established on February 10, 2022.
+FIOD gives this as the founding date of the company later sanctioned.
 
-### 2025-05-20
+### 2025-05-20 — EU Sanctions
 
-The European Union added the relevant web-hosting company to its sanctions list, according to FIOD.
+The European Union lists the hosting company.
 
-### Around May 2025
+### 2025-05-29 — THE.Hosting Brand Announced
 
-FIOD stated that a substantial part of the sanctioned company's technical infrastructure was transferred to a newly established Dutch company around the same period.
+The successor brand appears, according to WebHosting.today.
 
-### 2026-05-18
+### 2026-05-18 — Arrests and Searches
 
-FIOD arrested two suspects and searched premises and data centers in the Netherlands.
+Two men are arrested and more than 800 servers are seized.
 
-### 2026-05-22
+### 2026-05-22 — FIOD Announcement
 
-FIOD publicly announced the arrests, searches, and seizure of more than 800 servers.
-
-### 2026-05-25 to 2026-05-26
-
-WebHosting.today and SecurityWeek published follow-on reporting connecting the case to Stark Industries and related hosting entities.
+The agency publishes the case without naming the companies.
 
 ## Remediation & Mitigation
 
-Infrastructure and abuse teams should review historical relationships with sanctioned hosting providers, reseller networks, and customers that move between newly formed companies after sanctions or enforcement actions.
+Organizations in the European Union that buy hosting or connectivity should check suppliers and resellers against the EU sanctions list, including companies formed shortly before or after a listing that took over the same address ranges or customers.
 
-Network defenders should treat abrupt hosting migration, repeated ASN or provider changes, and continued service availability after sanctions as potential risk signals for bulletproof-hosting behavior.
-
-Organizations that observed traffic to infrastructure associated with Stark Industries, WorkTitans, THE.Hosting, or Mirhosting should preserve logs, compare activity against known intrusion timelines, and monitor for successor hosting arrangements.
+Network defenders who block or monitor hosting providers by network number should recheck those lists after a rebrand, because address ranges can move to a new operator. Keep logs of past traffic to the ranges involved in case investigators publish more detail.
 
 ## Sources & References
 
 - [Fiscal Information and Investigation Service: FIOD houdt twee verdachten aan wegens overtreding sanctiewetgeving](https://www.fiod.nl/fiod-houdt-twee-verdachten-aan-wegens-overtreding-sanctiewetgeving/) — Fiscal Information and Investigation Service, 2026-05-22
+- [The Record: Dutch authorities arrest men suspected of providing infrastructure for Russian cyber operations](https://therecord.media/dutch-authorities-arrest-suspects-over-russian-cyber-operations) — The Record, 2026-05-25
+- [KrebsOnSecurity: Netherlands Seizes 800 Servers, Arrests 2 for Aiding Cyberattacks](https://krebsonsecurity.com/2026/05/netherlands-seizes-800-servers-arrests-2-for-aiding-cyberattacks/) — KrebsOnSecurity, 2026-05-25
 - [SecurityWeek: Admins of Bulletproof Hosting Service Used by Russian Hackers Arrested in Netherlands](https://www.securityweek.com/admins-of-bulletproof-hosting-service-used-by-russian-hackers-arrested-in-netherlands/) — SecurityWeek, 2026-05-26
-- [WebHosting.today: Dutch FIOD Dismantles Stark Industries](https://webhosting.today/2026/05/25/dutch-authorities-dismantle-stark-industries-the-rebrand-didnt-save-it/) — WebHosting.today, 2026-05-25
+- [WebHosting.today: Dutch Authorities Dismantle Stark Industries. The Rebrand Didn't Save It.](https://webhosting.today/2026/05/25/dutch-authorities-dismantle-stark-industries-the-rebrand-didnt-save-it/) — WebHosting.today, 2026-05-25
+- [DatacenterDynamics: Colo provider MIRhosting sees equipment disconnected at Netherlands data center](https://www.datacenterdynamics.com/en/news/colo-provider-mirhosting-sees-equipment-disconnected-at-netherlands-data-center/) — DatacenterDynamics, 2026-06-18
