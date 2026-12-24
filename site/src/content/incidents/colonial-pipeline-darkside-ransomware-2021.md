@@ -8,12 +8,13 @@ sector: Energy & Utilities
 geography: United States
 threatActor: DarkSide
 attributionConfidence: A1
-reviewStatus: "certified"
+reviewStatus: "under_review"
 confidenceGrade: A
 generatedBy: ai_ingestion
 generatedDate: 2026-04-14
 cves: []
-relatedSlugs: []
+relatedSlugs:
+  - darkside
 tags:
   - ransomware
   - darkside
@@ -21,198 +22,283 @@ tags:
   - energy
   - pipeline
   - ransom-payment
-  - executive-order
 sources:
-  - url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a
-    publisher: CISA
-    publisherType: government
-    reliability: R1
-    publicationDate: "2021-05-11"
-    archived: false
-  - url: https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-colonial-pipeline-networks
-    publisher: FBI
+  - url: "https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-colonial-pipeline-networks"
+    publisher: "FBI"
     publisherType: government
     reliability: R1
     publicationDate: "2021-05-10"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.bloomberg.com/news/articles/2021-06-04/hackers-breached-colonial-pipeline-using-compromised-password
-    publisher: Bloomberg
-    publisherType: media
-    reliability: R2
-    publicationDate: "2021-06-04"
+  - url: "https://www.hsgac.senate.gov/imo/media/doc/Testimony-Blount-2021-06-08.pdf"
+    publisher: "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-06-08"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside
-    publisher: U.S. Department of Justice
+  - url: "https://democrats-homeland.house.gov/download/carmakal-testimony-full-69&download=1"
+    publisher: "U.S. House Committee on Homeland Security"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-06-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2021-06-07"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.mandiant.com/resources/blog/shining-a-light-on-darkside-ransomware-operations
-    publisher: Mandiant
-    publisherType: vendor
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/shining-a-light-on-darkside-ransomware-operations"
+    publisher: "Mandiant"
+    publisherType: research
     reliability: R1
     publicationDate: "2021-05-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cisa.gov/news-events/analysis-reports/ar21-189a"
+    publisher: "CISA"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-07-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eia.gov/todayinenergy/detail.php?id=47996"
+    publisher: "U.S. Energy Information Administration"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-05-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.phmsa.dot.gov/news/phmsa-issues-proposed-civil-penalty-nearly-1-million-colonial-pipeline-company-control-room"
+    publisher: "PHMSA"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2022-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://primis.phmsa.dot.gov/enforcement-documents/32022026NOPV/32022026NOPV_Consent%20Agreement%20and%20Order_09012023_%2820-173062%29.pdf"
+    publisher: "PHMSA"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2023-09-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.federalregister.gov/documents/2021/09/24/2021-20738/ratification-of-security-directive"
+    publisher: "Federal Register"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-09-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://public-inspection.federalregister.gov/2025-24198.pdf"
+    publisher: "Federal Register"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-01-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://2021-2025.state.gov/reward-offers-for-information-to-bring-darkside-ransomware-variant-co-conspirators-to-justice/"
+    publisher: "U.S. Department of State"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-11-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.aljazeera.com/economy/2021/6/4/hackers-breached-colonial-pipeline-with-one-compromised-password"
+    publisher: "Al Jazeera"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-06-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523"
+    publisher: "Cybersecurity Dive"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-06-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://amp.insurancejournal.com/news/national/2021/05/10/613331.htm"
+    publisher: "Insurance Journal"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-05-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.wbur.org/news/2021/05/15/pipeline-operator-says-normal-operations-have-resumed"
+    publisher: "WBUR"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-05-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/05/12/fact-sheet-president-signs-executive-order-charting-new-course-to-improve-the-nations-cybersecurity-and-protect-federal-government-networks"
+    publisher: "The White House"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-05-12"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1133
     techniqueName: External Remote Services
     tactic: Initial Access
-    notes: DarkSide affiliates gained initial access through a legacy VPN account on Colonial Pipeline's network. The VPN appliance did not enforce multi-factor authentication, allowing password-only access to the corporate IT environment.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Mandiant's Charles Carmakal testified that the attacker logged in through a legacy virtual private network profile that did not require a one-time passcode."
   - techniqueId: T1078
     techniqueName: Valid Accounts
-    tactic: Persistence
-    notes: The attackers authenticated using a compromised, legitimate employee password found in a batch of leaked credentials on the dark web. The VPN account was no longer in active use but had not been deprovisioned.
+    tactic: Initial Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Carmakal testified that the attacker used an employee's username and password."
   - techniqueId: T1486
     techniqueName: Data Encrypted for Impact
     tactic: Impact
-    notes: DarkSide ransomware encrypted critical IT systems across Colonial Pipeline's corporate network. The encryptor was deployed after lateral movement and data exfiltration were complete, locking systems and demanding payment in Bitcoin.
-  - techniqueId: T1490
-    techniqueName: Inhibit System Recovery
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The FBI confirmed that DarkSide ransomware was responsible for the compromise of Colonial Pipeline's networks."
+  - techniqueId: T1657
+    techniqueName: Financial Theft
     tactic: Impact
-    notes: DarkSide ransomware deleted volume shadow copies and disabled Windows recovery features on encrypted hosts to prevent victims from restoring systems without paying the ransom.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The Justice Department says Colonial Pipeline reported paying a ransom of about 75 bitcoins."
 ---
 
-## Executive Summary
+## Summary
 
-On May 7, 2021, the DarkSide ransomware-as-a-service (RaaS) group launched a ransomware attack against Colonial Pipeline, the operator of the largest refined products pipeline in the United States. The attackers gained initial access through a compromised password on a legacy VPN account that lacked multi-factor authentication. Colonial Pipeline proactively shut down its 5,500-mile pipeline system, which carries approximately 45% of all fuel consumed on the US East Coast, as a precautionary measure to prevent the malware from spreading to operational technology (OT) systems.
+On May 7, 2021, Colonial Pipeline found ransomware on its business IT network and shut down its entire pipeline system, which runs more than 5,500 miles. The company's chief executive, Joseph Blount, told the Senate that the system carries nearly half of the fuel used on the East Coast. It began returning the lines to service on the evening of May 12 and reported normal operations on May 15.
 
-The shutdown triggered widespread fuel shortages, panic buying, and price spikes across the southeastern United States, with average gas prices rising nationally and emergency declarations issued in multiple states and at the federal level. Colonial Pipeline paid a ransom of approximately $4.4 million in Bitcoin to the attackers. The FBI subsequently recovered approximately $2.3 million of the ransom payment through cryptocurrency seizure operations. DarkSide publicly claimed the attack was financially motivated and apolitical before shutting down its operations on May 14, 2021, after its infrastructure was seized. The incident was a catalyst for Executive Order 14028 on Improving the Nation's Cybersecurity and the issuance of TSA Pipeline Security Directives mandating cybersecurity standards for pipeline operators.
+The FBI confirmed on May 10 that DarkSide ransomware was responsible. The attackers had logged in on April 29 through an old virtual private network (VPN) profile that required only a username and password. Colonial shut the pipeline down to keep the malware from reaching the systems that control it. Mandiant, which investigated, found no sign that the attackers had reached those systems.
+
+Colonial paid a ransom of about 75 bitcoins, worth roughly $4.4 million. On June 7, 2021, the U.S. Department of Justice announced that it had seized 63.7 of those bitcoins, then valued at about $2.3 million.
 
 ## Technical Analysis
 
-The initial intrusion vector was a legacy VPN account on Colonial Pipeline's corporate IT network. According to reporting by Bloomberg citing Mandiant's incident response findings, the compromised password appeared in a batch of leaked credentials on the dark web, suggesting credential stuffing or prior breach reuse. The VPN appliance did not require multi-factor authentication (MFA), allowing the attackers to authenticate with only the compromised username and password. The account was no longer in active use by any employee but had never been disabled or deprovisioned — a common identity lifecycle management failure.
+Charles Carmakal of Mandiant told a House committee that the earliest evidence of compromise dated from April 29, 2021. The attacker used a legacy VPN profile with an employee's username and password, and the profile did not ask for a one-time passcode. Blount said the profile was not intended to be in use.
 
-DarkSide operates as a ransomware-as-a-service platform. Under this model, DarkSide developers maintain the ransomware encryptor, leak site, and negotiation infrastructure, while affiliates — independent operators recruited through underground forums — conduct the actual intrusions. Affiliates retain a percentage of ransom payments (typically 75-90%), with the remainder going to DarkSide operators. This division of labor means the technical sophistication of intrusions varies significantly between DarkSide incidents.
+How the attackers got the password is not known. Bloomberg reported that it was later found in a batch of leaked passwords on the dark web, but Carmakal said he was not certain that this was the source. Blount described it as a complex password.
 
-The attackers employed a double extortion strategy: they exfiltrated approximately 100 gigabytes of data from Colonial Pipeline's corporate network before deploying the ransomware payload. This exfiltrated data served as additional leverage — if the victim refused to pay for decryption, the attackers threatened to publish the stolen data on DarkSide's leak site. The ransomware encrypted IT systems on the corporate network. Colonial Pipeline made the decision to shut down OT systems controlling pipeline operations preemptively, not because those systems were directly compromised, but because the company could not confirm the extent of the breach and lacked sufficient network segmentation between IT and OT environments to guarantee isolation.
-
-DarkSide's ransomware toolkit included a Linux variant specifically designed to target VMware ESXi hypervisors, enabling the encryption of virtual machine disk files and maximizing the impact on virtualized infrastructure. The Windows variant employed standard ransomware techniques including deletion of volume shadow copies and disabling of Windows recovery mechanisms to inhibit system restoration without paying the ransom.
+DarkSide ran as ransomware-as-a-service. Its operators supplied the malware, and affiliates carried out intrusions for a share of the payments. Citing forum advertisements, Mandiant said the operators kept 25 percent of ransoms below $500,000 and 10 percent of those above $5 million. The Windows version that Mandiant analyzed encrypted files, deleted volume shadow copies, and left a text ransom note whose name began with README. That analysis does not mention Colonial, so it describes the malware family and not what happened on Colonial's machines.
 
 ## Attack Chain
 
-### Stage 1: Credential Compromise
+### Stage 1: VPN Login
 
-DarkSide affiliates obtained a valid username and password for a Colonial Pipeline VPN account. The credentials were found in a dataset of leaked passwords on the dark web. The account was a legacy account no longer associated with an active employee but still provisioned on the VPN appliance.
+The attacker signed in on April 29, 2021, with valid credentials and no second factor.
 
-### Stage 2: Initial Access via VPN
+### Stage 2: Data Theft
 
-The attackers authenticated to Colonial Pipeline's corporate VPN using the compromised credentials on or before May 6, 2021. The VPN did not enforce multi-factor authentication, allowing single-factor password-only access to the internal network.
+Bloomberg reported that nearly 100 gigabytes of data were stolen. Carmakal's written testimony does not give a figure. The tools used inside the network and the route taken through it have not been described in the sources cited here.
 
-### Stage 3: Lateral Movement and Reconnaissance
+### Stage 3: Ransomware
 
-Once inside the corporate IT network, the affiliates performed reconnaissance and lateral movement to identify high-value targets, expand access, and position themselves for data exfiltration and ransomware deployment. Specific tools and techniques used during this phase have not been publicly disclosed in detail.
+An employee found a ransom note on an IT system shortly before 5:00 a.m. Eastern time on May 7.
 
-### Stage 4: Data Exfiltration
+### Stage 4: Precautionary Shutdown
 
-Approximately 100 gigabytes of corporate data were exfiltrated from Colonial Pipeline's network. This data was staged for use in DarkSide's double extortion scheme — threatening public release if the ransom was not paid.
-
-### Stage 5: Ransomware Deployment
-
-On May 7, 2021, DarkSide ransomware was deployed across Colonial Pipeline's IT infrastructure. The ransomware encrypted files on targeted systems, deleted volume shadow copies, and presented ransom demands. A ransom note demanded payment in Bitcoin.
-
-### Stage 6: Pipeline Shutdown
-
-Upon discovering the ransomware, Colonial Pipeline made the decision to proactively shut down its entire 5,500-mile pipeline system. This decision was driven by uncertainty about whether the attack had spread to OT systems and by insufficient network segmentation between IT and OT environments. The shutdown was precautionary — OT systems were not confirmed compromised.
-
-## MITRE ATT&CK Mapping
-
-### Initial Access
-
-T1133 — External Remote Services: DarkSide affiliates accessed Colonial Pipeline's network through a corporate VPN appliance. The VPN did not require multi-factor authentication, permitting access with a single compromised password.
-
-T1078 — Valid Accounts: The attackers used a legitimate, albeit inactive, employee VPN account with a compromised password sourced from dark web credential dumps.
-
-### Impact
-
-T1486 — Data Encrypted for Impact: DarkSide ransomware encrypted files across Colonial Pipeline's corporate IT systems, rendering them inoperable and disrupting business operations to the point where pipeline operations could not safely continue.
-
-T1490 — Inhibit System Recovery: The ransomware deleted volume shadow copies and disabled Windows recovery mechanisms on compromised hosts, preventing system restoration without the decryption key or complete reimaging.
+Staff began shutting down the pipeline at about 5:55 a.m. and confirmed by 6:10 a.m. that all of it had stopped.
 
 ## Impact Assessment
 
-The Colonial Pipeline shutdown lasted approximately six days and constituted the most disruptive cyberattack on US critical infrastructure at the time. The impact was felt across multiple dimensions:
+The U.S. Energy Information Administration (EIA) said the halt led to outages at many gas stations in the Lower Atlantic states as drivers also stocked up. The average price of regular gasoline there rose 10 cents in a week, to $2.88 a gallon on May 17. The national average reached $3.03, passing $3.00 for the first time since October 2014. The EIA said the disruption prompted the increase.
 
-**Operational impact.** The 5,500-mile pipeline, which transports approximately 2.5 million barrels per day of gasoline, diesel, jet fuel, and heating oil from Gulf Coast refineries to markets across the southeastern and eastern United States, was fully shut down from May 7 through May 12, 2021. This pipeline carries roughly 45% of all fuel consumed on the East Coast.
+In May 2022, the Pipeline and Hazardous Materials Safety Administration (PHMSA) proposed a $986,400 penalty for control room management failures. It said a probable failure to prepare for a manual shutdown and restart had contributed to the national effects of the outage. The case ended in a consent order on September 1, 2023, with a penalty of $948,400. Colonial neither admitted nor denied the allegations. In the order, PHMSA said it was not alleging that Colonial had caused the cyberattack.
 
-**Economic impact.** The national average gasoline price rose by approximately $0.06 per gallon, with significantly higher increases in southeastern states directly served by the pipeline. Panic buying exacerbated local shortages — at the peak of the crisis, approximately 16,000 gas stations across the Southeast were completely out of fuel. Colonial Pipeline paid $4.4 million (75 Bitcoin) in ransom and incurred additional millions in incident response, remediation, and system rebuilding costs.
+The Transportation Security Administration (TSA) issued Security Directive Pipeline-2021-01 on May 26, 2021, and Pipeline-2021-02 on July 19, 2021. The first required critical pipeline operators to report incidents within 12 hours, appoint a cybersecurity coordinator, and assess their own practices. The second required specific protective measures and a response plan. A notice published on January 2, 2026, shows that the agency was still using the 2021-02 series and planned to go on collecting the plans it requires.
 
-**Public impact.** Governors in Georgia, North Carolina, Virginia, and Florida declared states of emergency. The federal government issued emergency waivers on fuel transport regulations to allow alternative delivery methods. Long lines at gas stations and instances of hoarding were widely reported across the Southeast.
+President Joe Biden signed Executive Order 14028 on federal cybersecurity on May 12, 2021. The White House named the Colonial incident as one of three recent examples of the threat, alongside SolarWinds and Microsoft Exchange.
 
-**Policy impact.** The incident directly catalyzed Executive Order 14028 on Improving the Nation's Cybersecurity, signed by President Biden on May 12, 2021. The Transportation Security Administration (TSA) subsequently issued Pipeline Security Directives requiring pipeline operators to report cybersecurity incidents, designate cybersecurity coordinators, and implement specific security measures. These were the first mandatory cybersecurity regulations for the pipeline sector.
+## Attribution
 
-**Ransom recovery.** The FBI traced the Bitcoin ransom payment and, on June 7, 2021, the Department of Justice announced the seizure of approximately $2.3 million (63.7 Bitcoin) from the DarkSide-affiliated cryptocurrency wallet, recovering a significant portion of the ransom.
+The FBI named DarkSide ransomware as responsible, and the Justice Department described the payment as made to DarkSide. DarkSide is a criminal service used by several affiliates. The sources cited here do not say which affiliate broke into Colonial.
+
+On May 10, Reuters reported a statement by the group that its goal was "to make money, and not creating problems for society."
+
+Mandiant reported that several criminal actors cited a May 13 announcement that appeared to come from DarkSide's operators to their affiliates. It said they had lost access to their blog, payment, and content servers and would close the service, citing pressure from law enforcement and the United States. Mandiant had not verified the claim and noted speculation that it was an exit scam.
+
+In November 2021, the U.S. State Department offered up to $10 million for information on DarkSide's leaders and up to $5 million for information leading to the arrest or conviction of participants.
 
 ## Timeline
 
-### 2021-05-06 — Data Exfiltration Begins
+### 2021-04-29 — Earliest Known Access
 
-DarkSide affiliates begin exfiltrating approximately 100 gigabytes of data from Colonial Pipeline's corporate IT network in preparation for double extortion.
+The attacker logs in through the legacy VPN profile.
 
-### 2021-05-07 — Ransomware Deployed and Pipeline Shut Down
+### 2021-05-07 — Ransomware Found and Pipeline Shut Down
 
-DarkSide ransomware is deployed across Colonial Pipeline's IT systems. Colonial Pipeline discovers the attack and makes the decision to proactively shut down all pipeline operations as a precautionary measure.
+Colonial finds the ransom note and stops the whole system by 6:10 a.m. Eastern time.
 
-### 2021-05-08 — Colonial Pipeline Confirms Shutdown
+### 2021-05-08 — Ransom Paid
 
-Colonial Pipeline publicly confirms the cybersecurity incident and pipeline shutdown. The company engages Mandiant for incident response and notifies federal law enforcement.
+The Justice Department gives this date for the payment of about 75 bitcoins.
 
-### 2021-05-09 — Federal Emergency Declaration
+### 2021-05-10 — FBI Names DarkSide
 
-The Federal Motor Carrier Safety Administration issues a regional emergency declaration for 17 states and the District of Columbia, relaxing hours-of-service regulations for drivers transporting fuel to alleviate supply disruptions.
+The FBI confirms that DarkSide ransomware was used.
 
-### 2021-05-12 — Pipeline Restarts and Executive Order Signed
+### 2021-05-12 — Restart Begins
 
-Colonial Pipeline initiates the restart of pipeline operations, beginning the process of returning to full operational capacity. President Biden signs Executive Order 14028 on Improving the Nation's Cybersecurity, establishing new requirements for federal cybersecurity standards, software supply chain security, and incident response.
+Colonial begins returning its lines to service in the evening.
 
-### 2021-05-13 — DarkSide Claims Attack Was Apolitical
+### 2021-05-13 — DarkSide Says It Is Closing
 
-DarkSide issues a public statement claiming the attack was purely financially motivated and that the group does not engage in geopolitics. The statement attempts to distance the group from the political fallout of the attack.
+An announcement attributed to the operators says they have lost their infrastructure.
 
-### 2021-05-14 — DarkSide Infrastructure Seized and Operations Shut Down
+### 2021-05-15 — Normal Operations
 
-DarkSide announces it is ceasing operations after losing access to its infrastructure, including its payment servers and blog. The shutdown followed reported seizure of DarkSide's servers, though the specific actor responsible for the seizure was not officially confirmed.
+Colonial says the system is back to normal operations.
 
-### 2021-06-07 — DOJ Recovers $2.3 Million in Ransom
+### 2021-05-26 — First TSA Directive
 
-The Department of Justice announces the seizure of approximately 63.7 Bitcoin (valued at approximately $2.3 million) from a cryptocurrency wallet used by DarkSide affiliates, recovering a substantial portion of the $4.4 million ransom paid by Colonial Pipeline.
+TSA issues Security Directive Pipeline-2021-01.
+
+### 2021-06-07 — Ransom Seizure Announced
+
+The Justice Department announces the seizure of 63.7 bitcoins.
+
+### 2021-11-04 — Reward Offered
+
+The State Department announces rewards for information on DarkSide.
+
+### 2023-09-01 — Regulatory Case Settled
+
+PHMSA issues a consent order with a $948,400 penalty.
 
 ## Remediation & Mitigation
 
-**Enforce multi-factor authentication on all remote access.** The single most impactful control that would have prevented this incident is MFA on VPN and other remote access services. Password-only authentication on internet-facing services is insufficient against credential reuse and credential stuffing attacks.
+General lessons that follow from the documented facts:
 
-**Implement identity lifecycle management.** The compromised VPN account was inactive but never deprovisioned. Organizations must implement automated processes to disable or remove accounts when employees leave or accounts are no longer needed. Regular access reviews should identify and remediate orphaned accounts.
+- Require multifactor authentication on every remote access path, including old profiles.
+- Find and remove VPN profiles and accounts that are no longer in use.
+- Separate business IT from pipeline or plant control networks, and know in advance which operations can continue if IT is lost.
+- Practice manual shutdown and restart, along with the internal communication they need. PHMSA's case centered on this.
+- Keep offline backups and test restoring from them.
 
-**Segment IT and OT networks.** Colonial Pipeline shut down OT systems because it could not confirm the attack had not crossed from IT to OT. Proper network segmentation with monitored, restricted pathways between IT and OT environments allows organizations to contain IT-side incidents without preemptively shutting down operational systems.
+U.S. pipeline operators that TSA has designated as critical must also have an approved cybersecurity implementation plan, a response plan tested at least once a year, and an annual assessment plan.
 
-**Develop and test ransomware response plans.** Organizations operating critical infrastructure should maintain playbooks specifically addressing ransomware scenarios, including decision criteria for operational shutdowns, communication protocols with federal authorities, and recovery procedures. These plans should be tested through tabletop exercises.
-
-**Comply with TSA Pipeline Security Directives.** Following the Colonial Pipeline incident, TSA issued Security Directives requiring pipeline operators to implement specific cybersecurity measures, including network segmentation, access control, continuous monitoring, and incident response planning. Pipeline operators must meet these mandatory requirements.
-
-**Monitor for credential exposure.** Organizations should actively monitor dark web forums and credential dump databases for exposed corporate credentials. Services that provide alerts on credential compromise can enable rapid password resets before exposed credentials are exploited.
-
-## Indicators of Compromise
-
-### Network Indicators
-
-- DarkSide ransomware command-and-control infrastructure utilized Tor-based communication channels for ransom negotiation and data leak operations.
-- DarkSide affiliates commonly used compromised VPN endpoints as initial access points, with connections originating from anonymizing infrastructure.
-- CISA Alert AA21-131A documents network-level indicators associated with DarkSide operations, including known C2 domains and IP addresses used in affiliate campaigns.
-
-### File Hashes
-
-- DarkSide ransomware samples (Windows variant) — SHA256: `156335b95ba216456f1ac0894b7b9d6ad7571f13dea9c110d2a7062b13f8e6a2`
-- DarkSide ransomware samples (Linux/ESXi variant) — SHA256: `e44e62a041f1f48820cd3ff42baa0e19ab2fdb3dee1a02deb8539a8664b098b5`
-- Ransom note file typically named `README.[victim_id].TXT` deposited in encrypted directories.
-- For the most current and comprehensive IOC list, refer to CISA Alert AA21-131A and Mandiant's published DarkSide analysis.
+On December 24, 2026, two SHA-256 values labeled as DarkSide samples were removed because neither matches a sample in any report reviewed. One had the same opening characters as a DarkSide file that CISA analyzed in July 2021 but a different ending. CISA said it had no evidence that its file was related to the pipeline incident. No file hash, address, or domain from the Colonial intrusion was found in the sources cited here.
 
 ## Sources & References
 
-1. CISA. "DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks (AA21-131A)." Cybersecurity and Infrastructure Security Agency, May 11, 2021. [https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a)
-
-2. FBI. "FBI Statement on Compromise of Colonial Pipeline Networks." Federal Bureau of Investigation, May 10, 2021. [https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-colonial-pipeline-networks](https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-colonial-pipeline-networks)
-
-3. Turton, William and Kartikay Mehrotra. "Hackers Breached Colonial Pipeline Using Compromised Password." Bloomberg, June 4, 2021. [https://www.bloomberg.com/news/articles/2021-06-04/hackers-breached-colonial-pipeline-using-compromised-password](https://www.bloomberg.com/news/articles/2021-06-04/hackers-breached-colonial-pipeline-using-compromised-password)
-
-4. U.S. Department of Justice. "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside." DOJ Office of Public Affairs, June 7, 2021. [https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside](https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside)
-
-5. Mandiant. "Shining a Light on DARKSIDE Ransomware Operations." Mandiant Blog, May 11, 2021. [https://www.mandiant.com/resources/blog/shining-a-light-on-darkside-ransomware-operations](https://www.mandiant.com/resources/blog/shining-a-light-on-darkside-ransomware-operations)
+- [FBI: FBI Statement on Compromise of Colonial Pipeline Networks](https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-colonial-pipeline-networks) — FBI, 2021-05-10
+- [U.S. Senate Committee on Homeland Security and Governmental Affairs: Testimony of Joseph Blount, President and Chief Executive Officer, Colonial Pipeline Company](https://www.hsgac.senate.gov/imo/media/doc/Testimony-Blount-2021-06-08.pdf) — U.S. Senate Committee on Homeland Security and Governmental Affairs, 2021-06-08
+- [U.S. House Committee on Homeland Security: Testimony of Charles Carmakal, Mandiant](https://democrats-homeland.house.gov/download/carmakal-testimony-full-69&download=1) — U.S. House Committee on Homeland Security, 2021-06-09
+- [U.S. Department of Justice: Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside](https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside) — U.S. Department of Justice, 2021-06-07
+- [Mandiant: Shining a Light on DARKSIDE Ransomware Operations](https://cloud.google.com/blog/topics/threat-intelligence/shining-a-light-on-darkside-ransomware-operations) — Mandiant, 2021-05-11
+- [CISA: MAR-10337802-1.v1: DarkSide Ransomware](https://cisa.gov/news-events/analysis-reports/ar21-189a) — CISA, 2021-07-08
+- [U.S. Energy Information Administration: Average U.S. retail gasoline price exceeds $3.00 for the first time since late 2014](https://www.eia.gov/todayinenergy/detail.php?id=47996) — U.S. Energy Information Administration, 2021-05-18
+- [PHMSA: PHMSA Issues Proposed Civil Penalty of Nearly $1 Million to Colonial Pipeline Company for Control Room Management Failures](https://www.phmsa.dot.gov/news/phmsa-issues-proposed-civil-penalty-nearly-1-million-colonial-pipeline-company-control-room) — PHMSA, 2022-05-05
+- [PHMSA: Consent Agreement and Order, CPF 3-2022-026-NOPV](https://primis.phmsa.dot.gov/enforcement-documents/32022026NOPV/32022026NOPV_Consent%20Agreement%20and%20Order_09012023_%2820-173062%29.pdf) — PHMSA, 2023-09-01
+- [Federal Register: Ratification of Security Directive](https://www.federalregister.gov/documents/2021/09/24/2021-20738/ratification-of-security-directive) — Federal Register, 2021-09-24
+- [Federal Register: Pipeline Corporate Security Reviews and TSA Security Directive Pipeline-2021-02 series](https://public-inspection.federalregister.gov/2025-24198.pdf) — Federal Register, 2026-01-02
+- [U.S. Department of State: Reward Offers for Information to Bring DarkSide Ransomware Variant Co-Conspirators to Justice](https://2021-2025.state.gov/reward-offers-for-information-to-bring-darkside-ransomware-variant-co-conspirators-to-justice/) — U.S. Department of State, 2021-11-04
+- [Al Jazeera: Hackers breached Colonial Pipeline with one compromised password (Bloomberg report)](https://www.aljazeera.com/economy/2021/6/4/hackers-breached-colonial-pipeline-with-one-compromised-password) — Al Jazeera, 2021-06-04
+- [Cybersecurity Dive: Colonial CEO says ransomware hackers exploited legacy VPN](https://cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523) — Cybersecurity Dive, 2021-06-09
+- [Insurance Journal: Colonial Pipeline Ransomware Attackers Say They Seek Cash, Not Chaos (Reuters report)](https://amp.insurancejournal.com/news/national/2021/05/10/613331.htm) — Insurance Journal, 2021-05-10
+- [WBUR: Pipeline Operator Says 'Normal Operations' Have Resumed](https://www.wbur.org/news/2021/05/15/pipeline-operator-says-normal-operations-have-resumed) — WBUR, 2021-05-15
+- [The White House: FACT SHEET: President Signs Executive Order Charting New Course to Improve the Nation's Cybersecurity and Protect Federal Government Networks](https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/05/12/fact-sheet-president-signs-executive-order-charting-new-course-to-improve-the-nations-cybersecurity-and-protect-federal-government-networks) — The White House, 2021-05-12
