@@ -6,8 +6,8 @@ attackType: Data Breach
 severity: high
 sector: Retail & E-commerce
 geography: South Korea
-threatActor: Unknown
-attributionConfidence: A4
+threatActor: Unnamed former employee
+attributionConfidence: A1
 reviewStatus: draft_ai
 confidenceGrade: B
 generatedBy: penfold-bot
@@ -29,121 +29,206 @@ tags:
   - south-korea
   - e-commerce
   - retail
+  - insider
   - appeal
 sources:
   - url: "https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12171"
     publisher: "Personal Information Protection Commission"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-06-17"
-    accessDate: "2026-06-18"
+    publicationDate: "2026-06-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://view.asiae.co.kr/article/2026061112433409244"
+    publisher: "The Asia Business Daily"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.newsis.com/view/NISX20260611_0003665194"
+    publisher: "Newsis"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-11"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.tradingview.com/news/reuters.com%2C2026%3Anewsml_P8N41V085%3A0-south-korea-privacy-regulator-to-fine-coupang-409-mln-over-data-breach/"
     publisher: "Reuters"
     publisherType: media
     reliability: R1
     publicationDate: "2026-06-11"
-    accessDate: "2026-06-18"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.wsj.com/business/retail/south-korea-fines-coupang-410-million-over-data-breach-0e3e400c"
-    publisher: "The Wall Street Journal"
+  - url: "https://www.koreatimes.co.kr/business/companies/20260210/korean-govt-confirms-3367-mil-user-records-leaked-in-coupang-breach"
+    publisher: "The Korea Times"
     publisherType: media
-    reliability: R1
-    publicationDate: "2026-06-11"
-    accessDate: "2026-06-18"
+    reliability: R2
+    publicationDate: "2026-02-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://keia.org/the-peninsula/the-coupang-data-breach-a-timeline/"
+    publisher: "Korea Economic Institute of America"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2026-02-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://view.asiae.co.kr/en/article/2026100819215527755"
+    publisher: "The Asia Business Daily"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-10-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ajupress.com/view/20261106100839050"
+    publisher: "Aju Press"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.lawtimes.co.kr/news/articleView.html?idxno=229009"
+    publisher: "The Law Times"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.segye.com/newsView/20261120501325"
+    publisher: "Segye Ilbo"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-20"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1078
-    techniqueName: Valid Accounts
-    tactic: Initial Access
-    attack-version: v19.0
-    confidence: probable
-    evidence: Reuters and The Wall Street Journal reported that investigators found a former employee retained an authentication key after leaving Coupang, enabling unauthorized access to personal information over an extended period.
-    notes: This mapping reflects the reported use of a retained authentication key rather than a confirmed external exploit.
+  - techniqueId: T1606
+    techniqueName: Forge Web Credentials
+    tactic: Credential Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: The regulator's findings, as reported by Newsis, say a former employee used a retained signing key to forge authentication tokens and entered without a normal login.
+  - techniqueId: T1552.004
+    techniqueName: Private Keys
+    tactic: Credential Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: Investigators found that the former employee took an authentication signing key that Coupang stored in readable form and did not revoke.
 atlasMappings: []
 framework-mappings: []
 ---
 
 ## Summary
 
-South Korea's Personal Information Protection Commission imposed a record fine on Coupang after investigating a major data breach that exposed personal information tied to tens of millions of users. Reuters reported that the commission set the penalty at 624.68 billion won, or about $409 million, while The Wall Street Journal said the action affected 37.6 million people and included both data-breach violations and unlawful collection of user activity data from other websites.
+South Korea's Personal Information Protection Commission (PIPC) fined the online retailer Coupang 624.68 billion won, about $409 million, on June 11, 2026. It is the largest penalty the commission has issued.
 
-The public record points to a breach-and-regulatory-action incident rather than a traditional malware campaign. Reuters and the WSJ both reported that investigators concluded a former employee retained an authentication key after leaving Coupang, allowing unauthorized access to user data for about a year. Coupang said it would strengthen its data-protection controls and indicated it might appeal the decision.
+Of that, 423.6 billion won is for a 2025 breach that exposed data on about 37.55 million people. The other 201.1 billion won is for a separate matter: collecting records of what about 11.17 million members did on other websites and apps.
 
-The case matters beyond one company because it combines a large consumer data exposure, a revenue-scaled administrative penalty, and an explicit privacy-enforcement response from South Korea's regulator. That makes it a useful benchmark for how privacy authorities may respond when a large e-commerce platform fails to protect customer records and activity data.
+Investigators found that a former employee used a login signing key that Coupang had not canceled. Coupang sued on October 7 to overturn both fines. In November, a Seoul court left the breach fine in force and suspended the other one while the cases continue.
 
 ## Technical Analysis
 
-The reported access path was simple but effective: a former employee retained an authentication key after departure and continued to use it to reach Coupang user information. The public reporting does not describe a novel exploit chain or a complex intrusion toolkit; instead, it points to weak credential lifecycle controls and delayed detection.
+Coupang's systems trusted login tokens signed with a secret key. The former employee had helped build the authentication software and kept a copy of a backup signing key. With it, the person could forge tokens and appear as a logged-in member without a password.
 
-Reuters reported that the leak went undetected until November, and The Wall Street Journal said the compromised information included names, phone numbers, and residential access codes. The regulator also treated unlawful collection of customer activity data from external websites as a separate violation, which suggests the company exposed itself to both breach-response and privacy-compliance failures.
+The commission faulted Coupang on several points:
 
-That combination makes the incident best understood as a governance and access-control failure with direct regulatory consequences. It is not a case where the evidence supports a named intrusion group or a one-off exploit chain; the public sources instead focus on retained access, unauthorized data exposure, and the scale of the privacy harm.
+- the key was stored in a form that staff could read, even when their work did not require it
+- the key was not replaced or canceled after the employee left
+- about 148 million requests, from only 16 IP addresses, did not trigger an alert
+
+Coupang found out through customers who had received threatening emails. A government official called it a clear management failure.
 
 ## Attack Chain
 
-### Stage 1: Access survives employee departure
+### Stage 1: Key Kept After Departure
 
-Investigators reported that a former employee kept an authentication key after leaving Coupang. That retained access became the foundation for the later unauthorized access path.
+The employee left in late 2024 and kept the signing key. Sources differ on whether the month was November or December.
 
-### Stage 2: Unauthorized access reaches customer data
+### Stage 2: Testing
 
-Reuters and the WSJ reported that the access enabled exposure of customer information over an extended period. The data at issue included names, phone numbers, and residential access codes, with the leak remaining undetected for months.
+A timeline by the Korea Economic Institute of America places traces of an earlier attempt around January 2025.
 
-### Stage 3: The breach and privacy violations are investigated
+### Stage 3: Bulk Collection
 
-South Korean regulators examined both the breach itself and the collection of user activity data from other websites. The regulator treated those as separate compliance failures, not just a single data-loss event.
+From April 14 to November 8, 2025, the former employee used forged tokens and automated tools to read member pages and delivery address books.
 
-### Stage 4: The regulator imposes a record fine
+### Stage 4: Threats
 
-The Personal Information Protection Commission announced a 624.68 billion won penalty, which Reuters reported as about $409 million. Coupang said it would strengthen its controls and signaled that it may challenge the decision through legal channels.
+The former employee sent threatening emails, which brought the breach to light. Newsis reported that extortion emails quoted sensitive purchases.
 
 ## Impact Assessment
 
-The scale is the main impact story. Reuters reported that the breach affected 37.6 million individuals, and the WSJ said the incident touched more than 70% of South Korea's population. Even if the exact accounting varies by report, the consensus is that the exposure was nationwide in reach and unusually large for a retail platform.
+**People.** The commission counts about 33.22 million members and at least 4.33 million nonmembers. The nonmembers are mostly relatives and friends whose details were saved in members' address books. An earlier government figure of 33.67 million covered accounts only.
 
-The financial impact is also material. The commission split the fine into 423.5 billion won for data-breach violations and 201.1 billion won for unlawfully collecting user activity data. That structure shows that regulators viewed the breach and the privacy-compliance problems as separate harms.
+**Data.** Exposed details include names, email addresses, phone numbers, delivery addresses, and shared building entrance codes. Most codes were masked, but Newsis reported that some passwords appeared in plain text. Order histories were taken for about 58,000 members.
 
-Operationally, the incident damaged trust in a high-volume consumer platform that depends on constant account use and logistics reliability. The fact that the breach remained undetected for months makes the case more serious than a single short-lived exposure because it suggests a sustained failure in monitoring, credential control, and internal governance.
+**What the attacker kept.** Coupang said the person had saved only about 3,000 records. The science ministry treated that as a claim for reference and ran its own review. As of November 2026, the commission had found no proof of secondary harm.
 
-The penalty also sends a broader market signal. The WSJ noted that Coupang is headquartered in Seattle but earns most of its revenue in South Korea, so the fine lands as a direct operating hit on a core business region rather than a distant compliance issue.
+**Other findings.** The commission said Coupang was late to notify people, did not tell affected nonmembers, and obstructed the investigation. It is referring the obstruction finding, which includes deleted access logs, for criminal investigation.
 
 ## Attribution
 
-The available evidence does not support attribution to a named external threat actor, so the article keeps the threat actor designation at Unknown. The public reporting instead points to an insider-access or post-employment access failure involving a former employee who retained an authentication key.
+The government and Coupang both blame one former employee, who has not been officially named. Segye Ilbo reports that an arrest warrant was issued for the suspect. Police said in October 2026 that they were discussing the suspect's return with China. The suspect has not been tried.
 
-That distinction matters. The event is real and well documented, but the public sources do not justify converting it into a broader actor-attribution claim. The safer and more accurate framing is a breach caused by unauthorized access through retained credentials, followed by regulatory enforcement.
+No outside hacking group is known to be involved.
 
 ## Timeline
 
-### 2025-11-01 — Breach remains undetected into November
+### 2025-04-14 — Unauthorized Access Begins
 
-Reuters and the WSJ reported that the unauthorized access remained undetected until November 2025.
+The access continues until November 8, 2025.
 
-### 2026-06-11 — South Korean regulator announces the record fine
+### 2025-11-19 — Breach Reported
 
-The Personal Information Protection Commission announced a 624.68 billion won penalty, about $409 million, against Coupang.
+Coupang reports the breach to the authorities. Its first estimate is about 4,500 accounts. The report came later than the law requires.
 
-### 2026-06-17 — PIPC posts its official sanctions notice
+### 2026-02-10 — Joint Investigation Results
 
-The commission's official site lists the Coupang sanctions notice and related privacy-enforcement materials.
+The government confirms that 33.67 million accounts were exposed and names the signing key as the cause.
 
-### 2026-06-18 — PIPC highlights the decision in photo news
+### 2026-06-11 — Fine Announced
 
-The commission's English site also highlights the record Coupang fine in its photo news feed.
+The PIPC announces the fines and orders corrective steps.
+
+### 2026-10-07 — Coupang Sues
+
+Coupang files two lawsuits at the Seoul Administrative Court and asks for the fines to be suspended.
+
+### 2026-11-05 — Breach Fine Stays in Force
+
+The court refuses to suspend the 423.6 billion won fine, saying a financial loss could be repaid later. It does suspend the corrective orders until 30 days after the first ruling in the main case.
+
+### 2026-11-06 — Tracking Fine Suspended
+
+A different division of the court suspends the 201.1 billion won fine.
+
+Neither decision settles whether the fines are lawful. As of December 24, 2026, searches found no ruling in the main cases.
 
 ## Remediation & Mitigation
 
-Large consumer platforms should treat authentication keys and employee access lifecycles as high-risk control points. Keys should be revoked automatically when employees leave, privileged access should be reviewed continuously, and long-lived credentials should be replaced with time-bound, auditable access paths.
+The commission ordered Coupang to strengthen its security measures, notify affected nonmembers, and give its privacy officer a real role. Those orders are suspended for now.
 
-Organizations that handle personal information at retail scale also need stronger detection for anomalous profile access and bulk data retrieval. The duration of the Coupang access window shows why periodic account review is not enough if monitoring does not surface suspicious activity quickly.
+For other companies, the case points to these steps:
 
-On the privacy side, companies should separate breach-response controls from broader data-collection governance. The regulator's dual findings here show that unauthorized access and overcollection can trigger layered penalties, especially when the affected user base is large.
+- keep signing keys in a hardware or managed key service where no person can read or export them
+- replace signing keys on a schedule, and at once when someone with access leaves
+- check that each token matches a real login
+- alert when a few addresses read very large numbers of accounts
 
-For incident-response teams, the practical lesson is to preserve logs, revoke any lingering keys, document the exact data classes involved, and prepare for both user notification and regulatory review. Where an appeal is likely, preserving the chronology and the access-control evidence becomes even more important.
+People whose addresses were exposed should have shared entrance codes changed and be wary of messages that quote past orders.
+
+**Correction, December 24, 2026.** An earlier version said the unauthorized access lasted about a year. The published timeline puts it at April to November 2025. The page also now covers the lawsuits and the court decisions.
 
 ## Sources & References
 
-- [Personal Information Protection Commission: Coupang sanctions notice](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12171) — Personal Information Protection Commission, 2026-06-17
+- [Personal Information Protection Commission: 개인정보위, 쿠팡 및 계열사의 개인정보 유출 및 침해 제재처분 의결](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12171) — Personal Information Protection Commission, 2026-06-11
+- [The Asia Business Daily: '3750만명 정보 유출' 쿠팡에 역대 최대 과징금…"조사방해 고발"](https://view.asiae.co.kr/article/2026061112433409244) — The Asia Business Daily, 2026-06-11
+- [Newsis: 회원 가족·지인 434만명도 털렸다…쿠팡, 역대 최대 6200억원대 과징금 철퇴](https://www.newsis.com/view/NISX20260611_0003665194) — Newsis, 2026-06-11
 - [Reuters: South Korea privacy regulator to fine Coupang $409 mln over data breach](https://www.tradingview.com/news/reuters.com%2C2026%3Anewsml_P8N41V085%3A0-south-korea-privacy-regulator-to-fine-coupang-409-mln-over-data-breach/) — Reuters, 2026-06-11
-- [The Wall Street Journal: South Korea Fines Coupang $410 Million Over Data-Law Breaches](https://www.wsj.com/business/retail/south-korea-fines-coupang-410-million-over-data-breach-0e3e400c) — The Wall Street Journal, 2026-06-11
+- [The Korea Times: Korean gov't confirms 33.67 mil. user records leaked in Coupang breach](https://www.koreatimes.co.kr/business/companies/20260210/korean-govt-confirms-3367-mil-user-records-leaked-in-coupang-breach) — The Korea Times, 2026-02-10
+- [Korea Economic Institute of America: The Coupang Data Breach: A Timeline](https://keia.org/the-peninsula/the-coupang-data-breach-a-timeline/) — Korea Economic Institute of America, 2026-02-22
+- [The Asia Business Daily: Coupang Sues Over 620 Billion Won in Fines for Data Leak, Other Violations](https://view.asiae.co.kr/en/article/2026100819215527755) — The Asia Business Daily, 2026-10-08
+- [Aju Press: Court upholds record fine on Coupang over data breach](https://www.ajupress.com/view/20261106100839050) — Aju Press, 2026-11-06
+- [The Law Times: 법원, 쿠팡 2,011억 개보위 과징금 집행정지 인용](https://www.lawtimes.co.kr/news/articleView.html?idxno=229009) — The Law Times, 2026-11-06
+- [Segye Ilbo: 2차 피해 확인 안 됐는데…쿠팡 유출 과징금 4236억 유지](https://www.segye.com/newsView/20261120501325) — Segye Ilbo, 2026-11-20
