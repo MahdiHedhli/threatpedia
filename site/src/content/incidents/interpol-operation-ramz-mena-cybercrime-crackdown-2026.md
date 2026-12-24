@@ -7,7 +7,7 @@ severity: medium
 sector: Law Enforcement / Cybercrime
 geography: Middle East and North Africa
 threatActor: "Unknown"
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: draft_ai
 confidenceGrade: B
 generatedBy: dangermouse-bot
@@ -25,6 +25,8 @@ tags:
   - "interpol"
   - "cybercrime"
   - "phishing"
+  - "phishing-as-a-service"
+  - "sniperdz"
   - "malware"
   - "financial-fraud"
 sources:
@@ -33,21 +35,35 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2026-05-18"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.group-ib.com/media-center/press-releases/operation-ramz/"
+    publisher: "Group-IB"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2026-05-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.group-ib.com/media-center/press-releases/sniperdz-investigation/"
+    publisher: "Group-IB"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2026-06-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://me-en.kaspersky.com/about/press-releases/kaspersky-supports-interpols-operation-ramz-in-mena-region-resulting-in-over-200-arrests"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2026-05-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.bleepingcomputer.com/news/security/interpol-operation-ramz-seizes-53-malware-phishing-servers/amp/"
     publisher: "BleepingComputer"
     publisherType: media
     reliability: R2
     publicationDate: "2026-05-18"
-    accessDate: "2026-06-06"
-    archived: false
-  - url: "https://me-en.kaspersky.com/about/press-releases/kaspersky-supports-interpols-operation-ramz-in-mena-region-resulting-in-over-200-arrests"
-    publisher: "Kaspersky"
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2026-05-18"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1566"
@@ -55,92 +71,94 @@ mitreMappings:
     tactic: "Initial Access"
     attack-version: "v19"
     confidence: "confirmed"
-    evidence: "INTERPOL said Operation Ramz focused on neutralizing phishing threats and cyber scams; Algeria dismantled a phishing-as-a-service website."
+    evidence: "INTERPOL reported that Algerian authorities dismantled a phishing-as-a-service website and that Moroccan authorities seized devices holding phishing software."
   - techniqueId: "T1583.004"
     techniqueName: "Server"
     tactic: "Resource Development"
     attack-version: "v19"
     confidence: "probable"
-    evidence: "INTERPOL reported 53 servers seized, including infrastructure used for phishing, malware, and online fraud."
+    evidence: "INTERPOL reported 53 servers seized in an operation against phishing, malware, and scam infrastructure."
 ---
 
 ## Summary
 
-INTERPOL announced Operation Ramz on May 18, 2026, describing it as the first cybercrime operation of its scale coordinated by INTERPOL in the Middle East and North Africa region. The operation ran from October 2025 through February 28, 2026 and involved 13 participating countries.
+On May 18, 2026, INTERPOL announced the results of Operation Ramz, a cybercrime operation across 13 countries in the Middle East and North Africa. It ran from October 2025 to February 28, 2026, and led to 201 arrests. Authorities identified a further 382 suspects and 3,867 victims, and seized 53 servers.
 
-The operation led to 201 arrests, identification of a further 382 suspects, identification of 3,867 victims, and seizure of 53 servers. INTERPOL said the activity focused on phishing, malware threats, and cyber scams that caused regional losses and supported financial fraud operations.
-
-The public reporting does not name a single threat actor responsible for all disrupted activity. The cases described by INTERPOL span compromised devices, investment scams, phishing-as-a-service infrastructure, malware-infected servers, and phishing operations, so the actor field remains Unknown.
+INTERPOL called it the first operation of its kind in the region. The cases were separate national ones covering phishing, malware, and online fraud, and INTERPOL named no single group behind them. In June 2026, Group-IB said a phishing-as-a-service platform called SniperDz had been taken down as part of the operation and its main developer arrested.
 
 ## Technical Analysis
 
-Operation Ramz targeted a mix of cybercrime infrastructure and fraud activity across the MENA region. INTERPOL said the operation aimed to investigate and disrupt malicious infrastructure, identify and arrest suspects, and prevent future losses.
+Participating countries shared nearly 8,000 pieces of data and intelligence. INTERPOL worked with Group-IB, Kaspersky, the Shadowserver Foundation, Team Cymru, and TrendAI to trace criminal activity and find malicious servers.
 
-The operation produced nearly 8,000 pieces of data and intelligence that were shared among participating countries. INTERPOL worked with Group-IB, Kaspersky, the Shadowserver Foundation, Team Cymru, and Trend Micro to track illegal cyber activity and identify malicious servers.
+Group-IB said it supplied intelligence on more than 5,000 compromised accounts, including some tied to government infrastructure, and mapped active phishing infrastructure. Kaspersky said it provided data on regional threats and on malware command-and-control servers.
 
-The source-described infrastructure included compromised devices, phishing-as-a-service systems, servers with malware infection, systems containing sensitive information, and devices holding banking data and phishing software. Kaspersky said it contributed threat intelligence on region-specific cyberthreats and malicious infrastructure involved in malware control or distribution, including command-and-control server data.
+The best-documented case is SniperDz. Group-IB says the platform had been active since at least 2015, offered 80 phishing templates in five languages that imitated more than 30 organizations, and was linked to more than 20,000 domains. It cites more than 45,000 victim records, a count that comes from the platform's own 2016 statistics.
 
 ## Attack Chain
 
-### Stage 1: Infrastructure and victim discovery
+The operation covered unrelated cases with no shared intrusion path. INTERPOL described these methods.
 
-Investigators and private-sector partners collected technical data on phishing, malware, and fraud infrastructure across participating countries.
+### Stage 1: Phishing
 
-### Stage 2: Intelligence dissemination
+Criminals used ready-made phishing sites and software to collect banking data and account credentials.
 
-INTERPOL reported that nearly 8,000 intelligence items were shared among participating countries to initiate and support national investigations.
+### Stage 2: Fake Investment Platforms
 
-### Stage 3: National enforcement actions
+In the Jordanian case, victims were drawn to a trading platform that appeared genuine.
 
-Participating countries used the shared intelligence to secure compromised devices, locate fraud infrastructure, seize servers and devices, and identify suspects.
+### Stage 3: Use of Compromised Systems
 
-### Stage 4: Arrests and disruption
-
-The operation resulted in 201 arrests, 382 additional suspects identified, 53 servers seized, and 3,867 victims identified.
+In Qatar, infected devices were spreading malicious activity without their owners' knowledge.
 
 ## Impact Assessment
 
-The operation disrupted infrastructure associated with phishing, malware, and cyber scams in 13 MENA countries: Algeria, Bahrain, Egypt, Iraq, Jordan, Lebanon, Libya, Morocco, Oman, Palestine, Qatar, Tunisia, and the United Arab Emirates.
+INTERPOL published these national examples:
 
-INTERPOL reported 3,867 identified victims and 53 seized servers. BleepingComputer, citing the same operation, described the seized servers as infrastructure used for phishing, malware, and online fraud. Kaspersky reported that the operation focused on neutralizing phishing and malware threats along with cyber scams that left nearly 4,000 individuals as victims.
+- **Qatar:** Compromised devices were found and secured, and their owners were told.
+- **Jordan:** Police raided a financial fraud operation and found 15 people running scams. Investigators determined that they were human trafficking victims recruited abroad with false job offers. Two suspected organizers were arrested.
+- **Oman:** A server in a private home, holding sensitive information and infected with malware, was disabled.
+- **Algeria:** A phishing-as-a-service website was dismantled, equipment was seized, and one suspect was arrested.
+- **Morocco:** Computers, phones, and drives with banking data and phishing software were seized. Three people were before the courts, with others under investigation.
 
-Country-level highlights included compromised devices secured in Qatar, a Jordanian investment-scam operation involving trafficked workers, a vulnerable malware-infected server disabled in Oman, a phishing-as-a-service website dismantled in Algeria, and devices and banking data seized in Morocco.
+The other participating countries were Bahrain, Egypt, Iraq, Lebanon, Libya, Palestine, Tunisia, and the United Arab Emirates. INTERPOL did not publish a total for financial losses.
 
 ## Attribution
 
-The public sources attribute the disrupted activity to cybercriminal suspects and criminal operations rather than one named actor. INTERPOL reported 201 arrests and 382 additional suspects but did not publish a single actor name covering the entire operation.
+INTERPOL named no suspects and attributed the activity to no single group. The arrests are not convictions, and INTERPOL gave no overall count of charges.
 
-The Jordan case included 15 people found carrying out scams whom investigators determined were victims of human trafficking, with two other individuals suspected of orchestrating the operation arrested. This distinction matters: the public record supports treating the broader threat actor as Unknown while separately noting that some observed operators may also have been coerced participants.
+Group-IB described the person arrested in the SniperDz case as the platform's primary developer and administrator.
 
 ## Timeline
 
-### 2025-10-01 - Operation period began
+### 2025-10 — Operation Begins
 
-Operation Ramz began in October 2025 across participating MENA countries.
+National investigations start with shared intelligence.
 
-### 2026-02-28 - Operation period ended
+### 2026-02-28 — Operation Ends
 
-INTERPOL reported that the operation period ran through February 28, 2026.
+The operational period closes.
 
-### 2026-05-18 - INTERPOL announced the results
+### 2026-05-18 — Results Announced
 
-INTERPOL announced 201 arrests, 382 additional suspects identified, 3,867 victims identified, and 53 servers seized.
+INTERPOL and its private-sector partners publish their statements.
 
-### 2026-05-18 - Corroborating coverage published
+### 2026-06-11 — SniperDz Takedown Disclosed
 
-BleepingComputer and Kaspersky published coverage of the operation and its technical and law-enforcement outcomes.
+Group-IB names the platform and links its disruption to Operation Ramz.
 
 ## Remediation & Mitigation
 
-- Monitor for phishing infrastructure, malware command-and-control servers, and scam platforms that reuse regional hosting or account patterns.
-- Preserve logs and device images when shutting down compromised systems so investigators can link infrastructure to operators and victims.
-- Share high-confidence indicators with national cybercrime units, INTERPOL channels, and vetted private-sector partners.
-- Harden servers that store sensitive data, especially systems exposed from residences or small offices with weak patching and malware controls.
-- Warn users about investment platforms that display false trading returns and then shut down after deposits are made.
-- Treat forced-labor indicators as part of cybercrime investigations when scam operations involve recruited workers, confiscated documents, or coercion.
+INTERPOL published no technical indicators with its announcement. General steps that fit the cases it described:
+
+- Use phishing-resistant multifactor authentication for email, banking, and administrative accounts.
+- Patch and monitor servers in homes and small offices, which can be taken over and used against others.
+- Check whether an investment platform is licensed before sending money.
+- Treat signs of forced labor as part of an investigation into scam centers, since the people running the scams may be victims.
 
 ## Sources & References
 
 - [INTERPOL: 201 arrests in first-of-its-kind cybercrime operation in MENA region](https://www.interpol.int/News-and-Events/News/2026/201-arrests-in-first-of-its-kind-cybercrime-operation-in-MENA-region) — INTERPOL, 2026-05-18
-- [BleepingComputer: INTERPOL 'Operation Ramz' seizes 53 malware, phishing servers](https://www.bleepingcomputer.com/news/security/interpol-operation-ramz-seizes-53-malware-phishing-servers/amp/) — BleepingComputer, 2026-05-18
+- [Group-IB: Group-IB supports INTERPOL's Operation Ramz, contributing intelligence to first MENA-focused cybercrime takedown](https://www.group-ib.com/media-center/press-releases/operation-ramz/) — Group-IB, 2026-05-18
+- [Group-IB: Group-IB investigation helped INTERPOL and Algerian authorities dismantle SniperDz, a Nine-Year Phishing-as-a-Service Platform](https://www.group-ib.com/media-center/press-releases/sniperdz-investigation/) — Group-IB, 2026-06-11
 - [Kaspersky: Kaspersky supports INTERPOL's operation Ramz in MENA region, resulting in over 200 arrests](https://me-en.kaspersky.com/about/press-releases/kaspersky-supports-interpols-operation-ramz-in-mena-region-resulting-in-over-200-arrests) — Kaspersky, 2026-05-18
+- [BleepingComputer: INTERPOL 'Operation Ramz' seizes 53 malware, phishing servers](https://www.bleepingcomputer.com/news/security/interpol-operation-ramz-seizes-53-malware-phishing-servers/amp/) — BleepingComputer, 2026-05-18
