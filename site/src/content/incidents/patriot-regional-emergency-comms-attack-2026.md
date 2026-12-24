@@ -1,15 +1,15 @@
 ---
 eventId: TP-2026-0048
 title: Patriot Regional ECC Cyberattack Disrupts Massachusetts Towns
-date: 2026-04-01
+date: 2026-03-31
 attackType: ransomware
 severity: high
 sector: Government / Emergency Services
 geography: United States (Massachusetts)
 threatActor: Unknown
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: draft_ai
-confidenceGrade: C
+confidenceGrade: B
 generatedBy: new-threat-intel-automation
 generatedDate: 2026-05-06
 cves: []
@@ -21,127 +21,151 @@ tags:
   - "municipal"
   - "massachusetts"
   - "911"
-  - "codered"
-  - "crisis24"
 sources:
-  - url: "https://therecord.media/cyberattack-disrupts-regional-emergency-communications-massachusetts"
-    publisher: "The Record by Recorded Future"
-    publisherType: media
+  - url: "https://news.jgpr.net/2026/04/01/the-town-of-pepperell-pepperell-police-pepperell-fire-and-patriot-regional-communications-center-responding-to-serious-cyberattack/"
+    publisher: "Town of Pepperell"
+    publisherType: government
     reliability: R1
     publicationDate: "2026-04-01"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.boston25news.com/news/local/cyberattack-disrupts-emergency-communications-pepperell-massachusetts/"
-    publisher: "Boston 25 News"
+  - url: "https://www.town.pepperell.ma.us/AgendaCenter/ViewFile/Minutes/_04292026-4678"
+    publisher: "Town of Pepperell"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.dunstable-ma.gov/home/news/town-dunstable-cybersecurity-update"
+    publisher: "Town of Dunstable"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.townsendpd.org/townsend-public-safety-and-patriot-regional-communications-center-working-with-vendors-in-response-to-cyberattack/"
+    publisher: "Townsend Police Department"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.govtech.com/security/massachusetts-towns-impacted-by-emergency-comms-cyber-attack"
+    publisher: "Government Technology"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/massachusetts-emergency-alert-cyberattack"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.wcvb.com/article/cyberattack-town-public-safety-systems-patriot-regional/70908585"
+    publisher: "WCVB"
     publisherType: media
     reliability: R2
     publicationDate: "2026-04-01"
-    accessDate: "2026-05-06"
-    archived: false
-  - url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/emergency-services-sector"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2024-03-15"
-    accessDate: "2026-05-06"
-    archived: false
-  - url: "https://www.fbi.gov/investigate/cyber/ransomware"
-    publisher: "FBI"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2024-01-01"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "Communications systems rendered inoperable, consistent with ransomware encryption of the telephone exchange."
-  - techniqueId: "T1489"
-    techniqueName: "Service Stop"
-    tactic: "Impact"
-    notes: "Telephone and business communications systems were taken offline, forcing agencies to revert to radio dispatch."
+    attack-version: "v19"
+    confidence: "probable"
+    evidence: "Pepperell's town administrator told the Select Board that the town's network suffered a ransomware attack and about a week of disrupted access. Encryption itself was not described."
 ---
 
 ## Summary
 
-On April 1, 2026, a cyberattack on the Patriot Regional Emergency Communications Center in Pepperell, Massachusetts, disrupted telephone and administrative communications for police, fire, and EMS departments serving four regional towns: Pepperell, Dunstable, Townsend, and Ashby. Non-emergency phone lines were disabled; 911 emergency dispatch systems remained operational on separate, protected infrastructure. Agencies reverted to radio-based manual dispatch procedures during the outage.
+On March 31, 2026, a cyberattack hit computer systems of the town of Pepperell, Massachusetts, and the Patriot Regional Emergency Communications Center, which is based there. The center answers emergency calls and dispatches responders for Pepperell, Ashby, Dunstable, Groton, and Townsend.
 
-The attack vector has not been publicly disclosed. Public reporting notes that the affected center used the CodeRED emergency notification platform, whose parent company Crisis24 suffered a ransomware attack in November 2025. Available reporting has not established a confirmed causal link between the prior Crisis24 breach and the April 2026 disruption; the contextual overlap does not constitute a confirmed attack chain in available public reporting.
+Business and nonemergency phone lines went down in several of the towns. The 911 system kept working, and police and fire crews continued to respond.
 
-The incident affected regional emergency communications infrastructure. The continued operation of 911 systems indicates effective network segmentation between emergency dispatch and administrative telephone infrastructure, but non-emergency systems lacked equivalent protection.
+Pepperell's town administrator later told the Select Board that it was a ransomware attack, that the town lost normal access to its network for about a week, and that it did not pay. The attacker has not been identified.
 
 ## Technical Analysis
 
-The Patriot Regional Emergency Communications Center operates as the central dispatch hub for Pepperell, Dunstable, Townsend, and Ashby. The center uses the CodeRED platform (Crisis24) for emergency notifications and operates telephone and administrative communications systems alongside the 911 emergency dispatch infrastructure.
+Little technical detail is public. The town said in April that the attack came from outside and was not caused by a staff mistake. It has not named the ransomware, the way in, or the systems that were encrypted.
 
-The attack took the telephone exchange and business communications systems offline. The 911 dispatch infrastructure, operating on a separate network segment, remained functional. This separation allowed emergency dispatch to continue using radio backup procedures while administrative and non-emergency telephone communications were unavailable.
+The first statements called it only a "serious cyberattack." The word ransomware comes from the minutes of the April 29 Select Board meeting, which speak of the town's network. The center has not published its own account of the cause in the sources checked.
 
-The specific attack mechanism has not been publicly disclosed. The disruption pattern is consistent with ransomware deployment against communications systems, though direct intrusion without encryption or a fault triggered during remediation of connected systems cannot be ruled out. No actor has claimed responsibility and no attribution has been established.
-
-**CodeRED connection:** Crisis24 (parent company of CodeRED) suffered a ransomware attack in November 2025. Public reporting on the Patriot Regional incident notes a CodeRED-connected system among those affected. Whether the April 2026 disruption resulted from credential reuse from the November 2025 breach, a separate direct intrusion, or a fault unrelated to that prior incident has not been confirmed by available sources.
+The Record noted that the center's system is linked to CodeRED, an emergency alert service that a ransomware group took down in November 2025. No official has said that the two events are connected.
 
 ## Attack Chain
 
-### Stage 1: Initial Access (Mechanism Undisclosed)
+### Stage 1: Intrusion
 
-The attacker gained access to Patriot Regional ECC systems through an undisclosed vector. Possible paths include credential compromise, exploitation of an exposed service, or lateral movement via a connected platform. The specific initial access method has not been confirmed in public reporting.
+The attack came from outside the town's network. The entry point is not public.
 
-### Stage 2: Communications Systems Disrupted
+### Stage 2: Disruption
 
-Telephone exchange and business communications systems were rendered unavailable. 911 systems, operating on isolated infrastructure, were unaffected. Emergency services detected the outage and activated manual radio dispatch procedures.
+Leaders learned of the attack early on March 31. Town and public safety computers and business phone lines were affected.
 
-### Stage 3: Response and Containment
+### Stage 3: Containment
 
-Incident response was initiated. Affected systems were isolated. Law enforcement, fire, and EMS agencies operated under degraded conditions using radio and manual call-logging procedures while restoration and investigation proceeded.
+Dunstable's police and fire departments cut all their system connections to the center as a precaution. Pepperell and the center brought in their insurer, outside specialists, and state and federal law enforcement.
 
 ## Impact Assessment
 
-**Emergency services operations:** Non-emergency dispatch and administrative communications were unavailable. Police, fire, and EMS agencies serving four municipalities could not receive non-emergency calls through normal telephone channels. Internal coordination shifted to radio and manual procedures, increasing operational load for all affected agencies.
+**Emergency service.** The 911 phone system ran normally throughout, according to the towns. Neighboring departments could still reach the center through mutual aid channels.
 
-**Public access:** Members of the public could not contact regional agencies for non-emergency needs (welfare checks, traffic incidents, civil standbys) through the main phone lines. 911 emergency calls remained unaffected.
+**Phone lines.** Effects differed by town:
 
-**Scope:** Four towns — Pepperell, Dunstable, Townsend, and Ashby — lost normal non-emergency telephone access to police, fire, and EMS dispatch. The duration of the outage was not specified in available public reporting.
+- Pepperell and the center lost nonemergency and business lines. Callers were given another number.
+- Townsend's lines were down briefly and were restored by April 1.
+- Dunstable's main police and fire office lines were down while the investigation continued. The town found no sign that its own systems were hit.
+- Groton said its police and fire business lines were down.
+- Ashby was among the towns that reported effects on police and fire departments.
 
-**Network segmentation:** The continued operation of 911 infrastructure confirms that emergency dispatch was isolated from the affected administrative and telephone systems. This segmentation limited the impact of the attack to non-emergency functions.
+**Data.** On April 1, Pepperell and Townsend said there was no evidence that private information had been shared. Pepperell said specialists were still working out what data might have been compromised. As of December 24, 2026, searches found no public result of that review.
 
 ## Attribution
 
-No actor has claimed responsibility for the Patriot Regional ECC attack. No government agency has publicly attributed the incident. The attack vector remains undisclosed in available public reporting.
-
-The contextual proximity to the November 2025 Crisis24 ransomware breach is noted in reporting, but available sources have not confirmed whether the two incidents share a common actor, whether credentials exposed in the November breach were used in the April attack, or whether the incidents are unrelated. No actor or mechanism has been publicly identified.
+No one has been publicly blamed, and the sources checked report no claim of responsibility.
 
 ## Timeline
 
-### 2025-11-XX — Crisis24 Breach
+### 2026-03-31 — Attack Discovered
 
-Crisis24, parent company of CodeRED emergency notification platform, suffered a ransomware attack. The incident affected the platform and connected municipalities. This is noted as sector context; a causal link to the April 2026 Patriot Regional disruption has not been confirmed.
+Town and dispatch center leaders learn of the attack early in the morning.
 
-### 2026-04-01 — Cyberattack Disrupts Patriot Regional ECC
+### 2026-04-01 — Towns Go Public
 
-Attacker compromised Patriot Regional Emergency Communications Center systems in Pepperell, Massachusetts. Telephone exchange and business communications systems were rendered unavailable. 911 systems continued operating on separate infrastructure. Police, fire, and EMS agencies for Pepperell, Dunstable, Townsend, and Ashby activated manual radio dispatch procedures.
+Pepperell, Townsend, and Dunstable publish statements. Townsend says its phone lines are restored.
 
-### 2026-04-01 — Response Initiated
+### 2026-04-03 — Wider Coverage
 
-Incident response teams mobilized. Affected systems isolated. Investigation into the attack vector, scope, and restoration timeline was underway. Regional emergency services coordination continued at reduced capacity through radio backup systems.
+The Record reports that federal law enforcement has been told and that business lines are still out of service.
+
+### 2026-04-29 — Ransomware Confirmed
+
+Pepperell's Select Board hears that the attack was ransomware, that access was disrupted for about a week, and that no ransom was paid.
 
 ## Remediation & Mitigation
 
-**Immediate response:** Isolate affected systems from the network. Activate backup radio dispatch and manual call-logging procedures. Engage state emergency management and CISA for technical assistance. Preserve forensic artifacts for investigation and attribution.
+Pepperell has not published a list of the changes it made after the attack.
 
-**Network architecture:** Emergency services networks should maintain strict segmentation between 911 dispatch infrastructure and administrative or third-party-connected systems. Segmentation should be validated through periodic testing and documented verification procedures.
+For shared dispatch centers and the towns that use them, the case supports some general steps:
 
-**Third-party platform risk:** Audit integrations with vendors such as CodeRED, CAD systems, and dispatch platform providers. Review and restrict API permissions to minimum necessary access. Establish incident response procedures specific to supply chain or platform compromise events.
+- keep 911 call handling separate from office networks and business phones, and test that separation
+- plan in advance how each town can disconnect from a shared center without losing dispatch
+- give the public a backup nonemergency number that does not depend on the same phone system
+- keep offline backups and practice restoring them
+- tell residents what a data review found, even if the answer is that nothing was taken
 
-**Credential and access controls:** Enforce multi-factor authentication on all administrative access to communications systems. Rotate credentials and review access logs following any third-party platform breach that touches connected infrastructure.
-
-**Resilience and redundancy:** Maintain documented and tested backup procedures for radio dispatch and manual call-taking. Establish mutual aid agreements with neighboring emergency communications centers. Test failover procedures under realistic conditions at regular intervals.
-
-**Federal resources:** CISA's Emergency Services Sector provides guidance and technical assistance for emergency communications infrastructure security. Eligible organizations may access CISA assessments and funding through DHS and FEMA grant channels.
+**Correction, December 24, 2026.** An earlier version dated the attack April 1, left out Groton, and said that crews had gone back to manual radio dispatch and that a separate network had protected 911. The date and list of towns were fixed. The other two statements were removed because no source checked supports them.
 
 ## Sources & References
 
-- [The Record by Recorded Future: Cyberattack disrupts regional emergency communications center in Massachusetts](https://therecord.media/cyberattack-disrupts-regional-emergency-communications-massachusetts) — The Record by Recorded Future, 2026-04-01
-- [Boston 25 News: Cyberattack disrupts emergency communications in Pepperell area](https://www.boston25news.com/news/local/cyberattack-disrupts-emergency-communications-pepperell-massachusetts/) — Boston 25 News, 2026-04-01
-- [CISA: Emergency Services Sector](https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/emergency-services-sector) — CISA, 2024-03-15
-- [FBI: Ransomware](https://www.fbi.gov/investigate/cyber/ransomware) — FBI, 2024-01-01
+- [Town of Pepperell: The Town of Pepperell, Pepperell Police, Pepperell Fire and Patriot Regional Communications Center Responding to Serious Cyberattack](https://news.jgpr.net/2026/04/01/the-town-of-pepperell-pepperell-police-pepperell-fire-and-patriot-regional-communications-center-responding-to-serious-cyberattack/) — Town of Pepperell, 2026-04-01
+- [Town of Pepperell: Select Board Meeting Minutes, April 29, 2026](https://www.town.pepperell.ma.us/AgendaCenter/ViewFile/Minutes/_04292026-4678) — Town of Pepperell, 2026-04-29
+- [Town of Dunstable: Town of Dunstable Cybersecurity Update](https://www.dunstable-ma.gov/home/news/town-dunstable-cybersecurity-update) — Town of Dunstable, 2026-04-01
+- [Townsend Police Department: Townsend Public Safety and Patriot Regional Communications Center Working with Vendors in Response to Cyberattack](https://www.townsendpd.org/townsend-public-safety-and-patriot-regional-communications-center-working-with-vendors-in-response-to-cyberattack/) — Townsend Police Department, 2026-04-01
+- [Government Technology: Massachusetts Towns Impacted by Emergency Comms Cyber Attack](https://www.govtech.com/security/massachusetts-towns-impacted-by-emergency-comms-cyber-attack) — Government Technology, 2026-04-02
+- [The Record: Massachusetts emergency communications system impacted by cyberattack](https://therecord.media/massachusetts-emergency-alert-cyberattack) — The Record, 2026-04-03
+- [WCVB: 'Serious cyberattack' impacts phones, public safety systems in several Massachusetts towns](https://www.wcvb.com/article/cyberattack-town-public-safety-systems-patriot-regional/70908585) — WCVB, 2026-04-01
