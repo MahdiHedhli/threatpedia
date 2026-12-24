@@ -16,6 +16,7 @@ cves: []
 relatedSlugs: []
 tags:
   - ants
+  - france-titres
   - france
   - government
   - identity-services
@@ -27,101 +28,166 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-20"
-  - url: "https://today.rtl.lu/news/world/data-breach-at-french-ants-portal-exposes-personal-user-information-1266300012"
-    publisher: "RTL Today"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.info.gouv.fr/actualite/france-titres-le-point-sur-l-incident-de-securite"
+    publisher: "Gouvernement français"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/2026-04-30%20-%20CP%20interpellation%20fuite%20de%20donn%C3%A9es%20ANTS.pdf"
+    publisher: "Tribunal judiciaire de Paris"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QOSD727.pdf"
+    publisher: "Assemblée nationale"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/france-investigates-teen-over-national-id-agency-hack"
+    publisher: "The Record"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-20"
-  - url: "https://news.risky.biz/risky-bulletin-former-fbi-official-calls-for-terrorism-designations-for-ransomware-groups-that-target-hospitals-and-critical-infrastructure"
-    publisher: "Risky Business Media"
+    publicationDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.linforme.com/tech-telecom/article/fuite-de-donnees-la-cnil-va-controler-l-ants-france-titres_12836.html"
+    publisher: "L'Informé"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-22"
+    publicationDate: "2026-10-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://frenchbreaches.com/blog/piratage-de-france-titres-la-cnil-lance-des-controles-apres-la-fuite-de-millions-de-donnees"
+    publisher: "FrenchBreaches"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-10-30"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://www.clubic.com/actualite-580066-le-hacker-qui-dit-vendre-des-bases-de-donnees-geantes-de-l-ants-et-de-france-travail-est-le-roi-du-pipeau.html"
     publisher: "Clubic"
     publisherType: media
     reliability: R3
     publicationDate: "2025-09-22"
+    accessDate: "2026-12-24"
+    archived: false
 mitreMappings:
   - techniqueId: T1213
     techniqueName: Data from Information Repositories
     tactic: Collection
-    attackVersion: v19.0
-    confidence: possible
-    evidence: "The French Ministry of the Interior confirmed a security incident involving the ants.gouv.fr portal and identified account data categories that may have been disclosed; the specific access path was not publicly identified."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "A French minister told parliament that data from 11.67 million accounts was extracted from the agency's system, and prosecutors are investigating fraudulent extraction. The method has not been published."
 ---
 
 ## Summary
 
-On 15 April 2026, the Agence Nationale des Titres Sécurisés (ANTS) detected a security incident that may have resulted in the disclosure of data from personal and professional accounts on the ants.gouv.fr portal. ANTS administers the portal used by French residents for official identity-document applications including passports and driving licences.
+On April 15, 2026, France's agency for secure documents detected a security incident on its portal, ants.gouv.fr. The agency, known as ANTS and now also called France Titres, handles applications for passports, national identity cards, residence permits, and driver's licenses.
 
-The French Ministry of the Interior confirmed the incident and identified the following data categories as potentially affected for personal accounts: login identifier, title/civility, surname, given names, email address, date of birth, unique account identifier, and — where provided — postal address, place of birth, and phone number. The ministry confirmed that supporting documents and attachments submitted during identity-document procedures were not involved, and that the exposed data do not permit illegitimate access to portal accounts.
+The government later said that data from 11.67 million personal and professional accounts had been extracted. Uploaded documents and biometric data were not included.
 
-ANTS notified the CNIL under GDPR Article 33, informed the Paris public prosecutor under criminal procedure Article 40, and alerted ANSSI. Security hardening measures were implemented and affected users were being notified directly at the time of the ministry's public disclosure.
+A 15-year-old was taken into custody on April 25 and placed under judicial supervision. A judicial investigation is open, and no one has been convicted. In October 2026, the French news site L'Informé reported that the data protection authority, CNIL, would inspect the agency.
 
 ## Technical Analysis
 
-Public technical information is limited to the ministry's communiqué. ANTS detected a security incident that may have involved disclosure of account-level data from the ants.gouv.fr portal; the method, responsible party, and affected system component were not publicly identified. The specific attack vector has not been publicly disclosed; the investigation was ongoing at the time of disclosure.
+The government has not published how the intruder got in. When asked in the National Assembly, the minister called it a major security incident and said the technical investigation would have to establish any failings. Descriptions of a specific flaw circulate in the press, but the official documents listed below do not confirm one.
 
-The data categories reported — account metadata fields rather than submitted identity documents — indicate the possible disclosure was limited to account-level data. The ministry's explicit statement that supporting documents were not affected is consistent with this scope, though no access path or specific component was publicly identified.
+The Interior Ministry said the exposed fields on personal accounts were:
 
-No vulnerability identifier, malware family, or attributed infrastructure component has been publicly linked to this incident.
+- login identifier and unique account identifier
+- title, last name, and first names
+- email address
+- date of birth
+- for some accounts, postal address, place of birth, and phone number
+
+The ministry said this data does not allow someone to open the accounts.
 
 ## Attack Chain
 
-### Stage 1: Incident Detection
+### Stage 1: Access and Extraction
 
-ANTS detected a security incident that may have involved disclosure of data from personal and professional user accounts on the ants.gouv.fr portal. The method and responsible party have not been publicly identified.
+Someone extracted account records from the portal's data. The date the access began and the method are not public. The Paris prosecutor's statement dates unusual activity on the agency's network to April 13, two days before the detection date the ministry gives.
 
-### Stage 2: Data Exposure Scope
+### Stage 2: Offer for Sale
 
-Potentially affected account-level fields included login identifiers, name and title fields, email addresses, dates of birth, unique account identifiers, and — where present — postal addresses, places of birth, and phone numbers.
-
-### Stage 3: Detection and Response
-
-ANTS detected the incident on 15 April 2026. The ministry implemented security hardening, notified CNIL, the Paris public prosecutor, and ANSSI, and began directly informing affected users.
+Between 12 and 18 million lines of data were offered on cybercrime forums in April, according to the Paris prosecutor. Lines of data are not the same as people. The government's count is 11.67 million accounts.
 
 ## Impact Assessment
 
-The incident potentially exposed personal account data for an unspecified number of ants.gouv.fr users. Potentially affected data categories include: login identifier, title/civility, surname, given names, email address, date of birth, and unique account identifier. Postal address, place of birth, and phone number may also be affected where users had provided those fields.
+The affected people face a higher risk of convincing phishing, because the data links names, birth dates, and contact details to a real government service. The ministry told users to be very wary of texts, calls, and emails that seem to come from the agency.
 
-The ministry confirmed two limiting factors: supporting documents and attachments submitted during identity-document procedures were not involved, and the exposed data do not permit illegitimate access to portal accounts.
+The portal was closed on the evening of April 24 and stayed closed for 13 days. During that time, online applications through it were not available.
 
-The combination of name, date of birth, email address, and — where present — postal address creates meaningful risk of phishing, smishing, and social-engineering attempts. The ministry advised affected users to remain vigilant for suspicious messages purporting to come from ANTS. The total number of affected accounts was not disclosed.
+The breach also had policy effects. The prime minister announced a state digital authority with €200 million, and a requirement that ministries spend 5 percent of their digital budgets on cybersecurity from 2027.
 
 ## Attribution
 
-No threat actor has been publicly identified or claimed responsibility for this incident. The ministry's communications make no characterisation of a responsible party.
+Prosecutors suspect that a 15-year-old was behind the online account that advertised the data. The investigation covers fraudulent access to a state-run personal data system, staying in it, and extracting data. These offenses carry up to seven years in prison and a €300,000 fine. The suspect has not been named and is presumed innocent.
 
-A separate underground-sale claim surfaced in approximately September 2025 asserting large databases purportedly from ANTS and France Travail were available; French technology reporting assessed that claim as unverified and likely fabricated, and France Titres denied an intrusion at the time. No confirmed connection between that prior claim and the April 2026 incident has been established.
+A different seller claimed in September 2025 to have about 12 million agency records. The agency denied an intrusion then and said the sample did not match its data formats. None of the sources listed below links that claim to the April 2026 breach.
 
 ## Timeline
 
 ### 2026-04-15 — Incident Detected
 
-ANTS detects a security incident potentially involving the disclosure of data from personal and professional accounts on the ants.gouv.fr portal.
+The agency detects the incident. It notifies CNIL, reports it to the Paris prosecutor, and alerts the national cybersecurity agency, ANSSI.
 
-### 2026-04-15 — Response Initiated
+### 2026-04-20 — Public Statement
 
-Security hardening measures are implemented. CNIL is notified under GDPR Article 33, the Paris public prosecutor is notified under criminal procedure Article 40, and ANSSI is alerted. Direct notification of affected users begins.
+The Interior Ministry publishes its first statement, without a number of accounts.
 
-### 2026-04-20 — Public Disclosure
+### 2026-04-22 — Scale Published
 
-The French Ministry of the Interior publishes its communiqué confirming the incident, the data categories potentially affected, and the response actions taken. RTL Today reports the same ministry-confirmed information.
+The government's information site says 11.7 million accounts may be affected.
 
-### 2026-04-22 — Security Media Coverage
+### 2026-04-24 — Portal Closed
 
-Risky Business Media includes the ANTS breach in its news bulletin.
+The portal closes at 7:30 PM for 13 days of security work.
+
+### 2026-04-25 — Suspect in Custody
+
+A 15-year-old is taken into police custody.
+
+### 2026-04-29 — Judicial Investigation Opened
+
+The Paris prosecutor opens a judicial investigation, led by an investigating judge, and asks for charges and judicial supervision.
+
+### 2026-10-29 — CNIL Inspection Reported
+
+L'Informé reports that CNIL will inspect the agency. According to a later summary of that report, the inspection will check whether the agency met its security duties under the GDPR. An inspection is not a finding of a violation.
+
+As of December 24, 2026, searches found no published result from CNIL or the court.
 
 ## Remediation & Mitigation
 
-The ministry confirmed that security hardening was implemented following detection of the incident. Affected users were notified directly and advised to treat unsolicited contact referencing their personal details with caution — particularly messages requesting credentials, payments, or urgent action related to identity-document procedures.
+The minister said the closure was used to strengthen the portal's security and add multifactor authentication.
 
-Operators of government identity portals should apply strict data minimisation to stored account fields, enforce strong authentication, implement anomaly detection for unusual access patterns against account-data services, and maintain logical separation between account-metadata systems and document-storage systems.
+People with an account should:
+
+- change the password at the next login, as the government advises
+- change it anywhere else it was used
+- open the portal by typing its address, not from a link in a message
+- treat any message that quotes personal details and asks for payment or a code as suspect
+
+Organizations that run similar portals should check that every request for an account record is authorized for that user, limit how many records one session can read, and alert on bulk reads.
+
+**Correction, December 24, 2026.** An earlier version said that the number of accounts had not been disclosed and that no suspect was known. Both statements were out of date.
 
 ## Sources & References
 
 - [Ministère de l'Intérieur: Incident de sécurité relatif au portail ants.gouv.fr](https://www.interieur.gouv.fr/actualites/communiques-de-presse/incident-de-securite-relatif-au-portail-antsgouvfr) — Ministère de l'Intérieur, 2026-04-20
-- [RTL Today: Data breach at French ANTS portal exposes personal user information](https://today.rtl.lu/news/world/data-breach-at-french-ants-portal-exposes-personal-user-information-1266300012) — RTL Today, 2026-04-20
-- [Risky Business Media: Risky Bulletin](https://news.risky.biz/risky-bulletin-former-fbi-official-calls-for-terrorism-designations-for-ransomware-groups-that-target-hospitals-and-critical-infrastructure) — Risky Business Media, 2026-04-22
+- [Gouvernement français: France Titres : le point sur l'incident de sécurité](https://www.info.gouv.fr/actualite/france-titres-le-point-sur-l-incident-de-securite) — Gouvernement français, 2026-04-24
+- [Tribunal judiciaire de Paris: Communiqué de presse, interpellation, fuite de données ANTS](https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/2026-04-30%20-%20CP%20interpellation%20fuite%20de%20donn%C3%A9es%20ANTS.pdf) — Tribunal judiciaire de Paris, 2026-04-30
+- [Assemblée nationale: Question orale sans débat n° 727 et réponse du Gouvernement](https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QOSD727.pdf) — Assemblée nationale, 2026-05-13
+- [The Record: France investigates 15-year-old over alleged hack of national ID agency](https://therecord.media/france-investigates-teen-over-national-id-agency-hack) — The Record, 2026-04-30
+- [L'Informé: Fuite de données : la CNIL va contrôler l'ANTS (France Titres)](https://www.linforme.com/tech-telecom/article/fuite-de-donnees-la-cnil-va-controler-l-ants-france-titres_12836.html) — L'Informé, 2026-10-29
+- [FrenchBreaches: Piratage de France Titres : la CNIL lance des contrôles après la fuite de millions de données](https://frenchbreaches.com/blog/piratage-de-france-titres-la-cnil-lance-des-controles-apres-la-fuite-de-millions-de-donnees) — FrenchBreaches, 2026-10-30
 - [Clubic: Le hacker qui dit vendre des bases de données géantes de l'ANTS et de France Travail est le roi du pipeau](https://www.clubic.com/actualite-580066-le-hacker-qui-dit-vendre-des-bases-de-donnees-geantes-de-l-ants-et-de-france-travail-est-le-roi-du-pipeau.html) — Clubic, 2025-09-22
