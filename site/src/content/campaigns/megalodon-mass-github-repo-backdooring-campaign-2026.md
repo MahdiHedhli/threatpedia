@@ -2,15 +2,15 @@
 campaignId: "TP-CAMP-2026-0010"
 title: "Megalodon Supply-Chain Intrusion Campaign in GitHub and npm"
 startDate: 2026-05-18
-endDate: 2026-05-28
+endDate: 2026-05-21
 ongoing: false
 attackType: "Software Supply Chain Compromise / CI Workflow Hijack"
 severity: high
 sector: "Software development / source-code hosting"
 geography: "Global"
 threatActor: "Unknown"
-attributionConfidence: A5
-description: "Campaign involved mass insertion of malicious GitHub Action workflows across open-source repositories."
+attributionConfidence: A6
+description: "Malicious GitHub Actions workflows were pushed to 5,561 repositories in about six hours to steal credentials from build systems."
 reviewStatus: "draft_ai"
 confidenceGrade: C
 generatedBy: "dangermouse-bot"
@@ -30,115 +30,160 @@ sources:
     publisher: "SafeDep"
     publisherType: vendor
     reliability: R2
-    publicationDate: "2026-06-01"
-    accessDate: "2026-06-02"
+    publicationDate: "2026-05-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/419668f"
+    publisher: "CISA"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-05-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.infostealers.com/?p=6468"
+    publisher: "Hudson Rock"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2026-05-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/over-5500-github-repositories-infected-in-megalodon-supply-chain-attack/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-25"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://cybernews.com/security/megalodon-github-5000-repos-backdooring-supply-chain-attack/"
     publisher: "CyberNews"
     publisherType: media
     reliability: R2
     publicationDate: "2026-05-22"
-    accessDate: "2026-06-02"
-    archived: false
-  - url: "https://www.cisa.gov/news-events/alerts/2026/05/28/supply-chain-compromises-impact-nx-console-and-github-repositories"
-    publisher: "Cybersecurity and Infrastructure Security Agency"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-05-28"
-    accessDate: "2026-06-02"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: "T1059"
-    techniqueName: "Command and Scripting Interpreter"
-    tactic: "Execution"
+  - techniqueId: "T1078"
+    techniqueName: "Valid Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
     confidence: probable
-    evidence: "Reports describe injected GitHub Actions workflow files that execute commands in CI/CD contexts when commits are triggered, enabling payload execution through repository automation."
-  - techniqueId: "T1090"
-    techniqueName: "Proxy"
-    tactic: "Command and Control"
-    confidence: possible
-    evidence: "Threat reporting references use of external infrastructure for workflow-hosted payloading and data exfiltration, which can function as intermediary command-and-control traffic paths in some environments."
-  - techniqueId: "T1071.001"
-    techniqueName: "Web Protocols"
-    tactic: "Command and Control"
-    confidence: possible
-    evidence: "Campaign descriptions indicate secrets and tokens were exfiltrated by workflow tasks over common web transport channels used by CI systems."
+    evidence: "SafeDep says the commits were pushed with compromised access tokens or deploy keys; Hudson Rock matched a third of the affected usernames to computers infected with password-stealing malware."
+  - techniqueId: "T1195.002"
+    techniqueName: "Compromise Software Supply Chain"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Seven versions of the npm package @tiledesk/tiledesk-server were published from a poisoned repository."
+  - techniqueId: "T1059.004"
+    techniqueName: "Unix Shell"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "SafeDep found base64-encoded bash scripts in the injected GitHub Actions workflows."
+  - techniqueId: "T1552.001"
+    techniqueName: "Credentials In Files"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "SafeDep says the script collected SSH keys, cloud, Docker, npm and Kubernetes credentials, and searched source code for secrets."
+  - techniqueId: "T1041"
+    techniqueName: "Exfiltration Over C2 Channel"
+    tactic: "Exfiltration"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "SafeDep says stolen data was sent to one server on port 8443."
 ---
 
 ## Executive Summary
 
-Threat reporting identifies a coordinated operation dubbed **Megalodon** that modified a large number of public GitHub repositories through CI workflow files. Public reporting describes a wave of activity around **18 May 2026**, with SafeDep reporting over **5,700 malicious commits** and CyberNews describing a spread across **roughly 5,000+ repositories** in a short time window.
+On May 18, 2026, an automated operation pushed 5,718 malicious commits to 5,561 GitHub repositories in about six hours. The commits planted GitHub Actions workflows, the scripts that build and test software, designed to steal passwords, keys and tokens from the build system. SafeDep found it and named it Megalodon after a label in the attackers' code.
 
-The reporting points to tampered GitHub Action workflows as the primary delivery mechanism, with the activity characterized as a software supply-chain intrusion pattern that can contaminate downstream packaging and deployment chains.
+The damage reached npm in one known case. Seven versions of `@tiledesk/tiledesk-server` were published from a poisoned repository, although the application code itself was unchanged.
+
+No one has been publicly identified as responsible. Hudson Rock says the attackers used GitHub credentials stolen by password-stealing malware. Searches on December 24, 2026 found no later wave under this name and no count of how many repositories were cleaned.
+
+*Corrected 2026-12-24: This page previously gave May 28 as the end of the campaign, which was the date of a CISA alert. It also listed a proxy technique that no source supports. Both have been removed, and exact figures and indicators added.*
 
 ## Technical Analysis
 
-The observed pattern shows malicious workflow modifications inserted into multiple repositories so that code execution occurs automatically during CI events. Source reporting states that these workflow replacements were designed to harvest CI/CD secrets and cloud credentials from trusted automation contexts.
+**Access.** SafeDep says the commits came from throwaway accounts with random eight-character names, using compromised access tokens or deploy keys. The author details were forged to look like routine automation: build-bot, auto-ci, ci-bot and pipeline-bot.
 
-SafeDep and CyberNews both describe automated, large-scale repository churn with many workflow file edits and commit-level tampering, which is consistent with campaign-style automation rather than a single victim breach.
+Hudson Rock compared 978 usernames tied to affected repositories with its records of infected computers and found 331 matches. It believes all the credentials came from such infections. That conclusion goes beyond the matches it could show.
+
+**Two versions of the workflow.** Most repositories received one named SysDiag, which ran on every push and on pull requests. Others received Optimize-Build, which replaced an existing workflow and stayed silent until the attackers started it through GitHub's interface.
+
+**What it took.** The script collected build secrets, Amazon, Google and Microsoft cloud credentials, SSH keys, tokens for GitHub, GitLab and Bitbucket, and credentials for npm, Docker, Kubernetes, Terraform and Vault. It also searched source code for secrets. It requested permission to obtain the short-lived identity tokens that GitHub workflows use to log in to cloud services.
+
+**Counts differ.** Ox Security reported more than 3,500 infected repositories and rising on May 22. SafeDep's 5,561 counts repositories that received a commit.
 
 ## Attack Chain
 
-### Stage 1: Workflow Injection in Build/CI Configuration
+### Stage 1: Stolen access
 
-Attackers appear to have modified workflow configuration files to alter normal repository automation behavior, replacing expected build steps with malicious workflow logic.
+The attackers obtain tokens or keys that can write to repositories.
 
-### Stage 2: Secret and Token Collection
+### Stage 2: Workflow planted
 
-Modified workflows are reported to target CI/CD secrets, cloud credentials, and tokens in some cases, creating a high-value credential exposure point in development environments.
+Automated commits, disguised as maintenance, add or replace a workflow file.
 
-### Stage 3: Downstream Cascade via Distribution Channels
+### Stage 3: Credentials collected
 
-The reporting indicates impacted repositories and packages moved beyond GitHub into broader package ecosystems, including npm package versions carrying backdoored components tied to affected repositories.
+When the workflow runs, a hidden script gathers secrets from the build machine and code.
 
-### Stage 4: Repetition Across Public Repositories
+### Stage 4: Data sent out
 
-The campaign-style language and scale indicate repeated reuse of the same workflow abuse model across many target repositories, rather than one-off, isolated repository compromise.
+The results go to a server controlled by the attackers.
+
+### Stage 5: Spread to a package
+
+The Tiledesk maintainer, unaware of the change, publishes new npm versions from the poisoned repository.
 
 ## MITRE ATT&CK Mapping
 
-T1059 - Command and Scripting Interpreter: Workflow execution in CI systems reflects attacker-controlled scripting and command execution at build/deployment time.
-
-T1090 - Proxy: Where present, external command infrastructure and traffic paths support proxy-like relay behavior in operational handling of stolen credentials and command flow.
-
-T1071.001 - Web Protocols: Exfiltration and remote coordination in web-based automation pipelines commonly use HTTPS or related web protocols, matching campaign reporting language around web-channel telemetry and transport.
+- **T1078, Valid Accounts:** Compromised tokens and deploy keys used to push commits.
+- **T1195.002, Compromise Software Supply Chain:** Poisoned npm versions of Tiledesk.
+- **T1059.004, Unix Shell:** Encoded bash scripts run inside workflows.
+- **T1552.001, Credentials In Files:** Keys, tokens and configuration files collected.
+- **T1041, Exfiltration Over C2 Channel:** Data sent to a single server.
 
 ## Timeline
 
-### 2026-05-18 — Mass Workflow Tampering Window
+### 2026-05-18 — Mass commits
 
-SafeDep attributed a major burst of malicious commits around this date, with a volume indicating campaign-scale automation in repositories.
+5,718 commits land between about 11:36 and 17:48 UTC.
 
-### 2026-05-22 — Public Reporting Expands
+### 2026-05-19 to 2026-05-21 — Poisoned npm versions
 
-CyberNews reported a similarly large repository impact window and emphasized the supply-chain spread into package registries.
+Tiledesk versions 2.18.6 through 2.18.12 are published.
 
-### 2026-05-28 — U.S. Government Acknowledgment
+### 2026-05-21 — SafeDep reports
 
-CISA included Megalodon in its supply-chain-focused alerting context, linking the campaign to the broader CI/CD, extension, and workflow abuse trend and recommending urgent defensive actions.
+SafeDep publishes its analysis and the list of commits.
+
+### 2026-05-23 — Source of the credentials
+
+Hudson Rock links affected accounts to password-stealing malware.
+
+### 2026-05-28 — CISA alert
+
+CISA issues an alert covering Megalodon and a separate compromise of the Nx Console extension for Visual Studio Code.
 
 ## Remediation & Mitigation
 
-### Impact and Reach
+**Check repositories.** Look for commits made on or after May 18, 2026 by build-bot, auto-ci, ci-bot or pipeline-bot, for the addresses `build-system@noreply.dev` and `ci-bot@automated.dev`, and for workflows named SysDiag or Optimize-Build. SafeDep links a full list of commits. Revert what you find.
 
-Campaign impact is reported at two layers:
+**If a workflow was planted, replace the secrets.** CISA advises rotating or revoking everything the build system could reach, including cloud, source control, package registry and SSH credentials, and reviewing build logs, cloud logs and developer machines. Check for manually started workflow runs that nobody recognizes. Removing the file alone does not undo a theft.
 
-- **Repository layer**: widespread workflow file compromise in public GitHub repositories.
-- **Distribution layer**: potential continuation into package ecosystems through compromised repository outputs.
+**Check network logs** for connections to 216.126.225[.]129 on port 8443.
 
-Attribution remains uncertain in the public reporting, and the number of fully confirmed downstream victims varies by report. For this reason, this entry keeps claims bounded to confirmed repository-scale and campaign-pattern indicators.
+**Tiledesk users** should avoid versions 2.18.6 through 2.18.12 of `@tiledesk/tiledesk-server`.
 
-### Detection and Remediation Signals
-
-Defenders should monitor automated workflow changes and privilege-bearing CI identities with high confidence in unusual author patterns, especially sudden bulk changes to CI config files. Immediate controls include
-
-- restricting workflow permissions, secrets scope, and token usage;
-- tracking unusual token usage or access from CI systems;
-- validating build artifacts and package outputs before release;
-- rotating tokens tied to compromised repositories and connected package publish paths.
+**Reduce the risk.** Limit what each workflow may do and require review for changes to workflow files. Clean any infected developer computer before issuing it new tokens. CISA also suggests pinning packages to trusted versions and waiting at least three hours before installing a new release.
 
 ## Sources & References
 
-- [SafeDep: Megalodon: Mass GitHub Repo Backdooring via CI Workflows](https://safedep.io/megalodon-mass-github-repo-backdooring-ci-workflows) — SafeDep, 2026-06-01
+- [SafeDep: Megalodon: Mass GitHub Repository Backdooring via CI Workflows](https://safedep.io/megalodon-mass-github-repo-backdooring-ci-workflows) — SafeDep, 2026-05-21
+- [CISA: Supply Chain Compromises Impact Nx Console and GitHub Repositories](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/419668f) — CISA, 2026-05-28
+- [Hudson Rock: Infostealers Just Spawned a 5,000+ Repo GitHub Supply Chain Attack](https://www.infostealers.com/?p=6468) — Hudson Rock, 2026-05-23
+- [SecurityWeek: Over 5,500 GitHub Repositories Infected in 'Megalodon' Supply Chain Attack](https://www.securityweek.com/over-5500-github-repositories-infected-in-megalodon-supply-chain-attack/) — SecurityWeek, 2026-05-25
 - [CyberNews: Megalodon stalks over 5,000 GitHub repos in new assault on open source](https://cybernews.com/security/megalodon-github-5000-repos-backdooring-supply-chain-attack/) — CyberNews, 2026-05-22
-- [Cybersecurity and Infrastructure Security Agency: Supply Chain Compromises Impact Nx Console and GitHub Repositories](https://www.cisa.gov/news-events/alerts/2026/05/28/supply-chain-compromises-impact-nx-console-and-github-repositories) — Cybersecurity and Infrastructure Security Agency, 2026-05-28
