@@ -7,15 +7,15 @@ severity: critical
 sector: Cross-Sector
 geography: Global
 threatActor: Unknown
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: draft_ai
 confidenceGrade: A
 generatedBy: kernel-k
 generatedDate: 2026-04-30
 cves:
-  - CVE-CAN-2002-0649
-  - CVE-CAN-2002-0650
-relatedSlugs: []
+  - CVE-2002-0649
+relatedSlugs:
+  - code-red-nimda-worm-outbreaks-2001
 tags:
   - sql-slammer
   - sapphire
@@ -30,132 +30,158 @@ sources:
     publisher: CAIDA
     publisherType: research
     reliability: R1
-    publicationDate: "2021-12-15"
-    accessDate: "2026-04-30"
+    publicationDate: "2003-07-01"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://news.microsoft.com/2003/01/25/microsoft-statement-on-the-slammer-worm-attack/
-    publisher: Microsoft
-    publisherType: vendor
+  - url: https://www.sdsc.edu/news/2003/PR020403.html
+    publisher: San Diego Supercomputer Center
+    publisherType: research
     reliability: R1
-    publicationDate: "2003-01-25"
-    accessDate: "2026-04-30"
+    publicationDate: "2003-02-03"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-039
     publisher: Microsoft
     publisherType: vendor
     reliability: R1
     publicationDate: "2002-07-24"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.nsf.gov/news/network-telescope-offers-global-view-internets
-    publisher: U.S. National Science Foundation
+  - url: https://news.microsoft.com/2003/01/25/microsoft-statement-on-the-slammer-worm-attack/
+    publisher: Microsoft
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2003-01-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.nrc.gov/docs/ML0324/ML032410430.pdf
+    publisher: U.S. Nuclear Regulatory Commission
     publisherType: government
     reliability: R1
-    publicationDate: "2004-10-13"
-    accessDate: "2026-04-30"
+    publicationDate: "2003-08-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-04-140T/html/GAOREPORTS-GAO-04-140T.htm
+    publisher: U.S. Government Accountability Office
+    publisherType: government
+    reliability: R1
+    publicationDate: "2003-10-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://blog.checkpoint.com/research/sql-slammer-comeback/
+    publisher: Check Point
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2017-02-02"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: T1190
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: Initial Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "CAIDA and Microsoft describe exploitation of the SQL Server Resolution Service over UDP port 1434."
+    notes: Applies to servers that could be reached from the Internet.
   - techniqueId: T1210
     techniqueName: "Exploitation of Remote Services"
     tactic: Lateral Movement
-    notes: SQL Slammer propagated by exploiting the SQL Server Resolution Service on UDP port 1434.
-  - techniqueId: T1046
-    techniqueName: "Network Service Discovery"
-    tactic: Discovery
-    notes: The worm used random scanning to find additional reachable SQL Server and MSDE systems.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The NRC describes the worm entering a utility's corporate network behind the firewall and disrupting plant computers."
+    notes: The same single packet worked against servers inside a network.
   - techniqueId: T1498
     techniqueName: "Network Denial of Service"
     tactic: Impact
-    notes: The worm's scan traffic saturated links and disrupted network-dependent services worldwide.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "CAIDA reports that the worm's scanning saturated links and caused network outages."
+    notes: The denial of service was a side effect of scanning and was not aimed at a chosen target.
 ---
 
 ## Summary
 
-The SQL Slammer worm outbreak began shortly before 05:30 UTC on January 25, 2003. Also referred to as Sapphire, the worm targeted Microsoft SQL Server 2000 and Microsoft Desktop Engine 2000 systems by exploiting the SQL Server Resolution Service on UDP port 1434.
+SQL Slammer, also called Sapphire, was a network worm that attacked Microsoft SQL Server 2000 and the Microsoft Desktop Engine (MSDE) 2000. It appeared shortly before 05:30 UTC on Saturday, January 25, 2003, and infected more than 90 percent of the vulnerable computers on the Internet within 10 minutes, according to researchers at the Cooperative Association for Internet Data Analysis (CAIDA) and partner institutions.
 
-CAIDA described Slammer as the fastest computer worm observed at the time. It doubled in size every 8.5 seconds during its earliest spread, reached an aggregate scanning rate of more than 55 million scans per second in under three minutes, and infected more than 90 percent of vulnerable hosts within 10 minutes.
+They counted at least 75,000 infected hosts. The worm carried no code to damage data. The harm came from its traffic, which overloaded networks and led to canceled flights, failed bank machines, and interference with elections. At the Davis-Besse nuclear power plant in Ohio, it made a safety display unavailable for almost five hours.
 
-The worm did not carry a destructive payload aimed at corrupting stored data. Its harm came from propagation speed and traffic volume. Microsoft stated that there was no data corruption on affected customer systems, while CAIDA and the NSF both described extensive business and network disruption caused by congestion, service outages, and overloaded links.
+Microsoft had patched the flaw six months earlier, on July 24, 2002. The author has never been publicly identified.
 
 ## Technical Analysis
 
-Microsoft's MS02-039 bulletin states that SQL Server 2000 and MSDE 2000 exposed the SQL Server Resolution Service on UDP port 1434 to help clients locate instance-specific endpoints. The bulletin described unchecked buffers in Resolution Service functions that allowed a carefully crafted packet to overwrite memory and potentially execute code in the SQL Server service context.
+SQL Server 2000 lets several copies of the database run on one machine. A helper, the SQL Server Resolution Service, listens on UDP port 1434 and tells clients how to reach each copy. That service contained buffer overruns (CVE-2002-0649) that allowed a single crafted packet to run code with the rights of the SQL Server service. David Litchfield of Next Generation Security Software reported them to Microsoft, which published the fix in bulletin MS02-039. SQL Server versions before 2000 do not have the service and were not affected.
 
-CAIDA reported that Slammer used a single 376-byte worm body carried in a single 404-byte UDP packet with headers. Because exploitation required only a single packet to UDP port 1434 and no response from the target, the worm was limited by available bandwidth rather than by connection latency.
-
-That design made propagation unusually fast. CAIDA contrasted Slammer with Code Red, which used threaded TCP connections and therefore spread far more slowly. Once a host was compromised, Slammer generated random destination addresses and immediately resumed scanning for additional vulnerable systems.
-
-Microsoft's January 25, 2003 statement said the exploited vulnerability had already been addressed by a July 2002 patch and later cumulative updates, most recently in October 2002, and that Microsoft had re-released the latest patch in a form intended to simplify deployment. The worm therefore spread through systems that remained unpatched months after the fix was available.
+The whole worm was 376 bytes long and fitted in one 404-byte packet. Because UDP needs no reply, an infected machine could send copies to random addresses as fast as its connection allowed. Code Red, in 2001, had to wait for each target to answer. CAIDA put Code Red's doubling time at about 37 minutes; Slammer's was 8.5 seconds in its first minute. Within about three minutes it was sending more than 55 million scans per second across the Internet.
 
 ## Attack Chain
 
-### Stage 1: Exposure of Vulnerable SQL Services
+### Stage 1: Entry
 
-Internet-reachable systems running Microsoft SQL Server 2000 or MSDE 2000 exposed the SQL Server Resolution Service on UDP port 1434. MS02-039 identified that service as the component containing the relevant buffer overrun weaknesses.
+One packet to UDP port 1434 overran a buffer in the Resolution Service and ran the worm's code.
 
-### Stage 2: Single-Packet Remote Exploitation
+### Stage 2: Spread
 
-The worm sent a crafted UDP packet to port 1434. According to Microsoft's bulletin, such a packet could overwrite memory in the Resolution Service and allow code execution in the SQL Server service context.
+The infected server at once began to send the same packet to random addresses.
 
-### Stage 3: In-Memory Worm Execution
+### Stage 3: Congestion
 
-After compromise, Slammer executed from memory and immediately began scanning for more targets. CAIDA reported that the worm body was only 376 bytes, allowing high transmission speed and low overhead.
-
-### Stage 4: Random Scanning Propagation
-
-Each infected system generated random IP targets and sent exploit traffic without waiting for replies. CAIDA reported that the worm reached more than 55 million scans per second across the Internet in under three minutes.
-
-### Stage 5: Network Saturation and Service Disruption
-
-As scan traffic multiplied, local links and upstream providers absorbed large volumes of UDP traffic. CAIDA reported network outages and backbone disruption, while Microsoft acknowledged widespread business disruption and advised immediate defensive action.
+The scanning filled network links. Servers and networks with no vulnerable software lost service because their connections were overloaded.
 
 ## Impact Assessment
 
-CAIDA reported that Slammer infected at least 75,000 hosts and likely more. The NSF later summarized the same event as a 10-minute infection of at least 75,000 computers, representing roughly 90 percent of vulnerable systems.
+CAIDA's paper reports canceled airline flights, interference with elections, and ATM failures. About 43 percent of infected hosts were in the United States and 12 percent in South Korea. Microsoft described a dramatic increase in network traffic worldwide and said it had found no corruption of customers' data.
 
-The effects were operational and cross-sector. CAIDA reported canceled airline flights, ATM failures, election interference, and loss of connectivity at many sites whose access bandwidth was saturated by worm traffic. Microsoft described a dramatic increase in worldwide network traffic and business disruption across affected customers.
+The U.S. Nuclear Regulatory Commission described the Davis-Besse case in an information notice of August 29, 2003. The worm entered the operator's corporate network through a line used by a consultant. That line bypassed the firewall, which was blocking port 1434. The safety parameter display system was unavailable for 4 hours and 50 minutes, and the plant process computer for 6 hours and 9 minutes. The commission did not consider the event significant for safety because the plant's control and protection functions were not affected.
 
-Even though the worm did not aim to destroy files, it took database services and network-dependent operations out of service. CAIDA emphasized that the incident demonstrated how severe the outcome could be even without a destructive payload, and warned that a similar worm against a more common service or broader vulnerability would likely be worse.
+The U.S. General Accounting Office (GAO, now the Government Accountability Office) told Congress in October 2003 that Slammer had reportedly also blocked control system traffic at other electricity organizations.
+
+The worm did not disappear. Check Point recorded a spike in Slammer attack attempts between November 28 and December 4, 2016, aimed at networks in 172 countries.
 
 ## Attribution
 
-The available sources in this task describe the propagation mechanism, affected software, operational impact, and vendor response. They do not provide a confirmed author or government attribution.
-
-Microsoft characterized the release of the worm as a criminal act and stated that it was working with law enforcement authorities. On the current source record, the appropriate attribution remains unknown.
+The CAIDA paper says its authors found very few clues to the identity, location, or motive of the worm's author. Microsoft called the release of the worm a criminal act and said it was working with law enforcement. No arrest or claim of responsibility was found in the sources consulted here.
 
 ## Timeline
 
-### 2002-07-24 — Microsoft Publishes MS02-039
+### 2002-07-24 — Patch Published
 
-Microsoft published security bulletin MS02-039 for SQL Server 2000 and MSDE 2000, warning that buffer overruns in the SQL Server Resolution Service could enable code execution and recommending immediate patching.
+Microsoft released MS02-039 for SQL Server 2000 and MSDE 2000.
 
-### 2003-01-25 — Slammer Outbreak Begins
+### 2002-10 — Later Cumulative Patch
 
-CAIDA reported that Slammer began infecting hosts shortly before 05:30 UTC on Saturday, January 25, 2003.
+Microsoft included the fix in further cumulative patches, the most recent in October 2002.
 
-### 2003-01-25 — Microsoft Issues Public Statement
+### 2003-01-25 — Outbreak
 
-Microsoft stated that it had become aware of the attack the evening of January 24 Pacific Time, confirmed that the exploited vulnerability was already known and patched, and began publishing defensive guidance and support information.
+The worm appeared shortly before 05:30 UTC, which was the evening of January 24 at Microsoft's headquarters. Many networks began to block UDP port 1434 within an hour.
 
-### 2003-01-25 — Global Scan Rate Peaks Within Minutes
+### 2003-08-29 — NRC Notice on Davis-Besse
 
-CAIDA reported that Slammer achieved more than 55 million scans per second across the Internet in under three minutes and infected most vulnerable hosts within 10 minutes.
+The Nuclear Regulatory Commission described how the worm had reached the plant's network.
 
-### 2004-10-13 — NSF Highlights Patch-Management Lessons
+### 2016-12 — New Burst of Activity
 
-The U.S. National Science Foundation summarized Slammer as one of the incidents showing that vendors had released patches but thousands of systems still remained exposed.
+Check Point reported a rise in Slammer traffic, 13 years after the outbreak.
 
 ## Remediation & Mitigation
 
-Microsoft's guidance was direct: install the SQL Server patch immediately. MS02-039 also noted that blocking UDP port 1434 at firewalls could reduce exposure where that service was not required.
+Microsoft's advice was to install the patch. MS02-039 has since been replaced by MS02-061, and SQL Server 2000 itself is long out of support, so any remaining installation should be retired or isolated. The bulletin also advised blocking UDP port 1434 at the firewall. CAIDA found that filtering after the outbreak saved bandwidth but came too late to stop the spread, since almost all vulnerable machines were already infected.
 
-CAIDA observed that many networks began filtering UDP traffic to port 1434 within an hour, which helped reduce unnecessary bandwidth consumption from infected hosts. It also stressed that filtering after the outbreak began did not meaningfully slow the initial spread because the worm had already infected most susceptible systems by then.
+General lessons that still apply:
 
-The durable mitigation lessons are patch deployment discipline, service minimization, and network exposure control. Systems that did not require Internet-reachable SQL discovery traffic should not have exposed UDP 1434, and systems running vulnerable SQL components should have received the July 2002 patch or later cumulative updates well before the January 2003 outbreak.
+- Do not expose database services to the Internet.
+- Look for database engines bundled with other software, as MSDE was.
+- Treat suppliers' and consultants' connections as part of the network edge, and filter them in the same way.
+- Keep control system networks separate from corporate networks.
+
+An earlier version also listed CVE-2002-0650. It was removed on 2026-12-24 because that entry covers a separate denial-of-service flaw fixed in the same bulletin, not the one the worm used.
 
 ## Sources & References
 
-- [CAIDA: The Spread of the Sapphire/Slammer Worm](https://www.caida.org/catalog/papers/2003_sapphire2/sapphire) — CAIDA, 2021-12-15
+- [CAIDA: Inside the Slammer Worm](https://www.caida.org/catalog/papers/2003_sapphire2/sapphire) — CAIDA, 2003-07-01
+- [San Diego Supercomputer Center: Sapphire/Slammer Worm Shatters Previous Speed Records for Spreading through the Internet, California Computer Experts Report](https://www.sdsc.edu/news/2003/PR020403.html) — San Diego Supercomputer Center, 2003-02-03
+- [Microsoft: Microsoft Security Bulletin MS02-039 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-039) — Microsoft, 2002-07-24
 - [Microsoft: Microsoft Statement on the "Slammer" Worm Attack](https://news.microsoft.com/2003/01/25/microsoft-statement-on-the-slammer-worm-attack/) — Microsoft, 2003-01-25
-- [Microsoft: Security Bulletin MS02-039 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-039) — Microsoft, 2002-07-24
-- [U.S. National Science Foundation: Network Telescope Offers Global View of Internet's Dark Side](https://www.nsf.gov/news/network-telescope-offers-global-view-internets) — U.S. National Science Foundation, 2004-10-13
+- [U.S. Nuclear Regulatory Commission: NRC Information Notice 2003-14: Potential Vulnerability of Plant Computer Network to Worm Infection](https://www.nrc.gov/docs/ML0324/ML032410430.pdf) — U.S. Nuclear Regulatory Commission, 2003-08-29
+- [U.S. Government Accountability Office: Critical Infrastructure Protection: Challenges in Securing Control Systems](https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-04-140T/html/GAOREPORTS-GAO-04-140T.htm) — U.S. Government Accountability Office, 2003-10-01
+- [Check Point: SQL Slammer Comeback](https://blog.checkpoint.com/research/sql-slammer-comeback/) — Check Point, 2017-02-02
