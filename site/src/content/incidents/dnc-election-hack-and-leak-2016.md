@@ -1,7 +1,7 @@
 ---
 eventId: TP-2016-0004
 title: "2016 DNC and U.S. Election Hack-and-Leak Operation"
-date: 2016-03-01
+date: 2016-03-19
 attackType: "State-Sponsored Hack-and-Leak"
 severity: high
 sector: "Government & Political Organizations"
@@ -13,7 +13,9 @@ confidenceGrade: A
 generatedBy: kernel-k
 generatedDate: 2026-05-17
 cves: []
-relatedSlugs: []
+relatedSlugs:
+  - apt28
+  - sandworm
 tags:
   - apt28
   - fancy-bear
@@ -31,204 +33,231 @@ tags:
   - unit-26165
   - unit-74455
 sources:
-  - url: https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
-    publisher: "U.S. Department of Justice"
+  - url: https://www.justice.gov/archives/sco/file/1080281/download
+    publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2018-07-13"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2018-07-13"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.justice.gov/archives/sco/file/1373816/dl
-    publisher: "U.S. Department of Justice"
+    publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2019-04-18"
-    accessDate: "2026-05-17"
-    archived: false
-  - url: https://www.cisa.gov/news-events/alerts/2016/12/29/grizzly-steppe-russian-malicious-cyber-activity
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2016-12-29"
-    accessDate: "2026-05-17"
-    archived: false
-  - url: https://attack.mitre.org/groups/G0007/
-    publisher: "MITRE ATT&CK"
-    publisherType: research
-    reliability: R1
-    publicationDate: "2026-05-17"
-    accessDate: "2026-05-17"
-    archived: false
-  - url: https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-documents-report-volume5.pdf
-    publisher: "U.S. Senate Select Committee on Intelligence"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2020-08-18"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/
-    publisher: "CrowdStrike"
+    publisher: CrowdStrike
     publisherType: vendor
     reliability: R1
-    publicationDate: "2016-06-15"
-    accessDate: "2026-05-17"
+    publicationDate: "2020-06-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.lawfaremedia.org/article/senate-intelligence-committee-releases-final-volume-russian-election-interference-report
+    publisher: Lawfare
+    publisherType: media
+    reliability: R2
+    publicationDate: "2020-08-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.npr.org/2020/08/18/903512647/senate-report-former-trump-aide-paul-manafort-shared-campaign-info-with-russia
+    publisher: NPR
+    publisherType: media
+    reliability: R2
+    publicationDate: "2020-08-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations
+    publisher: UK Government
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-07-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.odni.gov/3980/pr-18-25/
+    publisher: Office of the Director of National Intelligence
+    publisherType: government
+    reliability: R1
+    publicationDate: "2025-07-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.npr.org/2025/07/21/nx-s1-5475171/trump-gabbard-russia-2016-election
+    publisher: NPR
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-07-21"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1566.002
     techniqueName: "Spearphishing Link"
     tactic: "Initial Access"
     attackVersion: v19.0
-    confidence: confirmed
-    evidence: "The DOJ July 2018 indictment charged GRU Unit 26165 officers with sending spearphishing emails containing malicious links to DCCC, DNC, and Clinton campaign personnel. A March 2016 spearphishing email with a link resulted in the compromise of the Clinton campaign chairman's Google account credentials, per the indictment and the Mueller report."
-  - techniqueId: T1056.001
-    techniqueName: "Keylogging"
-    tactic: "Collection"
+    confidence: probable
+    evidence: "The July 2018 indictment alleges that spearphishing emails were sent to Clinton campaign staff from March 19, 2016 and that the chairman's email account was then accessed."
+  - techniqueId: T1078
+    techniqueName: "Valid Accounts"
+    tactic: "Initial Access"
     attackVersion: v19.0
     confidence: confirmed
-    evidence: "The DOJ indictment states that GRU officers installed X-Agent on DCCC and DNC hosts, and that the malware logged keystrokes and captured data from infected computers. CrowdStrike's DNC intrusion report confirmed FANCY BEAR deployed X-Agent, which includes keylogging functionality, across multiple DNC workstations."
+    evidence: "The indictment alleges that stolen credentials were used to enter the DCCC network on or about April 12, 2016."
   - techniqueId: T1048
     techniqueName: "Exfiltration Over Alternative Protocol"
     tactic: "Exfiltration"
     attackVersion: v19.0
+    confidence: probable
+    evidence: "The indictment alleges that a separate tool, X-Tunnel, was used to move stolen documents to GRU-leased computers in Illinois and Arizona."
+  - techniqueId: T1114
+    techniqueName: "Email Collection"
+    tactic: "Collection"
+    attackVersion: v19.0
     confidence: confirmed
-    evidence: "The DOJ indictment describes GRU's use of X-Tunnel, a dedicated malware tool that established a separate encrypted channel between compromised DCCC and DNC hosts and GRU-controlled infrastructure, used specifically to transmit stolen data out of victim networks."
+    evidence: "The indictment alleges that thousands of emails were stolen from the DNC's Microsoft Exchange server between about May 25 and June 1, 2016."
 ---
 
 ## Summary
 
-Between approximately March and June 2016, officers of the Russian Federation's Main Intelligence Directorate (GRU) compromised the computer networks of the Democratic Congressional Campaign Committee (DCCC), the Democratic National Committee (DNC), and the 2016 Clinton presidential campaign. GRU Unit 26165 conducted the intrusions using spearphishing emails, credential theft, and purpose-built malware. GRU Unit 74455 subsequently coordinated the public release of stolen materials through the DCLeaks website, the Guccifer 2.0 online persona, and WikiLeaks. The operation exposed internal emails, documents, and communications belonging to Democratic Party organizations and campaign personnel.
+In 2016, according to U.S. investigators, officers of Russia's military intelligence agency, the GRU, broke into the networks of the Democratic National Committee (DNC) and the Democratic Congressional Campaign Committee (DCCC), and into email accounts of Hillary Clinton's presidential campaign. The same investigators say that stolen material was then released through the DCLeaks website, a false persona called Guccifer 2.0, and WikiLeaks.
 
-A federal grand jury indictment unsealed by the U.S. Department of Justice in July 2018 charged twelve named GRU officers with conspiracy to commit computer intrusion, aggravated identity theft, and related offenses in connection with this operation. The Special Counsel's Report, released publicly in April 2019, provides extensive technical and operational documentation of the intrusions and the subsequent staged-release campaign.
+A U.S. grand jury indicted twelve GRU officers on July 13, 2018. The charges remain allegations. The Special Counsel's report, made public in April 2019, and a bipartisan Senate Intelligence Committee report of August 2020 also attributed the operation to Russia.
 
-Public sources including the Senate Intelligence Committee's Volume 5 report also describe a separate, earlier presence on the DNC network by a different Russian intelligence element. That prior access and the GRU hack-and-leak operation are treated as distinct activities in the public record. This incident does not encompass compromise of vote-counting systems, election administration infrastructure, or ballot tallying processes, which no public source attributes to this operation.
+The same indictment alleges that GRU officers hacked a state elections board and took information on about 500,000 voters. It contains no allegation that any vote count was changed.
 
 ## Technical Analysis
 
-The intrusion campaign used spearphishing as the primary initial access method. GRU Unit 26165 officers sent targeted emails to DCCC employees, DNC employees, and Clinton campaign staff. Messages were crafted to resemble legitimate security alerts or other plausible pretexts and contained links directing recipients to attacker-controlled infrastructure that harvested Google account credentials or delivered malware.
+The most detailed technical account is the indictment, which divides the work between two GRU units. It says that Unit 26165 carried out the intrusions, and that officers of Unit 74455 helped with the releases and targeted election systems. The details below are its allegations unless another source is named.
 
-Once access was established, GRU deployed two primary malware tools documented in the DOJ indictment and confirmed by CrowdStrike's DNC intrusion analysis. The first, X-Agent, provided persistent access with keylogging capability and enabled file collection from infected hosts. The second, X-Tunnel, established a dedicated encrypted communications channel between infected hosts and GRU-controlled servers that was used specifically to route exfiltrated data out of victim networks, separate from the standard X-Agent command-and-control channel.
+**Email accounts.** Spearphishing of Clinton campaign staff began by March 19, 2016. The campaign chairman's account was opened, and more than 50,000 emails were taken from it.
 
-CrowdStrike's analysis of the DNC intrusion, published in June 2016, attributed intrusion activity to two separate adversary groups operating concurrently on the DNC network. CrowdStrike designated the second group FANCY BEAR and attributed it to GRU based on tooling, infrastructure, and operational signatures. The FANCY BEAR activity was consistent with the GRU Unit 26165 operation documented in the DOJ indictment.
+**DCCC.** Stolen credentials were used to enter the network on or about April 12. Versions of the X-Agent malware were placed on at least ten computers.
 
-The DOJ indictment describes GRU officers staging stolen files on GRU-controlled computers in the United States before transferring them to other infrastructure for release. Cryptocurrency was used to purchase server infrastructure and domain registrations in an effort to obscure the operational finance trail, per the indictment.
+**DNC.** The intruders moved from the DCCC network into the DNC on or about April 18 and reached about 33 computers there by June. Between about May 25 and June 1 they stole thousands of emails from the DNC's Microsoft Exchange server. A second tool, X-Tunnel, carried documents to computers the GRU had leased in Illinois and Arizona.
 
-The public record does not document exploitation of unpatched software vulnerabilities as a primary initial access method in this operation. Credential theft via phishing was the documented entry path.
+**After discovery.** A Linux version of X-Agent stayed on the DNC network until about October 2016, although the DNC had hired CrowdStrike to remove the intruders. In September the attackers also copied DNC analytics systems held at a cloud provider.
+
+CrowdStrike had found two separate intruders at the DNC. The group it calls Cozy Bear had been there since the summer of 2015. The group it calls Fancy Bear, which it said might be affiliated with the GRU, broke in separately in April 2016. The company said it had indicators that data had been taken from the DNC but had not seen the transfer itself. The leaks described here are attributed to the second group.
 
 ## Attack Chain
 
-### Stage 1: Spearphishing and Credential Harvest
+### Stage 1: Spearphishing
 
-GRU Unit 26165 officers sent targeted spearphishing emails to DCCC, DNC, and Clinton campaign employees. A March 2016 spearphishing email sent to the Clinton campaign chairman included a link to an attacker-controlled page that captured his Google account credentials, resulting in access to approximately fifty thousand emails from that account, per the DOJ indictment and Mueller report.
+Emails sent to campaign staff and volunteers were used to gain access to accounts.
 
-### Stage 2: Network Intrusion and Malware Deployment
+### Stage 2: Entry to the DCCC and DNC
 
-Using harvested credentials and additional access methods, GRU officers established footholds on DCCC and DNC networks. X-Agent was installed on multiple hosts, providing persistent access with keylogging and file collection capability across compromised workstations.
+Stolen credentials opened the DCCC network, and access there led to the DNC.
 
-### Stage 3: Internal Reconnaissance and Lateral Movement
+### Stage 3: Malware
 
-X-Agent's keylogging functionality captured credentials of additional DCCC and DNC users. Officers used stolen credentials to access further systems, retrieve communications, and move laterally within the networks, per the DOJ indictment.
+X-Agent collected data on infected computers, and X-Tunnel moved it out.
 
-### Stage 4: Data Collection and Staging
+### Stage 4: Collection
 
-GRU officers identified and collected targeted data including emails, documents, and opposition research files. The DOJ indictment describes staged files being assembled on GRU-controlled servers located in the United States prior to further transfer and release.
+Emails, documents, and analytics data were copied.
 
-### Stage 5: Exfiltration via X-Tunnel
+### Stage 5: Release
 
-X-Tunnel was used to establish a dedicated encrypted channel between compromised DCCC and DNC hosts and GRU-controlled infrastructure. This channel was used to transmit collected files out of victim networks, per the DOJ indictment.
-
-### Stage 6: Persona Creation and Public Release
-
-GRU Unit 74455 officers created the DCLeaks website and the Guccifer 2.0 online persona to serve as public-facing release channels. Stolen materials were also provided to WikiLeaks. WikiLeaks published DNC emails in July 2016 and began publishing emails from the Clinton campaign chairman's account in October 2016, per the Mueller report. The Guccifer 2.0 persona directly released selected documents while publicly claiming to be an independent Romanian hacker, as documented in the Mueller report.
+DCLeaks opened on June 8, 2016. Guccifer 2.0 followed on June 15, falsely claiming to be a lone Romanian hacker. According to the indictment, stolen files were also passed to an outside organization, which the Special Counsel's report identifies as WikiLeaks.
 
 ## Impact Assessment
 
-The primary documented impact was the public disclosure of internal emails and documents belonging to the DNC, DCCC, and Clinton campaign. The DOJ indictment and Mueller report describe the release of approximately fifty thousand emails from the Clinton campaign chairman's account, along with DNC research files, internal strategy documents, and DCCC materials. The SSCI Volume 5 report assessed that the public release of these materials generated significant media coverage and created operational exposure for the affected organizations during the 2016 campaign period.
+WikiLeaks published more than 20,000 DNC emails and documents on July 22, 2016, and began releasing the campaign chairman's emails on October 7. The Special Counsel's report says the GRU stole hundreds of thousands of documents in all.
 
-The intrusions did not compromise vote-counting systems, election administration infrastructure, or ballot tallying processes. No public source attributes vote-count alteration or election-result manipulation to this operation. The CISA GRIZZLY STEPPE alert described Russian cyber activity affecting political and campaign organizations and did not report compromise of election administration systems.
-
-Financial damage figures for the affected organizations have not been publicly quantified in the available sources. The documented impact is the involuntary public disclosure of internal organizational communications and the reputational and operational consequences that followed.
+The indictment also describes activity against election infrastructure. In July 2016 officers allegedly broke into the website of a state elections board and took data on about 500,000 voters. In August they allegedly broke into the computers of a company that supplied software used to check voter registration details. The Justice Department said there was no allegation that this altered the vote count or changed the result, or that any American knowingly took part.
 
 ## Attribution
 
-Attribution to the Russian GRU rests on multiple independent government and private sources with strong convergent evidence.
+- **United States:** the indictment names twelve officers of Units 26165 and 74455. The Special Counsel's report reached the same conclusion about the GRU.
+- **U.S. Senate:** the Intelligence Committee found in its fifth volume, released on August 18, 2020, that President Vladimir Putin ordered the Russian effort. It also said that WikiLeaks very likely knew it was helping a Russian intelligence operation, according to NPR.
+- **United Kingdom:** a government profile of the GRU, first published in July 2025, lists the DNC and DCCC hack among its operations. It equates Unit 26165 with APT28 and Unit 74455 with Sandworm. Britain has sanctioned both units and several officers.
+- **CrowdStrike:** the company, hired by the DNC, blamed Russian intelligence in June 2016 and later repeated that it had high confidence in that finding.
 
-The U.S. Department of Justice July 2018 indictment named twelve GRU officers assigned to Unit 26165 and Unit 74455, specifying individual roles in the intrusion and release phases of the operation. The indictment identified specific malware (X-Agent, X-Tunnel), GRU-controlled infrastructure, and methods tied to named defendants.
-
-The Special Counsel's Report, released April 2019, provides detailed operational documentation of GRU Unit 26165's intrusion campaign and GRU Unit 74455's public release campaign, including analysis of GRU infrastructure and internal operational data developed during the investigation.
-
-The Senate Intelligence Committee's Volume 5 report, released August 2020, assessed Russian interference in the 2016 election and confirmed the GRU attribution for the hack-and-leak component.
-
-CrowdStrike's June 2016 DNC intrusion report attributed the FANCY BEAR presence at the DNC to GRU based on the use of X-Agent and X-Tunnel, infrastructure patterns, and operational signatures consistent with prior GRU-attributed activity. CrowdStrike also identified a separate adversary group, COZY BEAR, operating concurrently on the DNC network. CrowdStrike attributed COZY BEAR to a different Russian intelligence service. The COZY BEAR presence and the GRU hack-and-leak operation are treated as distinct activities in the public record.
-
-The CISA GRIZZLY STEPPE joint alert, published December 29, 2016, attributed the broader Russian malicious cyber activity affecting the 2016 election cycle to Russian civilian and military intelligence services.
-
-MITRE ATT&CK tracks APT28 (G0007) as a GRU-linked threat group and documents the use of X-Agent, X-Tunnel, and spearphishing techniques consistent with those described in the DOJ indictment, Mueller report, and CrowdStrike analysis.
+Part of the wider intelligence record has since been disputed inside the U.S. government. In July 2025 Tulsi Gabbard, then Director of National Intelligence, released declassified files and accused Obama administration officials of manufacturing the January 2017 intelligence assessment of Russian interference. Her office's July 23 statement challenges the assessment's judgment that President Putin wanted to help Donald Trump win. NPR reported that a CIA review had found the assessment's conclusions defensible while recommending closer adherence to the agency's standards. A search on 2026-12-24 found no withdrawal of the 2018 indictment.
 
 ## Timeline
 
-### March 2016 — GRU Begins Spearphishing Campaign
+### 2016-03-19 — Campaign Chairman Targeted
 
-GRU Unit 26165 officers begin sending spearphishing emails targeting Clinton campaign personnel, DCCC employees, and DNC employees, according to the DOJ indictment and Mueller report.
+The indictment dates the first phishing of the chairman's account to this day.
 
-### 2016-03-19 — Clinton Campaign Chairman's Credentials Compromised
+### 2016-04-12 — DCCC Network Entered
 
-A GRU spearphishing email results in the compromise of the Clinton campaign chairman's Google account credentials, enabling access to approximately fifty thousand of his emails, per the DOJ indictment.
+Stolen credentials were used to get in.
 
-### April 2016 — GRU Penetrates DCCC Network
+### 2016-04-18 — DNC Network Entered
 
-GRU Unit 26165 establishes access to the DCCC network and begins deploying X-Agent on multiple DCCC computers, per the DOJ indictment.
+The intruders arrived through the DCCC.
 
-### May 2016 — GRU Extends Access to DNC Network
+### 2016-05-25 — Email Theft Begins
 
-GRU officers use access gained through the DCCC to reach the DNC network and install X-Agent on DNC hosts, per the DOJ indictment.
+DNC emails were stolen until about June 1.
 
-### 2016-06-15 — Guccifer 2.0 Persona Emerges
+### 2016-06-08 — DCLeaks Launched
 
-A persona using the name Guccifer 2.0 publishes a post claiming credit for the DNC breach while presenting as an independent Romanian hacker, beginning a sustained campaign of releasing DNC and DCCC documents, per the Mueller report.
+The site began publishing stolen material.
 
-### 2016-06-15 — CrowdStrike Publishes DNC Intrusion Report
+### 2016-06-15 — Guccifer 2.0 Appears
 
-CrowdStrike publishes its analysis attributing the FANCY BEAR component of the DNC intrusion to GRU and documenting X-Agent and X-Tunnel use on DNC hosts.
+The persona made its first post, after the DNC had blamed Russia for the breach.
 
-### 2016-07-22 — WikiLeaks Releases DNC Emails
+### 2016-07-22 — WikiLeaks Publishes DNC Emails
 
-WikiLeaks publishes DNC emails obtained from GRU, days before the opening of the Democratic National Convention, per the Mueller report.
+More than 20,000 emails and documents were released.
 
-### 2016-10-07 — WikiLeaks Begins Publishing Podesta Emails
+### 2016-10-07 — Campaign Chairman's Emails Published
 
-WikiLeaks begins a sustained daily release of emails obtained from the Clinton campaign chairman's account, continuing through November 2016, per the Mueller report.
+WikiLeaks began the second series of releases.
 
-### 2016-12-29 — CISA GRIZZLY STEPPE Alert Published
+### 2018-07-13 — Indictment
 
-The Department of Homeland Security and FBI publish the GRIZZLY STEPPE joint analysis report attributing cyber activity affecting the 2016 election cycle to Russian intelligence services.
+Twelve GRU officers were charged.
 
-### 2018-07-13 — DOJ Indicts Twelve GRU Officers
+### 2019-04-18 — Special Counsel's Report Released
 
-A federal grand jury indicts twelve named GRU officers assigned to Units 26165 and 74455 for their roles in the intrusion and public-release campaign.
+A redacted version was made public.
 
-### 2019-04-18 — Mueller Report Released Publicly
+### 2020-08-18 — Senate Report
 
-The Special Counsel's Report is released publicly. Volume 1 provides extensive technical and operational documentation of the GRU intrusion and staged-release campaign.
+The Intelligence Committee released its fifth and final volume.
 
-### 2020-08-18 — SSCI Volume 5 Released
+### 2025-07-18 — UK Profile Published
 
-The Senate Intelligence Committee releases Volume 5 of its report on Russian active measures campaigns, including assessment of the GRU hack-and-leak operation and related intelligence activities.
+The British government published its profile of GRU operations.
+
+### 2025-07-23 — U.S. Intelligence Director Disputes 2017 Assessment
+
+The Director of National Intelligence's office published its criticism of the January 2017 assessment.
 
 ## Remediation & Mitigation
 
-The intrusion relied primarily on spearphishing and credential harvest as the initial access vectors. Phishing-resistant multi-factor authentication — such as hardware security keys implementing the FIDO2/WebAuthn standard — substantially reduces exposure to credential-harvesting spearphishing links. Campaign and party organizations handling sensitive communications should enforce hardware MFA on all email and cloud accounts used by senior personnel and those handling sensitive internal communications.
+The Senate committee was critical of the early response. According to NPR, it found that the FBI had not warned the DNC forcefully enough, that the DNC had not taken the warnings seriously enough, and that communication between them was poor.
 
-Email gateway controls capable of detecting and blocking attacker-crafted credential-harvest links, combined with regular phishing recognition training, reduce the probability of initial compromise. Organizations should treat account credential compromise as a high-severity event requiring immediate response including session revocation, credential rotation, and forensic review of account access logs.
+For campaigns, parties, and similar organizations:
 
-Network segmentation and endpoint visibility limit lateral movement after initial access. Detection of tools consistent with X-Agent and X-Tunnel within a network requires endpoint detection capability and network traffic analysis. The CISA GRIZZLY STEPPE alert published indicators of compromise associated with GRU-linked tooling relevant to this and related operations.
+- Use hardware security keys or passkeys on work and personal email accounts, starting with senior staff.
+- Restrict and monitor connections to partner organizations' networks, since one was the way into the other here.
+- After an intrusion, check Linux servers and cloud accounts as well as Windows computers before declaring the network clean.
+- Act on warnings from law enforcement at a senior level.
+- Plan for stolen material to be published, possibly by a false persona.
 
-Data access monitoring on internal email systems, document repositories, and research stores provides an additional detection layer for the collection and staging phases. Organizations with elevated threat profiles, including political campaigns and party infrastructure, should ensure logging pipelines retain sufficient telemetry to support forensic investigation in the event of an intrusion.
+An earlier version said that no election infrastructure had been affected and that the DNC was entered in May 2016. Both statements were corrected on 2026-12-24 from the indictment.
 
 ## Sources & References
 
+- [U.S. Department of Justice: Indictment, United States v. Viktor Borisovich Netyksho, et al.](https://www.justice.gov/archives/sco/file/1080281/download) — U.S. Department of Justice, 2018-07-13
 - [U.S. Department of Justice: Grand Jury Indicts 12 Russian Intelligence Officers for Hacking Offenses Related to the 2016 Election](https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election) — U.S. Department of Justice, 2018-07-13
-- [U.S. Department of Justice: Report on the Investigation into Russian Interference in the 2016 Presidential Election (Mueller Report)](https://www.justice.gov/archives/sco/file/1373816/dl) — U.S. Department of Justice, 2019-04-18
-- [CISA: GRIZZLY STEPPE – Russian Malicious Cyber Activity](https://www.cisa.gov/news-events/alerts/2016/12/29/grizzly-steppe-russian-malicious-cyber-activity) — CISA, 2016-12-29
-- [MITRE ATT&CK: APT28 (G0007)](https://attack.mitre.org/groups/G0007/) — MITRE ATT&CK, 2026-05-17
-- [U.S. Senate Select Committee on Intelligence: Report on Russian Active Measures Campaigns and Interference in the 2016 U.S. Election, Volume 5](https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-documents-report-volume5.pdf) — U.S. Senate Select Committee on Intelligence, 2020-08-18
-- [CrowdStrike: Bears in the Midst: Intrusion into the Democratic National Committee](https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/) — CrowdStrike, 2016-06-15
+- [U.S. Department of Justice: Report On The Investigation Into Russian Interference In The 2016 Presidential Election](https://www.justice.gov/archives/sco/file/1373816/dl) — U.S. Department of Justice, 2019-04-18
+- [CrowdStrike: CrowdStrike's work with the Democratic National Committee: Setting the record straight](https://www.crowdstrike.com/en-us/blog/bears-midst-intrusion-democratic-national-committee/) — CrowdStrike, 2020-06-04
+- [Lawfare: Senate Intelligence Committee Releases Final Volume of Russian Election Interference Report](https://www.lawfaremedia.org/article/senate-intelligence-committee-releases-final-volume-russian-election-interference-report) — Lawfare, 2020-08-18
+- [NPR: Senate Report: Former Trump Aide Paul Manafort Shared Campaign Info With Russia](https://www.npr.org/2020/08/18/903512647/senate-report-former-trump-aide-paul-manafort-shared-campaign-info-with-russia) — NPR, 2020-08-18
+- [UK Government: Profile: GRU cyber and hybrid threat operations](https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations) — UK Government, 2026-07-13
+- [Office of the Director of National Intelligence: ODNI News Release No. 18-25](https://www.odni.gov/3980/pr-18-25/) — Office of the Director of National Intelligence, 2025-07-23
+- [NPR: Trump's spy chief claims Obama administration 'manufactured' intel on Russia](https://www.npr.org/2025/07/21/nx-s1-5475171/trump-gabbard-russia-2016-election) — NPR, 2025-07-21
