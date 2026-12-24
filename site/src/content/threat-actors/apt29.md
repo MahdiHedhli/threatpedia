@@ -223,7 +223,7 @@ sources:
     publicationDate: "2025-08-29"
     accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-t"
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/"
     publisher: "Microsoft Security"
     publisherType: vendor
     reliability: R1
@@ -285,7 +285,7 @@ Starting in late November 2023, the group guessed its way into an old Microsoft 
 
 ### 2024-2025 — Diplomats and Device Code Phishing
 
-In October 2024, the group emailed Remote Desktop files to thousands of people at more than 100 organizations. Opening the file connected the victim's computer to a server the group controlled. From January 2025, fake wine-tasting invitations carried the GRAPELOADER malware to European diplomats. In August 2025, Amazon disrupted hacked websites that sent about 10 percent of visitors to pages that tricked them into approving the attackers' Microsoft sign-in.
+In October 2024, the group emailed Remote Desktop files to thousands of people at more than 100 organizations. Opening the file connected the victim's computer to a server the group controlled. From January 2025, fake wine-tasting invitations carried the GRAPELOADER malware to European diplomats. In August 2025, Amazon disrupted hacked websites that sent about 10 percent of visitors to pages that tricked them into approving the attackers' Microsoft sign-in. In July 2026, Microsoft assessed that [Storm-2372](/threat-actors/storm-2372/), known for device code phishing since August 2024, is an initial access sub-cluster of APT29.
 
 ### 2026 — Hotel Wi-Fi (CaptiveCrunch)
 
@@ -348,7 +348,7 @@ Not every campaign carries the same certainty. The 2026 mobile attacks are Sekoi
 - [Microsoft Security: Midnight Blizzard conducts large-scale spear-phishing campaign using RDP files](https://microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files) — Microsoft Security, 2024-10-29
 - [Check Point: Renewed APT29 Phishing Campaign Against European Diplomats](https://research.checkpoint.com/2025/apt29-phishing-campaign/) — Check Point, 2025-04-15
 - [Amazon Web Services: Amazon disrupts watering hole campaign by Russia's APT29](https://aws.amazon.com/blogs/security/amazon-disrupts-watering-hole-campaign-by-russias-apt29) — Amazon Web Services, 2025-08-29
-- [Microsoft Security: CaptiveCrunch: Midnight Blizzard targets travelers worldwide for malware delivery and credential theft](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-t) — Microsoft Security, 2026-07-31
+- [Microsoft Security: CaptiveCrunch: Midnight Blizzard targets travelers worldwide for malware delivery and credential theft](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/) — Microsoft Security, 2026-07-31
 - [The Record: Anthropic caught Russia-linked spies using Claude in hacking operations](https://therecord.media/anthropic-russia-hackers-claude) — The Record, 2026-09-11
 - [Sekoia: Poisoned Source: APT29 watering holes target mobile devices with n-day exploits](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) — Sekoia, 2026-11-04
 - [Help Net Security: Russian hackers target iOS and Android users with n-day exploits](https://helpnetsecurity.com/2026/11/04/apt29-watering-hole-mobile-devices-n-day-exploits) — Help Net Security, 2026-11-04
