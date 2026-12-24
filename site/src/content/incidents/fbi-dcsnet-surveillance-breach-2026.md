@@ -1,181 +1,210 @@
 ---
 eventId: "TP-2026-0025"
-title: "FBI DCSNet Surveillance System Breach"
+title: "FBI Surveillance System Breach"
 date: 2026-02-17
-attackType: "Espionage"
+attackType: "data-breach"
 severity: critical
 sector: "Government"
 geography: "United States"
-threatActor: "Unknown (suspected China-linked)"
+threatActor: "Unknown (China link suspected in press reports)"
 attributionConfidence: A4
 reviewStatus: "under_review"
 confidenceGrade: B
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-04-16
 cves: []
-relatedSlugs: []
+relatedSlugs:
+  - "fbi-fbijobs-peoplesoft-shinyhunters-breach-2026"
 tags:
-  - "espionage"
-  - "china"
+  - "fbi"
   - "surveillance"
+  - "pen-register"
   - "fisma"
-  - "dcsnet"
-  - "wiretap"
   - "law-enforcement"
-  - "contractor-compromise"
+  - "third-party-access"
 sources:
-  - url: "https://www.fbi.gov/investigate/cyber"
-    publisher: "FBI"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-04-02"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.cisa.gov/topics/cyber-threats-and-advisories"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-04-06"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.justice.gov/"
-    publisher: "U.S. Department of Justice"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-03-23"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.bloomberg.com/news/articles/2026-04-02/fbi-calls-breach-of-sensitive-networks-major-incident"
-    publisher: "Bloomberg"
+  - url: "https://ny1.com/nyc/manhattan/ap-top-news/2026/03/05/fbi-investigating-suspicious-cyber-activity-on-system-holding-sensitive-surveillance-information"
+    publisher: "Associated Press"
     publisherType: media
     reliability: R1
-    publicationDate: "2026-04-02"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-03-05"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cnn.com/2026/03/05/politics/fbi-investigating-surveillance-network/"
-    publisher: "CNN"
+  - url: "https://www.bleepingcomputer.com/news/security/fbi-investigates-breach-of-surveillance-and-wiretap-systems/"
+    publisher: "BleepingComputer"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-03-05"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-03-06"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.nextgov.com/cybersecurity/2026/04/suspected-chinese-breach-fbi-system-exposed-surveillance-targets-phone-numbers/"
+  - url: "https://www.foxnews.com/politics/fbi-notified-congress-last-week-china-linked-hack-deemed-major-incident"
+    publisher: "Fox News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.yahoo.com/news/articles/fbi-labels-data-breach-major-182037821.html"
+    publisher: "The Hill"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.nextgov.com/cybersecurity/2026/04/suspected-chinese-breach-fbi-system-exposed-surveillance-targets-phone-numbers/412612"
     publisher: "Nextgov/FCW"
     publisherType: media
     reliability: R2
+    publicationDate: "2026-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.techrepublic.com/article/news-china-linked-fbi-surveillance-breach-major-incident/"
+    publisher: "TechRepublic"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.aol.com/news/fbi-labels-suspected-china-hack-003927896.html"
+    publisher: "NBC News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://amp.insurancejournal.com/news/national/2026/04/06/864534.htm"
+    publisher: "Bloomberg"
+    publisherType: media
+    reliability: R1
     publicationDate: "2026-04-06"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.cpomagazine.com/cyber-security/fbi-surveillance-system-security-breach-declared-a-major-cyber-incident/"
+    publisher: "CPO Magazine"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-04-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.nextgov.com/cybersecurity/2026/09/stolen-fbi-data-reveals-employees-roles-intelligence-and-surveillance/416182/"
+    publisher: "Nextgov/FCW"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-09-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thenextweb.com/news/artex-hackers-china-cia-fbi-breaches-nyt"
+    publisher: "The Next Web"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-12-06"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1199"
     techniqueName: "Trusted Relationship"
     tactic: "Initial Access"
-    notes: "Public reporting says access was obtained through a third-party provider connected to the affected FBI environment."
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
-    tactic: "Persistence"
-    notes: "Reporting indicates the intrusion likely relied on trusted access pathways or valid third-party credentials rather than overt brute-force entry."
-  - techniqueId: "T1005"
-    techniqueName: "Data from Local System"
-    tactic: "Collection"
-    notes: "Public reporting indicates exposure of surveillance-target phone numbers and related law-enforcement-sensitive metadata."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "The FBI said access was obtained through a third party. A notice to Congress quoted in press reports referred to a commercial internet service provider's vendor infrastructure."
 ---
 
-## Executive Summary
+## Summary
 
-The FBI disclosed in early April 2026 that a breach affecting its Digital Collection System Network (DCSNet) qualified as a "major incident" under the Federal Information Security Modernization Act (FISMA). Public reporting indicated the affected environment stored pen register and trap-and-trace surveillance data, including phone numbers and other law-enforcement-sensitive metadata tied to active investigations.
+The FBI confirmed in April 2026 that a breach of one of its unclassified networks was a "major incident" under the Federal Information Security Modernization Act (FISMA), and said the intruder got in through a third party. Press reports say the affected system held data from court-authorized phone surveillance, including the numbers of people the bureau was monitoring.
 
-The breach was detected on February 17, 2026, when abnormal activity was observed on the affected network. On March 23, Department of Justice officials formally classified the intrusion as a major incident. Public reporting discussed a possible China-linked nexus and drew comparisons to the earlier Salt Typhoon lawful-intercept intrusions against telecom providers, but the FBI did not publicly confirm Salt Typhoon as the responsible group at the time of review.
+The link to China comes from press reports, not from the government. Politico, The Wall Street Journal, NBC News, and Fox News reported suspected Chinese involvement, and the reports reviewed rest on unnamed officials and sources. The Associated Press (AP) and Bloomberg said the notices to Congress they reviewed did not identify who was responsible, and the FBI statements quoted in the coverage reviewed do not name a suspect.
 
-The FBI said access was obtained through a third party rather than through a direct breach of its own perimeter. Because the system handled sensitive surveillance metadata, the incident raised counterintelligence concerns: access to target phone numbers and related records could reveal who the bureau was monitoring and how those investigations were structured.
+This page follows press reporting. No public FBI or Justice Department report on the breach was found as of December 24, 2026.
 
 ## Technical Analysis
 
-Public reporting indicates the affected DCSNet environment was reachable through a third-party service provider or contractor relationship. Rather than a publicly confirmed exploit chain inside FBI-managed infrastructure, the available evidence points to abuse of a trusted external connection into an unclassified surveillance-support environment.
+The FBI said it found anomalous activity on an unclassified network, used its technical capabilities to remediate it, and determined that access came through a third party. A March notice to Congress, seen by the AP, Politico, and Bloomberg, said the attackers used a commercial internet service provider's vendor infrastructure. The provider has not been named in the coverage cited. No vulnerability, malware, or account has been described publicly.
 
-Bloomberg, CNN, and Nextgov/FCW described the compromised environment as a system supporting pen register and trap-and-trace data handling. Those reports did not publicly confirm the exact exploits, malware, or credential pathways used by the attacker. Detailed claims about a named rootkit or a disclosed contractor-side exploit chain would therefore overstate the current evidence base.
+According to the same notice, the system held returns from pen register and trap-and-trace orders, along with personal information about subjects of FBI investigations. These tools record which numbers a phone calls and which numbers call it, not what is said. CNN, which reported the breach first, cited a source who said the affected systems handled wiretap and foreign intelligence surveillance warrants.
 
-What is public is the sensitivity of the data at risk and the likely strategic value of the intrusion. An actor that obtained access to target phone numbers and related surveillance metadata could map investigative networks, identify compromised or suspected assets, and infer FBI collection priorities without needing the content of communications themselves.
+Several details vary by outlet:
+
+- **System name.** Some coverage and commentators call the system the Digital Collection System Network, or DCSNet. In CPO Magazine that name comes from an outside security executive. The FBI statements quoted in the coverage reviewed do not use it.
+- **Location.** Fox News reported that the breach involved FBI systems in the Virgin Islands and not headquarters.
 
 ## Attack Chain
 
-### Stage 1: Third-Party Access Path Compromised
+Only two steps have been described publicly.
 
-The actor gained access through a third-party provider or trusted external pathway connected to the affected FBI environment.
+### Stage 1: Access Through a Third Party
 
-### Stage 2: Access to DCSNet-Related Systems
+The attackers reached the FBI network through a third party. The notice to Congress pointed to an internet service provider's vendor infrastructure.
 
-Using that trusted path, the actor reached an unclassified system used to manage or store surveillance-support metadata.
+### Stage 2: Exposure of Surveillance Data
 
-### Stage 3: Data Exposure and Collection
-
-The publicly described impact centers on exposure of surveillance-target phone numbers and related investigative metadata, not on a publicly documented malware family.
-
-### Stage 4: Counterintelligence Risk Realized
-
-The resulting exposure created counterintelligence risk by potentially revealing who the FBI was monitoring and how those investigations were being conducted.
+Nextgov/FCW's sources said the FBI had identified that phone numbers of surveillance targets were exposed. How the data was reached, and how much was copied, has not been disclosed.
 
 ## Impact Assessment
 
-Public reporting indicated that phone numbers of individuals under FBI surveillance were exposed. That kind of metadata can be operationally sensitive even without call content because it helps an adversary infer investigative targets, association graphs, and collection priorities. Active criminal and counterintelligence investigations may therefore have been degraded even if the total exfiltrated dataset remains undisclosed.
+A major incident under FISMA is one likely to cause demonstrable harm to U.S. national security, foreign relations, or the economy. It can also be one that exposes personal information and carries similar risks. NBC News reported that the FBI briefed lawmakers and that former officials saw a serious counterintelligence failure.
 
-Exposed call metadata includes phone numbers called by investigation subjects, routing and telecommunications infrastructure details, call duration and timing data, and correlation data linking investigation subjects to associates. PII of investigation subjects includes names, addresses, employment history, organizational affiliations, and family member contact information.
+The main concern is that a list of monitored numbers can show a foreign service which of its people or contacts the FBI is watching. John Fokker of Trellix, a former Dutch police official, told Nextgov/FCW that such information could help a country identify compromised assets and cut ties with them.
 
-Because the system supported lawful-surveillance workflows, the incident also reinforced a broader lesson from the 2024 telecom intrusions: metadata around legal-intercept operations can be as strategically valuable as the communications themselves. Even a narrow breach of phone-number or routing datasets can force costly investigative resets and source-protection reviews.
+The number of people affected has not been published. No source reviewed says that the content of calls was taken.
 
-## Historical Context
+## Attribution
 
-Public reporting repeatedly described the DCSNet breach as suspected China-linked activity, and several outlets noted the similarity between this intrusion and the earlier Salt Typhoon compromises of telecom lawful-intercept environments. That comparison is analytically important because both incidents involved surveillance-support infrastructure and potential exposure of sensitive targeting metadata.
+No government body has publicly attributed the breach in the sources reviewed. The AP and Bloomberg both said the notices to Congress did not identify who might be responsible. The China link rests on these press reports:
 
-At review time, however, the publicly available record did not establish a fully confirmed named-actor attribution with the same clarity as those earlier telecom cases. The safer historical framing is therefore that the incident fits a pattern consistent with prior China-linked surveillance-focused intrusions, while the exact operator attribution remained unconfirmed in public.
+- **NBC News** cited a senior law enforcement official and another source for the description of a suspected Chinese intrusion. One source said the methods resembled those of Salt Typhoon, the group behind the telecom breaches uncovered in 2024.
+- **Fox News** said it was told that China was responsible, without naming an official.
+- **Nextgov/FCW** called the breach suspected China-linked and pointed to The Wall Street Journal's reporting. It said it had not independently confirmed a definitive link.
+- **BleepingComputer** said in March that it was unclear whether the breach was connected to Salt Typhoon.
+
+A resemblance in methods does not show that Salt Typhoon carried out this intrusion.
+
+A different FBI breach came to light in September 2026, when ShinyHunters took data from the bureau's [recruitment systems](/incidents/fbi-fbijobs-peoplesoft-shinyhunters-breach-2026/). Nextgov/FCW treats the two as separate. In December 2026, The Next Web relayed a New York Times report that hackers linked to China also appeared likely to have reached the FBI's National Crime Information Center. That is a different system, and the coverage does not connect it to this breach.
 
 ## Timeline
 
-### 2024-2025 — Salt Typhoon Breaches U.S. Telecoms
+### 2026-02-17 — Unusual Activity Investigated
 
-Salt Typhoon compromises AT&T, Verizon, T-Mobile, and other U.S. telecom companies using similar ISP attack methodology.
+The FBI begins looking into abnormal activity on the network, according to the notice to Congress. The date of the first intrusion has not been published.
 
-### 2026-01 — ISP Contractor Compromise
+### 2026-03-05 — Investigation Confirmed
 
-Attackers establish foothold within commercial ISP infrastructure serving as FBI contractor.
+CNN first reports the breach. The FBI tells the AP that it has identified and addressed suspicious activity on its networks, and the AP describes the notice sent to Congress. TechRepublic says lawmakers had been told of the investigation by March 4.
 
-### 2026-02-17 — FBI Detects Abnormal Activity
+### 2026-03-23 — Major Incident Determination
 
-FBI security monitoring identifies suspicious network traffic patterns on DCSNet systems. Investigation commences.
+Senior Justice Department officials conclude that the breach meets the FISMA threshold for a major incident. Congress is notified afterward.
 
-### 2026-02-28 — Formal Inquiry Opened
+### 2026-04-01 — Determination Reported
 
-FBI opens a formal investigation and begins forensic analysis of the affected environment and the third-party access path.
+Politico reports the classification. Bloomberg and others follow on April 2.
 
-### 2026-03-05 — CNN Reports Investigation
+### 2026-04-03 — FBI Confirms
 
-CNN publishes reporting on FBI investigation of "suspicious" cyber activities on surveillance network.
-
-### 2026-03-23 — FISMA Major Incident Classification
-
-Department of Justice formally classifies the intrusion as a "major incident."
-
-### 2026-04-02 — Bloomberg Disclosure
-
-Bloomberg reports FBI classification. FBI notifies Congress of breach scope.
-
-### 2026-04-03 — Phone Number Exposure Reported
-
-Nextgov/FCW reports that the exposed data likely included surveillance-target phone numbers, heightening concern about investigative compromise and foreign-intelligence value.
+The FBI confirms the classification to The Hill and says access came through a third party. Nextgov/FCW reports that target phone numbers were exposed and that remediation is still under way.
 
 ## Remediation & Mitigation
 
-The FBI said it had leveraged all available technical capabilities to respond and was following the required FISMA major-incident notification process. Public reporting indicates remediation centered on investigating the third-party access path, constraining trusted external connectivity, and reviewing what surveillance-support data was exposed.
+The FBI said it had moved to remediate the activity and was following FISMA requirements, including notice to Congress. It has not described specific fixes in the coverage cited. Bloomberg reported that the Justice Department set up a working group on cyber resilience and incident response.
 
-For comparable government and contractor-connected environments, the key defensive lesson is to treat trusted service-provider pathways as a first-class attack surface. Strong segmentation, strict credential hygiene for third-party access, continuous monitoring of partner connections, and rapid review of what mission data sits on unclassified systems all matter more here than a narrow focus on perimeter hardening alone.
+As general practice, organizations that hold sensitive records on networks reached by outside providers should:
 
-The incident also underscores the sensitivity of surveillance metadata itself. Even where content is not collected or exposed, phone numbers, routing details, and investigative correlations can create significant national-security and source-protection risk when held in accessible operational systems.
+- list every provider connection and the systems it can reach
+- limit and monitor provider access, and separate it from sensitive data stores
+- treat metadata about investigations or customers as sensitive even when the system is unclassified
+
+On December 24, 2026, several details were removed because no source reviewed supports them. They include a January 2026 compromise of a contractor, a formal inquiry on February 28, the use of valid accounts, and a list of exposed data that covered addresses, employment history, and family contacts. The name DCSNet was also taken out of the title because the FBI has not confirmed it in the coverage reviewed.
 
 ## Sources & References
 
-- [FBI: Cyber Division](https://www.fbi.gov/investigate/cyber) — FBI, 2026-04-02
-- [CISA: Cyber Threats and Advisories](https://www.cisa.gov/topics/cyber-threats-and-advisories) — CISA, 2026-04-06
-- [U.S. Department of Justice: FISMA Major Incident Classification](https://www.justice.gov/) — DOJ, 2026-03-23
-- [Bloomberg: FBI Calls Breach of Sensitive Agency Networks a 'Major Incident'](https://www.bloomberg.com/news/articles/2026-04-02/fbi-calls-breach-of-sensitive-networks-major-incident) — Bloomberg, 2026-04-02
-- [CNN: FBI Investigating 'Suspicious' Cyber Activities on Surveillance Network](https://www.cnn.com/2026/03/05/politics/fbi-investigating-surveillance-network/) — CNN, 2026-03-05
-- [Nextgov: Suspected Chinese Breach of FBI System Exposed Surveillance Targets' Phone Numbers](https://www.nextgov.com/cybersecurity/2026/04/suspected-chinese-breach-fbi-system-exposed-surveillance-targets-phone-numbers/) — Nextgov, 2026-04-06
+- [Associated Press: FBI investigating 'suspicious' cyber activity on system holding sensitive surveillance information](https://ny1.com/nyc/manhattan/ap-top-news/2026/03/05/fbi-investigating-suspicious-cyber-activity-on-system-holding-sensitive-surveillance-information) — Associated Press, 2026-03-05
+- [BleepingComputer: FBI investigates breach of surveillance and wiretap systems](https://www.bleepingcomputer.com/news/security/fbi-investigates-breach-of-surveillance-and-wiretap-systems/) — BleepingComputer, 2026-03-06
+- [Fox News: FBI notified Congress last week of China-linked hack deemed 'major incident'](https://www.foxnews.com/politics/fbi-notified-congress-last-week-china-linked-hack-deemed-major-incident) — Fox News, 2026-04-02
+- [The Hill: FBI labels data breach 'major incident,' notifies Congress](https://www.yahoo.com/news/articles/fbi-labels-data-breach-major-182037821.html) — The Hill, 2026-04-03
+- [Nextgov/FCW: Suspected Chinese breach of FBI system exposed surveillance targets' phone numbers](https://www.nextgov.com/cybersecurity/2026/04/suspected-chinese-breach-fbi-system-exposed-surveillance-targets-phone-numbers/412612) — Nextgov/FCW, 2026-04-03
+- [TechRepublic: FBI Declares Surveillance System Breach a 'Major Incident'](https://www.techrepublic.com/article/news-china-linked-fbi-surveillance-breach-major-incident/) — TechRepublic, 2026-04-03
+- [NBC News: FBI labels suspected China hack of law enforcement data 'a major cyber incident'](https://www.aol.com/news/fbi-labels-suspected-china-hack-003927896.html) — NBC News, 2026-04-03
+- [Bloomberg: FBI Calls Breach of Sensitive Agency Networks a 'Major Incident'](https://amp.insurancejournal.com/news/national/2026/04/06/864534.htm) — Bloomberg, 2026-04-06
+- [CPO Magazine: FBI Surveillance System Security Breach Declared a Major Cyber Incident](https://www.cpomagazine.com/cyber-security/fbi-surveillance-system-security-breach-declared-a-major-cyber-incident/) — CPO Magazine, 2026-04-10
+- [Nextgov/FCW: Stolen FBI data reveals employees' roles in intelligence and surveillance](https://www.nextgov.com/cybersecurity/2026/09/stolen-fbi-data-reveals-employees-roles-intelligence-and-surveillance/416182/) — Nextgov/FCW, 2026-09-23
+- [The Next Web: China-linked hackers used AI tool Artex to breach US agencies, NYT reports](https://thenextweb.com/news/artex-hackers-china-cia-fbi-breaches-nyt) — The Next Web, 2026-12-06
