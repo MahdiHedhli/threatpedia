@@ -1,165 +1,266 @@
 ---
 campaignId: "TP-CAMP-2026-0008"
 title: "China-Nexus Covert Proxy Networks Campaign"
-startDate: 2024-01-01
+startDate: 2020-01-01
 ongoing: true
 attackType: "Covert Proxy Infrastructure / Botnet Routing"
 severity: high
 sector: "Critical Infrastructure / Multi-Sector"
 geography: "Global"
 threatActor: "China-nexus threat actors"
-attributionConfidence: A3
+attributionConfidence: A1
 reviewStatus: "draft_ai"
 confidenceGrade: B
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
-cves: []
+cves:
+  - "CVE-2020-22653"
+  - "CVE-2020-22658"
+  - "CVE-2023-25717"
+  - "CVE-2025-2492"
 relatedIncidents: []
 tags:
-  - china-nexus
-  - covert-networks
-  - botnet
-  - proxy-infrastructure
-  - soho-routers
-  - iot
-  - edge-devices
+  - "china-nexus"
+  - "covert-networks"
+  - "botnet"
+  - "proxy-infrastructure"
+  - "orb-network"
+  - "soho-routers"
+  - "iot"
+  - "edge-devices"
+  - "raptor-train"
+  - "kv-botnet"
+  - "lapdogs"
 sources:
   - url: "https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices"
     publisher: "UK NCSC"
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-23"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks"
     publisher: "UK NCSC"
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-23"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.cyber.gc.ca/en/news-events/joint-guidance-defending-against-peoples-republic-china-linked-covert-networks"
     publisher: "Canadian Centre for Cyber Security"
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-23"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://news.risky.biz/risky-bulletin-there-are-now-sim-farm-as-a-service-providers"
-    publisher: "Risky Business"
+  - url: "https://justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-01-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/archives/opa/pr/court-authorized-operation-disrupts-worldwide-botnet-used-peoples-republic-china-state"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-09-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.gov.uk/government/news/uk-clamps-down-on-china-based-companies-for-reckless-and-irresponsible-activity-in-cyberspace"
+    publisher: "UK Government"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2025-12-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.talosintelligence.com/uat-7810/"
+    publisher: "Cisco Talos"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-07-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.lumen.com/blog/en-us/expanded-jdy-iot-and-soho-botnet-enables-rapid-vulnerability-exploitation"
+    publisher: "Lumen"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-06-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://helpnetsecurity.com/2026/12/03/chinese-orb-proxy-network-rebuilt"
+    publisher: "Help Net Security"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-24"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-12-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/us-disrupts-raptor-train-botnet-of-chinese-apt-flax-typhoon/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-09-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/justice-department-and-fbi-seize-platforms-operated-and-used-china-state-sponsored-hackers"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-08-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.lumen.com/blog/en-us/silent-train-volt-typhoon-operational-framework"
+    publisher: "Lumen"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-10-28"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: "T1584.005"
+    techniqueName: "Botnet"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The April 2026 advisory names botnets as a core part of these networks."
+  - techniqueId: "T1584.008"
+    techniqueName: "Network Devices"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The April 2026 advisory maps the takeover of routers and similar devices to this technique."
+  - techniqueId: "T1583.003"
+    techniqueName: "Virtual Private Server"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The April 2026 advisory says rented virtual servers typically serve as entry points to the networks."
   - techniqueId: "T1090.003"
     techniqueName: "Multi-hop Proxy"
     tactic: "Command and Control"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "The NCSC April 2026 advisory explicitly maps China-nexus actors' covert network routing activity to T1090.003 Multi-hop Proxy, describing networks of compromised SOHO routers, IoT devices, and edge devices used to route malicious cyber activity and obscure the actors' true origin."
-  - techniqueId: "T1595"
-    techniqueName: "Active Scanning"
-    tactic: "Reconnaissance"
-    attackVersion: "v19"
-    confidence: probable
-    evidence: "The NCSC April 2026 advisory states that China-nexus actors use covert networks to perform reconnaissance scans against targets, consistent with T1595 Active Scanning. Attribution is to the covert infrastructure class rather than to a single named intrusion set."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The April 2026 advisory describes traffic that passes through several hijacked devices before it reaches the target."
 ---
 
 ## Executive Summary
 
-Since at least 2024, China-nexus threat actors have operated networks of compromised edge devices to route malicious cyber activity against critical sector targets globally. On April 23, 2026, the U.K. National Cyber Security Centre (NCSC), U.K. industry partners, and 15 international partner agencies published joint guidance describing this infrastructure class and providing defenders with tools to identify and respond to it.
+Hacking groups linked to China increasingly hide behind other people's equipment. They send their traffic through large networks of hijacked home routers, cameras, and other devices, so an attack seems to come from an ordinary internet connection near the target.
 
-The advisory describes a shift in operational tradecraft: rather than procuring dedicated infrastructure individually, China-nexus actors have moved toward externally provisioned networks of compromised devices, built and maintained by Chinese information security companies. Multiple such networks are in use simultaneously, they are continuously updated, and a single network may be used by more than one threat actor. The advisory notes that the majority of tracked China-nexus actors are now using this type of covert infrastructure.
+On April 23, 2026, the UK's National Cyber Security Centre (NCSC) and 15 agencies from nine other countries published joint advice on these "covert networks." They believe that most China-linked groups now use them. Evidence suggests that Chinese information security companies build and run the networks, and that one network can serve several groups.
 
-Public evidence supports a China-nexus infrastructure pattern rather than a single intrusion set controlling a single network. Named examples in the public record include the KV Botnet, associated with Volt Typhoon activity against critical national infrastructure, and the Raptor Train botnet, which infected more than 200,000 devices worldwide in 2024 and was publicly attributed to Integrity Technology Group, a Chinese information security company assessed by the FBI to be responsible for activity associated with Flax Typhoon.
+This is a shared way of working, not one campaign by one group. Three networks are described here in detail: the KV Botnet, Raptor Train, and LapDogs. U.S. authorities disrupted the first two, though part of the KV Botnet is still running. LapDogs was back on new servers in December 2026, after two public exposures.
 
 ## Technical Analysis
 
-The covert networks described in the April 2026 advisory are primarily composed of compromised small-office/home-office (SOHO) routers, Internet of Things (IoT) devices, smart devices, and other edge devices. These devices are attractive targets for compromise because they are frequently end-of-life, out of date, or no longer receiving security patches, and they are often lightly monitored or unmanaged compared to enterprise-class infrastructure.
+**How a network is built.** The advisory describes three parts. The user connects through an entry point, often a rented virtual server. The traffic then passes through several hijacked devices. It leaves through an exit device, usually in the same region as the target.
 
-The advisory describes these networks as externally provisioned: they are created and maintained by Chinese information security companies, which manage the infrastructure and make it available to China-nexus threat actors as operational routing infrastructure. The network operators and the threat actors using the networks may be distinct entities, and individual networks may serve multiple actor groups simultaneously. Multiple networks are constantly updated, reducing their traceability and increasing the difficulty of sustained blocking by defenders.
+**What it is used for.** The networks carry scanning, malware delivery, control of malware, and stolen data. They also let users research targets and flaws without being identified. Some also have legitimate customers, which makes it harder to say who is behind an attack.
 
-China-nexus actors use the covert networks for a range of operational tasks: routing cyber activity to obscure origin, performing reconnaissance scans against targets, delivering malware, supporting malware command-and-control communication, exfiltrating stolen data, and conducting deniable browsing or victim research. The breadth of uses means that a single compromised device in one of these networks may have served multiple purposes across multiple operations.
+**Why blocklists fall short.** The devices change all the time, so a list of bad addresses is soon out of date. The advisory calls this "IOC extinction," a term from Mandiant.
 
-A defensive challenge highlighted in the April 2026 advisory is what it describes as "IOC extinction": network indicators of compromise for covert network nodes disappear as they are discovered, because the networks are continuously updated and rotated. This dynamic makes static indicator lists insufficient as a primary defense and requires defenders to adopt adaptive, intelligence-driven approaches rather than relying on point-in-time blocklists. The Canadian Centre for Cyber Security's parallel guidance echoes the same warning.
+**KV Botnet.** This network hid the activity of [Volt Typhoon](/threat-actors/volt-typhoon/), a group that broke into U.S. critical infrastructure. It consisted mostly of Cisco and NetGear routers that no longer received security updates. In December 2023, under a court order, U.S. authorities removed the malware from hundreds of U.S. routers. A restart undoes part of that protection and leaves the router open to reinfection. One part of the network, called JDY, survived. In June 2026, Lumen counted more than 1,500 devices in it. They scan for weak systems, mostly at addresses of the U.S. military and related bodies.
 
-The Raptor Train botnet is the largest publicly documented example of this infrastructure class. It infected more than 200,000 devices worldwide in 2024. The FBI publicly assessed that Integrity Technology Group controlled and managed the Raptor Train botnet and was responsible for activity attributed to Flax Typhoon. U.K. authorities sanctioned Integrity Technology Group and another China-based information security company in December 2025.
+**Raptor Train.** In September 2024, the Justice Department said this botnet held more than 200,000 devices worldwide, including routers, cameras, video recorders, and storage devices. It said a Beijing company, Integrity Technology Group, had built and controlled it. The FBI holds the company responsible for the activity known as Flax Typhoon. SecurityWeek, citing Lumen's Black Lotus Labs, put the total at about 260,000 devices over four years, with a peak of more than 60,000 at one time in June 2023.
 
-The KV Botnet is a separate documented example, primarily composed of vulnerable Cisco and NetGear routers. Public reporting has associated it with Volt Typhoon activity, including pre-positioning of offensive capabilities against critical national infrastructure.
+**LapDogs.** SecurityScorecard exposed this network of more than 1,000 devices in 2025. Cisco Talos calls its builder UAT-7810 and links it to China with high confidence. It says the builder supplies infrastructure to other China-linked groups, such as UAT-5918. The main targets are unpatched Ruckus wireless routers, attacked through CVE-2020-22653, CVE-2020-22658, and CVE-2023-25717. Early in 2026, related servers were also used to attack ASUS AiCloud routers through CVE-2025-2492.
+
+**Other networks.** Two more became public later in 2026. In August, the Justice Department seized domains that a network called QTRouter needed to work. It says the network was run by [QTFY](/threat-actors/qtfy/), a state-sponsored group. In October, Lumen described Silent Train, a network of short-lived chains of hijacked devices that it says Volt Typhoon has used since late 2023.
 
 ## Attack Chain
 
-### Stage 1: Device Identification
+### Stage 1: Hijacking Devices
 
-Actors or their infrastructure providers identify SOHO routers, IoT devices, smart devices, and other edge devices that are reachable and exploitable, prioritizing devices that are end-of-life, unpatched, or otherwise vulnerable. Reconnaissance scanning of exposed network surfaces is used to build candidate target lists.
+The builders take over routers and other devices, often ones that are out of date or no longer supported.
 
-### Stage 2: Device Compromise and Enrollment
+### Stage 2: Joining the Network
 
-Vulnerable devices are compromised through exploitation of known security weaknesses. Once access is established, the device is enrolled in the covert network and configured to route traffic on behalf of the controlling infrastructure.
+Malware on each device lets it pass traffic for others.
 
-### Stage 3: Network Provisioning and Multi-Hop Routing
+### Stage 3: Use Against Targets
 
-The compromised device becomes a node in a multi-hop proxy chain. Traffic from threat actor operations is routed through one or more of these nodes to obscure the origin of the activity. The network is maintained and updated by the provisioning entity, cycling devices in and out to limit exposure of individual nodes.
+Hacking groups send their activity through several devices and out of one near the target.
 
-### Stage 4: Operational Use Against Targets
+### Stage 4: Replacement
 
-The covert network is used for operational tasks against intended targets: reconnaissance scans, malware delivery, command-and-control communication, data exfiltration, and victim research. The origin of this activity appears to defenders as coming from residential or small-business IP addresses rather than from dedicated attacker infrastructure.
-
-### Stage 5: Indicator Rotation and Persistence
-
-As network nodes are identified and blocked by defenders, the provisioning entity updates the network with new devices and retires flagged nodes. This continuous rotation limits the useful life of any specific indicator and extends the operational life of the network as a whole.
+New devices and servers take the place of those that are found or cleaned.
 
 ## MITRE ATT&CK Mapping
 
-T1090.003 - Multi-hop Proxy: The NCSC April 2026 advisory explicitly maps China-nexus covert network routing activity to T1090.003 Multi-hop Proxy. China-nexus actors route malicious cyber activity through networks of compromised SOHO routers, IoT devices, and edge devices, chaining these nodes together to obscure the true origin of operations. The multi-hop structure makes attribution more difficult and allows a single network to serve multiple actor groups and operational tasks simultaneously.
+**T1584.005 - Botnet (Resource Development)**: The April 2026 advisory names botnets as a core part of these networks.
 
-T1595 - Active Scanning: The NCSC April 2026 advisory states that China-nexus actors use covert networks to perform reconnaissance scans against targets. Routing scan traffic through compromised edge devices limits the traceability of scanning activity back to actor-controlled infrastructure.
+**T1584.008 - Network Devices (Resource Development)**: The April 2026 advisory maps the takeover of routers and similar devices to this technique.
+
+**T1583.003 - Virtual Private Server (Resource Development)**: The April 2026 advisory says rented virtual servers typically serve as entry points to the networks.
+
+**T1090.003 - Multi-hop Proxy (Command and Control)**: The April 2026 advisory describes traffic that passes through several hijacked devices before it reaches the target.
 
 ## Timeline
 
-### 2024-01 - Documented Campaign Period Begins
+### 2020 — Raptor Train Period Begins
 
-Public reporting and the April 2026 joint advisory place the documented activity of covert proxy networks used by China-nexus actors within the 2024 period. The KV Botnet and Raptor Train botnet were both active during this period, targeting critical sectors globally.
+This is an approximate date. SecurityWeek reported in September 2024 that the botnet had been collecting devices for four years.
 
-### 2024-09 - Public Attribution of Integrity Technology Group and Raptor Train Botnet
+### 2023-12 — KV Botnet Operation
 
-In September 2024, public attribution identified Integrity Technology Group as controlling and managing a botnet used for activity associated with Flax Typhoon. The Raptor Train botnet, which infected more than 200,000 devices worldwide in 2024, was identified as part of this infrastructure. The FBI assessed that Integrity Technology Group was responsible for the associated activity.
+U.S. authorities cleaned hundreds of routers. The Justice Department announced it on January 31, 2024.
 
-### 2025-12 - UK Sanctions Against Chinese Information Security Companies
+### 2024-09-18 — Raptor Train Disrupted
 
-In December 2025, U.K. authorities sanctioned Integrity Technology Group and another China-based information security company in connection with their role in building and maintaining covert network infrastructure used by China-nexus threat actors.
+The FBI took over the botnet's control servers and disabled the malware. Its operators tried to stop this with a denial-of-service attack and failed.
 
-### 2026-04-23 - Joint Advisory Published by NCSC and International Partners
+### 2025-12-09 — UK Sanctions
 
-The U.K. NCSC, U.K. industry, and 15 international partner agencies published joint guidance on April 23, 2026, providing defenders with tools to identify and defend against China-nexus covert networks of compromised devices. The advisory described the infrastructure class, named documented examples including the KV Botnet and Raptor Train, and outlined the IOC extinction challenge and recommended adaptive defenses.
+The UK sanctioned Integrity Technology Group for running a covert network. It also sanctioned a second Chinese company, i-Soon, for attacks on more than 80 government and private systems.
 
-### 2026-04-24 - Risky Business Bulletin Covers Residential Proxy Ecosystem
+### 2026-04-23 — Joint Advice
 
-Risky Business published a bulletin on April 24, 2026, noting the residential proxy botnet ecosystem and observing that proxy mesh infrastructure is used by a range of actors to mask attack origin and command-and-control traffic.
+The NCSC and its partners published their guidance.
+
+### 2026-06-10 — JDY Still Active
+
+Lumen reported that the JDY part of the KV Botnet had kept going and was scanning for newly disclosed flaws.
+
+### 2026-07-07 — LapDogs Tools Described
+
+Cisco Talos described the malware behind the network, including a newer backdoor called LONGLEASH.
+
+### 2026-12-03 — LapDogs Returns
+
+Help Net Security reported that two Dakota State University researchers had found six new servers. The network was running again within a month after the old servers went dark.
 
 ## Remediation & Mitigation
 
-Defenders should map and establish baselines for edge device network traffic across their environments. Traffic anomalies on SOHO routers, IoT devices, firewalls, and other edge infrastructure can indicate unauthorized use as covert network nodes. Unexpected outbound connections, unusual data volumes, or traffic to unfamiliar external addresses warrant investigation.
+The joint advice starts with these steps for every organization:
 
-Monitor and restrict VPN and remote access paths, including third-party and vendor remote access. Covert network routing can make malicious traffic appear to originate from legitimate-looking residential or commercial IP space. Behavioral monitoring of remote sessions, coupled with anomaly detection on authentication and access patterns, provides detection coverage that is not defeated by IP-based indicators alone.
+- List your internet-facing devices and what should connect to them.
+- Learn what normal connections look like, especially to your VPN. Question ones that come from home broadband addresses.
+- Require multifactor authentication for remote access.
+- Use threat feeds that are updated often and that cover these networks.
+- Patch devices, and replace ones that are no longer supported.
 
-Replace or patch end-of-life edge devices. The April 2026 advisory identifies devices that are end-of-life, out of date, or no longer receiving patches as the primary target class for covert network enrollment. Organizations should maintain an accurate inventory of edge devices, enforce upgrade paths for devices approaching end-of-support, and remove or isolate devices for which vendor patches are no longer available.
+Larger organizations, or those more likely to be targets, should also consider these steps:
 
-Apply network segmentation to limit the impact of a compromised edge device. Devices that do not require direct access to sensitive systems or network segments should not have it. Segmentation reduces the operational value of a compromised edge node and can limit the scope of reconnaissance or lateral movement that an actor can conduct through it.
+- Allow VPN access only from approved addresses, instead of trying to block bad ones.
+- Require a certificate on each connecting computer.
+- Check whether the location, time zone, and system of a remote user make sense.
+- Hunt for connections that come from home routers or smart devices.
 
-Implement centralized logging and security monitoring for edge device activity. Many SOHO and IoT devices are not included in enterprise log collection, creating blind spots that covert network operators exploit. Where devices support logging or syslog forwarding, include them in monitoring pipelines.
+Owners of Ruckus and ASUS routers should install the latest firmware, because Talos saw these brands attacked through known flaws. The FBI advises replacing any home or small-office router that no longer gets updates.
 
-Deploy host-based intrusion detection on endpoints and servers that may be reachable from edge device segments. Host-level visibility can detect post-routing malicious behavior even when network-level indicators are masked by proxy rotation.
-
-Apply lateral movement controls, including privileged access management and strong authentication requirements, to limit attacker progression from an initial foothold obtained through covert network routing. Lateral movement controls determine what access through the covert network can reach within the environment.
-
-Integrate dynamic threat intelligence feeds into network filtering and conditional access controls. Because static indicator lists lose value quickly under IOC extinction conditions, threat intelligence feeds that are continuously updated with fresh covert network indicators provide more durable protection than point-in-time blocklists. The April 2026 joint advisory explicitly recommends adaptive, intelligence-driven defense as the primary response to the IOC extinction challenge.
+On December 24, 2026, two statements were corrected. The UK did not sanction i-Soon for building covert networks, and the April 2026 advisory does not map this activity to the technique called Active Scanning.
 
 ## Sources & References
 
 - [UK NCSC: Defending against China-nexus covert networks of compromised devices](https://www.ncsc.gov.uk/news/defending-against-china-nexus-covert-networks-of-compromised-devices) — UK NCSC, 2026-04-23
 - [UK NCSC: International cyber agencies share fresh advice to defend against China-linked covert networks](https://www.ncsc.gov.uk/news/international-cyber-agencies-fresh-advice-defend-against-china-linked-covert-networks) — UK NCSC, 2026-04-23
-- [Canadian Centre for Cyber Security: Joint guidance on defending against the People's Republic of China-linked covert networks](https://www.cyber.gc.ca/en/news-events/joint-guidance-defending-against-peoples-republic-china-linked-covert-networks) — Canadian Centre for Cyber Security, 2026-04-23
-- [Risky Business: Risky Bulletin: There are now SIM-Farm-as-a-Service providers](https://news.risky.biz/risky-bulletin-there-are-now-sim-farm-as-a-service-providers) — Risky Business, 2026-04-24
+- [Canadian Centre for Cyber Security: Joint guidance on defending against People's Republic of China (PRC)-linked covert networks](https://www.cyber.gc.ca/en/news-events/joint-guidance-defending-against-peoples-republic-china-linked-covert-networks) — Canadian Centre for Cyber Security, 2026-04-23
+- [U.S. Department of Justice: U.S. government disrupts botnet People's Republic of China used to conceal hacking of critical infrastructure](https://justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical) — U.S. Department of Justice, 2024-01-31
+- [U.S. Department of Justice: Court-Authorized Operation Disrupts Worldwide Botnet Used by People's Republic of China State-Sponsored Hackers](https://www.justice.gov/archives/opa/pr/court-authorized-operation-disrupts-worldwide-botnet-used-peoples-republic-china-state) — U.S. Department of Justice, 2024-09-18
+- [UK Government: UK clamps down on China-based companies for reckless and irresponsible activity in cyberspace](https://www.gov.uk/government/news/uk-clamps-down-on-china-based-companies-for-reckless-and-irresponsible-activity-in-cyberspace) — UK Government, 2025-12-09
+- [Cisco Talos: UAT-7810 continues building ORB networks using new malware](https://blog.talosintelligence.com/uat-7810/) — Cisco Talos, 2026-07-07
+- [Lumen: Expanded JDY IoT and SOHO botnet enables rapid vulnerability exploitation](https://www.lumen.com/blog/en-us/expanded-jdy-iot-and-soho-botnet-enables-rapid-vulnerability-exploitation) — Lumen, 2026-06-10
+- [Help Net Security: Twice-exposed Chinese proxy network resurfaces and leaves familiar clues behind](https://helpnetsecurity.com/2026/12/03/chinese-orb-proxy-network-rebuilt) — Help Net Security, 2026-12-03
+- [SecurityWeek: US Disrupts 'Raptor Train' Botnet of Chinese APT Flax Typhoon](https://www.securityweek.com/us-disrupts-raptor-train-botnet-of-chinese-apt-flax-typhoon/) — SecurityWeek, 2024-09-19
+- [U.S. Department of Justice: Justice Department and FBI Seize Platforms Operated and Used by China State-Sponsored Hackers to Target U.S. Critical Infrastructure](https://www.justice.gov/opa/pr/justice-department-and-fbi-seize-platforms-operated-and-used-china-state-sponsored-hackers) — U.S. Department of Justice, 2026-08-26
+- [Lumen: Silent Train: uncovering Volt Typhoon's operational framework for zero-day exploitation and strategic access](https://www.lumen.com/blog/en-us/silent-train-volt-typhoon-operational-framework) — Lumen, 2026-10-28

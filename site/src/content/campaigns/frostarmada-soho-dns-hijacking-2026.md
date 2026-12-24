@@ -1,7 +1,7 @@
 ---
 campaignId: "TP-CAMP-2025-0001"
 title: "FrostArmada SOHO Router DNS Hijacking Campaign"
-startDate: 2025-05-19
+startDate: 2024-01-01
 endDate: 2026-04-07
 ongoing: false
 attackType: "DNS Hijacking / Adversary-in-the-Middle Espionage"
@@ -9,7 +9,7 @@ severity: high
 sector: "Government / IT / Telecom / Energy"
 geography: "Global"
 threatActor: "APT28"
-attributionConfidence: A2
+attributionConfidence: A1
 reviewStatus: "draft_ai"
 confidenceGrade: C
 generatedBy: "dangermouse-bot"
@@ -24,144 +24,202 @@ tags:
   - "dns-hijacking"
   - "aitm"
   - "soho-router"
+  - "tp-link"
+  - "mikrotik"
   - "oauth-token-theft"
 sources:
-  - url: "https://www.ncsc.gov.uk/news/uk-exposes-russian-military-intelligence-hijacking-vulnerable-routers-for-cyber-attacks"
-    publisher: "NCSC"
+  - url: "https://www.justice.gov/opa/pr/justice-department-conducts-court-authorized-disruption-dns-hijacking-network-controlled"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-07"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ic3.gov/PSA/2026/PSA260407"
+    publisher: "FBI"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations"
+    publisher: "UK NCSC"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ncsc.gov.uk/news/uk-exposes-russian-military-intelligence-hijacking-vulnerable-routers-for-cyber-attacks"
+    publisher: "UK NCSC"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-07"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/"
     publisher: "Microsoft Threat Intelligence"
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-04-07"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.lumen.com/blog/en-us/frostarmada-forest-blizzard-dns-hijacking"
     publisher: "Lumen Black Lotus Labs"
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-04-07"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2023-50224"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-09-03"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool"
-    publisher: "NCSC"
+    publisher: "UK NCSC"
     publisherType: government
     reliability: R1
     publicationDate: "2025-07-18"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1190"
     techniqueName: "Exploit Public-Facing Application"
     tactic: "Initial Access"
-    notes: "Public reporting ties the campaign to exploitation of exposed edge devices including TP-Link and MikroTik equipment."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The UK NCSC maps the router attacks to this technique and says CVE-2023-50224 was likely used."
+  - techniqueId: "T1584.008"
+    techniqueName: "Network Devices"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The UK NCSC maps the hijacked routers to this technique."
+  - techniqueId: "T1583.003"
+    techniqueName: "Virtual Private Server"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The UK NCSC says the group ran its DNS servers on virtual private servers."
   - techniqueId: "T1557"
     techniqueName: "Adversary-in-the-Middle"
     tactic: "Credential Access"
-    notes: "The campaign redirected targeted authentication traffic through actor-controlled infrastructure for interception."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The UK NCSC, Microsoft, Lumen, and the Justice Department all describe sign-in traffic being intercepted."
   - techniqueId: "T1528"
     techniqueName: "Steal Application Access Token"
     tactic: "Credential Access"
-    notes: "OAuth tokens were one of the campaign's highest-value collection targets."
-  - techniqueId: "T1539"
-    techniqueName: "Steal Web Session Cookie"
-    tactic: "Credential Access"
-    notes: "Microsoft described collection of session material and related authentication data during AiTM operations."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Lumen describes OAuth tokens captured after victims completed multifactor authentication."
 ---
 
 ## Executive Summary
 
-FrostArmada was a long-running APT28-linked campaign that compromised vulnerable SOHO and edge networking devices, altered their DNS settings, and used the resulting traffic visibility to support credential and token theft. Public disclosures from Microsoft, Lumen, and the U.K. NCSC in April 2026 described a campaign that had been active since at least mid-2025 and that blended broad opportunistic router compromise with narrower intelligence-focused follow-on targeting.
+FrostArmada is Lumen's name for a Russian spying campaign that ran through hijacked home and small-office routers. The attackers changed the routers' DNS settings, which decide where a web address leads. They could then send chosen users to fake servers and capture passwords, login tokens, and email.
 
-This article is better handled as a campaign record than as a single incident because the public reporting describes months of activity, thousands of compromised devices, and multiple victim categories across many countries. The campaign's center of gravity was not one victim breach but the sustained use of hijacked network infrastructure to support APT28 collection objectives.
+The United States and the United Kingdom attribute the campaign to [APT28](/threat-actors/apt28/), also called Forest Blizzard, which is Unit 26165 of Russia's military intelligence agency, the GRU. The Justice Department says it began in 2024 or earlier.
+
+On April 7, 2026, the department announced that the FBI had removed the attackers' settings from hijacked routers in the United States. Lumen said the attackers' servers had been taken offline. Routers elsewhere, and any still running old firmware, need to be checked by their owners.
 
 ## Technical Analysis
 
-The core technique was DNS hijacking through compromised routers and firewalls. Once the actor gained administrative access to exposed devices, it reconfigured upstream DNS settings so local systems would send queries to actor-controlled resolvers. Most traffic was passed through normally, preserving stealth, while selected authentication-related domains were answered with attacker-controlled infrastructure to enable adversary-in-the-middle collection.
+**The routers.** U.S. officials describe thousands of hacked TP-Link routers worldwide. The UK's National Cyber Security Centre (NCSC) says the group likely used CVE-2023-50224 on the TP-Link WR841N, and the FBI also names that flaw. It lets someone who is not logged in read stored passwords from the router's web interface. The NCSC lists other targeted TP-Link models, including the MR6400, Archer C5, Archer C7, WDR3600, and WR740N, and says the list is probably incomplete. MikroTik routers were hijacked too. Lumen also saw attacks on Nethesis firewalls and older Fortinet models.
 
-Microsoft and Lumen described the campaign as combining broad device compromise with more selective follow-on targeting. Lumen observed activity as early as May 2025 and later saw major expansion after public reporting on the AUTHENTIC ANTICS malware family in August 2025. Microsoft documented over 200 organizations and roughly 5,000 consumer devices impacted at disclosure, while Lumen's broader telemetry described far larger exposure windows and much higher peak router counts.
+**Is there a fix?** The NVD record lists V11_211209 and V12_230317 as unaffected firmware for the matching WR841N hardware versions. Many other affected models are listed. CISA added the flaw to its catalog of exploited vulnerabilities on September 3, 2025.
+
+**The DNS trick.** Computers and phones behind the router took their DNS settings from it, so their lookups went to servers run by the attackers. Most answers were normal. For selected services, mainly Outlook addresses, the servers sent back a false address.
+
+**The interception.** The victim then reached a server in the middle that showed an invalid certificate. Anyone who clicked past the warning exposed the traffic. Lumen says the attackers captured OAuth tokens after the victim had completed multifactor authentication, so that step did not protect them.
+
+**Scale.** The figures measure different things:
+
+- Microsoft counted more than 200 organizations and 5,000 consumer devices affected by the malicious DNS servers.
+- Lumen saw more than 18,000 IP addresses in at least 120 countries contact the attackers' servers at the peak in December 2025.
+- The Justice Department said affected U.S. routers were in more than 23 states.
+
+**The targets.** The NCSC says the group cast a wide net and then narrowed in on people of interest. Microsoft names government, information technology, telecommunications, and energy. It also saw interception aimed at servers of at least three government organizations in Africa. A small number of MikroTik routers, often in Ukraine, got hands-on attention.
 
 ## Attack Chain
 
-### Stage 1: Edge Device Compromise
+### Stage 1: Router Takeover
 
-APT28 operators exploited exposed router and firewall management surfaces, including vulnerable TP-Link and MikroTik devices, to obtain administrative control.
+The attackers used known flaws to get the router's password or access to its settings.
 
-### Stage 2: DNS Reconfiguration
+### Stage 2: New DNS Settings
 
-The operators changed upstream DNS settings so downstream devices would resolve queries through actor-controlled infrastructure.
+They pointed the router, and so every device behind it, to their own DNS servers.
 
-### Stage 3: Selective Redirection
+### Stage 3: Selection
 
-Most traffic was proxied normally, while authentication-related requests were selectively redirected to malicious infrastructure.
+Most lookups were answered correctly. Chosen sign-in and mail addresses were not.
 
-### Stage 4: Adversary-in-the-Middle Collection
+### Stage 4: Interception
 
-Victims who proceeded through the hostile path exposed credentials, tokens, cookies, and other authentication artifacts to the operators.
-
-### Stage 5: Follow-on Intelligence Access
-
-Captured authentication material enabled later access to victim email and cloud-hosted resources aligned with APT28 intelligence priorities.
+Victims who ignored the certificate warning gave up passwords, tokens, or email.
 
 ## MITRE ATT&CK Mapping
 
-### Initial Access
+**T1190 - Exploit Public-Facing Application (Initial Access)**: The UK NCSC maps the router attacks to this technique and says CVE-2023-50224 was likely used.
 
-T1190 - Exploit Public-Facing Application: Public reporting ties the campaign to exploitation of exposed router and firewall interfaces.
+**T1584.008 - Network Devices (Resource Development)**: The UK NCSC maps the hijacked routers to this technique.
 
-### Credential Access
+**T1583.003 - Virtual Private Server (Resource Development)**: The UK NCSC says the group ran its DNS servers on virtual private servers.
 
-T1557 - Adversary-in-the-Middle: The campaign redirected targeted authentication traffic through actor-controlled infrastructure.
+**T1557 - Adversary-in-the-Middle (Credential Access)**: The UK NCSC, Microsoft, Lumen, and the Justice Department all describe sign-in traffic being intercepted.
 
-### Token Theft
-
-T1528 - Steal Application Access Token: Microsoft and Lumen both described OAuth token collection as a key objective.
-
-### Session Theft
-
-T1539 - Steal Web Session Cookie: Session material and other web-authentication artifacts were exposed through the AiTM path.
+**T1528 - Steal Application Access Token (Credential Access)**: Lumen describes OAuth tokens captured after victims completed multifactor authentication.
 
 ## Timeline
 
-### 2025-05-19 - Earliest Lumen-Observed AiTM Infrastructure
+### 2024 — Activity Begins
 
-Lumen reported the earliest observed FrostArmada-related AiTM activity in May 2025.
+The Justice Department and the NCSC date the activity to 2024. The month is not public.
 
-### 2025-08-06 - Wider Expansion Follows Prior Public Exposure
+### 2025-05-19 — First Interception Server Seen
 
-Lumen observed a wider phase of router exploitation and DNS redirection immediately after the U.K. AUTHENTIC ANTICS reporting cycle.
+Lumen dates the first DNS requests to an interception server to this day.
 
-### 2025-12 - Peak Global Exposure
+### 2025-08-06 — Wider Attacks
 
-Lumen telemetry showed the campaign at its broadest reach during December 2025.
+Lumen saw broad router attacks start the day after the NCSC published a report on AUTHENTIC ANTICS, a separate APT28 tool that steals Microsoft logins. The UK had blamed the GRU for that tool on July 18.
 
-### 2026-04-07 - Coordinated Public Disclosure
+### 2025-12 — Peak
 
-Microsoft, Lumen, and the U.K. NCSC publicly described the campaign, its router-compromise tradecraft, and mitigation guidance.
+Lumen recorded the largest number of addresses contacting the servers.
 
-## Historical Context
+### 2026-04-07 — Disclosure and Disruption
 
-The campaign mattered because it converted cheap, weakly managed network hardware into surveillance infrastructure. Compromised SOHO routers sat upstream of remote workers, small offices, and lightly managed branch environments, creating a quiet observation and interception layer that could expose cloud access without directly breaching enterprise-managed endpoints.
-
-At scale, FrostArmada created both broad and narrow risk. The broad risk was the large population of infected devices and the passive visibility that came with them. The narrow risk was the targeted harvesting of authentication data from organizations aligned with Russian intelligence priorities, including government and communications-related entities.
-
-FrostArmada fits a longer APT28 pattern of abusing network edge infrastructure and authentication workflows in service of intelligence collection. What changed here was scale and emphasis: rather than only using edge-device access as a stepping stone, the campaign turned router compromise into a durable DNS-hijacking and interception layer.
-
-The campaign also sits downstream of earlier Russian credential-and-token collection efforts, including the AUTHENTIC ANTICS malware family that the U.K. later attributed to the same broader actor family. FrostArmada should therefore be read as evolution, not reinvention.
+The Justice Department, the FBI, the NCSC, Microsoft, and Lumen published their findings on the same day.
 
 ## Remediation & Mitigation
 
-Defenders should treat unmanaged and lightly managed edge devices as real enterprise risk, especially in remote and hybrid work scenarios. Replace end-of-life routers, restrict or disable remote administration, rotate device credentials, and review upstream DNS settings across home-office and branch environments wherever visibility exists.
+For anyone who runs a home or small-office router:
 
-For cloud-facing defenses, token-aware response matters. Organizations should be prepared to revoke tokens, review high-risk sign-ins, and investigate abnormal cloud access that persists after a password reset. Phishing-resistant authentication, managed-device requirements, and monitoring for unexpected DNS behavior all reduce the value of campaigns like FrostArmada.
+- Replace it if the maker no longer supports it. Otherwise install the latest firmware.
+- Check that the DNS servers in its settings belong to your internet provider or a service you chose.
+- Turn off management from the internet, and change the default user name and password.
+- Never click past a certificate warning on a mail or sign-in page.
+
+For organizations:
+
+- Avoid home-grade routers in company networks, and use trusted DNS settings on Windows computers.
+- Keep detailed DNS logs, and block known malicious domains.
+- Require multifactor authentication, with passkeys where possible, and set rules that react to risky sign-ins.
+- If a user was behind a hijacked router, reset the password and also revoke active sessions and tokens, because stolen tokens can work without the password.
+
+On December 24, 2026, the campaign's start was moved from May 2025 to 2024, and a claim that Microsoft described stolen session cookies was removed. Microsoft's post does not mention them.
 
 ## Sources & References
 
-1. [NCSC: UK Exposes Russian Military Intelligence Hijacking Vulnerable Routers for Cyber Attacks](https://www.ncsc.gov.uk/news/uk-exposes-russian-military-intelligence-hijacking-vulnerable-routers-for-cyber-attacks) - NCSC, 2026-04-07
-2. [Microsoft Security Blog: SOHO Router Compromise Leads to DNS Hijacking and Adversary-in-the-Middle Attacks](https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/) - Microsoft Threat Intelligence, 2026-04-07
-3. [Lumen Black Lotus Labs: FrostArmada - Forest Blizzard DNS Hijacking](https://www.lumen.com/blog/en-us/frostarmada-forest-blizzard-dns-hijacking) - Lumen Black Lotus Labs, 2026-04-07
-4. [NCSC: UK Calls Out Russian Military Intelligence for Use of Espionage Tool](https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool) - NCSC, 2025-07-18
+- [U.S. Department of Justice: Justice Department Conducts Court-Authorized Disruption of DNS Hijacking Network Controlled by a Russian Military Intelligence Unit](https://www.justice.gov/opa/pr/justice-department-conducts-court-authorized-disruption-dns-hijacking-network-controlled) — U.S. Department of Justice, 2026-04-07
+- [FBI: Russian GRU Exploiting Vulnerable Routers to Steal Sensitive Information](https://www.ic3.gov/PSA/2026/PSA260407) — FBI, 2026-04-07
+- [UK NCSC: APT28 exploit routers to enable DNS hijacking operations](https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations) — UK NCSC, 2026-04-07
+- [UK NCSC: UK exposes Russian military intelligence hijacking vulnerable routers for cyber attacks](https://www.ncsc.gov.uk/news/uk-exposes-russian-military-intelligence-hijacking-vulnerable-routers-for-cyber-attacks) — UK NCSC, 2026-04-07
+- [Microsoft Threat Intelligence: SOHO router compromise leads to DNS hijacking and adversary-in-the-middle attacks](https://www.microsoft.com/en-us/security/blog/2026/04/07/soho-router-compromise-leads-to-dns-hijacking-and-adversary-in-the-middle-attacks/) — Microsoft Threat Intelligence, 2026-04-07
+- [Lumen Black Lotus Labs: FrostArmada: All thriller, no (malware) filler](https://www.lumen.com/blog/en-us/frostarmada-forest-blizzard-dns-hijacking) — Lumen Black Lotus Labs, 2026-04-07
+- [National Vulnerability Database: CVE-2023-50224 Detail](https://nvd.nist.gov/vuln/detail/CVE-2023-50224) — National Vulnerability Database, 2026-09-03
+- [UK NCSC: UK calls out Russian military intelligence for use of espionage tool](https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool) — UK NCSC, 2025-07-18
