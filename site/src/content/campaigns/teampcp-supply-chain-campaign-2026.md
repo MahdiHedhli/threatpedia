@@ -16,6 +16,7 @@ generatedBy: "dangermouse-bot"
 generatedDate: 2026-04-21
 cves:
   - "CVE-2026-33634"
+  - "CVE-2026-45321"
 relatedIncidents:
   - "mercor-litellm-supply-chain-breach-2026"
   - "cisco-trivy-supply-chain-breach-2026"
@@ -166,6 +167,20 @@ sources:
     publicationDate: "2026-12-10"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://www.tenable.com/blog/mini-shai-hulud-frequently-asked-questions"
+    publisher: "Tenable"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-05-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    publisher: "GitHub"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-10"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/"
     publisher: "TechCrunch"
     publisherType: media
@@ -273,7 +288,7 @@ In May the group released the source code of its npm worm. That makes the end of
 | [Cisco](/incidents/cisco-trivy-supply-chain-breach-2026/) | Trivy | More than 300 repositories cloned, according to unnamed sources cited by BleepingComputer; Cisco had not commented when the report was published |
 | [Mercor](/incidents/mercor-litellm-supply-chain-breach-2026/) | LiteLLM | Breach confirmed by the company; Lapsus$ claimed the data theft |
 | [Checkmarx](/incidents/checkmarx-jenkins-ast-plugin-supply-chain-compromise-2026/) | Trivy (likely) | Repository data stolen on March 30; further malicious artifacts on April 22 and May 9 |
-| [GitHub](/incidents/github-internal-repository-theft-via-compromised-nx-console-vscode-extension-2026/) | TanStack, then the Nx Console extension | About 3,800 internal repositories taken |
+| [GitHub](/incidents/github-internal-repository-theft-via-compromised-nx-console-vscode-extension-2026/) | TanStack, then the Nx Console extension | About 4,300 internal repositories copied, some holding limited customer information, according to GitHub's December 2026 review |
 
 GitHub has not named an attacker. TeamPCP claimed the theft, and Nx says one of its developers was compromised through TanStack.
 
@@ -401,7 +416,7 @@ The Australian Federal Police announce the charges the next day.
 - Replace every credential those systems could reach. Revoke old ones at the same time as issuing new ones, since Aqua's staged rotation left a gap.
 - Search GitHub organizations for repositories named `tpcp-docs` or `docs-tpcp`.
 - Look for unexpected use of stolen keys, new workflows and deleted workflow logs. Wiz publishes source addresses from its investigations.
-- Isolate a machine infected with Mini Shai-Hulud before revoking its GitHub token. Datadog found a destructive command tied to revocation in the released code.
+- On a machine infected with Mini Shai-Hulud, isolate it and remove the `gh-token-monitor` service before revoking its GitHub token. Tenable says the service deletes files if the token is revoked, and Datadog found a similar command in the released code. The [TanStack incident](/incidents/tanstack-npm-supply-chain-compromise-2026/) lists the steps in order.
 
 **Safe versions named by the projects for the March attacks**
 
@@ -456,6 +471,8 @@ This list is not a guide to current releases. Checkmarx reported further malicio
 - [SANS Internet Storm Center: TeamPCP Supply Chain Campaign: Activity Through 2026-06-07](https://isc.sans.edu/diary/33060) — SANS Internet Storm Center, 2026-06-08
 - [SecurityScorecard: The TeamPCP Alliance: First Came Collaboration, Then Betrayal](https://securityscorecard.com/blog/the-teampcp-alliance-first-came-collaboration-then-betrayal/) — SecurityScorecard, 2026-10-27
 - [SecurityScorecard: TeamPCP Part 2: The Threat Outlived Its Makers](https://securityscorecard.com/blog/teampcp-part-2-the-threat-outlived-its-makers/) — SecurityScorecard, 2026-12-10
+- [Tenable: Mini Shai-Hulud: Frequently asked questions about the TeamPCP npm and PyPI supply chain campaign](https://www.tenable.com/blog/mini-shai-hulud-frequently-asked-questions) — Tenable, 2026-05-21
+- [GitHub: Update on the May 2026 GitHub security incident](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) — GitHub, 2026-12-10
 - [TechCrunch: Mercor says it was hit by cyberattack tied to compromise of open source LiteLLM project](https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/) — TechCrunch, 2026-03-31
 - [BleepingComputer: Cisco source code stolen in Trivy-linked dev environment breach](https://www.bleepingcomputer.com/news/security/cisco-source-code-stolen-in-trivy-linked-dev-environment-breach/) — BleepingComputer, 2026-03-31
 - [CyberScoop: How software development's speed obsession enabled TeamPCP's chaos crusade](https://cyberscoop.com/teampcp-breaks-open-source-software-trust-model/) — CyberScoop, 2026-06-18

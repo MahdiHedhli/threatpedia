@@ -245,6 +245,13 @@ sources:
     publicationDate: "2026-11-25"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://www.rtbf.be/article/cyberattaque-de-plusieurs-frigos-dans-des-supermarches-le-ministre-quintin-rappele-a-l-ordre-apres-avoir-evoque-une-origine-iranienne-11814638"
+    publisher: "RTBF"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://iranwire.com/en/news/160174-brussels-says-iran-may-be-behind-cyberattacks-on-supermarket-refrigeration-systems/"
     publisher: "IranWire"
     publisherType: media
@@ -300,7 +307,7 @@ The table shows how each source treats the 2026 activity against controllers.
 
 On the night of October 11 to 12, defrost settings on refrigeration controllers were turned to high temperatures at about 700 French retail sites. France reported large stock losses and at least 15 fires. Schneider Electric equipment at small hydroelectric plants was hit in the same operation, with moderate effects.
 
-A second wave struck several European countries on November 1 to 2. The French attribution does not cover it. Belgium's interior minister told parliament on November 12 that evidence pointed to Iran as a likely perpetrator of the Belgian incidents, but stopped short of formal blame. The foreign minister called a formal attribution premature. Neither statement, as reported, named Shahid Kaveh.
+A second wave struck several European countries on November 1 to 2. The French attribution does not cover it. Belgium's interior minister, Bernard Quintin, told parliament on November 12 that serious indications held by Belgian services suggested Iran could be behind the attack, according to RTBF. He did not accuse Iran formally. The foreign minister said it was too early to confirm Iran's involvement. Neither statement, as reported, named Shahid Kaveh.
 
 ## Technical Capabilities
 
@@ -421,4 +428,5 @@ T1485 - Data Destruction: Two wipers used against Israeli targets in 2025, repor
 - [The Record: US offering $10 million for info on Iranian hackers behind IOControl malware](https://therecord.media/us-offers-reward-for-iran-hacker-iocontrol-malware) — The Record, 2025-06-16
 - [The Record: EU sanctions Iranian cyber unit over fridge sabotage attacks in France](https://therecord.media/iran-cyberattacks-france-eu) — The Record, 2026-12-14
 - [The Irish Times: The secretive Iranian cyber unit behind Europe's freezer hacks](https://www.irishtimes.com/world/middle-east/2026/11/25/the-secretive-iranian-cyber-unit-behind-europes-freezer-hacks/) — The Irish Times, 2026-11-25
+- [RTBF: Cyberattaque des frigos : le ministre Quintin pointe la piste iranienne, Prévot le recadre](https://www.rtbf.be/article/cyberattaque-de-plusieurs-frigos-dans-des-supermarches-le-ministre-quintin-rappele-a-l-ordre-apres-avoir-evoque-une-origine-iranienne-11814638) — RTBF, 2026-11-12
 - [IranWire: Brussels Says Iran May Be Behind Cyberattacks on Supermarket Refrigeration Systems](https://iranwire.com/en/news/160174-brussels-says-iran-may-be-behind-cyberattacks-on-supermarket-refrigeration-systems/) — IranWire, 2026-11-13
