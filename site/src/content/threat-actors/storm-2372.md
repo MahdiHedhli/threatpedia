@@ -1,12 +1,12 @@
 ---
 name: "Storm-2372"
 aliases: []
-affiliation: "Suspected nation-state"
+affiliation: "Russia (sub-cluster of Midnight Blizzard, SVR)"
 motivation: "Espionage"
-status: active
+status: unknown
 country: "Russia"
 firstSeen: "2024-08"
-lastSeen: "2025-02"
+lastSeen: "2025"
 targetSectors:
   - "Government"
   - "Non-Governmental Organizations (NGO)"
@@ -17,39 +17,59 @@ targetSectors:
   - "Higher Education"
   - "Energy"
 targetGeographies:
-  - "North America"
   - "Europe"
+  - "North America"
   - "Africa"
   - "Middle East"
 tools:
-  - "Device code phishing"
-  - "Microsoft Graph API"
-  - "Microsoft Authentication Broker"
+  - "Microsoft Graph API (abused)"
+  - "Microsoft Authentication Broker client ID (abused)"
 mitreMappings:
   - techniqueId: "T1566.003"
-    techniqueName: "Phishing: Spearphishing via Service"
+    techniqueName: "Spearphishing via Service"
     tactic: "Initial Access"
-    notes: "Uses WhatsApp, Signal, and Microsoft Teams to build rapport before delivery of phishing lures."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group first contacts targets through WhatsApp, Signal, or Microsoft Teams, posing as a prominent person."
+  - techniqueId: "T1566.002"
+    techniqueName: "Spearphishing Link"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says emailed meeting invitations lead the target to a real device code sign-in page."
   - techniqueId: "T1528"
-    techniqueName: "Steal or Forge Authentication Tokens"
+    techniqueName: "Steal Application Access Token"
     tactic: "Credential Access"
-    notes: "Exploits the OAuth 2.0 device code flow to obtain access and refresh tokens."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group captures the access and refresh tokens created when the target enters the code."
   - techniqueId: "T1098.005"
-    techniqueName: "Account Manipulation: Device Registration"
+    techniqueName: "Device Registration"
     tactic: "Persistence"
-    notes: "Abuses the Microsoft Authentication Broker to register actor-controlled devices and obtain Primary Refresh Tokens (PRTs)."
-  - techniqueId: "T1071.001"
-    techniqueName: "Application Layer Protocol: Web Protocols"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group registered devices of its own in Entra ID."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft saw the group search mailboxes and take email through Microsoft Graph."
+  - techniqueId: "T1090.002"
+    techniqueName: "External Proxy"
     tactic: "Command and Control"
-    notes: "Leverages the Microsoft Graph API for automated searching and exfiltration of sensitive emails."
-attributionConfidence: A2
-attributionRationale: "Microsoft assesses with moderate confidence that Storm-2372 aligns with Russian state interests, victimology, and established tradecraft patterns common to other Russia-aligned espionage clusters."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group signs in through proxies in the same region as the target."
+attributionConfidence: A3
+attributionRationale: "On July 31, 2026, Microsoft assessed that Storm-2372 is an initial access sub-cluster of Midnight Blizzard, which the United States and United Kingdom attribute to Russia's SVR. In February 2025 it had only said, with moderate confidence, that the group works toward Russian state interests. No government has named Storm-2372 in the sources used here."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-04-21
 tags:
   - "storm-2372"
   - "russia"
+  - "svr"
   - "device-code-phishing"
   - "espionage"
   - "token-theft"
@@ -59,70 +79,84 @@ sources:
     publisherType: vendor
     reliability: R1
     publicationDate: "2025-02-13"
-    accessDate: "2026-04-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cyberscoop.com/russia-threat-groups-device-code-phishing-microsoft-accounts/"
+    publisher: "CyberScoop"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-02-14"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.aha.org/system/files/media/file/2025/02/h-isac-tlp-white-threat-bulletin-storm-2372-conducts-device-code-phishing-campaign--2-14-2025.pdf"
     publisher: "H-ISAC"
     publisherType: community
     reliability: R1
     publicationDate: "2025-02-14"
-    accessDate: "2026-04-21"
-    archived: false
-  - url: "https://www.dc3.mil/Portals/100/Documents/DC3/Missions/DCISE/DCISE%20Cyber%20Threat%20Roundup/2025/february/20250218%20Cyber%20Threat%20Roundup.pdf"
-    publisher: "DC3"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2025-02-18"
-    accessDate: "2026-04-21"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Storm-2372 is an emerging Russia-aligned threat activity cluster that specialized in device code phishing operations beginning in mid-2024. Microsoft identifies the group as a suspected nation-state actor primarily motivated by espionage and intelligence collection against government, defense, and IT service organizations globally.
+Storm-2372 is Microsoft's name for a set of Russian espionage activity that tricks people into handing over access to their Microsoft 365 accounts. It has been active since at least August 2024. It does not need the victim's password. Instead, it abuses a normal sign-in method called device code flow.
 
-The group is defined by its disciplined use of social engineering on third-party messaging platforms to build rapport with targets before executing specialized OAuth token theft. Storm-2372 evolved its tradecraft through early 2025, moving from simple credential access to registering unauthorized devices within victim environments to obtain persistent Primary Refresh Tokens (PRTs), allowing for long-dwell access to sensitive organizational communications.
+When Microsoft first described the group in February 2025, it said with moderate confidence that the group works toward Russian state interests. On July 31, 2026, it went further and assessed that Storm-2372 is a sub-cluster of Midnight Blizzard that specializes in gaining first access. Midnight Blizzard, also known as [APT29](/threat-actors/apt29/), is attributed by the United States and United Kingdom to Russia's foreign intelligence service, the SVR.
 
 ## Notable Campaigns
 
-### 2024–2025: Global Device-Code Phishing Campaign
+### 2024-2025: Device Code Phishing
 
-Since August 2024, Storm-2372 conducted a continuous operation targeting a wide array of sectors across North America, Europe, Africa, and the Middle East. The campaign utilized lures posing as prominent individuals on WhatsApp, Signal, and Microsoft Teams.
+From August 2024, the group targeted governments, nonprofit groups, and companies in technology, defense, telecommunications, health, higher education, and energy. The targets were in Europe, North America, Africa, and the Middle East.
 
-In the initial phase of the campaign, the actor focused on obtaining session tokens via the OAuth device code flow. By February 2025, the tradecraft matured to include the abuse of the Microsoft Authentication Broker. This allowed the registration of actor-controlled devices within the target's Entra ID environment, granting the attackers persistent access that bypassed standard MFA protections and password resets.
+It first made contact on WhatsApp, Signal, or Microsoft Teams, posing as a prominent person in the target's field. It then emailed an invitation to an online meeting. The invitation asked the target to enter a code on Microsoft's real sign-in page. The code had been created by the attackers, so entering it signed the attackers in.
+
+On February 14, 2025, Microsoft reported a change. The group had begun to use the client ID of the Microsoft Authentication Broker. With it, the group could register its own device in the victim's organization and obtain a Primary Refresh Token, which opens many services at once.
+
+### 2026: Related Activity
+
+Microsoft tracks a second Midnight Blizzard sub-cluster, Storm-2945, which has run device code phishing since February 2026 and the CaptiveCrunch attacks on hotel and conference Wi-Fi since May. Microsoft sees technical similarities and similar victims, but it uses a separate name. That activity should not be counted as Storm-2372's.
 
 ## Technical Capabilities
 
-Storm-2372 focuses on discovering and exploiting identity perimeters within Microsoft 365 environments. Instead of deploying custom malware, they utilize "living off the cloud" techniques to blend with legitimate administrative activity.
-
-The group's primary method for initial access is device code phishing. They generate a legitimate device code request and trick the victim into entering it on the official Microsoft sign-in page. This bypasses the need for passwords and many traditional MFA implementations. Once access is gained, they utilize the Microsoft Graph API to perform automated keyword searches for terms such as "password," "secret," and "ministry" to identify and exfiltrate sensitive data.
-
-To maintain stealth, Storm-2372 uses regionally appropriate proxies that match the geographic location of the victim organization, reducing the likelihood of detection by identity protection systems monitoring for impossible travel or anomalous sign-in origins.
+- **No malware needed.** The reports used here describe no custom malware. The group works with stolen tokens and Microsoft's own services.
+- **Mailbox searches.** Through Microsoft Graph it searched for words such as "password," "secret," "credentials," and "ministry," then took matching email.
+- **Local addresses.** It signs in through proxies in the target's region so that the sign-in looks less unusual.
+- **Multi-factor login does not stop it by itself.** The victim completes the real sign-in, and the attackers receive the result.
 
 ## Attribution
 
-Microsoft assesses with moderate confidence that Storm-2372 aligns with Russian state interests. This assessment is based on the group's victimology—which targets government ministries and defense contractors—and its tradecraft, which mirrors patterns established by other Russia-aligned espionage clusters. While it remains a "Storm" temporary designation, the group's objectives and operational focus suggest a formal state-sponsored mandate.
+The link to Midnight Blizzard is Microsoft's assessment. The February 2025 post now carries it as an update dated July 31, 2026. No government statement naming Storm-2372 was found.
+
+In February 2025, the security company Volexity also reported several Russian groups using this method. It tied one to Midnight Blizzard with medium confidence and tracked two others as UTA0304 and UTA0307, while noting that all might be the same group. The sources used here do not say that any of these is the same as Storm-2372, so no other names are listed as aliases.
+
+Many other attackers, including ordinary criminals, now use device code phishing. The method alone does not point to this group. See [a separate criminal campaign](/campaigns/m365-oauth-device-code-phishing-2026/).
 
 ## MITRE ATT&CK Profile
 
-### Initial Access
+- **Getting in:** contact through messaging apps (T1566.003) and emailed links to a sign-in page (T1566.002).
+- **Access and staying in:** stolen tokens (T1528) and attacker devices registered in Entra ID (T1098.005).
+- **Collection and hiding:** email taken through Microsoft Graph (T1114.002) and regional proxies (T1090.002).
 
-T1566.003 - Phishing: Spearphishing via Service: Storm-2372 uses third-party messaging apps to establish trust with targets before delivering malicious lures.
+Microsoft recommends that organizations:
 
-### Credential Access
+- block device code flow wherever possible, and limit it with Conditional Access where it is needed;
+- revoke refresh tokens for any user who may have been affected;
+- restrict who can register devices, and watch for new registrations close to unusual sign-ins;
+- use phishing-resistant multi-factor login and policies based on sign-in risk.
 
-T1528 - Steal or Forge Authentication Tokens: The group's hallmark technique involves exploiting the OAuth 2.0 device code flow to steal session and refresh tokens.
-
-### Persistence
-
-T1098.005 - Account Manipulation: Device Registration: Storm-2372 registers unauthorized devices in the victim's tenant to obtain persistent Primary Refresh Tokens (PRTs).
-
-### Command and Control
-
-T1071.001 - Application Layer Protocol: Web Protocols: The actor leverages the Microsoft Graph API as a primary interface for automated data discovery and collection.
+A code should only be entered by someone who started the sign-in on their own device.
 
 ## Sources & References
 
-- [Microsoft: Storm-2372 conducts device code phishing campaign](https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/) — Microsoft, 2025-02-13
-- [H-ISAC: H-ISAC TLP-WHITE Threat Bulletin: Storm-2372 conducts device code phishing campaign](https://www.aha.org/system/files/media/file/2025/02/h-isac-tlp-white-threat-bulletin-storm-2372-conducts-device-code-phishing-campaign--2-14-2025.pdf) — H-ISAC, 2025-02-14
-- [DC3: DCISE Cyber Threat Roundup - February 18, 2025](https://www.dc3.mil/Portals/100/Documents/DC3/Missions/DCISE/DCISE%20Cyber%20Threat%20Roundup/2025/february/20250218%20Cyber%20Threat%20Roundup.pdf) — DC3, 2025-02-18
+- [Microsoft: Storm-2372 Conducts Device Code Phishing Campaign](https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/) — Microsoft, 2025-02-13
+- [Microsoft: CaptiveCrunch: Midnight Blizzard Targets Travelers Worldwide for Malware Delivery and Credential Theft](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/) — Microsoft, 2026-07-31
+- [CyberScoop: Threat Researchers Spot 'Device Code' Phishing Attacks Targeting Microsoft Accounts](https://cyberscoop.com/russia-threat-groups-device-code-phishing-microsoft-accounts/) — CyberScoop, 2025-02-14
+- [H-ISAC: Storm-2372 Conducts Device Code Phishing Campaign](https://www.aha.org/system/files/media/file/2025/02/h-isac-tlp-white-threat-bulletin-storm-2372-conducts-device-code-phishing-campaign--2-14-2025.pdf) — H-ISAC, 2025-02-14
