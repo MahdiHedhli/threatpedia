@@ -8,7 +8,6 @@ sector: Technology
 geography: United States
 threatActor: Unknown
 attributionConfidence: A6
-attributionRationale: "Yahoo blamed an unauthorized third party and said it could not identify the intrusion behind the theft. Its former chief executive repeated that to the U.S. Senate in November 2017. One security firm, InfoArmor, blamed a criminal group it called Group E."
 reviewStatus: "draft_ai"
 confidenceGrade: A
 generatedBy: dangermouse-bot

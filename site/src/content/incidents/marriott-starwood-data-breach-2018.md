@@ -8,7 +8,6 @@ sector: Hospitality
 geography: Global
 threatActor: "China-linked operators"
 attributionConfidence: A1
-attributionRationale: "U.S. Secretary of State Mike Pompeo in December 2018 and Attorney General William Barr in February 2020 publicly attributed the breach to China. The rating covers the country only. The officials named no group, no charges over this breach are cited, and Marriott's chief executive said the company did not know who was responsible."
 reviewStatus: under_review
 confidenceGrade: C
 generatedBy: dangermouse-bot
@@ -198,7 +197,7 @@ Penalties and court cases:
 
 Secretary of State Mike Pompeo said in December 2018 that the U.S. government believed China was behind the theft. AFP reported that the hackers were thought to work for China's Ministry of State Security. In February 2020, Attorney General William Barr listed the Marriott intrusion among thefts of Americans' data that he attributed to China. He was announcing charges over the [2017 Equifax breach](/incidents/equifax-data-breach-2017/), and those charges do not cover Marriott.
 
-The sources cited here show no charges for the Marriott breach. The ICO called the attacker unknown.
+The officials named a country but no group, so the attribution rating on this page covers the country only. The sources cited here show no charges for the Marriott breach. Marriott's chief executive said the company did not know who was responsible, and the ICO called the attacker unknown.
 
 ## Timeline
 

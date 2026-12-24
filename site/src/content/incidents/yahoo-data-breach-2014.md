@@ -8,7 +8,6 @@ sector: Technology
 geography: United States
 threatActor: "FSB-directed actors"
 attributionConfidence: A1
-attributionRationale: "A U.S. indictment announced in March 2017 alleges that FSB officers Dmitry Dokuchaev and Igor Sushchin directed the operation, that Alexsey Belan breached Yahoo, and that Karim Baratov hacked accounts at other providers. Baratov pleaded guilty to conspiracy and aggravated identity theft."
 reviewStatus: "under_review"
 confidenceGrade: A
 generatedBy: penfold-bot

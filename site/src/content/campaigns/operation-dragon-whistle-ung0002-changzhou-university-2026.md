@@ -190,7 +190,7 @@ Seqrite publishes its analysis.
 Seqrite's report gives indicators but no recommendations. The steps below are general advice based on the chain it describes.
 
 - Block or quarantine email attachments that contain shortcut (`.lnk`) or script files, including inside ZIP archives.
-- Show file extensions in Windows. A file ending in `.pdf.lnk` is not a document.
+- Don't rely on the file name shown in Windows. A shortcut's `.lnk` ending stays hidden even when file extensions are turned on, so `notice.pdf.lnk` can look like `notice.pdf`. Check the file type in the file's properties or in the Type column.
 - Tell students and staff to open testing, grading, and graduation notices from the university's website, not from an email attachment.
 - Alert when `explorer.exe` starts a VBScript file, or when Bandizip runs from an unusual folder and loads `ark.x64.dll` from it.
 - Search logs for `60.205.186[.]162` and `lysander[.]asia`, starting from April 6, 2026. The server was last reported live in May, and a cloud address can pass to another customer, so confirm any match with other evidence.

@@ -8,7 +8,6 @@ sector: "Technology"
 geography: "Global"
 threatActor: "Elderwood"
 attributionConfidence: A3
-attributionRationale: "Google said the attack came from China. Symantec linked the malware to a group it calls Elderwood without naming a state, and MITRE ATT&CK describes Elderwood as a suspected Chinese espionage group."
 reviewStatus: "draft_human"
 confidenceGrade: B
 generatedBy: "kernel-k"

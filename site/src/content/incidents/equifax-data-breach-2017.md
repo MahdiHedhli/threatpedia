@@ -8,7 +8,6 @@ sector: Financial Services
 geography: United States
 threatActor: PLA 54th Research Institute
 attributionConfidence: A1
-attributionRationale: "A U.S. indictment announced on February 10, 2020 charges four members of the Chinese military's 54th Research Institute. The charges are allegations that have not been tested at trial."
 reviewStatus: under_review
 confidenceGrade: A
 generatedBy: dangermouse-bot
