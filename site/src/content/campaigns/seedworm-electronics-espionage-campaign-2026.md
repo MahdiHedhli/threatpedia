@@ -1,8 +1,9 @@
 ---
 campaignId: "TP-CAMP-2026-0009"
 title: "Seedworm Cyber-Espionage Campaign Targeting South Korean Electronics and Global Organizations, 2026"
-startDate: 2026-02-01
-ongoing: true
+startDate: 2026-02-20
+endDate: 2026-03-31
+ongoing: false
 attackType: "Cyber Espionage"
 severity: high
 sector: "Electronics Manufacturing"
@@ -26,25 +27,25 @@ tags:
   - "state-sponsored"
 sources:
   - url: "https://www.security.com/threat-intelligence/iran-seedworm-electronics"
-    publisher: "Security.com"
+    publisher: "Symantec"
     publisherType: vendor
-    reliability: R2
-    publicationDate: "2026-05-13"
-    accessDate: "2026-05-14"
+    reliability: R1
+    publicationDate: "2026-05-12"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://news.risky.biz/risky-bulletin-rubygems-disables-sign-ups-after-attack-on-staff/"
-    publisher: "Risky Business Media"
+  - url: "https://thehackernews.com/2026/05/muddywater-uses-dll-side-loading-in.html"
+    publisher: "The Hacker News"
     publisherType: media
-    reliability: R3
-    publicationDate: "2026-05-13"
-    accessDate: "2026-05-14"
+    reliability: R2
+    publicationDate: "2026-05-26"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-055a"
-    publisher: "CISA"
+  - url: "https://www.ic3.gov/CSA/2022/220224.pdf"
+    publisher: "Federal Bureau of Investigation"
     publisherType: government
     reliability: R1
     publicationDate: "2022-02-24"
-    accessDate: "2026-05-14"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1059.001"
@@ -52,121 +53,181 @@ mitreMappings:
     tactic: "Execution"
     attackVersion: "v19"
     confidence: confirmed
-    evidence: "Security.com observed PowerShell scripts dropped by a node.exe-based implant chain on the South Korean electronics host, used for reconnaissance, screenshot capture, SAM hive theft, privilege escalation, and SOCKS5 reverse-proxy tunnelling."
+    evidence: "Symantec describes PowerShell scripts used for reconnaissance and screenshots on the South Korean victim's computer."
   - techniqueId: "T1574.001"
     techniqueName: "DLL"
     tactic: "Execution"
     attackVersion: "v19"
     confidence: confirmed
-    evidence: "Security.com observed attackers sideloading malicious DLLs using legitimately signed Fortemedia fmapp.exe and SentinelOne sentinelmemoryscanner.exe binaries on the South Korean electronics host."
-  - techniqueId: "T1105"
-    techniqueName: "Ingress Tool Transfer"
-    tactic: "Command and Control"
+    evidence: "Symantec reports that signed programs from Fortemedia (fmapp.exe) and SentinelOne (sentinelmemoryscanner.exe) were used to load malicious DLLs."
+  - techniqueId: "T1547.001"
+    techniqueName: "Registry Run Keys / Startup Folder"
+    tactic: "Persistence"
     attackVersion: "v19"
     confidence: confirmed
-    evidence: "Security.com observed PowerShell and curl retrieving payloads from attacker-controlled infrastructure at 179.43.177[.]220 over HTTP on port 8080, with timetrakr[.]cloud used as an additional staging domain."
-  - techniqueId: "T1113"
-    techniqueName: "Screen Capture"
-    tactic: "Collection"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "Security.com observed screenshot capture executed via PowerShell scripts deployed as part of the node.exe-based implant chain on the South Korean electronics host."
+    evidence: "Symantec reports a randomly named value in the user's Run registry key that started fmapp.exe at logon."
   - techniqueId: "T1003.002"
     techniqueName: "Security Account Manager"
     tactic: "Credential Access"
     attackVersion: "v19"
     confidence: confirmed
-    evidence: "Security.com observed attackers saving SAM, SECURITY, and SYSTEM registry hives on the South Korean electronics host for offline credential theft."
+    evidence: "Symantec reports that the SAM, SECURITY, and SYSTEM registry hives were saved with reg save."
+  - techniqueId: "T1056.002"
+    techniqueName: "GUI Input Capture"
+    tactic: "Credential Access"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Symantec describes a tool that shows a fake Windows password prompt and saves what the user types."
+  - techniqueId: "T1113"
+    techniqueName: "Screen Capture"
+    tactic: "Collection"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Symantec reports that a PowerShell script, sp.ps1, was used to take screenshots."
+  - techniqueId: "T1105"
+    techniqueName: "Ingress Tool Transfer"
+    tactic: "Command and Control"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Symantec reports that tools were downloaded from 179.43.177[.]220 on port 8080 and from timetrakr[.]cloud."
+  - techniqueId: "T1567"
+    techniqueName: "Exfiltration Over Web Service"
+    tactic: "Exfiltration"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Symantec reports that data was uploaded with curl to sendit[.]sh, a public file-transfer service."
 ---
 
 ## Executive Summary
 
-An espionage campaign attributed to Seedworm — publicly identified as a subordinate element of Iran's Ministry of Intelligence and Security (MOIS) and also tracked as MuddyWater — was active from at least February 2026. Security.com reported on the campaign, attributing intrusion activity against an electronics manufacturer in South Korea and additional organizations globally to Seedworm based on tooling and tradecraft consistent with the group's documented patterns. Security.com did not publicly name the South Korean electronics victim in its reporting.
+Seedworm, an Iranian espionage group also known as [MuddyWater](/threat-actors/muddywater/), broke into a major South Korean electronics manufacturer in February 2026. The attackers were active there for about a week, from February 20 to February 27. They stole credentials and sent data out through a public file-transfer service. Symantec, which found the activity, has not named the company or said what the data was.
 
-The initial infection vector for the South Korean electronics-manufacturer intrusion was not determined. Once inside, attackers executed a DLL sideloading chain using legitimately signed third-party binaries, deployed a node.exe-based PowerShell implant chain for reconnaissance and collection, stole credential material via SAM hive extraction, and exfiltrated data through attacker-controlled infrastructure. The group spent approximately one week inside the electronics manufacturer, with first observed activity on February 20 and last observed activity on February 27, 2026.
+The intrusion was part of a wider campaign. Symantec says the group reached at least nine organizations in nine countries on four continents in the first quarter of 2026. Other targets included government agencies and an international airport in the Middle East, manufacturers in Southeast Asia, a financial services provider in Latin America, and educational institutions.
 
-Activity in Q1 2026 affected at least nine organizations across nine countries on four continents. Sectors included industrial and electronics manufacturing, education and public-sector bodies, financial services, and professional services. CISA advisory AA22-055A identifies MuddyWater as a subordinate element of MOIS; that advisory does not address the specific 2026 South Korean electronics intrusion but provides authoritative actor context.
+A joint advisory by U.S. and UK agencies in 2022 identified MuddyWater as part of Iran's Ministry of Intelligence and Security (MOIS). That advisory predates this campaign and gives background on the group only.
 
 ## Technical Analysis
 
-Seedworm is a persistent Iranian state-sponsored espionage group active since at least 2017, targeting government, telecommunications, defense, and technology organizations across the Middle East, Asia, Africa, Europe, and North America. CISA advisory AA22-055A identifies MuddyWater/Seedworm as a subordinate element of MOIS, operating with an intelligence-collection mandate.
+### Hiding Behind Signed Programs
 
-Security.com's reporting on this campaign describes intrusion activity against a South Korean electronics manufacturer alongside organizations in eight additional countries spanning four continents. Targeted sectors included industrial and electronics manufacturing, education and public-sector bodies, financial services, and professional services. The victim identity for the South Korean organization was not disclosed.
+The attackers ran two legitimate, signed programs to load their own malicious code:
 
-For the South Korean electronics intrusion, Security.com determined that the initial infection vector was unknown. First observed malicious activity on the host was February 20, 2026. Attackers used DLL sideloading, abusing legitimately signed Fortemedia fmapp.exe and SentinelOne sentinelmemoryscanner.exe binaries to load malicious DLLs. A node.exe-based implant chain was used to deploy PowerShell scripts for reconnaissance, screenshot capture, SAM hive theft, privilege escalation, and SOCKS5 reverse-proxy tunnelling. Payloads were retrieved from 179.43.177[.]220 over HTTP on port 8080 using PowerShell and curl; timetrakr[.]cloud served as an additional staging domain. SAM, SECURITY, and SYSTEM hives were saved for credential extraction, and data was exfiltrated through sendit[.]sh. Last observed activity on the electronics host was February 27, 2026.
+| Signed program | Vendor | Malicious file loaded |
+| --- | --- | --- |
+| `fmapp.exe` | Fortemedia | `fmapp.dll` |
+| `sentinelmemoryscanner.exe` | SentinelOne | `sentinelagentcore.dll` |
 
-Risky Business Media's May 13, 2026 bulletin noted the Security.com findings as a development in Iranian cyber operations against the electronics sector.
+This does not mean either vendor was breached. Both malicious files contained ChromElevator, a tool that can take passwords, cookies, and payment card data from Chromium-based browsers. Symantec does not say which browser data was taken. It believes the programs were restarted later to keep a network tunnel (SOCKS5) open.
+
+### Automation
+
+Much of the activity was started by `node.exe`, the program that runs Node.js scripts. Symantec found a Node.js script embedded in an XML file on the computer. Commands ran at nearly fixed intervals, which suggests automation. Symantec says the group had earlier used Deno, a similar tool.
+
+### Stealing Credentials
+
+The attackers used several methods in a short time:
+
+- Copies of the Windows registry hives that hold password data.
+- A fake Windows password prompt that saved the user's entry to `C:\ProgramData\lopa.txt`.
+- A tool that abuses Kerberos, the Windows network login system, to gain higher privileges.
 
 ## Attack Chain
 
-### Stage 1: Initial Foothold — Vector Unknown
+These stages describe the South Korean intrusion.
 
-The initial infection vector for the South Korean electronics manufacturer intrusion was not determined by Security.com. First observed malicious activity on the host was February 20, 2026.
+### Stage 1: Initial Access Unknown
 
-### Stage 2: Execution via DLL Sideloading
+Symantec could not determine how the attackers got in, or how `node.exe` reached the computer.
 
-Attackers established execution by sideloading malicious DLLs through legitimately signed third-party binaries: Fortemedia fmapp.exe and SentinelOne sentinelmemoryscanner.exe. Using signed, trusted executables to load malicious libraries allowed execution to proceed under the authority of the signed binary.
+### Stage 2: Reconnaissance and Tool Download
 
-### Stage 3: Implant Deployment and Payload Retrieval
+On February 20, PowerShell commands gathered information about the system. Tools were downloaded from `179.43.177[.]220` on port 8080. On February 22, the attackers fetched a screenshot script from a second host, `timetrakr[.]cloud`.
 
-A node.exe-based implant chain was deployed to orchestrate follow-on activity. PowerShell and curl retrieved additional payloads from attacker-controlled infrastructure at 179.43.177[.]220 over HTTP on port 8080. A secondary staging domain, timetrakr[.]cloud, was also used for payload hosting.
+### Stage 3: Malicious Code and Persistence
 
-### Stage 4: Reconnaissance and Collection
+The signed programs loaded the malicious files. A randomly named entry in the user's `Run` registry key started `fmapp.exe` at every logon.
 
-PowerShell scripts executed from the implant chain performed host reconnaissance and captured screenshots. SAM, SECURITY, and SYSTEM registry hives were saved to disk for offline credential extraction. Privilege escalation tooling was also deployed during this phase.
+### Stage 4: Credential Theft
 
-### Stage 5: Exfiltration
+The attackers used the methods described above. The last attempts Symantec saw were on February 26.
 
-Collected data was exfiltrated through sendit[.]sh. Last observed activity on the electronics host was February 27, 2026, approximately one week after first observed malicious activity.
+### Stage 5: Data Theft
+
+On February 22, the attackers uploaded data to `sendit[.]sh`, a public file-transfer service, using `curl.exe`.
 
 ## MITRE ATT&CK Mapping
 
-T1059.001 - PowerShell: Security.com observed PowerShell scripts dropped by a node.exe-based implant chain on the South Korean electronics host. Scripts were used for host reconnaissance, screenshot capture, SAM hive extraction, privilege escalation, and SOCKS5 reverse-proxy tunnelling.
-
-T1574.001 - DLL: Security.com observed attackers sideloading malicious DLLs using legitimately signed Fortemedia fmapp.exe and SentinelOne sentinelmemoryscanner.exe binaries. Abusing trusted signed executables allowed malicious code to execute under the authority of the legitimate binary.
-
-T1105 - Ingress Tool Transfer: Security.com observed PowerShell and curl retrieving payloads from 179.43.177[.]220 over HTTP on port 8080. The domain timetrakr[.]cloud served as an additional attacker-controlled staging host for payload delivery.
-
-T1113 - Screen Capture: Security.com observed screenshot capture executed via PowerShell scripts deployed as part of the node.exe-based implant chain, supporting intelligence collection on the compromised electronics-manufacturer host.
-
-T1003.002 - Security Account Manager: Security.com observed attackers saving SAM, SECURITY, and SYSTEM registry hives to disk on the South Korean electronics host for subsequent offline credential extraction.
+| Technique | Use in this campaign |
+| --- | --- |
+| T1059.001 - PowerShell | Reconnaissance and screenshot scripts |
+| T1574.001 - DLL | Signed Fortemedia and SentinelOne programs loaded malicious DLLs |
+| T1547.001 - Registry Run Keys / Startup Folder | A `Run` key entry restarted `fmapp.exe` at logon |
+| T1003.002 - Security Account Manager | SAM, SECURITY, and SYSTEM hives saved with `reg save` |
+| T1056.002 - GUI Input Capture | Fake Windows password prompt |
+| T1113 - Screen Capture | The `sp.ps1` script |
+| T1105 - Ingress Tool Transfer | Downloads from two attacker-run hosts |
+| T1567 - Exfiltration Over Web Service | Uploads to `sendit[.]sh` |
 
 ## Timeline
 
-### 2026-02-20 — First Observed Malicious Activity on Electronics Host
+### 2026-02-20 — Intrusion Begins
 
-Security.com identified February 20, 2026 as the first observed date of malicious activity on the South Korean electronics manufacturer's systems.
+Symantec sees the first malicious activity at the South Korean manufacturer.
 
-### 2026-02-27 — Last Observed Activity on Electronics Host
+### 2026-02-22 — Data Sent Out
 
-Security.com identified February 27, 2026 as the last observed date of attacker activity, indicating an approximately one-week presence inside the target environment.
+The attackers return, download a screenshot script, and upload data.
 
-### 2026-Q1 — Campaign Activity Across Nine Countries
+### 2026-02-26 — Final Credential Theft
 
-Security.com's reporting indicates that Seedworm intrusion activity in Q1 2026 affected at least nine organizations across nine countries on four continents, spanning industrial and electronics manufacturing, education, public-sector, financial services, and professional services sectors.
+After a gap of about 36 hours, the attackers steal credentials again and download their tools again.
 
-### 2026-05-13 — Security.com Publishes Findings; Risky Business Media Reports
+### 2026-02-27 — Last Activity Seen
 
-Security.com published its analysis of the Seedworm campaign targeting the South Korean electronics manufacturer and global organizations. Risky Business Media's May 13, 2026 bulletin highlighted the findings as part of its coverage of developments in Iranian threat actor activity.
+`fmapp.exe` is started one more time.
+
+### 2026-05-12 — Symantec Report
+
+Symantec publishes its findings.
 
 ## Remediation & Mitigation
 
-CISA advisory AA22-055A provides mitigations applicable to MuddyWater/Seedworm intrusions:
+### Indicators From Symantec
 
-**DLL Load Order and Sideloading Controls**: Audit application directories for writable locations that could be abused to place malicious DLLs alongside signed executables. Restrict write access to directories containing legitimately signed binaries and monitor for DLL loads from unexpected paths or by unexpected parent processes.
+SHA-256 hashes:
 
-**Script Execution Controls and Logging**: Restrict unauthorized script execution through application control policies. Enable PowerShell script block logging, module logging, and transcription to support detection and forensic analysis. CISA advisory AA22-055A recommends PowerShell logging as a mitigation for MuddyWater's obfuscated scripting tradecraft.
+- `c6182fd01b14d84723e3c9d11bc0e16b34de6607ccb8334fc9bb97c1b44f0cde` - `fmapp.dll`
+- `0c9b911935a3705b0ad569446804d80026feb6db3884aeb240b6c76e9b8cf139` - `sentinelagentcore.dll`
+- `74ab3838ebed7054b2254bf7d334c80c8b2cfec4a97d1706723f8ea55f11061f` - privilege escalation tool
+- `3ee7dab4ae4f6d4f16dfabb6f38faef370411a9fc00ff035844e54703b99600a` - registry credential extractor
+- `bee79c3302b1a7afc0952842d14eff83a604ef00bfdae525176c16c80b2045f7` - registry credential extractor
+- `d587959841a763669279ad831b8f0379f6a7b037dffc19deab5d41f37f8b5ffc` - fake password prompt
+- `b21c802775df0c0d82c8cfde299084abc624898b10258db641b820172a0ba29a` - SOCKS5 proxy tool
 
-**Egress Filtering and Staging Domain Detection**: Monitor and restrict outbound HTTP connections to non-standard ports, including port 8080. Apply DNS and network-layer controls to detect or block access to attacker-controlled staging infrastructure. File-sharing and exfiltration services such as sendit[.]sh should be reviewed for policy compliance and blocked if not required.
+Attacker-run hosts:
 
-**Credential Protection**: Restrict access to the SAM, SECURITY, and SYSTEM registry hives. Enable Credential Guard where supported to protect credential material from offline extraction. Monitor for registry hive save operations (reg save, Volume Shadow Copy access) as indicators of credential theft activity.
+- `179.43.177[.]220`
+- `timetrakr[.]cloud`
 
-**Multi-Factor Authentication**: Enforce phishing-resistant MFA across all user and administrator accounts to limit the value of credentials captured through post-compromise collection. CISA advisory AA22-055A includes MFA enforcement as a recommended mitigation for Iranian state cyber actors.
+Symantec's report lists more addresses without saying what they were used for. It also lists hashes for the two signed programs, which are legitimate files that can appear on clean computers.
 
-**Patch Management**: Maintain systems and software with current patches to reduce the exploitable attack surface available to initial access activity, the vector for which was undetermined in this intrusion.
+### What to Look For
+
+- `fmapp.exe` or `sentinelmemoryscanner.exe` running from an unusual folder, especially one inside a user's profile.
+- `node.exe` starting command shells or PowerShell on computers where it is not normally used.
+- `reg save` commands that copy the SAM, SECURITY, or SYSTEM hives.
+- Uploads to `sendit[.]sh`. It is a public service, so a connection alone does not prove an intrusion.
+
+If any of these are found, reset the credentials used on that computer, including passwords saved in browsers.
+
+### General Defenses
+
+The 2022 joint advisory recommends multifactor authentication, limits on administrator rights, application control, up-to-date antivirus software, prompt patching, and phishing training.
+
+Correction, 2026-12-24: this page used to describe the file-transfer service as attacker infrastructure and credited some of its own advice, including PowerShell logging, to the 2022 advisory. Both errors have been fixed.
 
 ## Sources & References
 
-- [Security.com: Iran-Based Seedworm Group Targets South Korean Electronics Firm and Global Organizations](https://www.security.com/threat-intelligence/iran-seedworm-electronics) — Security.com, 2026-05-13
-- [Risky Business Media: Risky Bulletin — RubyGems Disables Sign-Ups After Attack on Staff](https://news.risky.biz/risky-bulletin-rubygems-disables-sign-ups-after-attack-on-staff/) — Risky Business Media, 2026-05-13
-- [CISA: Iranian Government-Sponsored Actors Conduct Cyber Operations Against Global Government and Commercial Networks (AA22-055A)](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-055a) — CISA, 2022-02-24
+- [Symantec: Seedworm: Iran-Linked Hackers Breached Korean Electronics Maker in Global Spying Campaign](https://www.security.com/threat-intelligence/iran-seedworm-electronics) — Symantec, 2026-05-12
+- [The Hacker News: MuddyWater Uses DLL Side-Loading in Espionage Campaign Targeting 9 Countries](https://thehackernews.com/2026/05/muddywater-uses-dll-side-loading-in.html) — The Hacker News, 2026-05-26
+- [Federal Bureau of Investigation: Iranian Government-Sponsored Actors Conduct Cyber Operations Against Global Government and Commercial Networks](https://www.ic3.gov/CSA/2022/220224.pdf) — Federal Bureau of Investigation, 2022-02-24
