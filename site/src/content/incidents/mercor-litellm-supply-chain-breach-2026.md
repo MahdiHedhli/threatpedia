@@ -1,7 +1,7 @@
 ---
 eventId: TP-2026-0052
 title: "Mercor AI Supply Chain Breach via LiteLLM Compromise"
-date: 2026-04-08
+date: 2026-03-24
 attackType: supply-chain
 severity: high
 sector: Technology / AI Services
@@ -15,6 +15,8 @@ generatedDate: 2026-04-21
 cves: []
 relatedSlugs:
   - "teampcp-supply-chain-campaign-2026"
+  - "teampcp"
+  - "lapsus"
   - "cisco-trivy-supply-chain-breach-2026"
   - "european-commission-trivy-breach-2026"
 tags:
@@ -26,198 +28,263 @@ tags:
   - "extortion"
   - "teampcp"
   - "lapsus"
+  - "data-breach"
 mitreMappings:
   - techniqueId: "T1195.001"
     techniqueName: "Compromise Software Dependencies and Development Tools"
     tactic: "Initial Access"
-    notes: "Malicious code injected into LiteLLM CI/CD pipeline produced trojanized PyPI releases 1.82.7 and 1.82.8 during a ~40 minute exposure window."
-  - techniqueId: "T1199"
-    techniqueName: "Trusted Relationship"
-    tactic: "Initial Access"
-    notes: "Exploited widespread trust in LiteLLM as a privileged dependency across AI/ML applications; downstream pipelines pulled the compromised version automatically."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "LiteLLM confirms that malicious versions 1.82.7 and 1.82.8 were published to PyPI on March 24, 2026, and Mercor ties its breach to that attack."
+  - techniqueId: "T1546.018"
+    techniqueName: "Python Startup Hooks"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "LiteLLM reports that version 1.82.8 included a file named litellm_init.pth."
   - techniqueId: "T1552.001"
     techniqueName: "Credentials In Files"
     tactic: "Credential Access"
-    notes: "Runtime harvesting of API keys, auth tokens, and secrets from environment variables and config files on installations of the trojanized package."
-  - techniqueId: "T1567"
-    techniqueName: "Exfiltration Over Web Service"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "LiteLLM says the malware collected SSH keys, cloud credentials, Kubernetes tokens, and database passwords."
+  - techniqueId: "T1041"
+    techniqueName: "Exfiltration Over C2 Channel"
     tactic: "Exfiltration"
-    notes: "Harvested credentials and downstream ~4 TB of Mercor data exfiltrated via attacker-controlled web infrastructure."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "LiteLLM says the malware encrypted stolen credentials and posted them to models.litellm[.]cloud. How Mercor's data was taken out has not been published."
   - techniqueId: "T1657"
     techniqueName: "Financial Theft"
     tactic: "Impact"
-    notes: "Lapsus$ conducted a public extortion campaign against Mercor referencing exfiltrated Slack, source code, and contractor interaction material."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "LAPSUS$ listed Mercor on its leak site, and the consolidated complaint says it offered the data in a live auction."
 sources:
+  - url: "https://oag.ca.gov/system/files/Mercor%20-%20Consumer%20Notice.pdf"
+    publisher: "California Attorney General"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachM24486.pdf"
+    publisher: "Washington State Attorney General"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.in.gov/attorneygeneral/resources/DB%20Report%20YTD%202026.12.pdf"
+    publisher: "Indiana Attorney General"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ic3.gov/CSA/2026/260702.pdf"
+    publisher: "FBI"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-07-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.afp.gov.au/news-centre/media-release/two-wa-men-charged-following-afp-fbi-wapf-disruption-alleged-global"
+    publisher: "Australian Federal Police"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-08-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://docs.litellm.ai/blog/security-update-march-2026"
+    publisher: "LiteLLM"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-03-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://settlementinsight.com/documents/cand/3-26-cv-02821/consolidated-complaint-dkt-31.pdf"
+    publisher: "Settlement Insight"
+    publisherType: community
+    reliability: R2
+    publicationDate: "2026-06-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://settlementinsight.com/mercor-data-breach-lawsuit"
+    publisher: "Settlement Insight"
+    publisherType: community
+    reliability: R2
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/"
     publisher: "TechCrunch"
     publisherType: media
     reliability: R1
     publicationDate: "2026-03-31"
-    accessDate: "2026-04-21"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://fortune.com/2026/04/02/mercor-ai-startup-security-incident-10-billion/"
     publisher: "Fortune"
     publisherType: media
     reliability: R1
     publicationDate: "2026-04-02"
-    accessDate: "2026-04-21"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.theregister.com/2026/04/02/mercor_supply_chain_attack/"
-    publisher: "The Register"
+  - url: "https://techcrunch.com/2026/04/09/after-data-breach-10b-valued-startup-mercor-is-having-a-month"
+    publisher: "TechCrunch"
     publisherType: media
     reliability: R1
-    publicationDate: "2026-04-02"
-    accessDate: "2026-04-21"
+    publicationDate: "2026-04-09"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://cybernews.com/security/mercor-data-breach-litelllm-supply-chain-attack/"
-    publisher: "Cybernews"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-04-02"
-    accessDate: "2026-04-21"
-    archived: false
-  - url: "https://www.bankinfosecurity.com/mercor-breach-linked-to-litellm-supply-chain-attack-a-31340"
-    publisher: "BankInfoSecurity"
+  - url: "https://whtc.com/2026/12/17/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause/"
+    publisher: "Reuters via WHTC"
     publisherType: media
     reliability: R1
-    publicationDate: "2026-04-01"
-    accessDate: "2026-04-21"
+    publicationDate: "2026-12-17"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://thenextweb.com/news/meta-mercor-breach-ai-training-secrets-risk"
-    publisher: "The Next Web"
+  - url: "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+    publisher: "TechCrunch"
     publisherType: media
-    reliability: R2
-    publicationDate: "2026-04-03"
-    accessDate: "2026-04-21"
-    archived: false
-  - url: "https://www.cisa.gov/news-events/alerts"
-    publisher: "CISA"
-    publisherType: government
     reliability: R1
-    publicationDate: "2026-03-25"
-    accessDate: "2026-04-21"
+    publicationDate: "2026-12-17"
+    accessDate: "2026-12-24"
     archived: false
 ---
 ## Summary
 
-On March 27, 2026, the TeamPCP threat actor cluster compromised the CI/CD pipeline of **LiteLLM**, an open-source Python library (97 million monthly downloads, present in approximately 36% of cloud AI environments) used as a unified interface across multiple LLM providers. For roughly 40 minutes, trojanized LiteLLM releases `1.82.7` and `1.82.8` were published to PyPI, harvesting API credentials and authentication tokens from every installation that occurred during the exposure window.
+Mercor, a company that supplies human experts for AI training work, was breached in March 2026 through a tampered open-source package. On March 24, two malicious versions of **LiteLLM**, a Python library, were published to the PyPI package index. An intruder had access to some Mercor systems from March 24 to 30 and downloaded data, according to the company's notices to state regulators.
 
-Mercor — a USD 10 billion AI startup providing data-annotation and QA services to leading AI companies — was among the organizations compromised via the LiteLLM path. On April 2, 2026, the extortion group **Lapsus$** claimed responsibility for exfiltrating approximately 4 TB of sensitive Mercor data, including Slack communications, internal tickets, proprietary source code, database records, and video recordings of AI-system interactions with contractors.
+The stolen data included Social Security, passport, and driver's license numbers. Indiana's breach register gives a total of 21,677 people affected. The extortion group [LAPSUS$](/threat-actors/lapsus/) claimed the theft and said it had up to 4 TB of data. Mercor has not confirmed that claim.
 
-The breach exposed Mercor's working relationships with Anthropic, OpenAI, and Meta. Meta subsequently paused AI-data work with Mercor following the disclosure, and a class-action lawsuit was filed on April 1, 2026, potentially affecting more than 40,000 individuals. This incident is tracked as the Mercor-specific victim pane of the broader [TeamPCP Multi-Ecosystem Supply Chain Campaign](/campaigns/teampcp-supply-chain-campaign-2026/).
+The FBI attributes the LiteLLM tampering to [TeamPCP](/threat-actors/teampcp/), as part of a [wider supply-chain campaign](/campaigns/teampcp-supply-chain-campaign-2026/). Seven proposed class actions against Mercor were combined into one case, and the parties reported an agreement in principle on November 30, 2026.
+
+In December, Mercor confirmed a second cyberattack, which Reuters dates to late November 2026. It is reported as a separate incident, and no source cited here links it to the March breach.
 
 ## Technical Analysis
 
-LiteLLM provides a unified API across OpenAI, Anthropic, Cohere, Azure OpenAI, and other LLM vendors and is widely treated as privileged infrastructure by AI applications. TeamPCP gained unauthorised access to the LiteLLM project's CI/CD pipeline — the same technique pattern the actor used against Aqua's Trivy action and Checkmarx's KICS — and used that access to publish two trojanized releases with credential-harvesting payloads.
+LiteLLM gives applications a common interface to many AI models. Its maintainers believe their own compromise began with Trivy, a security scanner used in their build pipeline that had been tampered with days earlier. Early evidence suggested that the attacker bypassed the project's normal release process and uploaded packages directly to PyPI.
 
-The malicious package enumerated runner and host environment for API keys, tokens, and secrets; read common credential-bearing config files; and exfiltrated findings to attacker infrastructure. Credential harvesting triggered during package installation and initialisation, before any downstream application-layer security tooling could react. Credentials obtained from Mercor installations were the leverage used to pivot into Mercor's broader environment, from which Lapsus$ extracted the 4 TB dataset referenced in the public extortion campaign.
+Versions `1.82.7` and `1.82.8` both carried malicious code in the file `proxy_server.py`. Version `1.82.8` also added a file named `litellm_init.pth`. The code collected environment variables, SSH keys, database passwords, Kubernetes tokens, and credentials for AWS, Google Cloud, and Azure. It encrypted them and sent them to `models.litellm[.]cloud`, a domain that does not belong to the project.
 
-Scale of exposure: ~97M LiteLLM monthly downloads overall; ~36% cloud-environment presence; the ~40 minute malicious window produced an estimated 2–3 million direct installations of the compromised versions. Mercor is the most prominent named victim to date; many others are affected but undisclosed.
+The packages were available from 10:39 UTC for about 40 minutes before PyPI quarantined them. LiteLLM uses a longer window, 10:39 to 16:00 UTC, when advising who should check for exposure. Users of its official Docker image and its cloud service were not affected.
+
+Mercor's notices describe the malware as having been placed in LiteLLM's "code scanning tool." LiteLLM's own account is that the PyPI packages were malicious and that the scanner was Trivy.
+
+How the intruder moved from the LiteLLM malware to Mercor's data has not been published. TechCrunch and Fortune both noted that it was unclear how LAPSUS$ had obtained the material.
 
 ## Attack Chain
 
-### Stage 1: CI/CD access to LiteLLM
+### Stage 1: LiteLLM's release process compromised
 
-TeamPCP obtains credentials or exploits a vulnerability in LiteLLM's build infrastructure. Likely paths (per public reporting): compromised maintainer credentials or GitHub Actions token theft consistent with the wider TeamPCP campaign.
+The attacker gained the ability to publish LiteLLM packages. The project points to the earlier Trivy compromise as the probable origin.
 
-### Stage 2: Malicious payload insertion
+### Stage 2: Malicious packages published
 
-Credential-harvesting code is injected into LiteLLM initialisation and dependency-loading paths to ensure execution during install and runtime.
+Versions `1.82.7` and `1.82.8` went live on PyPI on March 24 at 10:39 UTC.
 
-### Stage 3: PyPI publication
+### Stage 3: Access to Mercor systems
 
-Trojanized versions `1.82.7` and `1.82.8` are published to PyPI. Automatic dependency resolvers worldwide begin pulling them.
+Mercor says the malware gave an unauthorized actor access to some of its systems between March 24 and 30.
 
-### Stage 4: Credential harvesting at scale
+### Stage 4: Data downloaded
 
-On installation the payload enumerates environment variables, config files, and local secrets stores; harvested material is exfiltrated to attacker-controlled infrastructure.
+Mercor confirmed that the actor downloaded data. It has not published the total volume.
 
-### Stage 5: Lateral movement into Mercor
+### Stage 5: Extortion
 
-Credentials harvested from Mercor's LiteLLM instances are used to authenticate to internal services, databases, and cloud resources, enabling broader access inside Mercor.
-
-### Stage 6: 4 TB data exfiltration
-
-Slack history, internal tickets, source-code repositories, database exports, and AI-interaction video recordings are exfiltrated from Mercor infrastructure.
-
-### Stage 7: Public extortion by Lapsus$
-
-Lapsus$ publishes proof-of-theft samples on April 1, 2026, and issues a ransom demand. The group explicitly references Mercor's relationships with Anthropic, OpenAI, and Meta to maximize pressure.
+By March 31, LAPSUS$ had listed Mercor on its leak site with samples. The consolidated complaint says the group held a live auction for the data.
 
 ## Impact Assessment
 
-**Mercor-direct.** USD 10 billion valuation materially at risk through customer-confidence impact. Meta paused AI-data work pending resolution. 4 TB exfiltrated, including Slack communications, internal architecture, source code, and contractor-interaction recordings. Class-action lawsuit filed on April 1, 2026, with plaintiff class potentially exceeding 40,000 individuals. Significant ongoing incident-response, forensic, legal-defense, and notification costs.
+**People affected.** Mercor's filing with Washington State lists Social Security numbers, passport numbers, driver's license numbers, and other government identification. Indiana's register shows 238 state residents and 21,677 people in total. The Washington filing gives about 633 residents. The plaintiffs cite news reports of about 40,000 contractors, a figure Mercor has not confirmed. Affected people were offered two years of credit monitoring.
 
-**Ecosystem.** Thousands of organizations are exposed via the LiteLLM dependency path; ~2–3 million direct installations during the exposure window. The compromise is corroborating evidence for the broader argument that privileged AI/ML infrastructure libraries deserve CI/CD hardening equivalent to security tooling.
+**Volume claimed.** LAPSUS$ claimed up to 4 TB. The breakdown quoted in the lawsuit is 939 GB of source code, a 211 GB user database, and about 3 TB of video interviews and identity documents. These are the group's figures. TechCrunch reviewed a sample that referred to Slack and ticketing data and included two videos said to show contractors talking with Mercor's AI systems.
 
-**AI-sector specific.** Mercor's customers (Anthropic, OpenAI, Meta) face indirect reputational exposure through association with a compromised contractor. The exfiltrated data plausibly includes proprietary prompts, training methodologies, and contractor-interaction material with long-tail analytical value beyond immediate extortion leverage.
+**Customers.** Mercor's customers include OpenAI, Anthropic, and Meta. In April, TechCrunch cited Wired as reporting that Meta had paused its contracts with Mercor indefinitely. OpenAI told Wired it was investigating its exposure and had not paused work at that time.
 
-**Regulatory and legal.** GDPR / CCPA exposure where the exfiltrated material contains personal information of contractors or end-users. Ongoing investigation activity by federal authorities; Lapsus$ attribution brings the incident within existing DOJ / FBI Lapsus$ case activity.
+**Litigation.** The first lawsuit was filed on April 1, 2026, in federal court in Northern California. Seven cases were consolidated in May. The plaintiffs allege negligence, among other claims. The case was paused in July for mediation, held on November 17. As of December 24, 2026, no settlement had been filed with the court.
+
+**Other LiteLLM users.** Mercor described itself as one of thousands of companies affected. No reliable count of the organizations that installed the malicious versions was found.
 
 ## Attribution
 
-**Confidence: A4.** Initial-access attribution to the TeamPCP cluster is supported by multi-vendor reporting (Microsoft, Akamai, Wiz, others) tracking the broader campaign of which the LiteLLM compromise is one vector. The Mercor-specific extortion is publicly claimed by Lapsus$, which has a well-documented prior history of aggressive data-theft-plus-publication operations. The exact division of labor between TeamPCP (initial access / pipeline compromise) and Lapsus$ (downstream victim monetization) is consistent with specialized-partnership patterns seen elsewhere in 2025–2026 extortion activity but is not independently confirmed by government source here.
+**LiteLLM compromise.** An FBI alert of July 2, 2026, names TeamPCP as the group that modified LiteLLM, along with Trivy, KICS, and the Telnyx Python SDK. On August 26, Australian police charged two men whom the FBI describes as alleged TeamPCP members. The police release does not mention LiteLLM or Mercor, and the charges are unproven.
 
-No U.S. or EU government advisory has, at time of writing, named either actor in connection with the Mercor-specific incident.
+**Mercor data theft.** LAPSUS$ claimed it. Mercor declined to say whether its incident was connected to that claim, and its notices name no group. Fortune cited Wiz researchers who believe TeamPCP had begun working with LAPSUS$ and other extortion groups. The FBI says TeamPCP has collaborated with other threat groups but does not name them. The overall rating is therefore low, although the LiteLLM part is well supported.
 
 ## Timeline
 
-### 2026-03-27 — LiteLLM CI/CD compromise
+### 2026-03-24 — Malicious LiteLLM packages published
 
-TeamPCP gains access to the LiteLLM build pipeline (exact vector not public).
+Versions `1.82.7` and `1.82.8` appear on PyPI at 10:39 UTC and are quarantined after about 40 minutes. Mercor dates the start of unauthorized access to the same day.
 
-### 2026-03-27 ~14:00 UTC — Trojanized packages published
+### 2026-03-30 — Last day of unauthorized access
 
-LiteLLM `1.82.7` and `1.82.8` go live on PyPI; automated downloads begin worldwide.
+Mercor gives this as the end of the intrusion. LiteLLM releases version `1.83.0` through a rebuilt pipeline the same day.
 
-### 2026-03-27 ~14:40 UTC — Maintainer detection
+### 2026-03-31 — Mercor confirms the incident
 
-LiteLLM maintainers identify the rogue releases and issue a security notice; PyPI removes the compromised versions. Exposure window closes at approximately 40 minutes.
+The company tells TechCrunch that it was affected by the LiteLLM compromise. LAPSUS$ has already claimed the breach and posted samples.
 
-### 2026-03-28 – 2026-03-31 — Downstream discovery
+### 2026-04-01 — First lawsuit filed
 
-Affected organizations begin identifying the malicious versions in installation logs; incident-response and forensic work begins. LiteLLM project hardens its CI/CD posture.
+A contractor files a proposed class action. More follow within days.
 
-### 2026-03-31 — Mercor internal detection
+### 2026-05-19 — Lawsuits consolidated
 
-Mercor traces unauthorised access back to credentials harvested from its LiteLLM installations during the exposure window.
+The court combines seven cases.
 
-### 2026-04-01 — Lapsus$ claim + lawsuit
+### 2026-06-25 — Individual notices sent
 
-Lapsus$ publicly claims the Mercor breach, publishes proof-of-theft samples, and issues a ransom demand. Class-action lawsuit filed the same day.
+Mercor begins emailing affected people and notifies state regulators.
 
-### 2026-04-02 — Mercor customer notifications
+### 2026-07-02 — FBI alert on TeamPCP
 
-Mercor confirms the breach to customers including Meta, Anthropic, and OpenAI. Meta announces a pause in AI-data work with Mercor.
+The FBI lists LiteLLM among the tools the group modified.
 
-### 2026-04-08 — Incident reporting stabilises
+### 2026-11-30 — Agreement in principle reported
 
-Wider sector reporting converges on the TeamPCP ↔ LiteLLM ↔ Mercor attribution chain.
+The parties tell the court they have agreed on the main terms of a settlement.
+
+### 2026-12-17 — Second cyberattack confirmed
+
+Mercor's chief executive says a new incident affected limited parts of its infrastructure and was contained within 24 hours. Reuters dates it to late November. Forbes, cited by Reuters and TechCrunch, reported that Google and Anthropic had paused work with Mercor and that OpenAI may also have been affected. Anthropic said it had no evidence that its models or customer data were compromised. Mercor declined to say what data, if any, was taken, and no attacker has been named.
 
 ## Remediation & Mitigation
 
-**For organizations that installed LiteLLM during the exposure window.**
+**If LiteLLM was installed or upgraded on March 24, 2026**
 
-- Identify exposure via package-install logs for LiteLLM `1.82.7` or `1.82.8` between approximately `2026-03-27 14:00–14:40 UTC`.
-- Rotate every API key, auth token, and credential that was reachable from the affected Python process or its environment; revoke rather than simply rotate wherever feasible.
-- Pin LiteLLM to a known-safe release (≤ `1.82.6` or ≥ `1.82.9`) and audit dependency manifests for transitive pulls.
-- Review access logs for anomalous activity during and after the exposure window for the specific credentials involved.
+- Check build logs, containers, and local environments for versions `1.82.7` and `1.82.8` installed between 10:39 and 16:00 UTC. Include cases where another package pulled LiteLLM in.
+- Search Python package directories for `litellm_init.pth`. Preserve evidence before removing it if an investigation is under way.
+- Look for connections to `models.litellm[.]cloud` and `checkmarx[.]zone`, both listed by LiteLLM as indicators.
+- Treat every secret on an affected system as stolen, and replace it.
+- LiteLLM named version `1.82.6` or earlier and version `1.83.0` as safe from this compromise. That is not advice on current releases, because later LiteLLM flaws such as [CVE-2026-42271](/zero-days/berriai-litellm-cve-2026-42271/) need their own checks.
 
-**Supply-chain hardening (general).**
+**Reducing exposure to similar attacks**
 
-- Exact version pinning and immutable-commit-SHA pinning for CI/CD actions (lessons carry across the TeamPCP campaign's several vectors).
-- Package-signature verification and software bill-of-materials (SBOM) review as part of dependency intake.
-- Isolated / sandboxed dependency installation with egress restrictions; egress telemetry on Python processes fetching dependencies.
-- SCA tools with behavioral detection, not just signature matching, to catch credential-harvesting code in otherwise-known-good libraries.
+- Pin package versions, and pin GitHub Actions to full commit hashes.
+- Set a minimum age, such as seven days, before new package releases can be installed.
+- Limit the credentials available to build systems and to services that connect to AI models.
 
-**For privileged AI/ML infrastructure owners.** Treat widely-used LLM-integration libraries as privileged dependencies deserving the same CI/CD hygiene and publishing controls as security tooling — the assumption of benign-ness is exactly the trust gradient TeamPCP exploited here.
+**For people who worked with Mercor**
+
+- The enrollment deadline for the free credit monitoring was October 1, 2026. Credit freezes and fraud alerts remain available from the credit bureaus.
 
 ## Sources & References
 
-- [TechCrunch: Mercor says it was hit by cyberattack tied to compromise of open-source LiteLLM project](https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/) — TechCrunch, 2026-03-31
-- [Fortune: USD 10 billion Mercor AI startup hit by major data breach](https://fortune.com/2026/04/02/mercor-ai-startup-security-incident-10-billion/) — Fortune, 2026-04-02
-- [The Register: LiteLLM supply-chain attack hits Mercor and thousands of others](https://www.theregister.com/2026/04/02/mercor_supply_chain_attack/) — The Register, 2026-04-02
-- [Cybernews: Mercor data breach — 4 TB of data stolen in LiteLLM supply-chain attack](https://cybernews.com/security/mercor-data-breach-litelllm-supply-chain-attack/) — Cybernews, 2026-04-02
-- [BankInfoSecurity: Mercor Breach Linked to LiteLLM Supply-Chain Attack](https://www.bankinfosecurity.com/mercor-breach-linked-to-litellm-supply-chain-attack-a-31340) — BankInfoSecurity, 2026-04-01
-- [The Next Web: Meta pauses Mercor AI work after breach exposes training secrets](https://thenextweb.com/news/meta-mercor-breach-ai-training-secrets-risk) — The Next Web, 2026-04-03
-- [CISA: Supply-Chain Compromise Alerts — TeamPCP / Trivy / LiteLLM campaign coverage (corroborating government reference, not Mercor-specific primary)](https://www.cisa.gov/news-events/alerts) — CISA, 2026-03-25
+- [California Attorney General: Mercor consumer notice](https://oag.ca.gov/system/files/Mercor%20-%20Consumer%20Notice.pdf) — California Attorney General, 2026-06-25
+- [Washington State Attorney General: Mercor.io Corporation notice of security event](https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachM24486.pdf) — Washington State Attorney General, 2026-06-26
+- [Indiana Attorney General: Data breach report, year to date 2026](https://www.in.gov/attorneygeneral/resources/DB%20Report%20YTD%202026.12.pdf) — Indiana Attorney General, 2026-12-24
+- [FBI: Cyber Criminal Group TeamPCP (FLASH-20260702-01)](https://www.ic3.gov/CSA/2026/260702.pdf) — FBI, 2026-07-02
+- [Australian Federal Police: Two WA men charged following AFP-FBI-WAPF disruption of alleged global cybercrime syndicate](https://www.afp.gov.au/news-centre/media-release/two-wa-men-charged-following-afp-fbi-wapf-disruption-alleged-global) — Australian Federal Police, 2026-08-27
+- [LiteLLM: Security Update: Suspected Supply Chain Incident](https://docs.litellm.ai/blog/security-update-march-2026) — LiteLLM, 2026-03-24
+- [Settlement Insight: In Re Mercor.IO Corporation Data Breach Litigation, consolidated complaint (court filing)](https://settlementinsight.com/documents/cand/3-26-cv-02821/consolidated-complaint-dkt-31.pdf) — Settlement Insight, 2026-06-18
+- [Settlement Insight: Mercor Data Breach: Who Was Hit, Lawsuit Status, What to Do](https://settlementinsight.com/mercor-data-breach-lawsuit) — Settlement Insight, 2026-12-24
+- [TechCrunch: Mercor says it was hit by cyberattack tied to compromise of open source LiteLLM project](https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/) — TechCrunch, 2026-03-31
+- [Fortune: Mercor, a $10 billion AI startup that works with companies including OpenAI and Anthropic, confirms major data breach](https://fortune.com/2026/04/02/mercor-ai-startup-security-incident-10-billion/) — Fortune, 2026-04-02
+- [TechCrunch: After data breach, $10B-valued startup Mercor is having a month](https://techcrunch.com/2026/04/09/after-data-breach-10b-valued-startup-mercor-is-having-a-month) — TechCrunch, 2026-04-09
+- [Reuters via WHTC: AI startup Mercor confirms second cyberattack this year after Anthropic pause](https://whtc.com/2026/12/17/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause/) — Reuters via WHTC, 2026-12-17
+- [TechCrunch: Mercor acknowledges customers paused projects after security incident](https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/) — TechCrunch, 2026-12-17

@@ -155,6 +155,27 @@ sources:
     publicationDate: "2026-11-11"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://www.al-monitor.com/originals/2026/11/belgian-ministers-odds-over-irans-alleged-role-refrigerator-cyberattacks"
+    publisher: "Al-Monitor"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.rtbf.be/article/cyberattaque-de-plusieurs-frigos-dans-des-supermarches-le-ministre-quintin-rappele-a-l-ordre-apres-avoir-evoque-une-origine-iranienne-11814638"
+    publisher: "RTBF"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://iranwire.com/en/news/160174-brussels-says-iran-may-be-behind-cyberattacks-on-supermarket-refrigeration-systems/"
+    publisher: "IranWire"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-13"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://bleepingcomputer.com/news/security/cisa-warns-of-critical-unpatched-flaw-in-danfoss-refrigeration-controllers"
     publisher: "BleepingComputer"
     publisherType: media
@@ -201,7 +222,7 @@ On the night of October 11 to 12, 2026, attackers changed settings on internet-c
 
 France attributed the October wave on November 9 to Shahid Kaveh, an offensive cyber unit of Iran's Islamic Revolutionary Guard Corps (IRGC). The European Union sanctioned the unit and three people on December 14. Iran rejects the accusation.
 
-The November wave is a separate question. The French report does not address it, and no government attribution for it was found as of December 24, 2026. The two waves are described together here because they hit the same kind of equipment three weeks apart, not because a common operator has been shown.
+The November wave is a separate question. The French report does not address it, and no formal government attribution for it was found as of December 24, 2026. Belgium's interior minister pointed to Iran as the likely perpetrator, but the foreign minister said the available information was not sufficient to hold it officially responsible. The two waves are described together here because they hit the same kind of equipment three weeks apart, not because a common operator has been shown.
 
 ## Technical Analysis
 
@@ -258,6 +279,8 @@ DomainTools points out that the forensic evidence was not released, so outsiders
 ### Responsibility for the November wave
 
 The Paris prosecutor's office opened a separate investigation into the blood service incident. ComplexDiscovery reports that the office told AFP on November 10 that it could not confirm a link to the supermarket case. The Council's December announcement describes the attacks in France and does not mention a November wave.
+
+Belgian ministers disagreed in public on November 12. Interior Minister Bernard Quintin told parliament that, based on serious indications held by the Belgian services, Iran could be behind the attacks on shops there. He said he was being diplomatically cautious and made no formal accusation. In a television interview that evening he went further and called Iran's involvement very likely, according to a Reuters report carried by Al-Monitor. Foreign Minister Maxime Prévot said it was too early to confirm Iran's role and that the available information was insufficient to hold it officially responsible. He added that any formal attribution goes through his ministry. The federal prosecutor's investigation was still open. Neither minister, as reported, named Shahid Kaveh.
 
 The pro-Russian groups NoName057(16) and Z-Pentest claimed responsibility. SentinelLABS calls Russian-aligned groups a credible line of investigation but says the claims are unverified and do not establish responsibility. DomainTools considers the claims best treated as propaganda without proof. It also reports that Romania's national cybersecurity director did not suspect a state actor in the incidents there.
 
@@ -333,6 +356,10 @@ France named Shahid Kaveh. The Paris prosecutor announced a judicial investigati
 
 Iran's foreign ministry denied involvement. Its foreign minister later said France was shifting blame for its own failures.
 
+### 2026-11-12 - Belgian ministers differ on Iran
+
+The interior minister told parliament that Iran could be behind the Belgian incidents, and that evening called this very likely. The foreign minister said it was too early to confirm.
+
 ### 2026-12-01 - CERT-FR closes its alert
 
 The agency said that closing the alert did not mean the threat had ended.
@@ -375,4 +402,7 @@ Items 1 to 8 draw on CERT-FR's alert and the U.S. fact sheet, which overlap clos
 - [Le Monde Informatique: L'Établissement français du sang touché par une cyberattaque](https://www.lemondeinformatique.fr/cybersecurite-conformite/2026-11-06-l-etablissement-francais-du-sang-touche-par-une-cyberattaque) — Le Monde Informatique, 2026-11-06
 - [ComplexDiscovery: France ties October supermarket fridge sabotage to Iran's IRGC and seeks arrest warrants](https://complexdiscovery.com/france-ties-october-supermarket-fridge-sabotage-to-irans-irgc-and-seeks-arrest-warrants/) — ComplexDiscovery, 2026-11-11
 - [Euronews: Iran rejects France's 'baseless accusations' on fridge cyberattacks](https://www.euronews.com/2026/11/11/iran-rejects-frances-baseless-accusations-on-fridge-cyberattacks) — Euronews, 2026-11-11
+- [Al-Monitor: Belgian ministers at odds over Iran's alleged role in refrigerator cyberattacks](https://www.al-monitor.com/originals/2026/11/belgian-ministers-odds-over-irans-alleged-role-refrigerator-cyberattacks) — Al-Monitor, 2026-11-13
+- [RTBF: Cyberattaque des frigos : le ministre Quintin pointe la piste iranienne, Prévot le recadre](https://www.rtbf.be/article/cyberattaque-de-plusieurs-frigos-dans-des-supermarches-le-ministre-quintin-rappele-a-l-ordre-apres-avoir-evoque-une-origine-iranienne-11814638) — RTBF, 2026-11-12
+- [IranWire: Brussels Says Iran May Be Behind Cyberattacks on Supermarket Refrigeration Systems](https://iranwire.com/en/news/160174-brussels-says-iran-may-be-behind-cyberattacks-on-supermarket-refrigeration-systems/) — IranWire, 2026-11-13
 - [BleepingComputer: CISA warns of critical unpatched flaw in Danfoss refrigeration controllers](https://bleepingcomputer.com/news/security/cisa-warns-of-critical-unpatched-flaw-in-danfoss-refrigeration-controllers) — BleepingComputer, 2026-11-25
