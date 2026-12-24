@@ -6,8 +6,8 @@ attackType: supply-chain
 severity: high
 sector: Technology / AI Services
 geography: Global
-threatActor: TeamPCP
-attributionConfidence: A4
+threatActor: Unknown
+attributionConfidence: A6
 reviewStatus: draft_ai
 confidenceGrade: C
 generatedBy: dangermouse-bot
@@ -157,7 +157,7 @@ sources:
 
 Mercor, a company that supplies human experts for AI training work, was breached in March 2026 through a tampered open-source package. On March 24, two malicious versions of **LiteLLM**, a Python library, were published to the PyPI package index. An intruder had access to some Mercor systems from March 24 to 30 and downloaded data, according to the company's notices to state regulators.
 
-The stolen data included Social Security, passport, and driver's license numbers. Indiana's breach register gives a total of 21,677 people affected. The extortion group [LAPSUS$](/threat-actors/lapsus/) claimed the theft and said it had up to 4 TB of data. Mercor has not confirmed that claim.
+The stolen data included Social Security, passport, and driver's license numbers. Indiana's breach register gives a total of 21,677 people affected. An extortion crew using the name LAPSUS$ claimed the theft and said it had up to 4 TB of data. Mercor has not confirmed that claim.
 
 The FBI attributes the LiteLLM tampering to [TeamPCP](/threat-actors/teampcp/), as part of a [wider supply-chain campaign](/campaigns/teampcp-supply-chain-campaign-2026/). Seven proposed class actions against Mercor were combined into one case, and the parties reported an agreement in principle on November 30, 2026.
 
@@ -213,7 +213,9 @@ By March 31, LAPSUS$ had listed Mercor on its leak site with samples. The consol
 
 **LiteLLM compromise.** An FBI alert of July 2, 2026, names TeamPCP as the group that modified LiteLLM, along with Trivy, KICS, and the Telnyx Python SDK. On August 26, Australian police charged two men whom the FBI describes as alleged TeamPCP members. The police release does not mention LiteLLM or Mercor, and the charges are unproven.
 
-**Mercor data theft.** LAPSUS$ claimed it. Mercor declined to say whether its incident was connected to that claim, and its notices name no group. Fortune cited Wiz researchers who believe TeamPCP had begun working with LAPSUS$ and other extortion groups. The FBI says TeamPCP has collaborated with other threat groups but does not name them. The overall rating is therefore low, although the LiteLLM part is well supported.
+**Mercor data theft.** LAPSUS$ claimed it. Mercor declined to say whether its incident was connected to that claim, and its notices name no group. Fortune cited Wiz researchers who believe TeamPCP had begun working with LAPSUS$ and other extortion groups. The FBI says TeamPCP has collaborated with other threat groups but does not name them. No official source says who entered Mercor's own systems, so this page lists the actor as unknown, although the LiteLLM part is well supported.
+
+**The LAPSUS$ name.** The sources cited here do not show that this crew is the group active in 2021 and 2022, described in the [LAPSUS$ profile](/threat-actors/lapsus/).
 
 ## Timeline
 
@@ -254,6 +256,8 @@ The parties tell the court they have agreed on the main terms of a settlement.
 Mercor's chief executive says a new incident affected limited parts of its infrastructure and was contained within 24 hours. Reuters dates it to late November. Forbes, cited by Reuters and TechCrunch, reported that Google and Anthropic had paused work with Mercor and that OpenAI may also have been affected. Anthropic said it had no evidence that its models or customer data were compromised. Mercor declined to say what data, if any, was taken, and no attacker has been named.
 
 ## Remediation & Mitigation
+
+**Correction.** On 2026-12-24 this page corrected the LiteLLM exposure date from March 27 to March 24, 2026. Anyone who searched logs only for March 27 should repeat the check.
 
 **If LiteLLM was installed or upgraded on March 24, 2026**
 

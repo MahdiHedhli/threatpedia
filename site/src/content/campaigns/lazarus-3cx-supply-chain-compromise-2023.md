@@ -1,8 +1,8 @@
 ---
 campaignId: "TP-CAMP-2023-0002"
 title: "Lazarus Group Operation SmoothOperator — 3CX Software Supply Chain Compromise"
-startDate: 2023-03-01
-endDate: 2023-04-30
+startDate: 2022-11-01
+endDate: 2023-03-31
 ongoing: false
 attackType: "Software Supply Chain Attack"
 severity: critical
@@ -14,11 +14,14 @@ reviewStatus: "draft_ai"
 confidenceGrade: B
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-12
-cves: []
+cves:
+  - "CVE-2023-29059"
 relatedIncidents:
   - "3cx-desktopapp-software-supply-chain-compromise-2023"
 tags:
   - "lazarus-group"
+  - "unc4736"
+  - "applejeus"
   - "dprk"
   - "supply-chain"
   - "3cx"
@@ -26,141 +29,262 @@ tags:
   - "voip"
   - "x-trader"
   - "veiledsignal"
-  - "iconic-stealer"
+  - "iconicstealer"
+  - "gopuram"
   - "poolrat"
   - "north-korea"
 sources:
-  - url: "https://www.cisa.gov/news-events/alerts/2023/03/30/supply-chain-attack-against-3cxdesktopapp"
-    publisher: "CISA"
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2023-29059"
+    publisher: "National Vulnerability Database"
     publisherType: government
     reliability: R1
-    publicationDate: "2023-03-30"
-    accessDate: "2026-05-12"
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.sentinelone.com/blog/smoothoperator-ongoing-campaign-trojanized-3cx-software"
+  - url: "https://www.3cx.com/blog/news/desktopapp-security-alert-updates/"
+    publisher: "3CX"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-03-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise/"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-04-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.3cx.com/blog/news/mandiant-security-update2/"
+    publisher: "3CX"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-04-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sentinelone.com/blog/smoothoperator-ongoing-campaign-trojanizes-3cx-software-in-software-supply-chain-attack/"
     publisher: "SentinelOne"
     publisherType: vendor
     reliability: R2
     publicationDate: "2023-03-29"
-    accessDate: "2026-05-12"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.mandiant.com/resources/blog/3cx-software-supply-chain-compromise"
-    publisher: "Mandiant"
+  - url: "https://www.crowdstrike.com/en-us/blog/crowdstrike-detects-and-prevents-active-intrusion-campaign-targeting-3cxdesktopapp-customers/"
+    publisher: "CrowdStrike"
     publisherType: vendor
     reliability: R2
+    publicationDate: "2023-03-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/gopuram-backdoor-deployed-through-3cx-supply-chain-attack/109344/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
     publicationDate: "2023-04-03"
-    accessDate: "2026-05-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/campaigns/C0057"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/symantec-north-korean-3cx-hackers-also-hit-critical-infrastructure-orgs/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2023-04-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/drift-crypto-theft-post-mortem-north-korea"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/groups/G1049/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1195.002"
     techniqueName: "Compromise Software Supply Chain"
     tactic: "Initial Access"
-    attackVersion: "v19.0"
-    notes: "Lazarus Group compromised the 3CX build environment via a prior supply chain intrusion involving trojanized Trading Technologies X_TRADER software, enabling injection of malicious code into signed 3CX DesktopApp installers distributed to customers through the official update mechanism."
-  - techniqueId: "T1204.002"
-    techniqueName: "Malicious File"
-    tactic: "Execution"
-    attackVersion: "v19.0"
-    notes: "End users installed trojanized 3CX DesktopApp updates through the application's built-in auto-update mechanism, executing malicious builds signed with legitimate 3CX certificates without awareness of the compromise."
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Mandiant describes a tampered X_TRADER installer that led into 3CX, whose own Windows and macOS build environments were then compromised to ship malicious DesktopApp builds."
+  - techniqueId: "T1078"
+    techniqueName: "Valid Accounts"
+    tactic: "Initial Access"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "3CX says the attacker entered its network through the VPN with an employee's stolen corporate credentials."
+  - techniqueId: "T1543.004"
+    techniqueName: "Launch Daemon"
+    tactic: "Persistence"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Mandiant says the POOLRAT backdoor on the 3CX macOS build server used Launch Daemons to persist."
+  - techniqueId: "T1027"
+    techniqueName: "Obfuscated Files or Information"
+    tactic: "Stealth"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "SentinelOne describes encoded and encrypted command server addresses appended to icon files."
+  - techniqueId: "T1217"
+    techniqueName: "Browser Information Discovery"
+    tactic: "Discovery"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Mandiant says ICONICSTEALER collects browser history along with application configuration data."
   - techniqueId: "T1071.001"
     techniqueName: "Web Protocols"
     tactic: "Command and Control"
-    attackVersion: "v19.0"
-    notes: "ICONIC Stealer and POOLRAT communicated with attacker-controlled infrastructure over HTTPS, using GitHub-hosted icon files as an initial staging mechanism to retrieve encrypted C2 configuration before establishing direct command-and-control channels."
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "CrowdStrike observed HTTPS beaconing from the DesktopApp to servers run by the attacker."
+  - techniqueId: "T1102.001"
+    techniqueName: "Dead Drop Resolver"
+    tactic: "Command and Control"
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Mandiant says the SUDDENICON downloader read further command servers from encrypted icon files hosted on GitHub."
 ---
 
 ## Executive Summary
 
-Operation SmoothOperator was a software supply chain attack in which Lazarus Group, a threat actor attributed to the Democratic People's Republic of Korea (DPRK), compromised the build environment of 3CX, an enterprise VoIP communications platform. Beginning in late March 2023, trojanized versions of the 3CX DesktopApp were distributed to customers through the software's official signed update mechanism. The malicious builds targeted Windows and macOS systems and delivered a multi-stage payload chain culminating in the ICONIC Stealer infostealer and, in a subset of cases, the POOLRAT backdoor.
+In March 2023, customers of the business phone software company 3CX received signed desktop app builds that contained malicious code. SentinelOne named the activity SmoothOperator. The malicious builds are tracked as CVE-2023-29059.
 
-CISA issued an alert on March 30, 2023, the day after SentinelOne published initial technical findings. Mandiant subsequently attributed the campaign to UNC4736, a cluster assessed with high confidence as a Lazarus Group sub-operation acting under DPRK direction. The US government confirmed North Korean responsibility and the attack was characterized as a double supply chain compromise: the 3CX build environment was itself seeded through a prior supply chain intrusion involving trojanized Trading Technologies X_TRADER software, which had compromised 3CX developer workstations months earlier.
+The attack was one supply chain compromise leading to another. In 2022 a 3CX employee installed a tampered copy of X_TRADER, a trading program from Trading Technologies, on a personal computer. The attacker used credentials stolen from that computer to enter 3CX and reach the systems that build its Windows and macOS apps.
 
-3CX reported more than 600,000 customers and approximately 12 million daily users at the time of the compromise. The attacker-controlled trojanized builds carried valid 3CX code-signing certificates, allowing them to pass standard endpoint verification controls and reach enterprise environments across financial services, critical infrastructure, and technology sectors worldwide.
+Several security companies link the attack to North Korea. Mandiant tracks the attacker as UNC4736 and connects it, with moderate confidence, to the AppleJeus activity against cryptocurrency firms. Kaspersky attributed the campaign to Lazarus Group with medium to high confidence. The names overlap: MITRE ATT&CK lists UNC4736 as another name for the AppleJeus group and places that group under the broader Lazarus umbrella. The affected versions and the investigation are covered in more detail under the [3CX DesktopApp compromise](/incidents/3cx-desktopapp-software-supply-chain-compromise-2023/).
 
 ## Technical Analysis
 
-The 3CX compromise was a two-stage supply chain attack. The first stage involved the prior infection of at least one 3CX developer workstation through trojanized X_TRADER software from Trading Technologies — an independent software vendor whose installer had been backdoored in a separate Lazarus Group operation. This initial compromise gave the attacker access to the 3CX build environment.
+**The way in.** X_TRADER was reportedly discontinued in 2020, but the installer could still be downloaded from the Trading Technologies website in 2022. It carried a valid Trading Technologies signature and installed a backdoor called VEILEDSIGNAL.
 
-The attacker modified the Windows and macOS 3CX DesktopApp source or build pipeline to inject a malicious DLL. On Windows, the payload was embedded in ffmpeg.dll and d3dcompiler_47.dll, which are legitimate dependencies bundled with the application. On macOS, a dylib variant performed the equivalent function. The modified builds were signed using 3CX's own valid code-signing certificates and distributed through the official 3CX update delivery infrastructure.
+**Inside 3CX.** The first sign of the attacker in 3CX's network was a VPN connection two days after the employee's computer was infected. The attacker collected more credentials and moved between systems with a version of the public Fast Reverse Proxy tool. On the Windows build environment, Mandiant found the TAXHAUL launcher and the COLDCAT downloader. On the macOS build server, it found the POOLRAT backdoor.
 
-Upon execution, the malicious DLL decoded an encrypted payload embedded within an icon file retrieved from a GitHub repository under attacker control. This staging mechanism used GitHub-hosted .ico files as a dead-drop resolver to load the next-stage payload without direct C2 contact at initial execution, reducing the chance of detection by network controls.
+**On customers' computers.** The Windows app loaded a compromised `ffmpeg.dll`. Its downloader, SUDDENICON, fetched icon files from a GitHub repository. Encrypted data in those files gave the address of the next server. That server delivered ICONICSTEALER, which collected computer details, 3CX settings, and browsing history from Chrome, Edge, Brave, and Firefox. The macOS app carried a modified `libffmpeg.dylib`, which contacted a server and fetched a second file called UpdateAgent.
 
-The first-stage payload delivered was ICONIC Stealer, which enumerated and exfiltrated browser-stored credentials, session cookies, and system information from compromised hosts. On a subset of targeted systems — assessed by Mandiant as a deliberate secondary-stage selection by the attacker — POOLRAT, a full-featured macOS backdoor with persistent command execution capability, was deployed.
-
-No zero-day vulnerability was used. The attack relied on the trusted distribution channel of a legitimate, signed software update, and on the implicit trust enterprise environments place in vendor-supplied application packages.
+**Selected victims.** CrowdStrike saw second-stage tools, and a small number of cases in which a person operated the attack by hand. Kaspersky found a modular backdoor called Gopuram on fewer than ten computers and said the attacker had specifically chosen cryptocurrency companies.
 
 ## Attack Chain
 
-### Stage 1: Initial Build Environment Compromise
+### Stage 1: Tampered Trading Software
 
-The 3CX build environment was compromised through a prior supply chain intrusion. A 3CX developer workstation was infected with VEILEDSIGNAL malware delivered via a trojanized installer for Trading Technologies X_TRADER, a legitimate financial trading platform software package that had been backdoored in a separate Lazarus Group operation. This workstation access provided the attacker with a foothold sufficient to reach the 3CX software development and build pipeline.
+A 3CX employee installed the X_TRADER package on a personal computer in 2022. VEILEDSIGNAL gave the attacker control of that computer.
 
-### Stage 2: Malicious Code Injection into 3CX DesktopApp
+### Stage 2: Entry to 3CX
 
-The attacker injected a malicious component into the 3CX DesktopApp build for both Windows and macOS. On Windows, the ffmpeg.dll bundled with the application was replaced or modified to contain encoded shellcode. On macOS, a malicious dylib was introduced into the build. The resulting installers were signed with 3CX's legitimate code-signing certificates and published via the official 3CX update channel.
+The attacker signed in to the 3CX VPN with the employee's corporate credentials, then harvested more credentials and moved through the network.
 
-### Stage 3: Payload Staging via GitHub Dead Drop
+### Stage 3: Build Systems
 
-On execution by end users, the malicious component retrieved encrypted payload data embedded in .ico image files hosted in attacker-controlled GitHub repositories. This dead-drop staging mechanism delayed direct C2 contact and allowed the attacker to serve the next-stage payload only to selected systems. The GitHub repositories were taken down following public disclosure.
+The attacker compromised the Windows and macOS build environments.
 
-### Stage 4: ICONIC Stealer Execution
+### Stage 4: Signed Malicious Builds
 
-The decoded payload executed ICONIC Stealer, which performed automated collection of browser-stored credentials, session data, and system telemetry from the compromised host and transmitted this data to attacker-controlled infrastructure over HTTPS.
+3CX shipped DesktopApp versions that contained the attacker's code.
 
-### Stage 5: Selective POOLRAT Deployment
+### Stage 5: Data Collection
 
-On a subset of compromised hosts assessed as high-priority targets, the attacker deployed POOLRAT, a macOS-focused backdoor providing persistent remote command execution. POOLRAT's deployment pattern indicated manual attacker selection of downstream targets from the pool of ICONIC Stealer victims.
+On Windows, the app fetched server addresses hidden in icon files and then downloaded ICONICSTEALER.
+
+### Stage 6: Follow-On Access
+
+A small number of victims received further tools, including Gopuram at cryptocurrency companies.
 
 ## MITRE ATT&CK Mapping
 
-T1195.002 - Compromise Software Supply Chain: Lazarus Group compromised the 3CX build environment via a prior supply chain intrusion involving trojanized Trading Technologies X_TRADER software, enabling injection of malicious code into signed 3CX DesktopApp installers distributed to customers through the official update mechanism.
+### Initial Access
 
-T1204.002 - Malicious File: End users installed trojanized 3CX DesktopApp updates through the application's built-in auto-update mechanism, executing malicious builds signed with legitimate 3CX certificates without awareness of the compromise.
+T1195.002 - Compromise Software Supply Chain: Mandiant describes a tampered X_TRADER installer that led into 3CX, whose own Windows and macOS build environments were then compromised to ship malicious DesktopApp builds.
 
-T1071.001 - Web Protocols: ICONIC Stealer and POOLRAT communicated with attacker-controlled infrastructure over HTTPS, using GitHub-hosted icon files as an initial staging mechanism to retrieve encrypted C2 configuration before establishing direct command-and-control channels.
+T1078 - Valid Accounts: 3CX says the attacker entered its network through the VPN with an employee's stolen corporate credentials.
+
+### Persistence
+
+T1543.004 - Launch Daemon: Mandiant says the POOLRAT backdoor on the 3CX macOS build server used Launch Daemons to persist.
+
+### Stealth
+
+T1027 - Obfuscated Files or Information: SentinelOne describes encoded and encrypted command server addresses appended to icon files.
+
+### Discovery
+
+T1217 - Browser Information Discovery: Mandiant says ICONICSTEALER collects browser history along with application configuration data.
+
+### Command and Control
+
+T1071.001 - Web Protocols: CrowdStrike observed HTTPS beaconing from the DesktopApp to servers run by the attacker.
+
+T1102.001 - Dead Drop Resolver: Mandiant says the SUDDENICON downloader read further command servers from encrypted icon files hosted on GitHub.
 
 ## Timeline
 
-### 2022 — Trading Technologies X_TRADER Supply Chain Compromise
+### 2022 — X_TRADER Infects a 3CX Employee
 
-Lazarus Group backdoored the Trading Technologies X_TRADER installer in a separate operation. This compromised installer infected at least one 3CX developer workstation with VEILEDSIGNAL malware, providing initial access to the 3CX build environment months before the 3CX customer-facing compromise was activated.
+Mandiant traces the start of the 3CX intrusion to 2022. MITRE ATT&CK dates the campaign from November 2022 to March 2023.
 
-### 2023-03-29 — SentinelOne Publishes Initial Findings
+### 2023-03-22 — Detections Rise
 
-SentinelOne published the first public technical report identifying trojanized 3CX DesktopApp builds, naming the operation SmoothOperator. The report documented the malicious DLL loading chain and the GitHub dead-drop staging mechanism.
+SentinelOne saw a spike in alerts on the 3CX desktop app.
 
-### 2023-03-30 — CISA Issues Alert
+### 2023-03-29 — Public Warnings
 
-CISA issued an alert advising organizations to review environments for the trojanized 3CX DesktopApp versions and apply mitigations, directing organizations to treat deployed instances of the affected versions as potentially compromised.
+CrowdStrike and SentinelOne published their findings. CrowdStrike suspected the actor it calls Labyrinth Chollima.
 
-### 2023-03-30 — 3CX Acknowledges Compromise
+### 2023-03-30 — 3CX Confirms the Affected Versions
 
-3CX acknowledged that the DesktopApp had been compromised and directed users to uninstall the affected application pending a clean build. 3CX engaged Mandiant to conduct an independent investigation.
+3CX told customers to uninstall the app and appointed Mandiant to investigate. CVE-2023-29059 was published the same day.
 
-### 2023-04-03 — Mandiant Attributes to UNC4736
+### 2023-04-03 — Kaspersky Reports Gopuram
 
-Mandiant published attribution findings assigning the campaign to UNC4736, a cluster assessed as a Lazarus Group sub-operation acting under DPRK direction. Mandiant's investigation identified the Trading Technologies X_TRADER compromise as the first-stage supply chain intrusion.
+Kaspersky described the backdoor found at cryptocurrency companies.
 
-### 2023-04-12 — 3CX Releases Clean Build and Remediation Guidance
+### 2023-04-20 — The Earlier Compromise Is Revealed
 
-3CX released updated clean versions of the DesktopApp for Windows and macOS and published remediation guidance for affected customers.
+Mandiant and 3CX reported that tampered X_TRADER software was the way in. Mandiant said it was the first time it had seen one software supply chain attack lead to another.
 
-### 2023-04 — Double Supply Chain Link Publicly Confirmed
+### 2023-04-21 — More X_TRADER Victims
 
-Mandiant confirmed that the root cause of the 3CX compromise was itself a supply chain attack — the trojanized Trading Technologies X_TRADER installer — establishing Operation SmoothOperator as a double supply chain attack.
+SecurityWeek reported Symantec's finding that X_TRADER had also affected four other organizations: two in energy and two in financial trading.
+
+### 2026-04 — The Same Cluster Is Linked to Later Thefts
+
+The Record reported that a trading company involved in the [Drift Protocol theft](/incidents/drift-protocol-dprk-exploit-2026/) was linked to UNC4736, and that investigators tied that theft to the October 2024 theft from Radiant Capital.
 
 ## Remediation & Mitigation
 
-CISA and 3CX directed immediate uninstallation of the affected Windows and macOS DesktopApp versions: 18.12.407 and 18.12.416 for Windows; 18.11.1213, 18.12.402, 18.12.407, and 18.12.416 for macOS. Organizations were advised to treat any host that had run the affected versions as potentially compromised and to initiate incident response procedures accordingly.
+The affected versions are:
 
-Recommended actions included auditing affected endpoints for indicators of compromise associated with ICONIC Stealer and POOLRAT; reviewing browser credential stores and rotating any credentials accessible on affected hosts; examining network logs for connections to the GitHub repositories and C2 infrastructure documented in CISA and SentinelOne advisories; and applying enhanced monitoring for POOLRAT persistence mechanisms on macOS systems where the backdoor may have been deployed.
+- **Windows:** 18.12.407 and 18.12.416
+- **macOS:** 18.11.1213, 18.12.402, 18.12.407, and 18.12.416
 
-3CX migrated customers to a browser-based PWA client as an interim measure while clean installers were prepared. The Electron-based DesktopApp was phased out to reduce the attack surface presented by the locally installed application.
+3CX told customers to uninstall these versions and recommended its browser-based web app instead. Remove any stored installers of these versions too.
 
-Additional supply chain security recommendations arising from this incident include: verifying the integrity of third-party software dependencies used in build pipelines; implementing build environment isolation and restricting code-signing access to hardened, audited systems; and auditing developer workstations for access paths to CI/CD and build infrastructure.
+Treat a computer that ran an affected version as possibly compromised. Check it against the indicators published by CrowdStrike, SentinelOne, Mandiant, and Kaspersky. Also look for X_TRADER, which should no longer be in use anywhere. Removing the app does not remove tools that were installed later, such as Gopuram.
+
+For software makers, the case shows the risk of corporate credentials on personal computers. Separate build systems from the office network, limit who can reach them, and monitor them.
+
+Correction, 2026-12-24: until this date the page said that POOLRAT was installed on selected customers' Macs and advised looking for it there. Mandiant found POOLRAT on 3CX's own build server; the backdoor reported on selected customers' computers was Gopuram. The page also said that the U.S. government had confirmed North Korean responsibility, which no source reviewed supports.
 
 ## Sources & References
 
-- [CISA: Supply Chain Attack Against 3CXDesktopApp](https://www.cisa.gov/news-events/alerts/2023/03/30/supply-chain-attack-against-3cxdesktopapp) — CISA, 2023-03-30
-- [SentinelOne: SmoothOperator — Ongoing Campaign Trojanized 3CX Software](https://www.sentinelone.com/blog/smoothoperator-ongoing-campaign-trojanized-3cx-software) — SentinelOne, 2023-03-29
-- [Mandiant: 3CX Software Supply Chain Compromise](https://www.mandiant.com/resources/blog/3cx-software-supply-chain-compromise) — Mandiant, 2023-04-03
+- [National Vulnerability Database: CVE-2023-29059](https://nvd.nist.gov/vuln/detail/CVE-2023-29059) — National Vulnerability Database, 2026-06-17
+- [3CX: 3CX DesktopApp Security Alert - Mandiant Appointed to Investigate](https://www.3cx.com/blog/news/desktopapp-security-alert-updates/) — 3CX, 2023-03-30
+- [Mandiant: 3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise; Suspected North Korean Actor Responsible](https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise/) — Mandiant, 2023-04-20
+- [3CX: Security Update Thursday 20 April 2023 – Initial Intrusion Vector Found](https://www.3cx.com/blog/news/mandiant-security-update2/) — 3CX, 2023-04-20
+- [SentinelOne: 3CX SmoothOperator | 3CXDesktopApp in Supply Chain Attack](https://www.sentinelone.com/blog/smoothoperator-ongoing-campaign-trojanizes-3cx-software-in-software-supply-chain-attack/) — SentinelOne, 2023-03-29
+- [CrowdStrike: CrowdStrike Falcon Platform Detects and Prevents Active Intrusion Campaign Targeting 3CXDesktopApp Customers](https://www.crowdstrike.com/en-us/blog/crowdstrike-detects-and-prevents-active-intrusion-campaign-targeting-3cxdesktopapp-customers/) — CrowdStrike, 2023-03-29
+- [Kaspersky: Not just an infostealer: Gopuram backdoor deployed through 3CX supply chain attack](https://securelist.com/gopuram-backdoor-deployed-through-3cx-supply-chain-attack/109344/) — Kaspersky, 2023-04-03
+- [MITRE ATT&CK: 3CX Supply Chain Attack, Campaign C0057](https://attack.mitre.org/campaigns/C0057) — MITRE ATT&CK, 2026-07-31
+- [SecurityWeek: North Korean 3CX Hackers Also Hit Critical Infrastructure Orgs: Symantec](https://www.securityweek.com/symantec-north-korean-3cx-hackers-also-hit-critical-infrastructure-orgs/) — SecurityWeek, 2023-04-21
+- [The Record: 'It reads like a spy novel': $280 million theft from Drift involved North Korean fake companies, cutouts](https://therecord.media/drift-crypto-theft-post-mortem-north-korea) — The Record, 2026-04-10
+- [MITRE ATT&CK: AppleJeus (G1049)](https://attack.mitre.org/groups/G1049/) — MITRE ATT&CK, 2026-07-31
