@@ -1,12 +1,12 @@
 ---
 campaignId: "TP-CAMP-2024-0002"
 title: "Midnight Blizzard SVR Cloud Credential and Spear-Phishing Campaign 2024"
-startDate: 2023-10-01
-endDate: 2024-05-31
+startDate: 2023-05-01
+endDate: 2024-10-29
 ongoing: false
-attackType: "Credential Theft / Cloud Access"
+attackType: "Credential Theft / Cloud Access / Spear-Phishing"
 severity: critical
-sector: "Government"
+sector: "Government / Technology"
 geography: "Global"
 threatActor: "Midnight Blizzard"
 attributionConfidence: A1
@@ -25,145 +25,226 @@ tags:
   - "credential-theft"
   - "cloud"
   - "state-sponsored"
+  - "password-spraying"
 sources:
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-057a"
+  - url: "https://www.ic3.gov/CSA/2024/240226.pdf"
+    publisher: "UK NCSC"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-02-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/395cf9c"
     publisher: "CISA"
     publisherType: government
     reliability: R1
-    publicationDate: "2024-02-26"
-    accessDate: "2026-05-07"
+    publicationDate: "2024-04-11"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.ncsc.gov.uk/news/uk-and-allies-expose-russian-intelligence-services-targeting-political-and-diplomatic-entities"
-    publisher: "NCSC UK"
-    publisherType: government
+  - url: "https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/"
+    publisher: "Microsoft Security Response Center"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2024-02-26"
-    accessDate: "2026-05-07"
+    publicationDate: "2024-01-19"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack"
     publisher: "Microsoft Security"
     publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-01-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files"
+    publisher: "Microsoft Security"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-10-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/hpe-says-russian-government-hackers-had-access-to-emails-for-6-months/amp/"
+    publisher: "SecurityWeek"
+    publisherType: media
     reliability: R2
     publicationDate: "2024-01-25"
-    accessDate: "2026-05-07"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/alerts/2024/03/05/cisa-and-partner-agencies-release-advisory-midnight-blizzard"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2024-03-05"
-    accessDate: "2026-05-07"
+  - url: "https://www.cnbc.com/2024/03/08/microsoft-says-russian-hacking-group-is-still-trying-to-crack-its-systems.html"
+    publisher: "CNBC"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-03-08"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: "T1566.002"
-    techniqueName: "Spearphishing Link"
-    tactic: "Initial Access"
-    notes: "The actors sent targeted spear-phishing emails with links to credential-harvesting pages to obtain valid credentials for cloud service accounts at targeted organizations."
   - techniqueId: "T1110.003"
     techniqueName: "Password Spraying"
     tactic: "Credential Access"
-    notes: "Advisory AA24-057a documented the use of password spraying against cloud accounts, including targeting dormant and service accounts that may not have consistent monitoring applied."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft and the February 2024 joint advisory describe password spraying against test and service accounts."
   - techniqueId: "T1078.004"
     techniqueName: "Cloud Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory describes access through service accounts and the unused accounts of former staff."
+  - techniqueId: "T1528"
+    techniqueName: "Steal Application Access Token"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory says the actors used tokens to enter accounts without a password."
+  - techniqueId: "T1621"
+    techniqueName: "Multi-Factor Authentication Request Generation"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory describes repeated sign-in prompts sent until the victim accepts one."
+  - techniqueId: "T1098.005"
+    techniqueName: "Device Registration"
     tactic: "Persistence"
-    notes: "After obtaining credentials, the actors authenticated using valid cloud accounts to access email and file storage systems, maintaining persistent access through legitimate authentication flows."
-  - techniqueId: "T1550.001"
-    techniqueName: "Application Access Token"
-    tactic: "Lateral Movement"
-    notes: "The actors used stolen OAuth tokens and application access tokens to authenticate to cloud services without requiring repeated credential use, reducing detection opportunities."
-  - techniqueId: "T1090.003"
-    techniqueName: "Multi-hop Proxy"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory describes actors registering their own device on the victim's cloud tenant."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the actors gave their applications a role that opens Exchange Online mailboxes."
+  - techniqueId: "T1090.002"
+    techniqueName: "External Proxy"
     tactic: "Command and Control"
-    notes: "Advisory AA24-057a noted the use of residential proxy networks and IP addresses associated with legitimate commercial or residential services to obfuscate the geographic origin of authentication activity."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory maps the group's use of residential proxies to this technique."
+  - techniqueId: "T1566.001"
+    techniqueName: "Spearphishing Attachment"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft describes Remote Desktop files attached to emails from October 22, 2024."
 ---
 
 ## Executive Summary
 
-Midnight Blizzard, a threat actor attributed to the Russian Foreign Intelligence Service (SVR) by the United States, United Kingdom, and partner governments, conducted a credential theft and cloud access campaign targeting government, diplomatic, defense, technology, and civil society organizations in 2024. The campaign adapted established SVR intrusion tradecraft to target cloud-hosted services rather than on-premises infrastructure.
+Midnight Blizzard, also called [APT29](/threat-actors/apt29/), is a hacking group that the United States, the United Kingdom, and their partners tie to Russia's Foreign Intelligence Service (SVR). From 2023 into 2024 it went after cloud accounts, above all company email. In October 2024 it followed with a large wave of targeted email.
 
-CISA, the FBI, NSA, and international partners published advisory AA24-057a in February 2024, documenting the tactics used by SVR actors to gain initial access to cloud environments. The advisory specifically noted that actors shifted to targeting cloud accounts after victim organizations migrated from on-premises systems, using password spraying, credential phishing, and token theft techniques against cloud service providers.
+Two companies disclosed break-ins in January 2024. Microsoft said the group had read some corporate email, including that of senior leaders and of cybersecurity and legal staff. Hewlett Packard Enterprise (HPE) said the group had been in its cloud email since May 2023. In April 2024, CISA told federal agencies that some of their correspondence with Microsoft had been stolen too.
 
-Microsoft disclosed in January 2024 that its own corporate email environment had been accessed by Midnight Blizzard beginning in November 2023, with the actors targeting the accounts of senior leadership and personnel in cybersecurity and legal functions. This disclosure provided technical detail corroborating the advisory and provided additional context on the campaign scope.
+The October 2024 emails were sent to thousands of people at more than 100 organizations. The group has stayed active since, and its newer operations are covered in its profile.
 
 ## Technical Analysis
 
-The campaign reflected an adaptation of SVR tradecraft to cloud-hosted environments. Advisory AA24-057a documented that the actors used multiple credential acquisition methods: password spraying against cloud accounts, targeting of dormant accounts and service accounts that may receive less active monitoring, and spear-phishing for credentials to cloud services.
+**Microsoft.** From late November 2023, the group tried common passwords against many accounts and got into an old test account that had no multifactor authentication (MFA). From there it took over an old test application that still had high-level access to Microsoft's corporate systems. It used that application to give itself a role that opens mailboxes. It hid behind residential proxy networks, which send traffic through a very large number of home internet addresses. Microsoft detected the intrusion on January 12, 2024. It said that only a very small percentage of corporate email accounts were affected.
 
-After obtaining valid credentials, the actors authenticated using those credentials to access cloud-hosted email and file storage services. CISA's advisory noted that the actors also used OAuth tokens and application access tokens as a means to maintain access to cloud resources without requiring repeated use of stolen passwords, reducing the likelihood of triggering credential-based alerting.
+In March 2024, Microsoft said the group was using what it had stolen to try to get further in. Some attempts had worked: the group had gained access to some of Microsoft's source code repositories and internal systems. Password spraying rose as much as tenfold in February from the month before. Microsoft said it had found no evidence that customer-facing systems it hosts were compromised.
 
-To obscure the origin of authentication activity, the actors routed connections through residential proxy infrastructure, using IP addresses associated with legitimate residential or commercial internet service providers. This technique allowed authentication events to appear to originate from locations consistent with normal user behavior, rather than from centralized attacker-controlled infrastructure.
+**HPE.** The company was told of the breach on December 12, 2023. A small percentage of mailboxes were affected, in cybersecurity, sales, and other teams. HPE said the breach was probably linked to an earlier theft of a limited number of SharePoint files.
 
-The February 2024 advisory noted that the campaign targeted organizations across multiple sectors, with a documented focus on entities involved in government, diplomatic, and policy work. The actors sought access to email archives and internal communications.
+**The joint advisory.** In February 2024, the UK's National Cyber Security Centre and partner agencies explained how the group adapts as its targets move to the cloud. The advisory lists these methods:
+
+- Guessing the passwords of service accounts, which often can't use MFA, and of dormant accounts left by former staff.
+- Using stolen tokens, which work without a password.
+- Sending repeated MFA prompts until someone accepts one.
+- Registering the attackers' own device on the victim's cloud tenant.
+- Hiding behind residential proxies.
+
+**The October 2024 emails.** The messages used Microsoft, Amazon Web Services, and Zero Trust as themes. Some posed as Microsoft staff. Each carried a signed Remote Desktop file. Opening it connected the victim's computer to a server that the group controlled, which could expose files, drives, the clipboard, connected devices, and sign-in features. Targets worked in government, higher education, defense, and nongovernmental organizations. The most activity was in the United Kingdom, Europe, Australia, and Japan.
 
 ## Attack Chain
 
-### Stage 1: Credential Acquisition
+### Stage 1: Getting In
 
-The actors obtained valid credentials for cloud accounts through spear-phishing campaigns targeting specific individuals at organizations of interest, and through password spraying attacks against cloud authentication endpoints, including against dormant accounts and service accounts.
+The group guessed the password of a weak or forgotten account, used a stolen token, or sent a malicious Remote Desktop file.
 
-### Stage 2: Initial Cloud Authentication
+### Stage 2: Holding On
 
-Using obtained credentials, the actors authenticated to cloud service platforms. The use of residential proxy infrastructure routed initial authentication attempts through IP addresses that did not indicate attacker-controlled infrastructure.
+It registered its own device or gave new rights to a cloud application.
 
-### Stage 3: Token and Session Persistence
+### Stage 3: Collection
 
-After initial authentication, the actors obtained OAuth application access tokens and session tokens associated with cloud service accounts, allowing subsequent access to cloud resources without repeated use of the stolen credentials, reducing reliance on password-based authentication.
+It read mailboxes, and at HPE it also took files from SharePoint.
 
-### Stage 4: Data Collection from Cloud Services
+### Stage 4: Reuse
 
-The actors accessed cloud-hosted email accounts and file storage services, collecting email archives and documents. At Microsoft, the actors specifically targeted accounts of senior personnel and those in security and legal roles, according to Microsoft's January 2024 disclosure.
+At Microsoft, it used information from the stolen email to try to reach more systems. That included passwords and other secrets that customers and Microsoft had shared by email.
 
 ## MITRE ATT&CK Mapping
 
-T1566.002 - Spearphishing Link: The actors sent targeted spear-phishing messages containing links to credential-harvesting infrastructure to obtain valid cloud account credentials from personnel at targeted organizations.
+**T1110.003 - Password Spraying (Credential Access)**: Microsoft and the February 2024 joint advisory describe password spraying against test and service accounts.
 
-T1110.003 - Password Spraying: Advisory AA24-057a documented password spraying activity against cloud authentication endpoints, including targeting of dormant accounts and service accounts with potentially less robust monitoring controls.
+**T1078.004 - Cloud Accounts (Initial Access)**: The joint advisory describes access through service accounts and the unused accounts of former staff.
 
-T1078.004 - Cloud Accounts: Authenticated access using valid cloud credentials allowed the actors to operate within the normal authentication flows of cloud service providers, accessing email and file storage services as authenticated users.
+**T1528 - Steal Application Access Token (Credential Access)**: The joint advisory says the actors used tokens to enter accounts without a password.
 
-T1550.001 - Application Access Token: After initial access, the actors used OAuth and application access tokens to authenticate to cloud services, maintaining access without requiring repeated use of stolen passwords.
+**T1621 - Multi-Factor Authentication Request Generation (Credential Access)**: The joint advisory describes repeated sign-in prompts sent until the victim accepts one.
 
-T1090.003 - Multi-hop Proxy: Advisory AA24-057a noted the use of residential proxy networks and IP addresses associated with legitimate commercial or residential services, obscuring the geographic origin of authentication activity.
+**T1098.005 - Device Registration (Persistence)**: The joint advisory describes actors registering their own device on the victim's cloud tenant.
+
+**T1114.002 - Remote Email Collection (Collection)**: Microsoft says the actors gave their applications a role that opens Exchange Online mailboxes.
+
+**T1090.002 - External Proxy (Command and Control)**: The joint advisory maps the group's use of residential proxies to this technique.
+
+**T1566.001 - Spearphishing Attachment (Initial Access)**: Microsoft describes Remote Desktop files attached to emails from October 22, 2024.
 
 ## Timeline
 
-### 2023-10 — Campaign Activity Period
+### 2023-05 — HPE Access Begins
 
-Advisory AA24-057a and Microsoft's January 2024 disclosure indicate that campaign activity targeting cloud environments was occurring in late 2023. The specific start date of the initial access phase was not confirmed in available source material.
+HPE later dated the start of the theft to May 2023.
 
-### 2023-11 — Microsoft Corporate Email Access
+### 2023-11 — Microsoft Intrusion Begins
 
-Microsoft's January 2024 disclosure confirmed that Midnight Blizzard actors accessed Microsoft's corporate email environment beginning in November 2023, targeting accounts of senior leadership and personnel in cybersecurity and legal functions.
+The password spraying began in late November.
 
-### 2024-01-12 — Microsoft Detects Intrusion
+### 2023-12-12 — HPE Notified
 
-Microsoft disclosed that it detected the intrusion on January 12, 2024, and disclosed the incident publicly on January 19, 2024. The company confirmed active investigation and remediation in progress.
+HPE learned that its cloud email had been breached.
 
-### 2024-01-25 — Microsoft Publishes Guidance
+### 2024-01-12 — Microsoft Detects the Intrusion
 
-Microsoft Security published guidance for responders on the Midnight Blizzard intrusion, providing technical detail on the actor's techniques and recommended detection and mitigation steps for organizations using cloud services.
+Microsoft disclosed it a week later, on January 19. It published advice for responders on January 25 and said that it was notifying other targeted organizations.
 
-### 2024-02-26 — CISA and Partners Publish AA24-057a
+### 2024-02-26 — Joint Advisory
 
-CISA, the FBI, NSA, and international partners including NCSC UK published advisory AA24-057a, documenting SVR tactics for cloud access and providing hardening guidance. The advisory noted that the campaign reflected an adaptation to cloud-hosted environments as organizations migrated from on-premises infrastructure.
+The UK, the United States, Australia, Canada, and New Zealand described the group's cloud methods.
 
-### 2024-03-05 — CISA Releases Companion Alert
+### 2024-03-08 — Microsoft Update
 
-CISA released a companion alert directing attention to the AA24-057a advisory and the associated Microsoft technical reporting, amplifying guidance for organizations using cloud services.
+Microsoft said the group had gained access to some source code repositories and was still trying to get in.
+
+### 2024-04-11 — Emergency Directive
+
+CISA made public Emergency Directive 24-02. It told federal civilian agencies to review the stolen emails, reset exposed credentials, and secure privileged Microsoft Azure accounts.
+
+### 2024-10-22 — Remote Desktop Emails
+
+The emails with Remote Desktop files began. Microsoft published its findings on October 29.
 
 ## Remediation & Mitigation
 
-Advisory AA24-057a provided hardening guidance for organizations using cloud services. Enforcing phishing-resistant multi-factor authentication on all cloud accounts reduces the effectiveness of password spraying and credential phishing. This includes service accounts and dormant accounts, which may not consistently have MFA applied and represent an avenue the advisory documented as a target of the actors.
+The joint advisory and Microsoft recommend these steps:
 
-Organizations should review OAuth application authorizations and audit tokens granted to third-party applications connected to cloud tenants. Tokens associated with unfamiliar applications or applications that have not been used recently should be reviewed and revoked where there is no business justification. Conditional access policies that restrict authentication based on device compliance state and location reduce the value of stolen credentials used from attacker-controlled infrastructure.
+- Require MFA on every account, including test accounts. Prefer methods that resist phishing.
+- Disable accounts that are no longer needed, and review regularly for dormant ones.
+- Give service accounts strong, unique passwords and only the access they need.
+- Set up decoy service accounts that nobody uses, and alert on any sign-in to them.
+- Keep session lifetimes short.
+- Allow only approved devices to register with the tenant.
+- Review applications that can read every mailbox, such as those with the full_access_as_app role.
+- Block outgoing Remote Desktop connections to the internet.
+- Don't rely on suspicious IP addresses alone, because residential proxies make them look normal. Changes in other signals, such as the user agent, can be more telling.
 
-Logging of authentication events, including OAuth token issuances and application access grants, supports detection of unauthorized access. The advisory recommended reviewing logs for authentication from residential proxy IP ranges and for accounts accessing resources from unfamiliar locations or at unusual times. Disabling or removing accounts that are no longer required reduces the available attack surface for password spraying.
-
-For organizations that have migrated to cloud environments, reviewing the applicability of on-premises security controls to cloud services and ensuring that cloud-specific monitoring and access controls are in place is a documented baseline step from the advisory.
+On December 24, 2026, two source addresses that do not open, a claim that the February 2024 advisory describes phishing for cloud passwords, and advice to review logs for residential proxy address ranges were removed. The advisory does not describe phishing as one of the group's methods.
 
 ## Sources & References
 
-- [CISA: Advisory AA24-057A — SVR Cyber Actors Adapt Tactics for Initial Cloud Access](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-057a) — CISA, 2024-02-26
-- [NCSC UK: UK and Allies Expose Russian Intelligence Services Targeting Political and Diplomatic Entities](https://www.ncsc.gov.uk/news/uk-and-allies-expose-russian-intelligence-services-targeting-political-and-diplomatic-entities) — NCSC UK, 2024-02-26
-- [Microsoft Security: Midnight Blizzard — Guidance for Responders on Nation-State Attack](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack) — Microsoft Security, 2024-01-25
-- [CISA: CISA and Partner Agencies Release Advisory on Midnight Blizzard](https://www.cisa.gov/news-events/alerts/2024/03/05/cisa-and-partner-agencies-release-advisory-midnight-blizzard) — CISA, 2024-03-05
+- [UK NCSC: SVR cyber actors adapt tactics for initial cloud access](https://www.ic3.gov/CSA/2024/240226.pdf) — UK NCSC, 2024-02-26
+- [CISA: CISA Issues Emergency Directive 24-02](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/395cf9c) — CISA, 2024-04-11
+- [Microsoft Security Response Center: Microsoft Actions Following Attack by Nation State Actor Midnight Blizzard](https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/) — Microsoft Security Response Center, 2024-01-19
+- [Microsoft Security: Midnight Blizzard: Guidance for responders on nation-state attack](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack) — Microsoft Security, 2024-01-25
+- [Microsoft Security: Midnight Blizzard conducts large-scale spear-phishing campaign using RDP files](https://microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files) — Microsoft Security, 2024-10-29
+- [SecurityWeek: HPE Says Russian Government Hackers Had Access to Emails for 6 Months](https://www.securityweek.com/hpe-says-russian-government-hackers-had-access-to-emails-for-6-months/amp/) — SecurityWeek, 2024-01-25
+- [CNBC: Microsoft says Russian hacking group is still trying to crack its systems](https://www.cnbc.com/2024/03/08/microsoft-says-russian-hacking-group-is-still-trying-to-crack-its-systems.html) — CNBC, 2024-03-08
