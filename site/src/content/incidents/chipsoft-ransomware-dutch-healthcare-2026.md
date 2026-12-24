@@ -6,7 +6,7 @@ attackType: "Ransomware"
 severity: critical
 sector: "Healthcare"
 geography: "Netherlands"
-threatActor: "Unknown"
+threatActor: "Embargo (claimed)"
 attributionConfidence: A4
 reviewStatus: "under_review"
 confidenceGrade: C
@@ -15,146 +15,247 @@ generatedDate: 2026-04-16
 cves: []
 relatedSlugs:
   - "cegedim-sante-health-breach-2026"
-  - "conduent-data-breach-2026"
+  - "mydr-poland-medical-platform-breach-2026"
   - "carecloud-healthcare-breach-2026"
 tags:
   - "ransomware"
   - "healthcare"
   - "netherlands"
   - "patient-records"
-  - "epd"
+  - "data-theft"
+  - "embargo"
   - "z-cert"
-  - "critical-infrastructure"
-  - "gdpr"
+  - "third-party-risk"
 sources:
-  - url: "https://www.autoriteitpersoonsgegevens.nl/"
-    publisher: "Autoriteit Persoonsgegevens (Dutch Data Protection Authority)"
-    publisherType: government
+  - url: "https://informatie.chipsoft.com/chip-soft-informatiepagina-ransomware-incident/"
+    publisher: "ChipSoft"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2026-04-08"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-06-04"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://z-cert.nl/"
-    publisher: "Z-CERT (Dutch Healthcare CERT)"
+  - url: "https://informatie.chipsoft.com/chip-soft-informatiepagina-ransomware-incident/veelgestelde-vragen"
+    publisher: "ChipSoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://z-cert.nl/actueel/nieuws/ransomware-incident-chipsoft-nieuwe-informatie-17-april"
+    publisher: "Z-CERT"
     publisherType: government
     reliability: R1
+    publicationDate: "2026-04-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://zoek.officielebekendmakingen.nl/kst-32761-337.html"
+    publisher: "Tweede Kamer"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://zoek.officielebekendmakingen.nl/kst-32761-339.html"
+    publisher: "Tweede Kamer"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-05-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://dewaagnederland.nl/nieuws/de-forensische-zorgspecialisten/afsluitende-update-chipsoft/"
+    publisher: "De Waag"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2026-07-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nos.nl/l/2609548"
+    publisher: "NOS"
+    publisherType: media
+    reliability: R2
     publicationDate: "2026-04-07"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.theregister.com/2026/04/08/chipsoft-ransomware-dutch-hospitals/"
-    publisher: "The Register"
+  - url: "https://therecord.media/chipsoft-ransomware-attack-disrupts-dutch-hospitals"
+    publisher: "The Record"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-08"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-04-09"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://nltimes.nl/2026/04/08/chipsoft-ransomware-attack-disrupts-dutch-healthcare"
-    publisher: "NL Times"
+  - url: "https://www.skipr.nl/nieuws/ap-66-meldingen-datalek-na-chipsoft-hack-ook-van-bedrijf-zelf/"
+    publisher: "Skipr"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-08"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.igj.nl/"
-    publisher: "Dutch Healthcare Inspectorate (IGJ)"
+  - url: "https://www.agconnect.nl/maatschappij/security/gegevens-van-218000-mensen-buitgemaakt-bij-chipsoft-hack"
+    publisher: "AG Connect"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nos.nl/artikel/2611703-hackersgroep-dreigde-patientgegevens-van-chipsoft-te-publiceren"
+    publisher: "NOS"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nos.nl/artikel/2612332-chipsoft-alle-gestolen-data-van-ransomware-aanval-vernietigd"
+    publisher: "NOS"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.lhv.nl/nieuws/cyberincident-bij-chipsoft-dit-weten-we-nu/"
+    publisher: "Landelijke Huisartsen Vereniging"
+    publisherType: community
+    reliability: R2
+    publicationDate: "2026-04-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.rdi.nl/actueel/nieuws/2026/07/13/rdi-onderzoekt-beveiligingsmaatregelen-chipsoft-naar-aanleiding-van-ransomware-aanval"
+    publisher: "Rijksinspectie Digitale Infrastructuur"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-04-08"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-07-13"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "Ransomware encrypted ChipSoft production infrastructure and patient database systems."
-  - techniqueId: "T1567"
-    techniqueName: "Exfiltration Over Web Service"
-    tactic: "Exfiltration"
-    notes: "Data exfiltration suspected prior to encryption, consistent with double-extortion model."
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
-    tactic: "Initial Access"
-    notes: "Likely VPN credential compromise or web application exploitation for initial access."
+    attack-version: "v19"
+    confidence: possible
+    evidence: "ChipSoft and Z-CERT call the event a ransomware attack, but neither says which systems, if any, were encrypted."
+  - techniqueId: "T1657"
+    techniqueName: "Financial Theft"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: probable
+    evidence: "NOS reports that Embargo threatened to publish the stolen data and that ChipSoft confirmed negotiating with the criminals."
 ---
 
-## Executive Summary
+## Summary
 
-ChipSoft BV, a Dutch healthcare software provider whose electronic patient record (EPD) system serves approximately 80% of all Dutch hospitals, suffered a critical ransomware attack on April 7, 2026. The attack disrupted clinical operations across 11 hospitals, with 9 identified as heavy users of ChipSoft systems. The company's website was taken offline, and all clinical staff were forced to revert to manual, paper-based operations for patient record-keeping.
+ChipSoft, a Dutch supplier of electronic patient record software, was hit by a ransomware attack on April 7, 2026. NOS and The Record estimate that about 70 percent of Dutch hospitals use its HiX system. ChipSoft shut off its hosted patient portals, mobile apps and data exchange platform as a precaution.
 
-Z-CERT, the Dutch healthcare sector CERT, confirmed the ransomware incident and issued urgent advisories recommending that all Dutch healthcare institutions immediately disconnect VPN connections to ChipSoft systems and audit infrastructure for unauthorized access. ChipSoft acknowledged a "data incident" with "possible unauthorized access," but did not rule out the theft of patient personal health information, indicating a simultaneous data breach likely occurred alongside the ransomware deployment.
+On April 16, ChipSoft confirmed that the attackers had stolen personal data, including medical data, belonging to patients of some Dutch customers. The Dutch government says data was taken from a substantial number of care providers that use ChipSoft's cloud environment: general practitioners, pharmacies, rehabilitation centers, an eye hospital and a forensic care provider. Institutions that run the software themselves, or have another company manage it, were not affected.
 
-As of April 8, 2026, no threat actor has publicly claimed responsibility. Email systems remained operational despite the core system outage, enabling limited clinical continuity but with degraded capability for patient data access and coordination.
+A ransomware group called Embargo claimed to hold 100 GB of ChipSoft data and threatened to publish it. On April 28, ChipSoft said the stolen data had been destroyed. It has not said whether it paid. The responsible minister told parliament that complete destruction can never be established with full certainty.
+
+A Dutch regulator opened an investigation in July. No published outcome was found as of December 24, 2026.
 
 ## Technical Analysis
 
-The attack deployed ransomware that encrypted ChipSoft's infrastructure and patient database systems while simultaneously exfiltrating data prior to encryption. ChipSoft's acknowledgment of "possible unauthorized access" indicates a dual-stage operation: data exfiltration followed by encryption to maximize pressure on victim organizations.
+**What is known.** ChipSoft, Z-CERT and the government all describe a ransomware attack with data theft. ChipSoft switched off connections to three services: Zorgportaal (patient portals), HiX Mobile and Zorgplatform (data exchange between providers). HiX itself stayed usable for patient care, according to the company.
 
-ChipSoft operates a centralized EPD system serving approximately 80% of Dutch hospitals. A single compromise cascaded across dozens of healthcare organizations simultaneously. The EPD system contains patient medical history, diagnoses, treatments, prescriptions, and personal identifiers. The specific initial access vector has not been publicly disclosed but likely involves VPN credential compromise, web application exploitation, or supply chain compromise.
+**What is not public.** ChipSoft has not said how the attackers got in, how long they had access, or which systems were encrypted. Its April 13 answer on the cause was that the investigation still had to show it. No indicators of compromise appear in the sources cited here.
 
-Eleven hospitals took their systems offline in response. Clinical staff reverted to paper-based records, manual prescription processes, and phone-based communication for critical care coordination. The loss of the EPD system eliminated automated clinical decision support, drug interaction checking, and real-time access to patient history during acute care.
+**Scope of the theft.** The line runs between hosting models. Data was taken from customers that use ChipSoft's cloud environment, not from customers with their own or third-party hosting. ChipSoft says institutions that host their patient portal with it were not affected either, and that no patient data from Belgian institutions was stolen.
 
 ## Attack Chain
 
-### Stage 1: Initial Access
+Only the broad order of events is public.
 
-Threat actor obtained initial access to ChipSoft infrastructure through an undisclosed vector. Likely candidates include VPN credential compromise, web application exploitation, or supply chain compromise.
+### Stage 1: Intrusion
 
-### Stage 2: Data Exfiltration
+Attackers gained access to ChipSoft systems by a method that has not been disclosed.
 
-Patient databases, organizational records, and intellectual property were copied from ChipSoft infrastructure to attacker-controlled systems. Duration of this phase is unknown and could span weeks.
+### Stage 2: Data theft
 
-### Stage 3: Ransomware Deployment
+Patient data was taken from the cloud environment ChipSoft runs for part of its customers. Embargo claimed 100 GB of ChipSoft data.
 
-Ransomware payload was executed across ChipSoft production infrastructure on April 7, 2026. Patient databases, application servers, and backup systems were encrypted.
+### Stage 3: Ransomware
 
-### Stage 4: Hospital Response
+The attack came to light on April 7. ChipSoft blocked access to systems that might be affected.
 
-Eleven hospitals discovered system unavailability and took all systems offline to prevent lateral spread. Clinical staff transitioned to manual, paper-based patient records.
+### Stage 4: Extortion
+
+Embargo listed ChipSoft on its dark web site with two countdown clocks. The threat was gone by April 23, when ChipSoft confirmed it was negotiating with the criminals.
 
 ## Impact Assessment
 
-ChipSoft's dominance (approximately 80% market penetration) means the Dutch healthcare sector lacks redundancy at the EPD level. A single vendor compromise affected the majority of the country's hospital infrastructure simultaneously, creating a sector-wide single point of failure with no automatic failover.
+**Hospitals.** NOS counted 11 hospitals that took their patient portals offline, at least nine of them with closer ties to ChipSoft systems than most. Z-CERT said the problems were mainly logistical and that no critical care process had stopped. Hospitals added staff at service desks and relied more on the telephone. The minister's list of providers whose data was taken includes an eye hospital but no general hospital.
 
-Paper-based operations eliminated automated drug interaction checking, real-time access to test results and imaging, medication dosing decision support, cross-facility care coordination, and medication dispensing automation. While critical care continued, information availability degradation increased the risk of medical error.
+**General practices.** The national GP association, LHV, says a small share of practices use a ChipSoft record system. Skipr reported that dozens were affected, most of them in northern Limburg.
 
-The EPD system contains full patient medical histories, diagnoses, treatment plans, medications, lab results, imaging records, and personal identifiers. If exfiltrated, this data enables identity theft, insurance fraud, targeted social engineering, and blackmail. ChipSoft and affected hospitals face mandatory GDPR breach notification to the Autoriteit Persoonsgegevens and IGJ, with potential penalties up to 4% of global revenue or 20 million EUR.
+**Patients.** ChipSoft has not published a number. Gijs Roeffen, a security chief at the company Castor, estimated about 218,000 people from public sources, covering more than 15 organizations. That is an outside estimate from April, not an official count.
 
-## Historical Context
+**Data.** AG Connect lists names, addresses, dates of birth and information on treatments and diagnoses. De Waag, a forensic care provider, said in July that ChipSoft had not specified which data was involved, so it assumes all of its data may have been.
 
-As of April 8, 2026, no threat actor has publicly claimed responsibility. No ransom note, extortion message, or leak site post has been publicly attributed. The attack vector, initial access mechanism, and attacker identity remain unknown pending forensic investigation.
+**Breach reports.** By April 16, the Dutch data protection authority had received 66 reports linked to the attack, one of them from ChipSoft. Some hospitals reported only as a precaution, so the figure is not a count of confirmed thefts.
 
-The targeting characteristics suggest either a financially motivated ransomware operation, a nation-state actor, or a hacktivist group. Healthcare ransomware attacks in early 2026 have involved Russia-linked threat actors including Storm-1175/Medusa, ALPHV, BlackCat, and LockBit.
+**Recovery.** ChipSoft said on April 24 that most institutions could use Zorgplatform again and that portal connections had been reactivated. By May 12, nearly all institutions had their portals and Zorgplatform connections back. Work on HiX Mobile continued into June.
+
+## Attribution
+
+The link to Embargo rests on the group's own claim, posted on its dark web site and reported by NOS. ChipSoft and Z-CERT refer only to cybercriminals, and the government letters do not name a group. No arrests or government attribution were found.
+
+ChipSoft confirmed negotiations but declined to say whether money changed hands. An ESET analyst told NOS that such threats are often removed after a payment, but that removal can also be part of the talks.
 
 ## Timeline
 
-### 2026-04-07 — Ransomware Deployment
+### 2026-04-07 — Attack
+ChipSoft is hit by ransomware. Healthcare institutions are advised to cut their VPN connections to the company.
 
-Ransomware payload executed across ChipSoft production infrastructure. Patient databases, application servers, and backup systems encrypted.
+### 2026-04-08 — Services switched off
+ChipSoft says Zorgportaal, HiX Mobile and Zorgplatform have been disconnected since this date.
 
-### 2026-04-07 — Hospital Response
+### 2026-04-16 — Data theft confirmed
+ChipSoft says patient data, including medical data, was stolen from some Dutch customers.
 
-Eleven hospitals take systems offline. Clinical staff transition to manual, paper-based patient records.
+### 2026-04-21 — Minister informs parliament
+A letter lists the types of care provider whose data was taken.
 
-### 2026-04-07 — Z-CERT Advisory Issued
+### 2026-04-23 — Extortion reported
+NOS reports Embargo's claim and ChipSoft's confirmation of negotiations.
 
-Z-CERT issues urgent advisories to all Dutch healthcare institutions. ChipSoft publishes statement acknowledging the "data incident."
+### 2026-04-28 — ChipSoft says data destroyed
+The company says its cybersecurity experts confirmed that the destruction was technically sound.
 
-### 2026-04-08 — Ongoing Investigation
+### 2026-05-18 — Minister adds a caution
+A second letter says full destruction can never be verified with certainty. Z-CERT keeps watching for the data.
 
-No threat actor claim. Hospitals remain on manual processes. Forensic investigation underway.
+### 2026-07-13 — Regulator opens investigation
+The digital infrastructure authority, RDI, announces an inquiry into what happened, the circumstances and the impact. It supervises ChipSoft under the Dutch network and information systems security act, which requires suitable security measures.
+
+### 2026-07-16 — De Waag closes its updates
+De Waag says ChipSoft has finished its own investigation and will share no more information.
 
 ## Remediation & Mitigation
 
-Follow Z-CERT guidance to immediately disconnect all VPN connections to ChipSoft systems pending security review. Conduct full forensic audit of all connected systems for unauthorized access, lateral movement, or persistence mechanisms. Review authentication logs for suspicious sign-ins.
+**For affected care providers.** LHV advised practices to check whether they are on ChipSoft's list, report to the data protection authority, inform patients where there is a risk to them, and document each decision. A practice with its own breach has 72 hours to report it.
 
-Healthcare systems should diversify EPD vendor dependencies to reduce concentration risk. Require vendors to implement zero-trust architecture. Implement vendor-independent backup systems not reliant on vendor-provided solutions. Deploy immutable backups with offline copies. Enable multi-factor authentication on all remote access and administrative accounts.
+**For patients and staff.** Z-CERT warned of more phishing after an incident like this. Treat unexpected messages that mention care, appointments or medical details with caution, even though ChipSoft says the data was destroyed.
 
-Prepare GDPR-compliant breach notifications for affected individuals within required timelines. Coordinate with Autoriteit Persoonsgegevens and IGJ for mandatory reporting within 72 hours of breach discovery.
+**For institutions using HiX Mobile.** ChipSoft's June 17 notice says a new app version supports new HAS Relay certificates, and that institutions connecting through HAS Relay must create new enrollments.
+
+**General measures for suppliers of hosted patient records.** These are common good practice, not findings from the investigation:
+
+- Limit supplier VPN access to named systems, and be able to cut it quickly.
+- Keep a tested way to work without portals and electronic referrals.
+- Agree in advance how a supplier will report which patients and data fields are affected.
+
+On December 24, 2026, earlier advice to disconnect all ChipSoft VPN links immediately was removed because it dates from the first days of the attack. ChipSoft said on April 17 that systems had been checked with outside experts and Z-CERT and cleared for reconnection.
 
 ## Sources & References
 
-- [Autoriteit Persoonsgegevens: GDPR Breach Notification Requirements](https://www.autoriteitpersoonsgegevens.nl/) — Dutch Data Protection Authority, 2026-04-08
-- [Z-CERT: Healthcare CERT Advisory on ChipSoft Ransomware Incident](https://z-cert.nl/) — Z-CERT, 2026-04-07
-- [The Register: Dutch Hospitals Offline as ChipSoft Suffers Ransomware Attack](https://www.theregister.com/2026/04/08/chipsoft-ransomware-dutch-hospitals/) — The Register, 2026-04-08
-- [NL Times: ChipSoft Ransomware Attack Disrupts Dutch Healthcare](https://nltimes.nl/2026/04/08/chipsoft-ransomware-attack-disrupts-dutch-healthcare) — NL Times, 2026-04-08
-- [Dutch Healthcare Inspectorate: Incident Reporting](https://www.igj.nl/) — IGJ, 2026-04-08
+- [ChipSoft: Wat is er aan de hand? - ChipSoft Informatiepagina ransomware-incident](https://informatie.chipsoft.com/chip-soft-informatiepagina-ransomware-incident/) — ChipSoft, 2026-06-04
+- [ChipSoft: Veelgestelde vragen - ChipSoft Informatiepagina ransomware-incident](https://informatie.chipsoft.com/chip-soft-informatiepagina-ransomware-incident/veelgestelde-vragen) — ChipSoft, 2026-06-17
+- [Z-CERT: Ransomware-incident ChipSoft – nieuwe informatie (UPDATE vrijdag 17 april)](https://z-cert.nl/actueel/nieuws/ransomware-incident-chipsoft-nieuwe-informatie-17-april) — Z-CERT, 2026-04-17
+- [Tweede Kamer: Hack bij het bedrijf Chipsoft (Kamerstuk 32761, nr. 337)](https://zoek.officielebekendmakingen.nl/kst-32761-337.html) — Tweede Kamer, 2026-04-21
+- [Tweede Kamer: Update incident ChipSoft (Kamerstuk 32761, nr. 339)](https://zoek.officielebekendmakingen.nl/kst-32761-339.html) — Tweede Kamer, 2026-05-18
+- [De Waag: Afsluitende update ChipSoft](https://dewaagnederland.nl/nieuws/de-forensische-zorgspecialisten/afsluitende-update-chipsoft/) — De Waag, 2026-07-16
+- [NOS: Bedrijf dat software levert voor patiëntendossiers aangevallen door hackers](https://nos.nl/l/2609548) — NOS, 2026-04-07
+- [The Record: Dutch hospitals face disruptions after ransomware attack on software provider ChipSoft](https://therecord.media/chipsoft-ransomware-attack-disrupts-dutch-hospitals) — The Record, 2026-04-09
+- [Skipr: AP: 66 meldingen datalek na ChipSoft-hack, ook van bedrijf zelf](https://www.skipr.nl/nieuws/ap-66-meldingen-datalek-na-chipsoft-hack-ook-van-bedrijf-zelf/) — Skipr, 2026-04-16
+- [AG Connect: Gegevens van 218.000 mensen buitgemaakt bij ChipSoft-hack](https://www.agconnect.nl/maatschappij/security/gegevens-van-218000-mensen-buitgemaakt-bij-chipsoft-hack) — AG Connect, 2026-04-22
+- [NOS: Hackersgroep dreigde patiëntgegevens van ChipSoft te publiceren](https://nos.nl/artikel/2611703-hackersgroep-dreigde-patientgegevens-van-chipsoft-te-publiceren) — NOS, 2026-04-23
+- [NOS: Chipsoft: alle gestolen data van ransomware-aanval vernietigd](https://nos.nl/artikel/2612332-chipsoft-alle-gestolen-data-van-ransomware-aanval-vernietigd) — NOS, 2026-04-28
+- [Landelijke Huisartsen Vereniging: Cyberincident bij ChipSoft: lees de laatste update](https://www.lhv.nl/nieuws/cyberincident-bij-chipsoft-dit-weten-we-nu/) — Landelijke Huisartsen Vereniging, 2026-04-29
+- [Rijksinspectie Digitale Infrastructuur: RDI onderzoekt beveiligingsmaatregelen ChipSoft naar aanleiding van ransomware-aanval](https://www.rdi.nl/actueel/nieuws/2026/07/13/rdi-onderzoekt-beveiligingsmaatregelen-chipsoft-naar-aanleiding-van-ransomware-aanval) — Rijksinspectie Digitale Infrastructuur, 2026-07-13
