@@ -8,13 +8,15 @@ sector: Financial Services
 geography: United States
 threatActor: PLA 54th Research Institute
 attributionConfidence: A1
+attributionRationale: "A U.S. indictment announced on February 10, 2020 charges four members of the Chinese military's 54th Research Institute. The charges are allegations that have not been tested at trial."
 reviewStatus: under_review
 confidenceGrade: A
 generatedBy: dangermouse-bot
 generatedDate: 2026-04-16
 cves:
   - CVE-2017-5638
-relatedSlugs: []
+relatedSlugs:
+  - "apache-struts-rce-cve-2017-5638"
 tags:
   - data-breach
   - equifax
@@ -26,164 +28,280 @@ tags:
   - cve-2017-5638
   - financial-services
 sources:
-  - url: https://www.ftc.gov/legal-library/browse/cases-proceedings/172-3203-equifax-inc
-    publisher: Federal Trade Commission
-    publisherType: government
-    reliability: R1
-    publicationDate: "2019-07-22"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.gao.gov/products/gao-18-559
-    publisher: U.S. Government Accountability Office
-    publisherType: government
-    reliability: R1
-    publicationDate: "2018-08-30"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://nvd.nist.gov/vuln/detail/CVE-2017-5638
-    publisher: NIST NVD
-    publisherType: government
-    reliability: R1
-    publicationDate: "2017-03-10"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking
-    publisher: U.S. Department of Justice
-    publisherType: government
-    reliability: R1
-    publicationDate: "2020-02-10"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf
-    publisher: U.S. House Committee on Oversight and Reform
+  - url: "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf"
+    publisher: "U.S. House Committee on Oversight and Government Reform"
     publisherType: government
     reliability: R1
     publicationDate: "2018-12-10"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.gao.gov/products/gao-18-559"
+    publisher: "U.S. Government Accountability Office"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2018-08-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2020-02-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sec.gov/Archives/edgar/data/0000033185/000119312518154706/d583804dex991.htm"
+    publisher: "Equifax"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2018-05-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sec.gov/Archives/edgar/data/0000033185/000119312518065580/d530771dex991.htm"
+    publisher: "Equifax"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2018-03-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach"
+    publisher: "Federal Trade Commission"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2019-07-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ftc.gov/enforcement/cases-proceedings/refunds/equifax-data-breach-settlement"
+    publisher: "Federal Trade Commission"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-11-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.fca.org.uk/news/press-releases/equifax-ltd-fine-cyber-security-breach"
+    publisher: "UK Financial Conduct Authority"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2023-10-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://uk.news.yahoo.com/uk-regulator-fines-equifax-ltd-500-000-pounds-000815078--sector.html"
+    publisher: "Reuters"
+    publisherType: media
+    reliability: R1
+    publicationDate: "2018-09-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2019/pipeda-2019-001"
+    publisher: "Office of the Privacy Commissioner of Canada"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2019-04-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://struts.apache.org/announce-2017.html"
+    publisher: "Apache Software Foundation"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-03-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2017-5638"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1190
+  - techniqueId: "T1190"
     techniqueName: "Exploit Public-Facing Application"
-    tactic: Initial Access
-    notes: Apache Struts CVE-2017-5638 exploited on Equifax's consumer dispute portal
-  - techniqueId: T1083
-    techniqueName: "File and Directory Discovery"
-    tactic: Discovery
-    notes: Attackers surveyed internal file systems to locate databases containing PII
-  - techniqueId: T1041
-    techniqueName: "Exfiltration Over C2 Channel"
-    tactic: Exfiltration
-    notes: Data exfiltrated in small increments over encrypted channels to avoid detection
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The House committee and the Justice Department both say the attackers exploited an Apache Struts flaw in Equifax's online dispute portal."
+  - techniqueId: "T1505.003"
+    techniqueName: "Web Shell"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The House committee report says about 30 unique web shells were used in the attack."
+  - techniqueId: "T1552.001"
+    techniqueName: "Credentials In Files"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The House committee report says the attackers found a file of unencrypted usernames and passwords and used them to reach 48 other databases."
+  - techniqueId: "T1213.006"
+    techniqueName: "Databases"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The House committee report and the Justice Department both say the attackers ran about 9,000 database queries."
+  - techniqueId: "T1560"
+    techniqueName: "Archive Collected Data"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The Justice Department alleges that query results were stored in temporary files, compressed, and split before they were moved out."
 ---
 
-## Executive Summary
+## Summary
 
-Between May and July 2017, threat actors exploited CVE-2017-5638, a remote code execution vulnerability in the Apache Struts web framework, to breach Equifax, one of the three major U.S. consumer credit reporting agencies. The attackers gained access to an internet-facing consumer dispute portal running an unpatched version of Apache Struts and used that foothold to move laterally through Equifax's internal network over a period of 76 days.
+Between May and July 2017, attackers stole personal data on about 147 million people from Equifax, a U.S. credit reporting company. They got in through an online dispute portal that still had [CVE-2017-5638](/zero-days/apache-struts-rce-cve-2017-5638/), a flaw in the Apache Struts web framework. A fix had been available since March 7, 2017.
 
-The breach resulted in the theft of personally identifiable information (PII) for approximately 147.9 million U.S. consumers, 15.2 million U.K. citizens, and approximately 19,000 Canadian residents. Stolen data included names, Social Security numbers, dates of birth, addresses, and in some cases driver's license numbers and credit card numbers. It remains one of the largest data breaches by volume of sensitive PII compromised.
+The attackers were inside for 76 days, according to a U.S. House committee report. Equifax found them on July 29, 2017, and announced the breach on September 7.
 
-Equifax publicly disclosed the breach on 7 September 2017. The incident triggered congressional hearings, a $700 million settlement with the Federal Trade Commission, and a landmark DOJ indictment of four members of the Chinese People's Liberation Army (PLA) in February 2020.
+In February 2020, the U.S. Department of Justice announced charges against four members of the Chinese military. Equifax agreed in 2019 to pay at least $575 million to settle with U.S. federal and state authorities.
 
 ## Technical Analysis
 
-The initial access vector was CVE-2017-5638, a critical remote code execution vulnerability in Apache Struts 2 (CVSS 10.0). The vulnerability existed in the Jakarta Multipart parser and allowed attackers to execute arbitrary commands on the server by sending a crafted HTTP Content-Type header. Apache Struts disclosed the vulnerability and released a patch on 6 March 2017. Equifax's vulnerable server remained unpatched for over two months.
+CVE-2017-5638 is in the Struts Jakarta Multipart parser, which handles file uploads. A crafted HTTP header lets a remote attacker run commands without signing in. It affects Struts 2.3.x before 2.3.32 and 2.5.x before 2.5.10.1, and the National Vulnerability Database rates it 9.8 out of 10. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added it to the Known Exploited Vulnerabilities catalog on November 3, 2021.
 
-After gaining code execution on the dispute portal server, the attackers conducted reconnaissance and discovered that the server had access to other internal databases. Equifax's network architecture did not adequately segment the consumer-facing web application from backend systems containing consumer credit data.
+The vulnerable portal ran on an Equifax system called ACIS. The investigations point to several failures:
 
-The attackers located and queried 48 databases containing consumer PII. Data was exfiltrated in small increments over 76 days, using encrypted connections that blended with normal network traffic. The exfiltration went undetected because Equifax's SSL certificate for inspecting encrypted traffic on the affected network segment had expired in January 2016 — 19 months before the breach — and had not been renewed. This lapse in SSL inspection rendered the organization's network monitoring tools blind to the encrypted exfiltration traffic.
-
-The U.S. House Oversight Committee's investigation identified numerous systemic security failures at Equifax, including: a lack of a comprehensive IT asset inventory, failure to implement timely patching, expired SSL certificates preventing traffic inspection, a flat network architecture without adequate segmentation, and storage of sensitive data in plaintext.
+- **Patching.** The U.S. Department of Homeland Security alerted Equifax the day after the fix came out. On March 9, an internal email told staff to patch within 48 hours. The Federal Trade Commission (FTC) says no one checked that it was done.
+- **Traffic inspection.** The device that monitored ACIS traffic was not working because its security certificate had expired. The House committee says it had been inactive for 19 months. It notes that the U.S. Government Accountability Office (GAO) put the figure at ten.
+- **Segmentation.** The portal needed only three databases, but nothing separated it from many unrelated ones.
+- **Plain-text data.** Network credentials, Social Security numbers, and other sensitive data were stored unencrypted.
 
 ## Attack Chain
 
-### Stage 1: Exploitation of Apache Struts (CVE-2017-5638)
+### Stage 1: Early Probing
 
-Attackers sent crafted HTTP requests with malicious Content-Type headers to the Equifax consumer dispute portal, achieving remote code execution on the web server. The vulnerability had been publicly disclosed and patched 68 days earlier.
+The House committee report dates the first signs of the flaw being exploited on Equifax servers to March 10, 2017.
 
-### Stage 2: Web Shell Deployment
+### Stage 2: Entry Through the Portal
 
-After achieving code execution, the attackers deployed web shells on the compromised server to maintain persistent access and enable interactive command execution.
+The main attack began on May 13, 2017. The attackers used the Struts flaw to get into ACIS. About 30 web shells were used during the attack.
 
-### Stage 3: Internal Reconnaissance and Lateral Movement
+### Stage 3: Stolen Credentials
 
-The attackers discovered that the dispute portal server had network connectivity to internal databases. Using credentials found on the compromised server — including credentials stored in plaintext configuration files — they accessed additional systems and enumerated database contents.
+The attackers found a file of unencrypted usernames and passwords. They used it to reach 48 unrelated databases.
 
-### Stage 4: Data Discovery and Staging
+### Stage 4: Database Queries
 
-Over 76 days, the attackers queried 48 internal databases containing consumer PII. Data was staged on compromised internal servers before exfiltration.
+They sent about 9,000 queries and found unencrypted personal data 265 times.
 
-### Stage 5: Data Exfiltration
+### Stage 5: Data Removal
 
-Stolen data was exfiltrated over encrypted channels in controlled volumes to avoid triggering data loss prevention alerts. The expired SSL inspection certificate on the affected network segment rendered encrypted traffic invisible to Equifax's monitoring infrastructure.
+The House committee says the attackers put compressed files of query results in a web-accessible directory and downloaded them from there. The Justice Department alleges that the files were also split, and that they went to computers outside the United States. It says they sent traffic through about 34 servers in nearly 20 countries, deleted the compressed files, and wiped log files daily.
 
 ## Impact Assessment
 
-The breach compromised PII for 147.9 million U.S. consumers — approximately 56% of all American adults at the time. Exposed data included Social Security numbers (145.5 million), dates of birth (99 million), addresses (209,000 with associated credit card numbers), and driver's license numbers (38,000).
+In May 2018, Equifax gave these approximate counts of affected U.S. consumers:
 
-The direct financial impact to Equifax included a $700 million settlement with the FTC (including a $425 million consumer restitution fund), $100 million in penalties to the Consumer Financial Protection Bureau, $175 million in settlements with state attorneys general, and an estimated $1.4 billion in security remediation and technology upgrades.
+| Data | Consumers |
+|---|---|
+| Name | 146.6 million |
+| Date of birth | 146.6 million |
+| Social Security number | 145.5 million |
+| Address | 99 million |
+| Gender | 27.3 million |
+| Phone number | 20.3 million |
+| Driver's license number | 17.6 million |
+| Email address | 1.8 million |
+| Payment card number and expiration date | 209,000 |
+| Taxpayer ID | 97,500 |
 
-Equifax CEO Richard Smith, CIO David Webb, and CSO Susan Mauldin resigned or retired in the weeks following the public disclosure. The breach prompted congressional hearings in both the House and Senate, and the House Oversight Committee published a 96-page investigative report detailing systemic security failures.
+The attackers also reached images that about 182,000 consumers had uploaded to the portal. They included about 38,000 driver's licenses and 3,200 passports or passport cards.
 
-The breach had lasting effects on consumer credit monitoring regulation and corporate cybersecurity accountability standards. Multiple states enacted data breach notification laws, and Equifax was required to provide free credit monitoring and identity theft protection to affected consumers.
+People outside the United States were affected too. The UK Financial Conduct Authority (FCA) counts about 13.8 million UK consumers. The country's data protection regulator, the Information Commissioner's Office (ICO), had earlier said up to 15 million. Canada's privacy commissioner reports about 19,000 Canadians, almost all of whom had their social insurance numbers exposed.
 
-## Historical Context
+The 2019 U.S. settlement was for at least $575 million and up to $700 million:
 
-In February 2020, the U.S. Department of Justice indicted four members of the Chinese People's Liberation Army's 54th Research Institute, part of the PLA's military intelligence apparatus. The four named defendants — Wu Zhiyong, Wang Qian, Xu Ke, and Liu Lei — were charged with computer fraud, economic espionage, and wire fraud.
+- $300 million for a consumer fund, with up to $125 million more if needed
+- $175 million for 48 states, the District of Columbia, and Puerto Rico
+- $100 million in penalties to the Consumer Financial Protection Bureau
 
-The indictment detailed the attackers' operational security measures, including routing traffic through approximately 34 servers located in nearly 20 countries to obscure their origin, using encrypted communication channels, and wiping log files daily to hinder forensic investigation.
+In September 2018, the ICO fined Equifax's UK company £500,000. In October 2023, the FCA fined the same company £11,164,400 for failing to oversee the security of UK consumer data held by its U.S. parent. The regulator called the attack entirely preventable.
 
-Then-Attorney General William Barr characterized the breach as a state-sponsored intelligence operation, stating that the stolen data would be used to support Chinese intelligence collection and counterintelligence operations. The scale of the data theft — covering more than half the U.S. adult population — is consistent with the bulk data collection operations attributed to Chinese intelligence services.
+Equifax's chief information officer and chief security officer retired on September 15, 2017. Its chief executive left on September 26.
+
+## Attribution
+
+A federal grand jury in Atlanta indicted Wu Zhiyong, Wang Qian, Xu Ke, and Liu Lei. The Justice Department says they belonged to the 54th Research Institute, part of the People's Liberation Army. The nine counts cover computer fraud, economic espionage, and wire fraud. Prosecutors also allege the theft of trade secrets in the form of Equifax's data compilations and database designs.
+
+These are allegations. The department's announcement says the defendants are presumed innocent unless proven guilty.
 
 ## Timeline
 
-### 2017-03-06 — Apache Struts Patch Released
+### 2017-03-07 — Struts Fix Released
 
-Apache Software Foundation disclosed CVE-2017-5638 and released Apache Struts 2.3.32 and 2.5.10.1 to address the vulnerability.
+Apache releases Struts 2.3.32 and 2.5.10.1.
 
-### 2017-03-09 — Equifax Notified of Vulnerability
+### 2017-03-08 — Equifax Alerted
 
-The U.S. Department of Homeland Security CERT disseminated a notification about CVE-2017-5638. Equifax's internal distribution of this notification failed to reach the team responsible for the vulnerable system.
+The Department of Homeland Security alerts Equifax to the flaw. An internal patch order follows on March 9.
 
-### 2017-05-13 — Initial Compromise
+### 2017-05-13 — Attack Begins
 
-Attackers exploited CVE-2017-5638 on Equifax's consumer dispute portal and established persistent access via web shells.
+Attackers enter through the dispute portal.
 
-### 2017-07-29 — Breach Detected
+### 2017-07-29 — Suspicious Traffic Found
 
-Equifax's security team discovered suspicious network traffic after renewing the expired SSL inspection certificate on the affected network segment.
+Equifax replaces the expired certificate and sees suspicious web traffic at once.
 
-### 2017-07-30 — Compromised Systems Taken Offline
+### 2017-07-30 — Portal Shut Down
 
-Equifax took the affected web application offline and began forensic investigation with the assistance of Mandiant.
+Equifax takes the ACIS portal offline, which ends the attack.
 
-### 2017-09-07 — Public Disclosure
+### 2017-08-02 — Outside Investigators Hired
 
-Equifax publicly disclosed the breach, announcing that PII for approximately 143 million consumers had been compromised (later revised to 147.9 million).
+Equifax engages Mandiant.
 
-### 2019-07-22 — FTC Settlement
+### 2017-09-07 — Breach Announced
 
-The FTC announced a settlement requiring Equifax to pay up to $700 million, including a $425 million consumer restitution fund.
+Equifax says 143 million U.S. consumers are affected.
 
-### 2020-02-10 — DOJ Indictment of PLA Members
+### 2018-03-01 — More People Identified
 
-The U.S. Department of Justice indicted four members of the Chinese PLA's 54th Research Institute for their roles in the breach.
+Equifax adds about 2.4 million U.S. consumers whose names and partial driver's license data were stolen.
+
+### 2018-09-20 — First UK Fine
+
+The ICO's £500,000 fine is announced.
+
+### 2019-07-22 — U.S. Settlement
+
+The FTC announces the settlement.
+
+### 2020-02-10 — Charges Announced
+
+The Justice Department announces the indictment.
+
+### 2023-10-13 — Second UK Fine
+
+The FCA announces its fine.
+
+### 2024-01-22 — Claim Deadline
+
+The deadline to file a claim under the U.S. settlement passes.
 
 ## Remediation & Mitigation
 
-Organizations should maintain comprehensive software asset inventories and implement automated patch management programs with defined SLA timelines for critical vulnerabilities. CVE-2017-5638 had a patch available 68 days before Equifax was compromised.
+**For affected people.** The FTC says free identity restoration help under the settlement runs until January 2029, even for people who never filed a claim. It also says U.S. consumers can get seven free Equifax credit reports a year through 2026.
 
-Network segmentation should isolate internet-facing applications from backend databases and internal systems. The principle of least privilege should govern network connectivity between application tiers, with firewall rules restricting database access to authorized application servers.
+**For organizations that run Struts.** Any version in the affected ranges should already have been replaced. CISA's instruction is to apply the vendor's updates. A server that was exposed while unpatched should be checked for web shells and other signs of entry, because patching does not remove them.
 
-SSL/TLS inspection infrastructure requires monitoring to ensure certificates remain valid and inspection capabilities remain operational. Expired certificates should be automatically flagged through certificate management systems.
+General lessons from the investigations:
 
-Sensitive data should be encrypted at rest and in transit within internal networks. Data loss prevention (DLP) systems should monitor for anomalous data access patterns and large-volume data transfers from database servers.
-
-Organizations should implement web application firewalls (WAFs) in front of internet-facing applications and configure them to detect and block exploitation attempts against known framework vulnerabilities.
+- Keep an inventory of internet-facing software, and confirm by scan that urgent patches were applied.
+- Track certificate expiry on security monitoring devices, and alert when a device stops inspecting traffic.
+- Limit which databases a public web server can reach.
+- Keep credentials out of plain-text files, and encrypt stored identity data.
+- Alert on unusual numbers of database queries.
 
 ## Sources & References
 
-- [FTC: Equifax Inc. Case Proceedings](https://www.ftc.gov/legal-library/browse/cases-proceedings/172-3203-equifax-inc) — Federal Trade Commission, 2019-07-22
-- [GAO: Report GAO-18-559 — Data Protection and Actions Taken](https://www.gao.gov/products/gao-18-559) — U.S. Government Accountability Office, 2018-08-30
-- [NIST NVD: CVE-2017-5638](https://nvd.nist.gov/vuln/detail/CVE-2017-5638) — NIST NVD, 2017-03-10
-- [DOJ: Chinese Military Personnel Charged for Equifax Hack](https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking) — U.S. Department of Justice, 2020-02-10
-- [U.S. House Oversight Committee: Equifax Data Breach Report](https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf) — U.S. House Committee on Oversight and Reform, 2018-12-10
+- [U.S. House Committee on Oversight and Government Reform: The Equifax Data Breach](https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf) — U.S. House Committee on Oversight and Government Reform, 2018-12-10
+- [U.S. Government Accountability Office: Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach](https://www.gao.gov/products/gao-18-559) — U.S. Government Accountability Office, 2018-08-30
+- [U.S. Department of Justice: Chinese Military Personnel Charged with Computer Fraud, Economic Espionage and Wire Fraud for Hacking into Credit Reporting Agency Equifax](https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking) — U.S. Department of Justice, 2020-02-10
+- [Equifax: Form 8-K, Exhibit 99.1 (statement to congressional committees on the 2017 incident)](https://www.sec.gov/Archives/edgar/data/0000033185/000119312518154706/d583804dex991.htm) — Equifax, 2018-05-07
+- [Equifax: Equifax Releases Updated Information on 2017 Cybersecurity Incident](https://www.sec.gov/Archives/edgar/data/0000033185/000119312518065580/d530771dex991.htm) — Equifax, 2018-03-01
+- [Federal Trade Commission: Equifax to Pay $575 Million as Part of Settlement with FTC, CFPB, and States Related to 2017 Data Breach](https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach) — Federal Trade Commission, 2019-07-22
+- [Federal Trade Commission: Equifax Data Breach Settlement](https://www.ftc.gov/enforcement/cases-proceedings/refunds/equifax-data-breach-settlement) — Federal Trade Commission, 2024-11-04
+- [UK Financial Conduct Authority: Financial watchdog fines Equifax Ltd £11 million for role in one of the largest cyber security breaches in history](https://www.fca.org.uk/news/press-releases/equifax-ltd-fine-cyber-security-breach) — UK Financial Conduct Authority, 2023-10-13
+- [Reuters: UK regulator fines Equifax Ltd 500,000 pounds for 2017 security breach](https://uk.news.yahoo.com/uk-regulator-fines-equifax-ltd-500-000-pounds-000815078--sector.html) — Reuters, 2018-09-20
+- [Office of the Privacy Commissioner of Canada: Investigation into Equifax Inc. and Equifax Canada Co.'s compliance with PIPEDA in light of the 2017 breach of personal information](https://priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2019/pipeda-2019-001) — Office of the Privacy Commissioner of Canada, 2019-04-09
+- [Apache Software Foundation: Announcements 2017](https://struts.apache.org/announce-2017.html) — Apache Software Foundation, 2017-03-07
+- [National Vulnerability Database: CVE-2017-5638](https://nvd.nist.gov/vuln/detail/CVE-2017-5638) — National Vulnerability Database, 2026-06-17

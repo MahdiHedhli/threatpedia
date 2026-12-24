@@ -8,8 +8,8 @@ sector: Technology
 geography: United States
 threatActor: "FSB-directed actors"
 attributionConfidence: A1
-attributionRationale: "2017 DOJ charges identified FSB officers Dmitry Dokuchaev and Igor Sushchin, with Alexsey Belan and Karim Baratov as the technical operators in the 2014 intrusion."
-reviewStatus: "certified"
+attributionRationale: "A U.S. indictment announced in March 2017 alleges that FSB officers Dmitry Dokuchaev and Igor Sushchin directed the operation, that Alexsey Belan breached Yahoo, and that Karim Baratov hacked accounts at other providers. Baratov pleaded guilty to conspiracy and aggravated identity theft."
+reviewStatus: "under_review"
 confidenceGrade: A
 generatedBy: penfold-bot
 generatedDate: 2026-04-19
@@ -24,126 +24,207 @@ tags:
   - cookies
   - state-sponsored
 sources:
-  - url: https://www.justice.gov/opa/pr/us-charges-russian-fsb-officers-and-their-criminal-conspirators-hacking-yahoo-and-millions
-    publisher: U.S. Department of Justice
+  - url: "https://www.justice.gov/archives/opa/pr/us-charges-russian-fsb-officers-and-their-criminal-conspirators-hacking-yahoo-and-millions"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2017-03-15"
-    accessDate: "2026-04-19"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.fbi.gov/wanted/cyber/alexsey-belan
-    publisher: FBI
+  - url: "https://www.justice.gov/archives/opa/pr/international-hacker-hire-who-conspired-and-aided-russian-fsb-officers-sentenced-60-months"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
-    publicationDate: "2017-03-15"
-    accessDate: "2026-04-19"
+    publicationDate: "2018-05-29"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://blog.yahoo.net/post/154309897759/important-security-information-for-yahoo-users
-    publisher: Yahoo
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2016-12-14"
-    accessDate: "2026-04-19"
-    archived: false
-  - url: https://www.sec.gov/litigation/press/2018/2018-71.htm
-    publisher: U.S. Securities and Exchange Commission
+  - url: "https://www.sec.gov/news/press-release/2018-71"
+    publisher: "U.S. Securities and Exchange Commission"
     publisherType: government
     reliability: R1
     publicationDate: "2018-04-24"
-    accessDate: "2026-04-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.fbi.gov/wanted/cyber/alexsey-belan"
+    publisher: "FBI"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.oag.ca.gov/system/files/Yahoo%20-%20V2%20Consumer%20Notification%20Materials-c_0.pdf"
+    publisher: "Yahoo"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2016-09-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://sec.gov/Archives/edgar/data/1011006/000119312517065791/d293630d10k.htm"
+    publisher: "Yahoo"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-03-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://fortune.com/2017/03/01/yahoo-forged-cookies-used-to-hack-32-million-accounts/"
+    publisher: "Fortune"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2017-03-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.csoonline.com/article/560623/inside-the-russian-hack-of-yahoo-how-they-didit.html"
+    publisher: "CSO Online"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2017-10-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://rferl.org/a/former-fsb-employee-jailed-for-six-years-in-high-profile-treason-case/29873008.html"
+    publisher: "RFE/RL"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2019-04-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://meduza.io/news/2021/05/13/sud-dosrochno-osvobodil-byvshego-sotrudnika-fsb-dmitriya-dokuchaeva-osuzhdennogo-za-gosizmenu"
+    publisher: "Meduza"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-05-13"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1566.001
-    techniqueName: "Phishing: Spearphishing Attachment"
+  - techniqueId: "T1566"
+    techniqueName: "Phishing"
     tactic: "Initial Access"
-    notes: "FSB officers directed criminal hackers to send spearphishing emails to targeted Yahoo employees to obtain credentials and initial network access."
-  - techniqueId: T1539
-    techniqueName: "Steal Web Session Cookie"
+    attack-version: "v19"
+    confidence: "probable"
+    evidence: "CSO Online, citing the FBI's account, says the hack began with a spearphishing email to a Yahoo employee in early 2014."
+  - techniqueId: "T1606.001"
+    techniqueName: "Web Cookies"
     tactic: "Credential Access"
-    notes: "The attackers stole Yahoo's proprietary Account Management Tool database and used it to forge authentication cookies, enabling access to any Yahoo account without the account password."
-  - techniqueId: T1114
-    techniqueName: "Email Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The Justice Department alleges that the defendants used stolen Yahoo data to mint authentication cookies and open accounts without permission."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
     tactic: "Collection"
-    notes: "Using forged cookies, the attackers accessed and searched the email content of targeted accounts belonging to Russian journalists, US government officials, and financial industry employees."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The Justice Department alleges access to the contents of at least 6,500 Yahoo accounts, including those of journalists and officials."
 ---
 
-## Executive Summary
+## Summary
 
-In 2014, Yahoo suffered a severe, state-sponsored data breach affecting approximately 500 million user accounts. The operation was directed by officers of the Russian Federal Security Service (FSB), who recruited criminal hackers Alexsey Belan and Karim Baratov to carry out the technical intrusion.
+In late 2014, intruders stole a copy of account data for at least 500 million Yahoo users. Yahoo disclosed the theft on September 22, 2016, and blamed a state-sponsored actor.
 
-Unlike the separate, unattributed 2013 breach of 3 billion accounts, the 2014 FSB incident was a targeted espionage operation. The attackers exfiltrated Yahoo's User Database (UDB) and the cryptographic values from the Account Management Tool (AMT), allowing them to forge authentication cookies and selectively monitor the email accounts of intelligence targets. The operation is a landmark example of Russian intelligence co-opting cybercriminal talent for state-directed activity.
+In March 2017, the U.S. Department of Justice announced charges against two officers of Russia's Federal Security Service (FSB) and two hackers. It alleges that the officers protected, directed, and paid the hackers. According to the department, the group used the stolen data to forge login cookies and open at least 6,500 accounts. One defendant, Karim Baratov, pleaded guilty. The case against the other three rests on allegations that have not been tested at trial.
+
+This breach is separate from the [2013 Yahoo breach](/incidents/yahoo-data-breach-2013/).
 
 ## Technical Analysis
 
-The 2014 state-sponsored breach was technically complex. The attackers gained initial access to Yahoo's corporate network through spearphishing emails targeting Yahoo employees. Once inside, they escalated privileges until they obtained access to Yahoo's User Database (UDB), which contained account information including names, email addresses, phone numbers, dates of birth, hashed passwords, and security questions and answers.
+Two Yahoo systems matter in this case:
 
-More importantly, the attackers obtained a copy of Yahoo's Account Management Tool (AMT), which contained the cryptographic values needed to generate authentication cookies. With these values, the attackers minted forged cookies that authenticated to any Yahoo account without requiring the account password. This technique provided persistent, stealthy access to targeted accounts.
+- **The User Database (UDB)** held subscriber details such as names, recovery email addresses, and phone numbers. It also held the values needed to create, or "mint," authentication cookies for more than 500 million accounts. The Justice Department says Alexsey Belan stole at least part of it.
+- **The Account Management Tool (AMT)** was the internal system Yahoo used to change user accounts and log those changes. Belan is alleged to have gained access to it.
 
-The FSB officers directed the criminal hackers to use the forged cookie access to search and monitor the email accounts of specific targets of intelligence interest, including Russian journalists, U.S. and Russian government officials, and employees of financial services companies. Simultaneously, Alexsey Belan used his access for personal financial gain, searching Yahoo email accounts for gift card and credit card information and manipulating Yahoo's search engine results to drive traffic to a pharmaceutical spam affiliate program.
+A minted cookie opened a mailbox without the user's password. CSO Online reports that the cookie values were called nonces, and that the attackers ran a script on a Yahoo server to turn them into cookies.
+
+Yahoo said the stolen data may have included names, email addresses, phone numbers, dates of birth, hashed passwords (most of them protected with bcrypt), and, for some accounts, security questions and answers. Some of those answers were not encrypted. Yahoo said the data did not include unprotected passwords, payment card data, or bank details.
+
+Yahoo reported a further figure in March 2017. It said intruders had used forged cookies to get into about 32 million accounts over two years, after studying Yahoo's own code to learn how. It tied some of that activity to the actor behind the 2014 theft. This number and the Justice Department's 6,500 come from different sources and may not count the same thing.
 
 ## Attack Chain
 
-### Stage 1: Spearphishing Campaign
+### Stage 1: Initial Access
 
-FSB officers directed criminal hackers to send targeted spearphishing emails to Yahoo employees. The emails contained attachments or links designed to steal employee credentials for Yahoo's internal systems.
+The Justice Department's announcement does not say how the attackers got in. CSO Online, citing the FBI's account, says the hack began with a spearphishing email to a Yahoo employee in early 2014.
 
-### Stage 2: Internal System Access
+### Stage 2: Internal Access
 
-Using stolen employee credentials, the attackers accessed Yahoo's corporate network and navigated to systems hosting the User Database and Account Management Tool. The lateral movement exploited insufficient internal access controls.
+According to CSO Online, Belan searched the network for the user database and the AMT and put a backdoor on a Yahoo server to keep access.
 
-### Stage 3: Database Exfiltration
+### Stage 3: Data Theft
 
-The attackers copied Yahoo's User Database containing hashed passwords and account metadata for hundreds of millions of users. They also exfiltrated the Account Management Tool data needed to forge authentication cookies.
+CSO Online says Belan copied a backup of the user database to his own computer in December. The U.S. Securities and Exchange Commission (SEC) also places the breach in December 2014.
 
-### Stage 4: Cookie Forging
+### Stage 4: Forged Cookies
 
-Using the stolen AMT data, the attackers generated forged authentication cookies that allowed access to any Yahoo account. This technique bypassed password-based authentication entirely.
+The group is alleged to have used the stolen data and the AMT to find accounts of interest and mint cookies for them. CSO Online says cookies were generated many times in 2015 and 2016.
 
-### Stage 5: Targeted Email Surveillance
+### Stage 5: Accounts at Other Providers
 
-The FSB officers used the forged cookie access to monitor the email accounts of intelligence targets, while the criminal hackers simultaneously exploited the access for financial crimes.
+When a target used another email service, the officers are alleged to have paid Baratov to break into that account. He was given more than 80 such targets, Google accounts among them. Prosecutors say he used spearphishing.
 
 ## Impact Assessment
 
-The 2014 breach impacted a reported 500 million user accounts, though its severity was heavily shaped by the intelligence value of the targeted compromise rather than raw numbers. Targeted email surveillance provided the FSB with access to private communications belonging to journalists, government officials, and business executives.
+The Justice Department says the targets included Russian journalists, Russian and U.S. government officials, and employees of a Russian cybersecurity firm. Others worked for financial, transport, and other companies in several countries.
 
-Financially, the incident contributed to the renegotiation of Yahoo's acquisition by Verizon and later supported the SEC's enforcement action for failure to disclose the breach to investors in a timely manner.
+Belan is also accused of using the access for his own profit. The alleged schemes include searching mail for credit card and gift card numbers, redirecting some Yahoo search traffic to earn commissions, and taking contacts from more than 30 million accounts for a spam campaign.
 
-## Historical Context
+Verizon paid $350 million less for Yahoo's operating business after the 2013 and 2014 breaches came to light. In April 2018, Altaba, the company left after that sale, agreed to pay $35 million to settle SEC charges. The SEC said Yahoo's security team knew within days of the December 2014 breach that Russian hackers had taken the data, but investors were not told for more than two years. The company neither admitted nor denied the findings.
 
-The U.S. Department of Justice indicted four individuals in March 2017 in connection with the 2014 Yahoo breach: FSB officers Dmitry Dokuchaev and Igor Sushchin, and criminal hackers Alexsey Belan and Karim Baratov. Baratov was arrested in Canada and extradited to the United States, where he pleaded guilty and was sentenced to five years in prison. Belan, a Latvian national on the FBI's Cyber Most Wanted list, remained at large in Russia. The two FSB officers were also not arrested.
+## Attribution
 
-The indictment detailed a direct relationship between Russian intelligence officers and criminal hackers, with the FSB providing direction and protection to the criminals in exchange for their technical capabilities. This represented public confirmation of the model in which Russian intelligence services leverage cybercriminal talent.
+The indictment names four people. The charges against the first three are allegations, and those defendants are presumed innocent unless proven guilty:
+
+- **Dmitry Dokuchaev**, an FSB officer. A Moscow military court sentenced him to six years for treason in April 2019, and RFE/RL, which also mentions the U.S. charges, does not say that the treason case concerned Yahoo. In May 2021 Meduza reported that a court had approved his early release, a decision that had not yet taken effect.
+- **Igor Sushchin**, an FSB officer and Dokuchaev's superior.
+- **Alexsey Belan**, a Latvian-born Russian national. He was arrested in Europe in June 2013 on earlier U.S. charges and escaped to Russia before he could be extradited. The FBI lists him as wanted, with a reward of up to $100,000.
+- **Karim Baratov**, a Canadian national. He was arrested in Canada on March 14, 2017, pleaded guilty in November 2017 to conspiracy and aggravated identity theft, and was sentenced to five years in prison on May 29, 2018. The Justice Department says his part was to break into webmail accounts and send the passwords to Dokuchaev for money. He admitted hacking more than 11,000 accounts between about 2010 and his arrest.
 
 ## Timeline
 
-### 2014-01-01 — FSB-Directed Breach Begins
+### 2014-01 — Alleged Conspiracy Begins
 
-FSB officers Dokuchaev and Sushchin initiate the operation to compromise Yahoo's systems through directed spearphishing and credential theft.
+The Justice Department dates the start of the conspiracy to January 2014.
 
-### 2014-09-01 — Database Exfiltration Complete
+### 2014-12 — User Data Stolen
 
-The attackers exfiltrate Yahoo's User Database and Account Management Tool, enabling the forging of authentication cookies for targeted account access.
+The SEC dates the breach to December 2014. Yahoo says late 2014.
 
 ### 2016-09-22 — Breach Disclosed
 
-Yahoo publicly discloses the 2014 breach, initially reporting 500 million accounts affected and attributing the attack to a state-sponsored actor.
+Yahoo says at least 500 million accounts were affected.
 
-### 2017-03-15 — DOJ Indictment
+### 2017-03-01 — Forged Cookie Figure Published
 
-The U.S. Department of Justice indicts two FSB officers and two criminal hackers for their roles in the 2014 breach.
+Yahoo says about 32 million accounts were opened with forged cookies.
 
-### 2018-04-24 — SEC Fine
+### 2017-03-15 — Charges Announced
 
-The SEC fines Altaba $35 million for failing to disclose the breach to investors in a timely manner.
+The Justice Department announces the indictment, one day after Baratov's arrest.
+
+### 2018-04-24 — SEC Settlement
+
+Altaba agrees to pay $35 million.
+
+### 2018-05-29 — Baratov Sentenced
+
+Baratov receives a five-year sentence and a fine that covers all his remaining assets.
 
 ## Remediation & Mitigation
 
-Organizations should treat authentication cookie-signing keys and account management tools as crown jewels requiring the highest level of protection. Cryptographic key rotation should be performed regularly, and access to key material should require multi-factor authentication with comprehensive audit logging. Security teams should monitor for anomalous cookie generation patterns that could indicate forged credentials.
+Yahoo cancelled the unencrypted security questions and answers, asked affected users to change their passwords, and later invalidated the forged cookies. It advised users to change any other account that shared the same password or security answers. Anyone who still reuses an old Yahoo password or answer should do the same.
+
+For companies that run login systems, the case suggests some general steps:
+
+- Store the secrets behind session cookies away from the user database, and be able to replace them quickly. A password reset alone may not stop forged cookies.
+- Limit and log access to internal account management tools and database backups.
+- Look for sessions that have no matching login event.
+- Tell legal and disclosure teams early when user data is known to be stolen.
 
 ## Sources & References
 
-- [U.S. Department of Justice: U.S. Charges Russian FSB Officers and Criminal Conspirators for Hacking Yahoo](https://www.justice.gov/opa/pr/us-charges-russian-fsb-officers-and-their-criminal-conspirators-hacking-yahoo-and-millions) — U.S. Department of Justice, 2017-03-15
-- [FBI: Alexsey Belan Cyber Most Wanted](https://www.fbi.gov/wanted/cyber/alexsey-belan) — FBI, 2017-03-15
-- [Yahoo: Important Security Information for Yahoo Users](https://blog.yahoo.net/post/154309897759/important-security-information-for-yahoo-users) — Yahoo, 2016-12-14
-- [U.S. Securities and Exchange Commission: Altaba Fined $35 Million](https://www.sec.gov/litigation/press/2018/2018-71.htm) — SEC, 2018-04-24
+- [U.S. Department of Justice: U.S. Charges Russian FSB Officers and Their Criminal Conspirators for Hacking Yahoo and Millions of Email Accounts](https://www.justice.gov/archives/opa/pr/us-charges-russian-fsb-officers-and-their-criminal-conspirators-hacking-yahoo-and-millions) — U.S. Department of Justice, 2017-03-15
+- [U.S. Department of Justice: International Hacker-For-Hire Who Conspired With and Aided Russian FSB Officers Sentenced to 60 Months in Prison](https://www.justice.gov/archives/opa/pr/international-hacker-hire-who-conspired-and-aided-russian-fsb-officers-sentenced-60-months) — U.S. Department of Justice, 2018-05-29
+- [U.S. Securities and Exchange Commission: Altaba, Formerly Known as Yahoo!, Charged With Failing to Disclose Massive Cybersecurity Breach; Agrees To Pay $35 Million](https://www.sec.gov/news/press-release/2018-71) — U.S. Securities and Exchange Commission, 2018-04-24
+- [FBI: Alexsey Belan](https://www.fbi.gov/wanted/cyber/alexsey-belan) — FBI, 2026-12-24
+- [Yahoo: An Important Message About Yahoo User Security](https://www.oag.ca.gov/system/files/Yahoo%20-%20V2%20Consumer%20Notification%20Materials-c_0.pdf) — Yahoo, 2016-09-22
+- [Yahoo: Form 10-K for 2016](https://sec.gov/Archives/edgar/data/1011006/000119312517065791/d293630d10k.htm) — Yahoo, 2017-03-01
+- [Fortune: Yahoo: 'Forged Cookies' Used to Hack 32 Million Accounts](https://fortune.com/2017/03/01/yahoo-forged-cookies-used-to-hack-32-million-accounts/) — Fortune, 2017-03-01
+- [CSO Online: Inside the Russian hack of Yahoo: How they did it](https://www.csoonline.com/article/560623/inside-the-russian-hack-of-yahoo-how-they-didit.html) — CSO Online, 2017-10-04
+- [RFE/RL: Former FSB Employee Jailed For Six Years In High-Profile Treason Case](https://rferl.org/a/former-fsb-employee-jailed-for-six-years-in-high-profile-treason-case/29873008.html) — RFE/RL, 2019-04-10
+- [Meduza: Court grants early release to former FSB officer Dmitry Dokuchaev, convicted of treason (in Russian)](https://meduza.io/news/2021/05/13/sud-dosrochno-osvobodil-byvshego-sotrudnika-fsb-dmitriya-dokuchaeva-osuzhdennogo-za-gosizmenu) — Meduza, 2021-05-13
