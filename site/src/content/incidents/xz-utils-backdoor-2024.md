@@ -25,136 +25,166 @@ tags:
   - liblzma
   - cve-2024-3094
 sources:
-  - url: "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2024-03-29"
   - url: "https://www.openwall.com/lists/oss-security/2024/03/29/4"
     publisher: "Openwall"
     publisherType: research
     reliability: R1
     publicationDate: "2024-03-29"
-  - url: "https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users"
-    publisher: "Red Hat"
-    publisherType: vendor
+    accessDate: "2026-12-24"
+  - url: "https://tukaani.org/xz-backdoor/"
+    publisher: "XZ Utils"
+    publisherType: community
     reliability: R1
-    publicationDate: "2024-03-29"
-  - url: "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
-    publisher: "National Vulnerability Database"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2024-03-29"
-    accessDate: "2026-05-01"
+    publicationDate: "2025-01-17"
+    accessDate: "2026-12-24"
   - url: "https://tukaani.org/xz/"
     publisher: "XZ Utils"
     publisherType: community
     reliability: R1
-    publicationDate: "2026-05-01"
-    accessDate: "2026-05-01"
+    publicationDate: "2026-12-03"
+    accessDate: "2026-12-24"
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-11-23"
+    accessDate: "2026-12-24"
+  - url: "https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users"
+    publisher: "Red Hat"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-03-30"
+    accessDate: "2026-12-24"
+  - url: "https://research.swtch.com/xz-timeline"
+    publisher: "Russ Cox"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2024-04-03"
+    accessDate: "2026-12-24"
+  - url: "https://gist.github.com/thesamesam/223949d5a074ebc3dce9ee78baad9e27"
+    publisher: "Sam James"
+    publisherType: community
+    reliability: R2
+    publicationDate: "2026-11-08"
+    accessDate: "2026-12-24"
+  - url: "https://www.bleepingcomputer.com/news/security/docker-hub-still-hosts-dozens-of-linux-images-with-the-xz-backdoor/"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-08-12"
+    accessDate: "2026-12-24"
 mitreMappings:
   - techniqueId: "T1195.001"
     techniqueName: "Compromise Software Dependencies and Development Tools"
     tactic: "Initial Access"
-    notes: "The attacker inserted a backdoor into XZ Utils versions 5.6.0 and 5.6.1 by compromising the project's maintainer trust over approximately two years."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The XZ Utils project states that the 5.6.0 and 5.6.1 release tarballs, created and signed by Jia Tan, contain a backdoor."
   - techniqueId: "T1554"
     techniqueName: "Compromise Host Software Binary"
     tactic: "Persistence"
-    notes: "The malicious build system modifications caused liblzma to inject a backdoor payload into sshd on affected Linux distributions."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "The altered build produced a liblzma library that redirected RSA_public_decrypt inside the sshd process, according to Andres Freund's disclosure."
 ---
 
 ## Summary
 
-In late March 2024, Microsoft engineer Andres Freund discovered that versions 5.6.0 and 5.6.1 of XZ Utils — an open-source data compression library — contained a backdoor inserted through the project's build system. The backdoor, tracked as CVE-2024-3094, was designed to interfere with authentication in OpenSSH servers on affected Linux systems by patching the systemd-linked sshd process. The attacker introduced the backdoor through a multi-year social engineering campaign targeting the XZ Utils maintainer, operating under the false identity "Jia Tan" before achieving write access to the project.
+On March 29, 2024, Andres Freund disclosed on the oss-security mailing list that the release tarballs of XZ Utils 5.6.0 and 5.6.1 contained a backdoor. XZ Utils is a data compression package whose library, liblzma, is loaded indirectly by the OpenSSH server on several Linux distributions. The flaw is tracked as CVE-2024-3094 and carries a CVSS 3.1 score of 10.0.
 
-CISA issued an alert on March 29, 2024, urging users and administrators to downgrade to an uncompromised version of XZ Utils. Red Hat, Fedora, Debian, openSUSE, and other Linux distributions issued advisories confirming exposure and removing the affected versions from their repositories and package feeds. The backdoor was detected before the affected versions reached stable releases of any distribution, limiting the impact on internet-facing Linux servers using vulnerable package configurations.
+The tarballs were created and signed by a co-maintainer using the name Jia Tan, who had been contributing since late 2021. The versions had mostly reached pre-release and rolling distribution channels when they were found. Red Hat said no version of Red Hat Enterprise Linux was affected. The person or group behind the Jia Tan identity has not been publicly identified.
 
-The incident showed that multi-year social engineering campaigns targeting open-source project maintainers can introduce backdoors into distributed software. Attribution has not been established publicly and no government has formally identified the responsible actor.
+Copies of the backdoored library outlived the cleanup: in August 2025 Binarly counted at least 35 Linux images on Docker Hub that still contained it.
 
 ## Technical Analysis
 
-The backdoor was introduced through modifications to the XZ Utils build system rather than directly to the library's C source code, making it harder to detect through standard code review. The malicious payload was embedded in binary test files included in the source distribution and activated via a modified build configuration script (`m4/build-to-host.m4`). This approach injected the backdoor at build time rather than at runtime from source, so users who built the library from source without the malicious test files would not be affected.
+The payload was hidden in two files presented as compression test data, `bad-3-corrupt_lzma2.xz` and `good-large_compressed.lzma`. Those files were in the project's Git repository, but the code that activated them, a modified `build-to-host.m4` script, was present only in the distributed tarballs. The XZ Utils maintainer has since said that the files left in the Git history are harmless without that trigger.
 
-On systems where XZ Utils was linked against systemd (a configuration common in several Linux distributions, including Fedora Rawhide and Fedora 40 at the time), the malicious liblzma library was loaded by sshd at process startup through systemd's dependency chain. The backdoor hook in liblzma intercepted the RSA key decryption function used by OpenSSH, enabling a holder of the attacker's private key to authenticate to the affected sshd without a valid user credential. The attack specifically required sshd to be systemd-linked, which is not universal across all Linux distributions.
+According to Freund, the injected script checked for an x86-64 Linux target and ran only when the software was being built as a Debian or RPM package. The mechanism also depended on glibc.
 
-Freund's discovery was incidental: while investigating slight performance regressions in SSH login times on Debian sid, he identified unusual CPU usage patterns during sshd authentication and traced them to the modified liblzma. The detection occurred before the affected packages reached stable releases in Debian, Ubuntu, or Red Hat Enterprise Linux, which contributed to limiting real-world deployment of the backdoor.
+OpenSSH does not use liblzma directly. Debian and several other distributions patch it to support systemd notifications, which loads libsystemd, and libsystemd depends on liblzma. Once loaded into a process named `/usr/sbin/sshd`, the malicious library redirected the `RSA_public_decrypt` function to its own code. Later analysis cited by Gentoo developer Sam James found that attacker input carrying a key the payload could verify was passed to `system()`, giving remote code execution. BleepingComputer describes the result as an authentication bypass for whoever holds the matching private key.
+
+Freund found the backdoor after noticing on Debian sid systems that SSH logins used unusual amounts of CPU and that valgrind reported errors.
 
 ## Attack Chain
 
-### Stage 1: Persona Establishment
+### Stage 1: Building Trust
 
-Beginning in approximately 2022, an individual using the GitHub identity "Jia Tan" began contributing to XZ Utils. Over roughly two years, Jia Tan submitted legitimate bug fixes and improvements, establishing a credible contributor history within the project.
+An account using the name Jia Tan sent a first patch to the xz-devel mailing list on October 29, 2021. In April through June 2022, accounts named Jigar Kumar and Dennis Ens pressed the maintainer, Lasse Collin, over slow progress. A timeline compiled by Russ Cox notes that several of these supporting accounts appear to be fake.
 
-### Stage 2: Social Engineering of the Maintainer
+### Stage 2: Gaining Release Control
 
-Jia Tan coordinated with accounts that applied social pressure on the existing XZ Utils maintainer, Lasse Collin, around workload and project management. This social engineering resulted in Jia Tan gradually receiving increased commit access and eventually co-maintainer responsibilities for the project.
+Jia Tan was added to the project's GitHub organization in October 2022, was merging commits directly by December 30, 2022, and issued a first release, 5.4.2, in March 2023.
 
-### Stage 3: Backdoor Insertion into Build System
+### Stage 3: Shipping the Backdoor
 
-With elevated commit rights, Jia Tan modified the XZ Utils build system by altering the `m4/build-to-host.m4` script and including malicious binary content within the project's test file archive (`tests/files/bad-3-corrupt_lzma2.xz` and associated files). The binary payload was obfuscated such that it did not appear in direct source code review.
+Version 5.6.0 was released on February 24, 2024, and 5.6.1 on March 9, 2024, both with the malicious build script in the tarball.
 
-### Stage 4: Distribution Package Adoption
+### Stage 4: Distribution Uptake
 
-The compromised versions 5.6.0 (released February 2024) and 5.6.1 (released March 2024) were adopted by several rolling-release and pre-release Linux distribution channels, including Fedora Rawhide, Fedora 40 beta, and some Debian sid and openSUSE Tumbleweed builds.
-
-### Stage 5: Discovery and Response
-
-On March 29, 2024, Andres Freund published findings to the oss-security mailing list documenting the backdoor and its mechanism. CISA, Red Hat, Fedora, Debian, and other vendors issued advisories the same day. Affected packages were removed from distribution repositories and users were directed to downgrade to XZ Utils 5.4.6 or earlier.
+Debian added 5.6.0 to unstable on February 26 and to testing on March 5. Fedora Rawhide and the Fedora 40 beta also received affected builds. Jia Tan contacted a Fedora packager about the update and filed a bug asking Ubuntu to take 5.6.1.
 
 ## Impact Assessment
 
-The direct operational impact of CVE-2024-3094 was contained by early detection. No confirmed exploitation of the backdoor in production environments has been publicly documented. The affected versions (5.6.0 and 5.6.1) did not reach stable releases of any Linux distribution before discovery, limiting the population of publicly exposed systems.
+The affected range is narrow: the 5.6.0 and 5.6.1 release tarballs, and packages built from them. Freund wrote that the versions had not been widely integrated, and that where they had, it was mostly in pre-release distributions. Red Hat initially said its Fedora 40 builds had not been shown to be compromised, then on March 30 said the Fedora 40 beta contained two affected library builds and urged users to revert.
 
-Had the backdoor reached stable Linux distribution releases, the potential impact would have included silent authentication bypass on SSH servers linked to systemd-enabled XZ Utils. The attacker's private key, held by the unknown actor, would have been the sole mechanism for authentication via the backdoor, making exploitation contingent on the attacker's operational choices.
+None of the sources listed below documents a confirmed intrusion carried out through the backdoor. NVD's record carried no CISA Known Exploited Vulnerabilities entry when checked in December 2026.
 
-The incident prompted vendor response and security discussion around maintainer vetting, code review practices, binary artifact verification, and the sustainability of open-source infrastructure maintained by individual volunteers.
+Binarly's August 2025 scan covered only part of Docker Hub. Debian maintainers chose to leave their affected images in place as historical artifacts, judging exploitation unlikely because it would need a running SSH server in the container, network access to it, and the attacker's key. Binarly disagreed and said their availability is itself a risk.
 
 ## Attribution
 
-No government or law enforcement agency has publicly attributed CVE-2024-3094 to a specific actor or nation-state. The GitHub account "Jia Tan" (also identified as JiaT75) conducted the campaign but no confirmed real-world identity has been established. Researchers and commentators have noted characteristics of the campaign — the multi-year duration and the targeting of SSH authentication infrastructure — that are consistent with state-sponsored adversary tradecraft, but these observations do not constitute confirmed attribution.
-
-The attacker used an email address and timezone patterns noted by some researchers as potentially consistent with Eastern European or Asian working hours; however, such indicators can be manipulated and should not be treated as conclusive.
-
-CISA's alert and NVD's CVE record do not attribute the incident to any specific actor. Freund's original disclosure on the oss-security list similarly presents the technical findings without actor attribution.
+No actor has been publicly identified. The XZ Utils project says Jia Tan created and signed the affected tarballs. Collin's project page gives no further identification, and Cox's timeline treats the name as an alias whose owner is unknown.
 
 ## Timeline
 
-### 2022 — Jia Tan Begins Contributing to XZ Utils
+### 2021-10-29 — First Patch from Jia Tan
 
-The GitHub identity Jia Tan starts submitting patches and improvements to the XZ Utils project, building a legitimate contributor history over time.
+A harmless patch is sent to the xz-devel list.
+
+### 2023-03-18 — First Release by Jia Tan
+
+Version 5.4.2 is published.
 
 ### 2024-02-24 — XZ Utils 5.6.0 Released
 
-XZ Utils version 5.6.0, containing the backdoor, is published. The release is adopted by several rolling-release Linux distribution channels.
+The first tarball carrying the backdoor is published.
 
 ### 2024-03-09 — XZ Utils 5.6.1 Released
 
-A follow-up release 5.6.1 is published, also containing the backdoor. Some distribution channels that had held back 5.6.0 adopt 5.6.1.
+A second version with a revised backdoor follows.
 
-### 2024-03-29 — Discovery and Public Disclosure
+### 2024-03-28 — Private Notification
 
-Andres Freund publishes his findings to the oss-security mailing list, documenting the backdoor mechanism in detail. CISA, Red Hat, Fedora, Debian, and openSUSE issue advisories the same day. Affected packages are pulled from distribution repositories. CVE-2024-3094 is assigned.
+Freund notifies Debian and the distros@openwall list. Red Hat assigns CVE-2024-3094 and Debian rolls its package back to 5.4.5 code.
 
-### 2024-03-29 — CISA Alert Published
+### 2024-03-29 — Public Disclosure
 
-CISA publishes an alert urging downgrade to XZ Utils 5.4.6 or an earlier unaffected version.
+Freund posts his findings to oss-security, and Red Hat tells users to stop using Fedora Rawhide.
 
-### 2024-03-30 — Coordinated Vendor Response
+### 2024-05-29 — Clean Releases Published
 
-Ubuntu, Arch Linux, Alpine Linux, Gentoo, and additional distributions confirm their stable releases were not affected. Package maintainers remove the compromised versions from testing and unstable channels across remaining affected distributions.
+The project publishes new releases and its review of the affected code.
+
+### 2025-08-12 — Backdoored Docker Images Reported
+
+Binarly reports at least 35 affected images still on Docker Hub.
 
 ## Remediation & Mitigation
 
-CISA and all affected Linux distribution vendors directed users and administrators to downgrade XZ Utils to version 5.4.6 or earlier if version 5.6.0 or 5.6.1 was installed. Users should verify the installed version with the command `xz --version` and apply the downgrade through their distribution's package manager.
+Remove any package or image built from the 5.6.0 or 5.6.1 tarballs. During the 2024 response, vendors told users to go back to 5.4.x; Red Hat, for example, reverted Fedora to that branch. That advice is out of date as a target version. The project's current stable release is 5.8.5, published December 3, 2026. The project says it fixes security and data corruption bugs present in all earlier stable releases, and it lists other flaws in older versions, including CVE-2025-31115 and CVE-2026-34743. The older 5.2, 5.4, and 5.6 branches get critical fixes in the source repository but no new releases. Distribution packages may carry backported fixes, so check the distributor's advisory rather than the version string alone.
 
-Systems running Fedora Rawhide, Fedora 40 beta, certain Debian sid builds, or openSUSE Tumbleweed during the affected window should be assessed. On systems where the compromised version was installed and sshd was systemd-linked, the possibility of unauthorized SSH access using the attacker's private key — while not confirmed in any public incident — should be considered in the incident response scoping.
+Check container base images and build caches from February and March 2024 as well as running hosts. A system that exposed SSH while an affected x86-64 Debian or RPM build was installed should be treated as potentially accessed and rebuilt.
 
-Longer-term mitigations relevant to supply-chain attacks of this type include: verification of binary artifacts against known-good checksums for upstream package releases; reproducible build practices that allow independent verification of compiled output from source; code review policies that scrutinize build-system modifications with the same rigor applied to source code changes; identity verification processes for contributors who gain elevated project access; and monitoring of maintainer activity for anomalous changes to build infrastructure or test artifacts. The Sigstore project and similar tooling for open-source artifact signing provide mechanisms to cryptographically bind artifacts to known identities.
+On 2026-12-24, advice to downgrade to 5.4.6 was removed from this page because later security fixes have overtaken that version.
 
 ## Sources & References
 
-- [CISA: Reported Supply Chain Compromise Affecting XZ Utils Data Compression Library (CVE-2024-3094)](https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094) — CISA, 2024-03-29
-- [Openwall: Backdoor in upstream xz/liblzma leading to SSH server compromise](https://www.openwall.com/lists/oss-security/2024/03/29/4) — Openwall, 2024-03-29
-- [Red Hat: Urgent Security Alert for Fedora 40 and Rawhide Users](https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users) — Red Hat, 2024-03-29
-- [National Vulnerability Database: CVE-2024-3094](https://nvd.nist.gov/vuln/detail/CVE-2024-3094) — National Vulnerability Database, 2024-03-29
-- [XZ Utils: Security issues](https://tukaani.org/xz/) — XZ Utils, 2026-05-01
+- [Openwall: backdoor in upstream xz/liblzma leading to ssh server compromise](https://www.openwall.com/lists/oss-security/2024/03/29/4) — Openwall, 2024-03-29
+- [XZ Utils: XZ Utils backdoor](https://tukaani.org/xz-backdoor/) — XZ Utils, 2025-01-17
+- [XZ Utils: XZ Utils](https://tukaani.org/xz/) — XZ Utils, 2026-12-03
+- [National Vulnerability Database: CVE-2024-3094](https://nvd.nist.gov/vuln/detail/CVE-2024-3094) — National Vulnerability Database, 2026-11-23
+- [Red Hat: Urgent security alert for Fedora Linux 40 and Fedora Rawhide users](https://www.redhat.com/en/blog/urgent-security-alert-fedora-40-and-rawhide-users) — Red Hat, 2024-03-30
+- [Russ Cox: Timeline of the xz open source attack](https://research.swtch.com/xz-timeline) — Russ Cox, 2024-04-03
+- [Sam James: FAQ on the xz-utils backdoor (CVE-2024-3094)](https://gist.github.com/thesamesam/223949d5a074ebc3dce9ee78baad9e27) — Sam James, 2026-11-08
+- [BleepingComputer: Docker Hub still hosts dozens of Linux images with the XZ backdoor](https://www.bleepingcomputer.com/news/security/docker-hub-still-hosts-dozens-of-linux-images-with-the-xz-backdoor/) — BleepingComputer, 2025-08-12
