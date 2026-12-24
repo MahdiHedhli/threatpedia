@@ -5,16 +5,17 @@ date: 2026-03-11
 attackType: wiper
 severity: critical
 sector: Healthcare / Medical Devices
-geography: Global (79 countries)
-threatActor: Handala (claimed)
-attributionConfidence: A4
+geography: Global
+threatActor: Handala
+attributionConfidence: A2
 reviewStatus: under_review
-confidenceGrade: C
+confidenceGrade: B
 generatedBy: new-threat-intel-automation
 generatedDate: 2026-03-11
 cves: []
 relatedSlugs:
-  - "cegedim-sante-health-breach-2026"
+  - "handala"
+  - "shamoon-saudi-aramco-wiper-attack-2012"
 tags:
   - "wiper"
   - "iran"
@@ -29,28 +30,28 @@ sources:
     publisherType: "vendor"
     reliability: "R1"
     publicationDate: "2026-04-01"
-    accessDate: "2026-04-27"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://techcrunch.com/2026/03/11/stryker-hack-pro-iran-hacktivist-group-handala-says-it-is-behind-attack/"
-    publisher: "TechCrunch"
-    publisherType: "media"
-    reliability: "R2"
-    publicationDate: "2026-03-11"
-    accessDate: "2026-04-27"
+  - url: "https://www.sec.gov/Archives/edgar/data/310764/000119312526149607/d112875d8ka.htm"
+    publisher: "U.S. Securities and Exchange Commission"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2026-04-09"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://techcrunch.com/2026/03/17/stryker-says-its-restoring-systems-after-pro-iran-hackers-wiped-thousands-of-employee-devices/"
-    publisher: "TechCrunch"
-    publisherType: "media"
-    reliability: "R2"
-    publicationDate: "2026-03-17"
-    accessDate: "2026-04-27"
+  - url: "https://s22.q4cdn.com/857738142/files/doc_financials/2026/q1/syk10q3312026.pdf"
+    publisher: "Stryker"
+    publisherType: "vendor"
+    reliability: "R1"
+    publicationDate: "2026-05-11"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://techcrunch.com/2026/03/19/cisa-urges-companies-to-secure-microsoft-intune-systems-after-hackers-mass-wipe-stryker-devices/"
-    publisher: "TechCrunch"
-    publisherType: "media"
-    reliability: "R2"
+  - url: "https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations"
+    publisher: "U.S. Department of Justice"
+    publisherType: "government"
+    reliability: "R1"
     publicationDate: "2026-03-19"
-    accessDate: "2026-04-27"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.cisa.gov/news-events/alerts/2026/03/18/cisa-urges-endpoint-management-system-hardening-after-cyberattack-against-us-organization"
     publisher: "CISA"
@@ -59,125 +60,188 @@ sources:
     publicationDate: "2026-03-18"
     accessDate: "2026-04-27"
     archived: false
+  - url: "https://techcrunch.com/2026/03/11/stryker-hack-pro-iran-hacktivist-group-handala-says-it-is-behind-attack/"
+    publisher: "TechCrunch"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-03-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://techcrunch.com/2026/03/17/stryker-says-its-restoring-systems-after-pro-iran-hackers-wiped-thousands-of-employee-devices/"
+    publisher: "TechCrunch"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-03-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/security/stryker-attack-wiped-tens-of-thousands-of-devices-no-malware-needed/"
+    publisher: "BleepingComputer"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-03-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://techcrunch.com/2026/03/19/cisa-urges-companies-to-secure-microsoft-intune-systems-after-hackers-mass-wipe-stryker-devices/"
+    publisher: "TechCrunch"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-03-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/us-confirms-handala-link-to-iran-government-amid-takedown-of-hackers-sites/amp/"
+    publisher: "SecurityWeek"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-03-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/stryker-takes-temporary-financial-hit-from-cyberattack/"
+    publisher: "Becker's Hospital Review"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-05-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hipaajournal.com/employees-drop-class-action-lawsuit-against-stryker-cyberattack/"
+    publisher: "HIPAA Journal"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-07-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.medtechdive.com/news/stryker-stock-falls-on-slower-peripheral-vascular-hip-sales/830060/"
+    publisher: "MedTech Dive"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-09-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.mddionline.com/orthopedic/stryker-s-ortho-slowdown-forces-a-reset-on-2026-expectations"
+    publisher: "MD+DI"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-10-30"
+    accessDate: "2026-12-24"
+    archived: false
 mitreMappings:
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Initial Access"
-    notes: "Public reporting indicates the destructive actions depended on privileged administrative access inside Stryker's Microsoft environment."
+    attack-version: "v19"
+    confidence: possible
+    evidence: "BleepingComputer's source says an administrator account was compromised. Stryker has not published the entry point."
   - techniqueId: "T1072"
     techniqueName: "Software Deployment Tools"
     tactic: "Execution"
-    notes: "Reporting and CISA guidance indicate misuse of enterprise device-management tooling rather than a conventional ransomware deployment path."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "Press reports say wipe commands were issued through Microsoft Intune, and CISA responded with guidance on hardening endpoint management systems."
   - techniqueId: "T1485"
     techniqueName: "Data Destruction"
     tactic: "Impact"
-    notes: "Remote wipe actions rendered managed devices inoperable and destroyed locally stored data."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Stryker's chief executive said 40,000 laptops were wiped, along with phones."
 ---
+
 ## Summary
 
-On March 11, 2026, Stryker disclosed a destructive cyberattack affecting its internal Microsoft environment and causing global operational disruption. Public reporting tied the incident to abuse of device-management access, likely involving Microsoft Intune or adjacent endpoint-management controls, which allowed the attackers to remotely wipe large numbers of employee devices. Reports described impact ranging from thousands to tens of thousands of endpoints, including some personally owned devices enrolled in corporate management.
+Stryker, a U.S. medical technology company, disclosed on March 11, 2026 that a cyberattack had disrupted its global Microsoft environment. Attackers wiped employee laptops and phones, reportedly by sending remote-wipe commands through Microsoft Intune. Chief executive Kevin Lobo later put the number at 40,000 laptops. Manufacturing stopped for nearly three weeks, according to Becker's Hospital Review, and Stryker told investors the incident had a material effect on its operations and first-quarter results.
 
-Handala publicly claimed responsibility and framed the operation as geopolitical retaliation. Multiple analysts linked Handala to broader Iran-aligned activity, but the strongest victim-confirmed facts were narrower: Stryker said the incident was contained to its internal Microsoft environment, that there was no evidence of ransomware or malware, and that its connected medical products were not affected. CISA subsequently urged organizations to harden Microsoft Intune and similar device-management platforms against abuse of privileged administrative access.
-
-By mid-to-late March 2026, Stryker said it was restoring manufacturing, ordering, and shipping systems. Public reporting and company updates showed how compromise of a cloud management plane could cause organization-wide disruption without a conventional ransomware deployment.
+Handala claimed the attack the same day. On March 19 the U.S. Justice Department announced the seizure of the domain used for that claim and said it was run by Iran's Ministry of Intelligence and Security (MOIS). Stryker has not named the attacker.
 
 ## Technical Analysis
 
-Attack Vector & Initial Compromise
-The precise initial access vector has not been publicly confirmed. Reporting around the incident points to compromise of privileged access inside Stryker's Microsoft environment, followed by suspected abuse of Microsoft Intune or related endpoint-management capabilities. That distinction matters: the destructive effect came from misuse of trusted administrative controls, not from a publicly documented wiper binary or ransomware payload.
+**What Stryker says.** The company says the incident was confined to its internal Microsoft environment and that its connected medical products were not affected. It first reported no sign of ransomware or malware. That changed on March 23, when it said Palo Alto Networks' Unit 42 had found a malicious file the attacker used to run commands and hide activity. Stryker said the file could not spread inside or outside its environment, and that the attacker had been removed. It maintains the event was not ransomware.
 
-Intune Remote Wipe Mechanism
-Microsoft Intune's remote wipe functionality is designed for legitimate device management scenarios, such as securely erasing lost or retired devices. Public reporting indicates the attackers abused that trust relationship by:
+**What was reported.** BleepingComputer, citing a person familiar with the attack, said the attacker compromised an administrator account, created a new Global Administrator account and used Intune's wipe command on nearly 80,000 devices between 5:00 and 8:00 a.m. UTC on March 11. Stryker has not confirmed those details. BleepingComputer and TechCrunch reported that personal devices enrolled in the company's management system were among those wiped.
 
-- authenticating with trusted administrative access
-- issuing broad wipe commands through standard management tooling
-- targeting enough of the enrolled fleet to maximize operational disruption before containment
-- using legitimate management actions that leave less obvious forensic evidence than custom malware
-
-BYOD Personal Data Destruction
-One of the most concerning aspects of the incident was the spillover into personally owned devices enrolled in Stryker's management environment. Where wipe commands reached those devices, the impact could include loss of authenticator apps, photos, eSIM profiles, and locally stored personal data. That makes the incident both an enterprise outage and a governance failure around high-impact administrative actions on mixed-use devices.
-
-### MITRE ATT&CK Mapping
-
-T1078 — Valid Accounts
-Public reporting indicates the destructive action depended on trusted administrative access inside Stryker's Microsoft environment.
-
-T1072 — Software Deployment Tools
-The attack appears to have abused legitimate enterprise device-management tooling rather than custom malware deployment.
-
-T1485 — Data Destruction
-Remote wipe actions rendered managed devices inoperable and destroyed locally stored data.
-
-## Timeline
-
-March 11, 2026
-Stryker discloses a cyber incident affecting its global operations and says the impact is contained to its internal Microsoft environment.
-
-March 11-12, 2026
-Handala claims responsibility and frames the attack as retaliation for recent geopolitical events.
-
-March 17, 2026
-Stryker says it is restoring systems and reiterates that its internet-connected medical products remain safe to use.
-
-March 19, 2026
-CISA urges organizations to secure Microsoft Intune and similar management systems, recommending multi-factor authentication, conditional access, least privilege, and approval workflows for destructive actions such as remote wipe.
-
-Mid-to-Late March 2026
-Stryker reports phased restoration of manufacturing, ordering, and distribution systems following several days of disruption.
+**What is not known.** Stryker has not said how the attacker first got in. Palo Alto Networks researchers said phishing may have been used, and IBM lists phishing among the group's methods. Neither is a confirmed finding about this case.
 
 ## Attack Chain
 
-### Stage 1: Privileged Access Compromise
+### Stage 1: Access to the Microsoft Environment
 
-An attacker obtains or abuses privileged access inside Stryker's Microsoft environment. The public record has not confirmed whether that access came from phishing, token theft, credential reuse, or another route.
+The entry point has not been disclosed. A compromised administrator account is reported, not confirmed.
 
-### Stage 2: Management Plane Access
+### Stage 2: Control of Device Management
 
-The actor reaches device-management controls capable of issuing wipe or reset commands at scale.
+The attacker reportedly created a new Global Administrator account and used Microsoft Intune. According to Stryker, a malicious file helped the attacker run commands and conceal activity.
 
-### Stage 3: Destructive Device Actions
+### Stage 3: Mass Wipe
 
-High-impact wipe actions are issued across a large managed fleet. Because the platform treats these as legitimate administrative operations, the attack can move faster than traditional malware containment.
-
-### Stage 4: Distributed Execution
-
-Managed endpoints receive the commands through the standard MDM channel and execute device resets or data removal. Where personally owned devices are enrolled, personal data loss becomes a secondary impact.
-
-### Stage 5: Operational Impact
-
-Inoperable endpoints disrupt ordering, manufacturing support, distribution, and internal communications. Recovery requires rebuilding trust in the management plane as much as it requires restoring endpoint functionality.
+Laptops and phones were erased on the morning of March 11, taking ordering, shipping and manufacturing support systems down with them.
 
 ## Impact Assessment
 
-The attack disrupted Stryker's internal business systems across multiple geographies and materially affected manufacturing, ordering, and shipment workflows. Stryker stated that its connected medical products remained safe to use, which narrowed the direct patient-safety impact but did not eliminate supply-chain and hospital-operations consequences.
+**Devices.** Three figures are in circulation: 40,000 laptops plus phones (Stryker's chief executive), nearly 80,000 devices (BleepingComputer's source) and more than 200,000 systems (Handala). Only the first comes from the company. Handala also claimed its attack closed offices in 79 countries. IBM X-Force has described the group as prone to inflated claims.
 
-Public reporting varied widely on the number of affected devices. Handala claimed a much larger destructive scope than Stryker itself publicly validated. Public reporting indicates that the incident wiped a large number of managed endpoints and demonstrated how compromise of a cloud management plane can create organization-wide disruption without deploying traditional malware.
+**Operations.** Some patient procedures scheduled for the week of March 16 were moved. Stryker said on April 1 that manufacturing, ordering and distribution were fully operational again. Effects lasted longer in one business: in September its chief financial officer said supply problems in peripheral vascular products, traced to the attack, could run into the fourth quarter.
 
-The BYOD dimension also raised a separate governance problem: when personal devices are enrolled in enterprise management, destructive misuse of that management plane can harm employees directly by erasing authenticator apps, personal data, and recovery mechanisms.
+**Finances.** Stryker's April 9 filing with the SEC called the incident material to its operations and first-quarter results, but not to its full-year guidance. Its first-quarter report linked higher manufacturing costs to idle production time. In late October Stryker lowered its 2026 sales growth and profit outlook, mainly because of weaker hip and knee demand. Lobo said the cyberattack was a contributing factor because it had made market conditions harder to track, MD+DI reported. No total cost has been published.
+
+**Data.** Handala claimed to have taken 50 terabytes. Stryker's court filings, as reported by HIPAA Journal, refer to compromised files but say its investigation found no evidence that the suing employees' personal data was compromised. Those employees dropped their consolidated lawsuit on June 29, and it was dismissed without prejudice.
 
 ## Attribution
 
-Handala publicly claimed responsibility for the Stryker attack and tied it to broader geopolitical retaliation messaging. Analysts and journalists also placed the incident in a pattern of Iran-aligned disruptive activity.
+Handala said the attack was retaliation for a U.S. strike on a school in Iran. The Justice Department says MOIS controlled the domain on which the claim was posted and used it for psychological operations, including taking credit for hacks. Its release describes the victim as a U.S.-based multinational medical technologies firm and does not use Stryker's name.
 
-The public record indicates that Handala claimed the attack and that multiple observers described the group as Iran-linked. Some research outlets further associated Handala with broader Void Manticore activity, but that relationship was not validated by Stryker itself. The incident was a Handala-claimed destructive operation against Stryker's Microsoft management plane. Public reporting provides evidence for the operational impact, though formal state-directed attribution has not been confirmed.
+SecurityWeek reports that security researchers widely regard Handala as a front for Void Manticore, a group believed to work for MOIS. No indictment over the Stryker attack was found as of December 24, 2026.
+
+## Timeline
+
+### 2026-03-11 — Attack, disclosure and claim
+
+Devices are wiped, Stryker reports a global disruption, and Handala claims responsibility.
+
+### 2026-03-18 — CISA alert
+
+CISA urges organizations to harden endpoint management systems after an attack on a U.S. organization.
+
+### 2026-03-19 — Domains seized
+
+The Justice Department announces the seizure of four MOIS-run domains, two of them Handala's.
+
+### 2026-03-23 — Malicious file disclosed
+
+Stryker reports Unit 42's finding and says the attacker has been removed.
+
+### 2026-04-01 — Operations restored
+
+Stryker says its global manufacturing network is fully operational.
+
+### 2026-04-09 — Incident declared material
+
+An amended SEC filing records a material impact on operations and first-quarter results.
+
+### 2026-06-29 — Employee lawsuit withdrawn
+
+Plaintiffs voluntarily dismiss the consolidated case.
 
 ## Remediation & Mitigation
 
-Immediate response for comparable environments should center on:
+CISA's advice after the attack centered on endpoint management platforms such as Intune: sensitive actions, including device wipes, should need approval from a second administrator. For comparable environments, sensible steps are to:
 
-- forcing reset and review of all privileged Intune and Entra administrative access
-- requiring phishing-resistant MFA for privileged roles
-- enabling Conditional Access and least-privilege RBAC for management-plane access
-- implementing multi-admin approval for destructive actions such as remote wipe
-- separating BYOD policy scope from full corporate wipe authority where possible
-- logging and alerting on bulk device-management actions
+- limit the number of Global Administrator and Intune administrator accounts, and require phishing-resistant multifactor authentication for them
+- alert on new privileged accounts and on bulk wipe, retire or delete actions
+- use app-level management on personal devices where a full wipe is not needed
+- keep offline copies of the data and credentials needed to rebuild laptops at scale
 
-The broader lesson is architectural: if the management plane is compromised, ordinary endpoint defenses may not help because the destructive action is issued through trusted tooling. Defenders need stronger administrative guardrails around device-management platforms before the next crisis, not just better malware detection after one.
+Correction, 2026-12-24: earlier text here said there was no evidence of malware. Stryker's March 23 update supersedes that statement.
 
 ## Sources & References
 
 - [Stryker: Customer Updates: Stryker Network Disruption](https://www.stryker.com/us/en/about/news/2026/a-message-to-our-customers-03-2026.html) — Stryker, 2026-04-01
-- [TechCrunch: Pro-Iran Hacktivist Group Says It Is Behind Attack on Medical Tech Giant Stryker](https://techcrunch.com/2026/03/11/stryker-hack-pro-iran-hacktivist-group-handala-says-it-is-behind-attack/) — TechCrunch, 2026-03-11
-- [TechCrunch: Stryker Says It's Restoring Systems After Pro-Iran Hackers Wiped Thousands of Employee Devices](https://techcrunch.com/2026/03/17/stryker-says-its-restoring-systems-after-pro-iran-hackers-wiped-thousands-of-employee-devices/) — TechCrunch, 2026-03-17
-- [TechCrunch: CISA Urges Companies to Secure Microsoft Intune Systems After Hackers Mass-Wipe Stryker Devices](https://techcrunch.com/2026/03/19/cisa-urges-companies-to-secure-microsoft-intune-systems-after-hackers-mass-wipe-stryker-devices/) — TechCrunch, 2026-03-19
+- [U.S. Securities and Exchange Commission: Stryker Form 8-K/A, Item 1.05](https://www.sec.gov/Archives/edgar/data/310764/000119312526149607/d112875d8ka.htm) — U.S. Securities and Exchange Commission, 2026-04-09
+- [Stryker: Form 10-Q for the quarter ended March 31, 2026](https://s22.q4cdn.com/857738142/files/doc_financials/2026/q1/syk10q3312026.pdf) — Stryker, 2026-05-11
+- [U.S. Department of Justice: Justice Department Disrupts Iranian Cyber Enabled Psychological Operations](https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations) — U.S. Department of Justice, 2026-03-19
 - [CISA: CISA Urges Endpoint Management System Hardening After Cyberattack Against U.S. Organization](https://www.cisa.gov/news-events/alerts/2026/03/18/cisa-urges-endpoint-management-system-hardening-after-cyberattack-against-us-organization) — CISA, 2026-03-18
+- [TechCrunch: Pro-Iran hacktivist group says it is behind attack on medical tech giant Stryker](https://techcrunch.com/2026/03/11/stryker-hack-pro-iran-hacktivist-group-handala-says-it-is-behind-attack/) — TechCrunch, 2026-03-11
+- [TechCrunch: Stryker says it's restoring systems after pro-Iran hackers wiped thousands of employee devices](https://techcrunch.com/2026/03/17/stryker-says-its-restoring-systems-after-pro-iran-hackers-wiped-thousands-of-employee-devices/) — TechCrunch, 2026-03-17
+- [BleepingComputer: Stryker attack wiped tens of thousands of devices, no malware needed](https://www.bleepingcomputer.com/news/security/stryker-attack-wiped-tens-of-thousands-of-devices-no-malware-needed/) — BleepingComputer, 2026-03-16
+- [TechCrunch: CISA urges companies to secure Microsoft Intune systems after hackers mass-wipe Stryker devices](https://techcrunch.com/2026/03/19/cisa-urges-companies-to-secure-microsoft-intune-systems-after-hackers-mass-wipe-stryker-devices/) — TechCrunch, 2026-03-19
+- [SecurityWeek: US Confirms Handala Link to Iran Government Amid Takedown of Hackers' Sites](https://www.securityweek.com/us-confirms-handala-link-to-iran-government-amid-takedown-of-hackers-sites/amp/) — SecurityWeek, 2026-03-20
+- [Becker's Hospital Review: Stryker takes temporary financial hit from cyberattack](https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/stryker-takes-temporary-financial-hit-from-cyberattack/) — Becker's Hospital Review, 2026-05-01
+- [HIPAA Journal: Employees Drop Class Action Lawsuit Against Stryker Over Hamdala Cyberattack](https://www.hipaajournal.com/employees-drop-class-action-lawsuit-against-stryker-cyberattack/) — HIPAA Journal, 2026-07-03
+- [MedTech Dive: Stryker stock falls on slower peripheral vascular, hip sales](https://www.medtechdive.com/news/stryker-stock-falls-on-slower-peripheral-vascular-hip-sales/830060/) — MedTech Dive, 2026-09-10
+- [MD+DI: Stryker's Ortho Slowdown Forces a Reset on 2026 Expectations](https://www.mddionline.com/orthopedic/stryker-s-ortho-slowdown-forces-a-reset-on-2026-expectations) — MD+DI, 2026-10-30
