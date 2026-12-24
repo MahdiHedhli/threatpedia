@@ -6,8 +6,8 @@ attackType: Phishing
 severity: high
 sector: Multi-Sector
 geography: Multiple
-threatActor: Unknown
-attributionConfidence: A6
+threatActor: EvilTokens
+attributionConfidence: A2
 reviewStatus: draft_ai
 confidenceGrade: C
 generatedBy: penfold-bot
@@ -18,114 +18,173 @@ tags:
   - oauth
   - device-code
   - token-theft
+  - eviltokens
+  - phaas
+  - microsoft-365
 sources:
   - url: https://www.huntress.com/blog/railway-paas-m365-token-replay-campaign
     publisher: Huntress
     publisherType: vendor
     reliability: R1
-    publicationDate: "2026-03-23"
+    publicationDate: "2026-03-20"
+    accessDate: "2026-12-24"
+    archived: false
   - url: https://labs.cloudsecurityalliance.org/research/csa-research-note-oauth-device-code-phishing-m365-20260325-c/
     publisher: Cloud Security Alliance
     publisherType: research
     reliability: R1
     publicationDate: "2026-03-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.sekoia.com/blog/new-widespread-eviltokens-kit-device-code-phishing-as-a-service-part-1
+    publisher: Sekoia.io
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-03-30"
+    accessDate: "2026-12-24"
+    archived: false
   - url: https://www.microsoft.com/en-us/security/blog/2026/04/06/ai-enabled-device-code-phishing-campaign-april-2026/
-    publisher: Microsoft Security Blog
+    publisher: Microsoft Defender Security Research
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-04-06"
-  - url: https://www.cisa.gov/resources-tools/services/m365-entra-id
-    publisher: CISA
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.ic3.gov/psa/2026/psa260521
+    publisher: FBI Internet Crime Complaint Center
     publisherType: government
     reliability: R1
-    publicationDate: "2025-02-01"
+    publicationDate: "2026-05-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing/
+    publisher: Microsoft Security Blog
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-09-22"
+    accessDate: "2026-12-24"
+    archived: false
 mitreMappings:
   - techniqueId: T1566.002
     techniqueName: "Spearphishing Link"
     tactic: Initial Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Huntress describes construction bid, DocuSign and voicemail lures whose links led through redirects to device code phishing pages."
   - techniqueId: T1528
     techniqueName: Steal Application Access Token
     tactic: Credential Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Victims approved an attacker-generated device code, and the attacker received the resulting access and refresh tokens."
   - techniqueId: T1550.001
     techniqueName: "Application Access Token"
-    tactic: Defense Evasion
+    tactic: Lateral Movement
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Huntress observed stolen tokens replayed against Microsoft 365 from Railway-hosted addresses."
 ---
 
 ## Summary
 
-A Railway-hosted device code phishing operation targeting Microsoft 365 users compromised more than 340 organizations by abusing Microsoft's legitimate OAuth device code authentication flow. Huntress said the activity used Railway-hosted infrastructure for token replay and observed a broad victim set across multiple sectors and countries.
+Between February 19 and late March 2026, attackers used servers on the cloud hosting platform Railway to take over Microsoft 365 accounts through device code phishing. Huntress counted 344 affected organizations from March 2 to March 19 in the United States, Canada, Australia, New Zealand and Germany.
 
-Public reporting links the Railway-hosted activity to the EvilTokens phishing-as-a-service ecosystem, and Microsoft later described an April 2026 campaign aligned with similar device-code-phishing tradecraft. The current public source set does not establish a single confirmed actor identity for every intrusion in the Railway-hosted cluster even where tooling overlap is strong.
+Victims signed in on Microsoft's real page but approved a code that the attacker had requested. That gave the attacker access and refresh tokens without a stolen password. On March 23, Huntress attributed the activity to [EvilTokens](/threat-actors/eviltokens/), a phishing-as-a-service kit whose first public Telegram post came three days before the first compromise Huntress recorded.
+
+This was an early wave of a longer campaign. Later activity, the September 2026 takedown and the much higher later victim count are covered in [Microsoft 365 Device Code Phishing Campaign](/campaigns/m365-oauth-device-code-phishing-2026/).
 
 ## Technical Analysis
 
-Device code phishing abuses a legitimate authentication flow meant for devices with limited input capability. In a normal workflow, a user enters a short code at Microsoft's device login portal and approves access for a device or session. In this campaign, the attacker generated the device code first, then tricked the victim into authorizing the attacker's session.
+Device code sign-in is meant for equipment with limited input options. The device shows a short code, and the user enters it on another machine to approve the session. In this wave the attacker started the session and persuaded the victim to approve it. Multifactor authentication did not help, because the victim completed it on the attacker's behalf.
 
-Huntress observed suspicious Microsoft 365 sign-ins originating from Railway.com infrastructure and described the environment as a token replay platform. Microsoft later documented a related campaign that used threat actor-controlled pages and dynamic infrastructure to steer targets into authentic Microsoft device sign-in flows, after which the attackers replayed valid access and refresh tokens from their own infrastructure. CSA noted that this approach can preserve access after a password reset unless defenders also revoke active sign-in sessions.
+Huntress noticed the activity through Microsoft 365 sign-ins coming from Railway addresses, which it had not seen used for legitimate sign-ins across its customer base in the previous 14 days. Three addresses produced about 84 percent of the events:
+
+- `162.220.234[.]41`
+- `162.220.234[.]66`
+- `162.220.232[.]57`
+
+Some tokens were refreshed on a fixed schedule, at about 11:00 AM and 8:00 PM each day. Huntress read this as a script that kept access alive for selected targets. Refresh tokens can be valid for up to 90 days and survive a password reset.
 
 ## Attack Chain
 
-### Stage 1: Social Engineering Lure
+### Stage 1: Lure
 
-Victims received phishing lures themed around business communications such as construction bids, DocuSign items, voicemail, or Microsoft Forms activity. The goal was to persuade the user to begin a seemingly legitimate Microsoft authentication step.
+Emails used business themes. Huntress saw construction bids and requests for proposals most often, along with DocuSign and other document-sharing notices, voicemail messages, partnership agreements and password-expiry warnings. Some links went to Microsoft Dynamics 365 Customer Voice forms.
 
-### Stage 2: Device Code Authorization
+### Stage 2: Redirects
 
-The victim was directed into a device code sign-in flow, either through a threat actor-controlled intermediary page or directly to Microsoft's device login experience. The attacker had already initiated the device authorization request and controlled the session waiting for approval.
+Links passed through several hops before the phishing page. Some began with the link-rewriting services of security vendors. Another chain ran from a Customer Voice form through a vercel.app address to a page on Cloudflare's workers.dev.
 
-### Stage 3: Token Issuance and Replay
+### Stage 3: Device Code Approval
 
-Once the victim completed authentication, Microsoft issued valid access and refresh tokens to the attacker-controlled session. Huntress and Microsoft both described subsequent token use from cloud-hosted infrastructure rather than from the victim's normal environment.
+The victim entered the attacker's code on Microsoft's device login page and completed the sign-in.
 
-### Stage 4: Post-Compromise Access
+### Stage 4: Token Replay
 
-With valid tokens in hand, the attacker could access Microsoft 365 resources without stealing the user's password. Microsoft documented follow-on activity including mailbox access, Graph API reconnaissance, and persistence actions that relied on the captured session material.
+Microsoft issued tokens to the attacker's session, and the attacker used them from Railway-hosted servers.
 
 ## Impact Assessment
 
-Huntress reported more than 340 affected organizations and described victims across multiple sectors, with observed compromises spanning the United States, Canada, Australia, New Zealand, and Germany. The public reporting supports a wide campaign footprint, but it does not support a precise victim breakdown beyond those confirmed observations.
+Huntress published three figures that measure slightly different things: more than 340 organizations in its summary, 344 organizations in its table for March 2 to March 19, and about 350 compromises over the two weeks before March 23. It also reported blocking 113 further attempts by midday Eastern time on March 23.
 
-The operational impact comes from token-backed access to Microsoft 365 resources. Depending on granted permissions and the compromised account's role, attackers may access mailboxes, cloud files, contact data, and other Entra-connected services until defenders revoke the session material and investigate follow-on activity.
+Where Huntress gave a sector, construction and trades led with 26 organizations, followed by law firms (18), nonprofits and social services (15), real estate (14), manufacturing (14), finance and insurance (12), healthcare (11) and government or public safety (8). Those numbers cover only part of the 344.
+
+The figures come from what Huntress could see, so they are not a full count of victims. In September, Microsoft put the total for EvilTokens at more than 12,000 inboxes in over 10,000 organizations. That number covers the service as a whole, not this wave.
+
+A stolen token gives access to whatever the account and its permissions allow. Huntress's report does not describe what the attackers did inside the mailboxes. Microsoft's April analysis of the wider activity describes device registration, malicious inbox rules, email theft and Microsoft Graph queries that mapped the organization.
 
 ## Attribution
 
-Huntress updated its investigation on March 23, 2026 to say the Railway-based activity had been attributed to the EvilTokens phishing-as-a-service platform, which it said first advertised publicly on February 16, 2026. Microsoft later described an April campaign aligned with EvilTokens tradecraft and infrastructure patterns.
+Huntress first published on March 20 and left open whether it was looking at one actor or several sharing the same servers. In a March 23 update, after working with Flare and others, it attributed the Railway activity to the EvilTokens platform.
 
-That evidence supports associating the observed Railway-hosted activity with the EvilTokens ecosystem, but the current source set does not prove that every related intrusion was conducted by one confirmed named actor or intrusion set.
+Other reporting is consistent with that. Microsoft's April analysis describes thousands of short-lived polling nodes on Railway and says the activity aligns with the emergence of EvilTokens. Sekoia.io, which analyzed the kit separately, says its phishing pages had been circulating since mid-February.
+
+The attribution is to a service, not to a person or a single group. EvilTokens was sold to many customers, and none of the sources cited here identifies which of them ran this wave. Microsoft tracks the actor that develops and supports the kit as Storm-2992.
 
 ## Timeline
 
-### 2026-02-16 - Event
+### 2026-02-16 — EvilTokens Advertised
 
-Huntress reported that EvilTokens made its first public Telegram post advertising the service.
+The service makes its first public Telegram post, according to Huntress.
 
-### 2026-02-19 - Event
+### 2026-02-19 — First Compromise
 
-Huntress said the first compromises it tied to the Railway infrastructure appeared on February 19, 2026.
+Huntress records the first case from the Railway infrastructure. Two more follow on February 24.
 
-### 2026-03-23 - Event
+### 2026-03-02 — Surge Begins
 
-Huntress published its updated investigation and attributed the Railway campaign to the EvilTokens platform.
+Activity rises sharply and reaches 344 organizations by March 19.
 
-### 2026-03-25 - Event
+### 2026-03-20 — Huntress Publishes
 
-Cloud Security Alliance published mitigation guidance describing the campaign's abuse of device code authentication and durable refresh tokens.
+Huntress releases its first report on the Railway activity.
 
-### 2026-04-06 - Event
+### 2026-03-23 — Link to EvilTokens
 
-Microsoft published a detailed blog on an AI-enabled device code phishing campaign aligned with EvilTokens tradecraft.
+Huntress updates the report to name EvilTokens as the platform behind the activity.
+
+### 2026-03-25 — Cloud Security Alliance Guidance
+
+The Cloud Security Alliance publishes a research note with recommended controls.
+
+### 2026-04-06 — Microsoft Analysis
+
+Microsoft describes a wider device code campaign that aligns with EvilTokens and also used Railway.
 
 ## Remediation & Mitigation
 
-Review Entra and Microsoft 365 telemetry for device code sign-ins that include unusual pauses, error code 50199 followed by success, or successful authentication from suspicious cloud infrastructure. Huntress highlighted Railway IP space in its investigation, and Microsoft published example detection logic for suspicious device code authentication and malicious post-authentication token use.
-
-If compromise is suspected, revoke the affected user's sign-in sessions in addition to rotating credentials, because refresh tokens can remain valid after a password reset. Investigate mailbox activity, Graph API access, inbox rule changes, and other post-authentication actions performed after the device code event.
-
-Microsoft also recommended strengthening anti-phishing controls, enabling Safe Links, and restricting or disabling device code authentication where it is not required for the business. CISA's Microsoft Entra ID baseline likewise says device code authentication should be blocked where organizations do not need it.
+- Block device code flow with a Conditional Access policy. Huntress, Microsoft and the Cloud Security Alliance all recommend this. The FBI gave the same advice in May 2026 in a warning about a different kit, Kali365. It also advises checking existing use first and excluding emergency access accounts.
+- Search sign-in logs for Railway addresses. Huntress advises blocking Railway's ranges if the organization has no legitimate application there.
+- Look for error code 50199 followed within five minutes by a successful sign-in, a pattern Microsoft lists in its hunting guidance.
+- Revoke refresh tokens for affected users. A password reset alone is not enough. Access tokens already issued can work for about another hour, so Microsoft recommends temporarily disabling a compromised account. Huntress says Continuous Access Evaluation shortens the delay to minutes.
+- Check affected accounts for newly registered devices, new inbox rules and unusual Microsoft Graph activity.
+- Teach users not to enter a sign-in code that arrived in a message they did not expect, even when the page belongs to Microsoft.
 
 ## Sources & References
 
-- [Huntress: Riding the Rails - Threat Actors Abuse Railway.com PaaS as Microsoft 365 Token Attack Infrastructure](https://www.huntress.com/blog/railway-paas-m365-token-replay-campaign) — Huntress, 2026-03-23
-- [Cloud Security Alliance: OAuth Device Code Phishing Research Note](https://labs.cloudsecurityalliance.org/research/csa-research-note-oauth-device-code-phishing-m365-20260325-c/) — Cloud Security Alliance, 2026-03-25
-- [Microsoft Security Blog: Inside an AI-enabled device code phishing campaign](https://www.microsoft.com/en-us/security/blog/2026/04/06/ai-enabled-device-code-phishing-campaign-april-2026/) — Microsoft Security Blog, 2026-04-06
-- [CISA: Microsoft Entra ID Secure Configuration Baseline](https://www.cisa.gov/resources-tools/services/m365-entra-id) — CISA, 2025-02-01
+- [Huntress: Riding the Rails: Threat Actors Abuse Railway.com PaaS as Microsoft 365 Token Attack Infrastructure](https://www.huntress.com/blog/railway-paas-m365-token-replay-campaign) — Huntress, 2026-03-20
+- [Cloud Security Alliance: OAuth Device Code Phishing Hits 340+ Microsoft 365 Organizations](https://labs.cloudsecurityalliance.org/research/csa-research-note-oauth-device-code-phishing-m365-20260325-c/) — Cloud Security Alliance, 2026-03-25
+- [Sekoia.io: New widespread EvilTokens kit: device code phishing as-a-service - Part 1](https://www.sekoia.com/blog/new-widespread-eviltokens-kit-device-code-phishing-as-a-service-part-1) — Sekoia.io, 2026-03-30
+- [Microsoft Defender Security Research: Inside an AI-enabled device code phishing campaign](https://www.microsoft.com/en-us/security/blog/2026/04/06/ai-enabled-device-code-phishing-campaign-april-2026/) — Microsoft Defender Security Research, 2026-04-06
+- [FBI Internet Crime Complaint Center: Kali365 Phishing-as-a-Service Kit Hijacks Microsoft 365 Access Tokens](https://www.ic3.gov/psa/2026/psa260521) — FBI Internet Crime Complaint Center, 2026-05-21
+- [Microsoft Security Blog: Unmasking EvilTokens: Getting to the root of device code phishing](https://www.microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing/) — Microsoft Security Blog, 2026-09-22
