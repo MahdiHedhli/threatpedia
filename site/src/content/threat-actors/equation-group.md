@@ -2,12 +2,12 @@
 name: "Equation Group"
 aliases:
   - "EQUATION"
-affiliation: "United States (assessed)"
+affiliation: "United States National Security Agency (reported, not confirmed)"
 motivation: "Espionage"
 status: unknown
 country: "United States"
 firstSeen: "2001"
-lastSeen: "2016"
+lastSeen: "2015"
 targetSectors:
   - "Government"
   - "Diplomatic"
@@ -19,55 +19,71 @@ targetSectors:
   - "Military"
   - "Financial Services"
   - "Media"
+  - "Transportation"
 targetGeographies:
-  - "Iran"
+  - "Middle East"
+  - "Asia"
+  - "Africa"
+  - "Europe"
   - "Russia"
-  - "Pakistan"
-  - "Afghanistan"
-  - "India"
-  - "Syria"
-  - "Mali"
-  - "China"
 tools:
-  - "GrayFish"
-  - "EquationDrug"
   - "EQUATIONLASER"
+  - "EquationDrug"
   - "DoubleFantasy"
   - "TripleFantasy"
   - "Fanny"
+  - "GrayFish"
 mitreMappings:
   - techniqueId: "T1189"
     techniqueName: "Drive-by Compromise"
     tactic: "Initial Access"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    notes: "Kaspersky Lab documented Equation Group delivering DoubleFantasy and other initial-stage implants through watering-hole attacks, redirecting targeted visitors of compromised legitimate websites to attacker-controlled infrastructure."
+    evidence: "Kaspersky describes exploits delivered through hacked forums and malicious ads."
+  - techniqueId: "T1091"
+    techniqueName: "Replication Through Removable Media"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Kaspersky says the Fanny worm spread through USB drives."
+  - techniqueId: "T1203"
+    techniqueName: "Exploitation for Client Execution"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Kaspersky describes Java and other browser exploits used to install the first tool."
+  - techniqueId: "T1480.001"
+    techniqueName: "Environmental Keying"
+    tactic: "Stealth"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records payloads that unlock only in the right environment."
   - techniqueId: "T1542.002"
     techniqueName: "Component Firmware"
     tactic: "Persistence"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    notes: "Equation Group is documented by Kaspersky Lab as having the capability to overwrite the firmware of hard-disk drives across at least twelve major manufacturers, achieving persistence that survives disk reformats and OS reinstallation. MITRE ATT&CK v19 maps this capability to Component Firmware."
+    evidence: "Kaspersky recovered modules that rewrite hard drive firmware, and MITRE ATT&CK records the same ability."
+  - techniqueId: "T1542.003"
+    techniqueName: "Bootkit"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Kaspersky says GrayFish uses a bootkit to take over as Windows starts."
   - techniqueId: "T1564.005"
     techniqueName: "Hidden File System"
-    tactic: "Defense Evasion"
-    attackVersion: "v19"
+    tactic: "Stealth"
+    attack-version: "v19"
     confidence: "confirmed"
-    notes: "Both EquationDrug and GrayFish use encrypted virtual file systems stored in the Windows Registry, documented by Kaspersky Lab to conceal malicious modules and collected data from host-based analysis. MITRE ATT&CK v19 maps this to the Hidden File System sub-technique."
-  - techniqueId: "T1052.001"
-    techniqueName: "Exfiltration over USB"
-    tactic: "Exfiltration"
-    attackVersion: "v19"
+    evidence: "Kaspersky says GrayFish keeps its modules and stolen data in an encrypted file system inside the Windows registry."
+  - techniqueId: "T1092"
+    techniqueName: "Communication Through Removable Media"
+    tactic: "Command and Control"
+    attack-version: "v19"
     confidence: "confirmed"
-    notes: "The Fanny worm documented by Kaspersky Lab uses USB removable media as both a propagation vector and a covert command-and-control channel in air-gapped network environments, storing data and commands in a hidden area of the drive."
-  - techniqueId: "T1014"
-    techniqueName: "Rootkit"
-    tactic: "Defense Evasion"
-    attackVersion: "v19"
-    confidence: "confirmed"
-    notes: "Kaspersky Lab describes EquationDrug and GrayFish as incorporating kernel-level rootkit functionality to conceal files, processes, and registry entries from host-based detection."
+    evidence: "Kaspersky says Fanny passed commands and results through a hidden area on USB drives."
 attributionConfidence: A3
-attributionRationale: "Kaspersky Lab's 2015 analysis identified targeting patterns and technical depth consistent with a well-resourced state intelligence capability, without attributing to a named government. The 2016 Shadow Brokers dump of purported Equation Group tools led independent researchers to identify code overlaps with previously published descriptions of NSA-linked capabilities, as reported by Ars Technica. No government has formally confirmed or denied this attribution."
+attributionRationale: "Kaspersky named the group in 2015 but no government. In August 2016 it linked tools leaked by the Shadow Brokers to the group with high confidence, and The Intercept matched one of those tools to a classified National Security Agency manual provided by Edward Snowden. The NSA did not comment, and no U.S. confirmation was found."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
@@ -81,95 +97,114 @@ tags:
   - "air-gap"
   - "shadow-brokers"
 sources:
+  - url: "https://securelist.com/equation-the-death-star-of-malware-galaxy/68750/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2015-02-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://assets.aclu.org/live/uploads/document/foia/Equation_Group-Questions_and_Answers.pdf"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2015-02-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/the-equation-giveaway/75812/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2016-08-16"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://attack.mitre.org/groups/G0020/"
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2025-04-25"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://securelist.com/equation-the-death-star-of-malware-galaxy/68750/"
-    publisher: "Kaspersky Lab"
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2015-02-16"
-    accessDate: "2026-05-13"
-    archived: false
-  - url: "https://arstechnica.com/information-technology/2016/08/code-dumped-online-came-from-omnipotent-nsa-tied-hacking-group/"
-    publisher: "Ars Technica"
+  - url: "https://theintercept.com/2016/08/19/the-nsa-was-hacked-snowden-documents-confirm/"
+    publisher: "The Intercept"
     publisherType: media
     reliability: R2
-    publicationDate: "2016-08-16"
-    accessDate: "2026-05-13"
+    publicationDate: "2016-08-19"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://csrc.nist.gov/publications/detail/sp/800-193/final"
-    publisher: "NIST"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2018-05-01"
-    accessDate: "2026-05-13"
+  - url: "https://thehackernews.com/2022/02/chinese-experts-uncover-details-of.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-02-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/china-accuses-us-of-cyberattack-on-national-time-center/amp/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-10-19"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Equation Group is a threat actor first publicly documented by Kaspersky Lab in February 2015, with observed activity dating to at least 2001. The group targeted government agencies, diplomatic institutions, telecommunications operators, aerospace companies, energy firms, nuclear research organizations, oil and gas companies, military entities, financial institutions, and media organizations across Iran, Russia, Pakistan, Afghanistan, India, Syria, Mali, China, and other countries.
+Equation Group is the name Kaspersky gave in February 2015 to a highly skilled espionage group. Kaspersky dated its work to at least 2001, and possibly 1996. It found victims in more than 30 countries, including Iran, Russia, Pakistan, Afghanistan, Syria, and Mali.
 
-Kaspersky Lab's 2015 report identified capabilities that were not previously documented in commercial security research at the time of disclosure: malware engineered to reprogram the firmware of hard-disk drives across at least twelve major manufacturers, a worm designed to bridge air-gapped networks using USB removable media as a relay channel, and a multi-generational implant platform spanning more than a decade of continuous development. In August 2016, a group calling itself the Shadow Brokers released files it claimed to have obtained from Equation Group; independent researchers subsequently identified code overlaps with previously published descriptions of NSA-linked tools, as reported by Ars Technica.
+The group is widely reported to be part of the U.S. National Security Agency (NSA). Kaspersky did not say so in its 2015 reports. The strongest public link came in August 2016, when leaked tools were tied both to the group's malware and to a classified NSA document. No confirmation by the U.S. government was found.
+
+What is known comes mostly from research published in 2015 and from the leaks of 2016 and 2017. The sources reviewed describe no newer operations under this name, so its present status is unknown.
 
 ## Notable Campaigns
 
-### Hard-Disk Drive Firmware Modification
+### 2001-2015: Long-Running Espionage
 
-Kaspersky Lab documented a firmware-level persistence capability: Equation Group malware could reprogram the firmware of hard-disk drives from at least twelve major manufacturers. Once installed in drive firmware, the implant persisted across all software-level erasure, including full disk wipes and operating system reinstallation, and created a concealed storage area not accessible to the operating system. NIST SP 800-193 (Platform Firmware Resiliency Guidelines) identifies firmware-layer persistence as a category of threat for which standard OS-level security controls provide no protection, consistent with the defensive challenge this capability presents.
+Kaspersky counted more than 500 known victims and thought the real number could be in the tens of thousands, because the malware could delete itself. Targets included governments, embassies, telecom companies, aerospace and energy companies, nuclear researchers, militaries, banks, media, and Islamic activists and scholars.
 
-### Air-Gap Operations via USB
+### Fanny and Stuxnet
 
-The Fanny worm was designed to operate in environments with no internet connectivity. Kaspersky Lab documented that infected USB drives carried commands from the operator into isolated networks and returned collected reconnaissance data when the drives were later connected to internet-accessible machines. This architecture gave Equation Group the ability to gather information from targets with no direct internet connection.
+Fanny is a worm that Kaspersky dates to 2008. It spread mainly in the Middle East and Asia through USB drives. It could carry commands to computers with no internet connection and bring information back. It used two previously unknown flaws that later appeared in [Stuxnet](/incidents/stuxnet-iran-nuclear-sabotage-2010/). Kaspersky said this suggests that the two groups are the same or work closely together, but it did not prove either.
 
-### Watering-Hole Delivery
+### A Conference CD
 
-Kaspersky Lab documented Equation Group's use of watering-hole attacks to deliver initial-stage implants. Targeted visitors of compromised websites were redirected to attacker-controlled infrastructure. The DoubleFantasy validator checked the identity of each victim before proceeding to full compromise, limiting exposure of later-stage tooling.
+A researcher who had attended a scientific conference in Houston later received a CD of conference material by mail. It secretly installed the group's DoubleFantasy malware. How the disc was tampered with is not known.
 
-### Physical Media Interception
+### 2016-2017: The Shadow Brokers Leak
 
-Kaspersky Lab documented at least one instance in which a conference CD-ROM was assessed to have been intercepted and remastered with Equation Group malware before reaching its intended recipient, indicating access to physical supply-chain interception alongside digital vectors.
+Hacking tools said to come from the group were published by an unknown party called the Shadow Brokers. This was a leak of the group's tools, not one of its own operations. See [the Shadow Brokers leak](/incidents/shadow-brokers-equation-group-tool-leak-2016/).
 
 ## Technical Capabilities
 
-Equation Group's documented technical portfolio spans multiple capability areas, with a consistent investment in implant architecture that operates at or below the operating system level.
+- **EQUATIONLASER** was an early tool, used from about 2001 to 2004.
+- **EquationDrug** was the main platform from 2003 to 2013. It loads modules as needed.
+- **GrayFish** replaced it. Version 2.0 dates from 2012. It takes over as Windows starts and keeps everything in an encrypted store inside the registry, with no malicious program files on disk.
+- **DoubleFantasy** checks whether an infected computer is a real target before anything more advanced is installed. **TripleFantasy** is a backdoor that may be its successor.
+- **Hard drive firmware.** Kaspersky recovered modules that rewrite the software inside hard drives from makers such as Seagate, Western Digital, Toshiba, and Samsung. This can survive reformatting. The module was very rare, and Kaspersky found only a few victims.
 
-**DoubleFantasy** and **TripleFantasy** are first-stage validator implants that conduct host reconnaissance and confirm victim identity before delivering further payloads. Their use reflects a selective targeting approach in which full implant deployment is withheld unless the victim matches operational criteria.
-
-**EQUATIONLASER** is an older first-generation implant documented by Kaspersky Lab as having been deployed in earlier operations before being replaced by more advanced tooling.
-
-**EquationDrug** is a modular malware platform capable of loading and unloading individual plugins on demand. Its architecture allows the operator to deploy only the capabilities needed for a specific operation. Kaspersky Lab documented kernel-level rootkit components within EquationDrug that conceal files, processes, and registry entries from the host operating system.
-
-**GrayFish** is the most advanced implant in the documented set. Kaspersky Lab documented GrayFish as achieving deep persistence on victim systems, with the capability to reprogram the firmware of hard-disk drives from at least twelve major manufacturers — persistence that survives disk reformats and operating system reinstallation. GrayFish maintains an encrypted virtual file system stored in the Windows Registry to conceal operator-managed modules and collected data.
-
-**Fanny** is a worm that uses USB removable drives as both a propagation vector and a command-and-control channel in air-gapped environments. Kaspersky Lab documented that Fanny stores reconnaissance data and received commands in a hidden area of the USB drive's file system, enabling bidirectional communication with isolated networks.
-
-The multi-generational tool timeline — from EQUATIONLASER in the early 2000s through EquationDrug, GrayFish, and Fanny — reflects a capability development program maintained over more than a decade. Kaspersky Lab noted that two zero-day vulnerabilities later identified in the Stuxnet malware were also observed in Equation Group operations, suggesting shared exploit resources or coordinated capability development with the actors behind Stuxnet.
+In February 2022, the Chinese company Pangu Lab described a Linux backdoor called Bvp47. It tied the backdoor to the group through an encryption key found in the Shadow Brokers files. It said the tool had been used against more than 287 targets in 45 countries.
 
 ## Attribution
 
-Equation Group attribution is assessed rather than confirmed by any government. Kaspersky Lab's 2015 report identified technical characteristics — implant depth, operational longevity, infrastructure scale, and targeting precision — consistent with a well-resourced state intelligence capability, without attributing the group to a named government.
+Kaspersky described the group's skill and its closeness to the makers of Stuxnet but named no country.
 
-In August 2016, the Shadow Brokers released files purportedly obtained from Equation Group. Security researchers analyzed the released tools and identified overlaps with characteristics previously described in reporting on NSA-linked offensive capabilities; Ars Technica reported on this analysis and the connection to NSA-attributed tooling that researchers assessed from the dump. Neither the United States government nor any other government has issued a formal statement confirming or denying this attribution. The A3 confidence assessment reflects multi-source technical assessment — Kaspersky Lab's initial analysis and subsequent independent research on the Shadow Brokers materials — without government-level confirmation.
+On August 16, 2016, Kaspersky compared the first Shadow Brokers files with its samples and concluded with high confidence that they were related. Three days later, The Intercept published part of a classified NSA manual from Edward Snowden. The manual told operators to use a 16-character string with a tool called SECONDDATE. The same string was in 14 of the leaked files. The NSA did not answer The Intercept's questions.
+
+This makes the link to the NSA strong but unofficial. China's government has accused the NSA of hacking, most recently in the sources used here in October 2025, over the country's national time center. The report on that accusation does not tie the attack to Equation Group, so it is not counted here as the group's work.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: Equation Group used drive-by compromise (T1189) via watering-hole attacks to deliver DoubleFantasy validators to targeted visitors of compromised websites.
-
-**Persistence**: Equation Group is documented to have the capability to overwrite the firmware of hard-disk drives from major manufacturers (T1542.002), achieving persistence that survives disk reformats and OS reinstallation. This firmware persistence capability is a defining characteristic of the group's long-term access strategy.
-
-**Defense Evasion**: Both EquationDrug and GrayFish use encrypted virtual file systems stored in the Windows Registry (T1564.005) to conceal malicious modules and data from host-based analysis. Kernel-level rootkit components (T1014) in both platforms conceal processes, files, and registry artifacts.
-
-**Exfiltration**: The Fanny worm exfiltrates data over USB physical media (T1052.001), using removable drives as a relay to extract collected information from air-gapped networks.
+- **Getting in:** hacked websites and malicious ads (T1189), USB drives (T1091), and browser exploits (T1203).
+- **Staying in:** hard drive firmware (T1542.002) and a bootkit (T1542.003).
+- **Hiding:** payloads that run only on the intended computer (T1480.001) and a hidden file system (T1564.005).
+- **Control without the internet:** commands carried on USB drives (T1092).
 
 ## Sources & References
 
-- [MITRE ATT&CK: Equation Group (G0020)](https://attack.mitre.org/groups/G0020/) — MITRE ATT&CK, 2025-04-25
-- [Kaspersky Lab: Equation — The Death Star of Malware Galaxy](https://securelist.com/equation-the-death-star-of-malware-galaxy/68750/) — Kaspersky Lab, 2015-02-16
-- [Ars Technica: Code Dumped Online Came from Omnipotent NSA-Tied Hacking Group](https://arstechnica.com/information-technology/2016/08/code-dumped-online-came-from-omnipotent-nsa-tied-hacking-group/) — Ars Technica, 2016-08-16
-- [NIST: SP 800-193 Platform Firmware Resiliency Guidelines](https://csrc.nist.gov/publications/detail/sp/800-193/final) — NIST, 2018-05-01
+- [Kaspersky: Equation: The Death Star of Malware Galaxy](https://securelist.com/equation-the-death-star-of-malware-galaxy/68750/) — Kaspersky, 2015-02-16
+- [Kaspersky: Equation Group: Questions and Answers (Version 1.5)](https://assets.aclu.org/live/uploads/document/foia/Equation_Group-Questions_and_Answers.pdf) — Kaspersky, 2015-02-16
+- [Kaspersky: The Equation Giveaway](https://securelist.com/the-equation-giveaway/75812/) — Kaspersky, 2016-08-16
+- [MITRE ATT&CK: Equation (G0020)](https://attack.mitre.org/groups/G0020/) — MITRE ATT&CK, 2026-07-31
+- [The Intercept: The NSA Leak Is Real, Snowden Documents Confirm](https://theintercept.com/2016/08/19/the-nsa-was-hacked-snowden-documents-confirm/) — The Intercept, 2016-08-19
+- [The Hacker News: Chinese Experts Uncover Details of Equation Group's Bvp47 Covert Hacking Tool](https://thehackernews.com/2022/02/chinese-experts-uncover-details-of.html) — The Hacker News, 2022-02-23
+- [SecurityWeek: China Accuses US of Cyberattack on National Time Center](https://www.securityweek.com/china-accuses-us-of-cyberattack-on-national-time-center/amp/) — SecurityWeek, 2025-10-19

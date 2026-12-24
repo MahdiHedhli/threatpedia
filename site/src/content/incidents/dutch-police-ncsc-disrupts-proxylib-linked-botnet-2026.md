@@ -1,13 +1,13 @@
 ---
 eventId: TP-2026-0334
-title: Dutch Police and NCSC Disrupt Asocks-Linked Botnet Operation
+title: Dutch Police and NCSC Take Botnet of 17 Million Devices Offline
 date: 2026-05-28
 attackType: Botnet
 severity: high
 sector: Cybercrime infrastructure / Proxy services
 geography: Netherlands / Global
 threatActor: Unknown
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: draft_ai
 confidenceGrade: B
 generatedBy: dangermouse-bot
@@ -16,142 +16,127 @@ cves: []
 relatedSlugs: []
 tags:
   - botnet
+  - residential-proxy
   - proxylib
   - asocks
   - ncsc
   - police
-  - proxy-malware
-  - command-and-control
   - botnet-infrastructure
-  - cybersecurity
 sources:
   - url: https://www.politie.nl/nieuws/2026/mei/28/06-politie-en-ncsc-halen-groot-botnetwerk-offline.html
     publisher: Dutch National Police
     publisherType: government
     reliability: R1
     publicationDate: "2026-05-28"
-    accessDate: "2026-06-11"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.ncsc.nl/nieuws/gezamenlijke-actie-politie-en-ncsc-legt-groot-botnetwerk-plat
     publisher: National Cyber Security Centre Netherlands
     publisherType: government
     reliability: R1
     publicationDate: "2026-05-28"
-    accessDate: "2026-06-11"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://risky.biz/risky-bulletin-dutch-police-take-down-giant-botnet-of-17-million-devices
     publisher: Risky Business
     publisherType: media
     reliability: R2
-    publicationDate: "2026-05-28"
-    accessDate: "2026-06-11"
+    publicationDate: "2026-05-29"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://nltimes.nl/2026/05/28/ncsc-dutch-police-disrupt-global-botnet-controlled-via-netherlands-based-servers
     publisher: NL Times
     publisherType: media
     reliability: R3
     publicationDate: "2026-05-28"
-    accessDate: "2026-06-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://thehackernews.com/2026/05/dutch-authorities-dismantle-botnet.html
+    publisher: The Hacker News
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-05-31"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.humansecurity.com/learn/blog/satori-threat-intelligence-alert-proxylib-and-lumiapps-transform-mobile-devices-into-proxy-nodes
     publisher: Human Security
     publisherType: research
-    reliability: R3
-    publicationDate: "2026-05-28"
-    accessDate: "2026-06-11"
+    reliability: R2
+    publicationDate: "2024-03-26"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1090
-    techniqueName: Proxy
-    tactic: Command and Control
-    attack-version: "v19.0"
+  - techniqueId: T1584.005
+    techniqueName: Botnet
+    tactic: Resource Development
+    attack-version: "v19"
     confidence: probable
-    evidence: Dutch agencies described a network of infected devices used by controlled infrastructure to route and relay cyberattack traffic through proxy-like behavior.
-  - techniqueId: T1496
-    techniqueName: Resource Hijacking
-    tactic: Impact
-    attack-version: "v19.0"
-    confidence: probable
-    evidence: Sources describe millions of infected endpoints participating in coordinated attack activity, indicating heavy unauthorized consumption and abuse of device resources.
+    evidence: Dutch police and the NCSC said at least 17 million infected computers, tablets, and smartphones formed a botnet used to carry out cyberattacks.
 ---
 
 ## Summary
 
-On 2026-05-28, Dutch authorities and the Netherlands National Cyber Security Center (NCSC) took action to take a large botnet offline.
+On May 28, 2026, Dutch police and the Netherlands' National Cyber Security Centre (NCSC) announced that they had taken a botnet of at least 17 million infected devices offline. The devices included computers, tablets, and smartphones. The network was run from 200 servers located in the Netherlands.
 
-Public Dutch reporting says the operation identified roughly 200 command infrastructure servers and a large number of infected endpoints participating in cyber operations, including computers, tablets, and smartphones. The action was announced as a joint disruption effort to reduce ongoing abuse and the operational lifetime of the infrastructure.
-
-The same reporting cluster has been referenced publicly as involving proxy-capable malware activity linked to PROXYLIB-style infrastructure and Asocks-associated actor naming in open-source coverage. Those attributions are therefore presented as **partially corroborated** and explicitly low to moderate confidence, because primary statements emphasize the takedown itself and infrastructure scale rather than formal legal attribution.
+Neither agency named the botnet, its operators, or the hosting provider. NL Times reported that it belonged to Asocks, a seller of residential proxy access. The authorities have not confirmed that.
 
 ## Technical Analysis
 
-The publicly described activity suggests a centralized infrastructure model: country-resident servers coordinating activity distributed across a very large pool of compromised endpoints. NCSC and police messaging emphasizes that this botnet-scale cluster was able to reach millions of potentially compromised devices and use them as part of attack traffic and campaign operations.
+A security researcher reported the network to the NCSC, which passed the case to the police, and the two agencies investigated together. Police seized several of the servers at a hosting provider for examination. The provider then took the botnet offline because it was being used for criminal purposes.
 
-Publicly available technical details in the open sources focus on:
+The agencies said the botnet was used for cyberattacks and explained the case in the context of residential proxies, which route traffic through consumer devices. They published no malware names, infection method, indicators, or list of attacks. Risky Business reported that the botnet had been used for spam, phishing, and distributed denial-of-service attacks.
 
-- the scale of endpoint participation,
-- the coordinated disruption action by law enforcement and NCSC,
-- and the existence of multiple infrastructure points used to control or broker malicious activity.
-
-At this stage, the available evidence in the public statements is strongest around disruption and scale, and weaker around precise malware family lineage, payload families, and end-to-end adversary command architecture.
+The possible link to Asocks rests on press reports. Risky Business noted a related older finding: in March 2024, Human Security described PROXYLIB, code found in 28 apps on Google Play that turned phones into proxy nodes without their owners' knowledge, and said it had evidence connecting PROXYLIB to Asocks. Google removed those apps. Nothing the agencies published says that PROXYLIB was used to build the 2026 botnet.
 
 ## Attack Chain
 
-### Stage 1: Persistent Infection and Device Enrollment
+### Stage 1: Device Infection
 
-Sources indicate millions of infected devices were involved, including diverse endpoint types. This pattern is consistent with proxy-chain botnet behavior, where endpoint nodes are recruited and kept online for traffic redirection or attack orchestration.
+Consumer devices were infected. The agencies did not say how.
 
-### Stage 2: Infrastructure-Control Layer
+### Stage 2: Central Control
 
-The reports identify hundreds of servers on the operator side. The presence of that level of infrastructure aligns with a botnet control strategy that can reroute tasks and maintain service despite node churn.
+Operators ran the network from 200 servers hosted in the Netherlands.
 
-### Stage 3: Law-Enforcement-Driven Sink/Take-Down Response
+### Stage 3: Takedown
 
-Dutch police and NCSC executed a coordinated disruption action and report that major portions of that operational stack were taken offline. That action appears to have targeted infrastructure and endpoint abuse at scale rather than a single host or campaign actor site.
+Police seized some of the servers, and the hosting provider took the botnet offline.
 
 ## Impact Assessment
 
-This takedown materially affects:
+Police and the NCSC put the network at 17 million devices or more worldwide. No country breakdown, victim count for the attacks, or financial loss was published.
 
-- botnet throughput and command reach,
-- downstream attack campaigns relying on distributed proxy nodes,
-- victimized endpoint owners who may have had devices used without permission.
-
-The reported scale (millions of devices, hundreds of servers) indicates potential broad collateral impact if abuse had continued. The disruption likely reduced immediate attack capacity but should be interpreted as operational interruption, not guaranteed permanent eradication of all related tooling.
+Risky Business wrote on May 29, 2026, that the Asocks website was still online and that it was unclear whether parts of the botnet had survived. Taking the servers down does not remove malware from infected devices.
 
 ## Attribution
 
-Attribution is intentionally constrained:
-
-- Dutch official pages confirm the joint operation by police and NCSC.
-- Public commentary and analysis mention Asocks/PROXYLIB-linked naming in this incident’s wider reporting ecosystem, but full, confirmed attribution remains limited in public statements.
-
-Given available evidence, the safest attribution outcome is operator-level unknown with indirect infrastructure references marked separately.
+No operator has been named, and the police statement mentions no arrests. The Asocks link comes from NL Times and is repeated by other outlets on that basis. A search on December 24, 2026, found no official confirmation of it.
 
 ## Timeline
 
-### 2026-05-28 — Joint disruption action by Dutch police and NCSC
+### 2024-03-26 — Human Security Describes PROXYLIB
 
-Public statements from Dutch police and NCSC report the coordinated takedown/disruption of a large botnet infrastructure.
+The company reports 28 related apps and evidence of a link to Asocks.
 
-### 2026-05-28 — Public reporting expands to scale figures
+### 2026-05-28 — Takedown Announced
 
-Subsequent coverage references the same action and adds scale context, including rough counts of servers and infected endpoints.
+Dutch police and the NCSC publish matching statements. The date of the seizure itself was not given.
 
 ## Remediation & Mitigation
 
-Organizations and users should treat devices as potentially exposed during such campaigns and use standard hygiene steps:
+The two agencies published the same general advice for owners of computers, phones, routers, and smart devices:
 
-- Reset potentially compromised device accounts and credentials.
-- Run anti-malware scans and remove unknown apps/services.
-- Audit app permissions and installed VPN/proxy helpers.
-- Segment and harden endpoint telemetry pipelines to detect unusual outbound proxy-like traffic.
-- Keep devices patched and remove suspicious startup persistence.
+- Keep operating systems, routers, and apps up to date.
+- Know which smart devices are on the network and check regularly which devices are connected.
+- Install software only from trusted sources, and avoid suspicious links and attachments.
+- Use strong, unique passwords with two-factor authentication, and change default passwords on routers and smart devices.
+- Secure Wi-Fi with WPA2 or WPA3, and run security software.
 
 ## Sources & References
 
-- [National Cyber Security Centre Netherlands: Gezamenlijke actie politie en NCSC legt groot botnetwerk plat](https://www.ncsc.nl/nieuws/gezamenlijke-actie-politie-en-ncsc-legt-groot-botnetwerk-plat) — National Cyber Security Centre Netherlands, 2026-05-28
 - [Dutch National Police: Politie en NCSC halen groot botnetwerk offline](https://www.politie.nl/nieuws/2026/mei/28/06-politie-en-ncsc-halen-groot-botnetwerk-offline.html) — Dutch National Police, 2026-05-28
-- [Risky Business: Dutch police take down giant botnet of 17 million devices](https://risky.biz/risky-bulletin-dutch-police-take-down-giant-botnet-of-17-million-devices) — Risky Business, 2026-05-28
+- [National Cyber Security Centre Netherlands: Gezamenlijke actie politie en NCSC legt groot botnetwerk plat](https://www.ncsc.nl/nieuws/gezamenlijke-actie-politie-en-ncsc-legt-groot-botnetwerk-plat) — National Cyber Security Centre Netherlands, 2026-05-28
+- [Risky Business: Risky Bulletin: Dutch police take down giant botnet of 17 million devices](https://risky.biz/risky-bulletin-dutch-police-take-down-giant-botnet-of-17-million-devices) — Risky Business, 2026-05-29
 - [NL Times: NCSC and Dutch police disrupt global botnet controlled via Netherlands-based servers](https://nltimes.nl/2026/05/28/ncsc-dutch-police-disrupt-global-botnet-controlled-via-netherlands-based-servers) — NL Times, 2026-05-28
-- [Human Security: Satori Threat Intelligence Alert: PROXYLIB and LumiApps Transform Mobile Devices Into Proxy Nodes](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-alert-proxylib-and-lumiapps-transform-mobile-devices-into-proxy-nodes) — Human Security, 2026-05-28
+- [The Hacker News: Dutch Authorities Dismantle Botnet Linked to 17 Million Infected Devices](https://thehackernews.com/2026/05/dutch-authorities-dismantle-botnet.html) — The Hacker News, 2026-05-31
+- [Human Security: Satori Threat Intelligence Alert: PROXYLIB and LumiApps Transform Mobile Devices into Proxy Nodes](https://www.humansecurity.com/learn/blog/satori-threat-intelligence-alert-proxylib-and-lumiapps-transform-mobile-devices-into-proxy-nodes) — Human Security, 2024-03-26
