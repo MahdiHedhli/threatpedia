@@ -2,6 +2,7 @@
 name: "APT1"
 aliases:
   - "Comment Crew"
+  - "Comment Group"
   - "Comment Panda"
   - "TG-8223"
   - "BrownFox"
@@ -34,21 +35,63 @@ tools:
   - "MAPIGET"
   - "BANGAT"
 mitreMappings:
+  - techniqueId: "T1566.001"
+    techniqueName: "Spearphishing Attachment"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK and Mandiant describe spearphishing emails with malicious attachments."
   - techniqueId: "T1566.002"
     techniqueName: "Spearphishing Link"
     tactic: "Initial Access"
-    notes: "APT1 used spearphishing emails containing links to credential-harvesting sites and malware downloads."
-  - techniqueId: "T1059.001"
-    techniqueName: "PowerShell"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records spearphishing emails that linked to malicious files."
+  - techniqueId: "T1059.003"
+    techniqueName: "Windows Command Shell"
     tactic: "Execution"
-    notes: "Utilized command-line interfaces and scripting for post-compromise activities."
-  - techniqueId: "T1003"
-    techniqueName: "OS Credential Dumping"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records use of the Windows command shell and batch scripts."
+  - techniqueId: "T1053.002"
+    techniqueName: "At"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant says the group ran commands on other systems with the Windows Task Scheduler tool at.exe."
+  - techniqueId: "T1003.001"
+    techniqueName: "LSASS Memory"
     tactic: "Credential Access"
-    notes: "APT1 used Mimikatz and custom tools to dump credentials for lateral movement."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records credential dumping with Mimikatz."
+  - techniqueId: "T1550.002"
+    techniqueName: "Pass the Hash"
+    tactic: "Lateral Movement"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK and Mandiant describe pass-the-hash."
+  - techniqueId: "T1021.001"
+    techniqueName: "Remote Desktop Protocol"
+    tactic: "Lateral Movement"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK and Mandiant describe Remote Desktop use."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant and MITRE ATT&CK say the MAPIGET tool took mail from Exchange servers."
+  - techniqueId: "T1560.001"
+    techniqueName: "Archive via Utility"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant and MITRE ATT&CK describe stolen files packed into RAR archives."
 attributionConfidence: A1
-attributionRationale: "Attributed to PLA Unit 61398 by Mandiant's 2013 APT1 report, corroborated by a 2014 U.S. DOJ indictment of five PLA officers."
-reviewStatus: "certified"
+attributionRationale: "Mandiant attributed the group to PLA Unit 61398 in February 2013. A U.S. indictment announced in May 2014 charged five officers of the same unit."
+reviewStatus: "under_review"
 generatedBy: "penfold-bot"
 generatedDate: 2026-04-16
 tags:
@@ -59,77 +102,161 @@ tags:
   - "apt1"
   - "comment-crew"
 sources:
-  - url: "https://attack.mitre.org/groups/G0006/"
-    publisher: "MITRE ATT&CK"
-    publicationDate: "2025-04-25"
-    publisherType: research
+  - url: "https://cs.brown.edu/courses/cs180/sources/2013_Mandiant_APT1_Report.pdf"
+    publisher: "Mandiant"
+    publisherType: vendor
     reliability: R1
-    accessDate: "2026-04-27"
+    publicationDate: "2013-02-19"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.justice.gov/opa/pr/us-charges-five-chinese-military-hackers-cyber-espionage-against-us-corporations-and-labor"
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/mandiant-exposes-apt1-chinas-cyber-espionage-units/"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2013-02-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/archives/opa/pr/us-charges-five-chinese-military-hackers-cyber-espionage-against-us-corporations-and-labor"
     publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2014-05-19"
-    accessDate: "2026-04-27"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.mandiant.com/resources/apt1-exposing-one-of-chinas-cyber-espionage-units"
-    publisher: "Mandiant"
+  - url: "https://attack.mitre.org/groups/G0006/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://malpedia.caad.fkie.fraunhofer.de/actor/apt1"
+    publisher: "Malpedia"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.cfr.org/cyber-operations/pla-unit-61398"
+    publisher: "Council on Foreign Relations"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://krebsonsecurity.com/2012/09/chinese-hackers-blamed-for-intrusion-at-energy-industry-giant-telvent"
+    publisher: "Krebs on Security"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2012-09-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.foxbusiness.com/features/report-chinese-army-unit-behind-many-cyber-attacks-on-u-s"
+    publisher: "Fox Business"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2013-02-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.pcworld.com/article/451956/chinese-hackers-resume-attacks-on-u-s-targets.html"
+    publisher: "PCWorld"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2013-05-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2014/04/apt-groups-return-chinese-hackers.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2014-04-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/operation-oceansalt-delivers-wave-after-wave/"
+    publisher: "McAfee"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2013-02-18"
-    accessDate: "2026-04-27"
+    publicationDate: "2018-10-17"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT1, also known as Comment Crew, is a Chinese state-sponsored cyber-espionage group attributed to **People's Liberation Army (PLA) Unit 61398**, based in the Pudong district of Shanghai. The cited public record documents activity from at least 2006 through the 2014 U.S. indictment period, including sustained espionage campaigns targeting more than 140 organizations across 20 industries, with a primary focus on English-speaking countries.
+APT1, also known as Comment Crew, is a Chinese espionage group. In February 2013, the security company Mandiant identified it as Unit 61398 of the People's Liberation Army (PLA). In May 2014, the United States charged five officers of that unit with hacking American companies and a labor union.
 
-APT1 was the subject of Mandiant's landmark 2013 report, which provided one of the first detailed public attributions of a nation-state cyber-espionage operation to a specific military unit. The report, combined with a 2014 U.S. federal indictment of five PLA officers, marked a turning point in public attribution of state-sponsored cyber operations.
+Mandiant counted 141 victim organizations in 20 industries, going back to 2006. About 87 percent were based in English-speaking countries, and 115 of them were in the United States. The group mainly took business secrets, such as designs, manufacturing processes, business plans, pricing documents, and senior staff's email.
+
+Mandiant saw the group resume work in the year after its report. In 2018, McAfee said it had seen no activity from the group since its exposure. China has denied the accusations.
 
 ## Notable Campaigns
 
-### 2006-2013 -- Sustained Industrial Espionage
+### 2006-2013 — Long-Running Corporate Espionage
 
-APT1 conducted persistent, long-duration intrusions against organizations in the technology, aerospace, telecommunications, and energy sectors. The group maintained access to compromised networks for an average of 356 days, with one intrusion lasting 1,764 days (nearly five years). The group exfiltrated hundreds of terabytes of data, including proprietary technology designs, business strategies, and negotiation positions.
+Mandiant found that APT1 kept access to a victim's network for 356 days on average. The longest intrusion lasted 1,764 days, or almost five years. The group took 6.5 terabytes of compressed data from one organization over ten months. Mandiant estimated the total theft at hundreds of terabytes.
 
-### 2010 -- U.S. Critical Infrastructure Targeting
+### 2009 — Coca-Cola
 
-The group targeted multiple U.S. companies involved in critical infrastructure, including energy utilities and pipeline operators. The intrusions focused on exfiltrating engineering schematics, SCADA system documentation, and operational procedures.
+Fox Business, citing The New York Times, reported that the group searched Coca-Cola's computers in 2009 for the company's negotiation strategy. Coca-Cola was then trying to buy China Huiyuan Juice Group for $2.4 billion. The bid failed.
 
-### 2012 -- Coca-Cola Acquisition Intelligence
+### 2012 — Telvent
 
-During a Coca-Cola acquisition attempt of a Chinese company, APT1 compromised Coca-Cola's network and exfiltrated negotiation strategy documents. The intrusion demonstrated the group's mandate to support Chinese state economic interests.
+Telvent, which supplies control software to the energy industry, found on September 10, 2012, that intruders had breached its internal network. They stole project files for its OASyS SCADA product. Joe Stewart of Dell SecureWorks linked the malware and websites to the Comment Group, and Mandiant later attributed the breach to APT1.
+
+### 2006-2014 — Victims in the U.S. Indictment
+
+The U.S. indictment names Westinghouse Electric, U.S. subsidiaries of SolarWorld, U.S. Steel, Allegheny Technologies, Alcoa, and the United Steelworkers union. At Westinghouse, one officer is alleged to have stolen technical specifications and executives' email in 2010 and 2011.
 
 ## Technical Capabilities
 
-APT1 operated a large infrastructure of over 1,000 command-and-control servers, using a combination of custom malware families and publicly available tools. The group's primary backdoors included **WEBC2** (which used hidden web pages for C2 commands), **BISCUIT** (a full-featured remote access tool), and **GETMAIL** for email extraction.
+**First access.** APT1 relied on spearphishing. The emails often came from webmail accounts set up in the names of the target's colleagues or executives, with malicious attachments or links.
 
-The group relied on spearphishing emails with malicious attachments or links as the primary initial access vector. Once inside a network, APT1 used credential harvesting tools including custom variants of Mimikatz, established persistent access through scheduled tasks and service installations, and moved laterally using Remote Desktop Protocol (RDP) and Windows admin shares.
+**Malware.** Mandiant described about 42 backdoor families that it believed were not publicly available. **WEBC2** backdoors gave the group a first foothold. **BISCUIT** and **BANGAT** were among those used afterward. **CALENDAR** and **GLOOXMAIL** disguised their traffic as Google Calendar and Jabber chat. The group also made occasional use of public backdoors such as Poison Ivy and Gh0st RAT.
 
-APT1's operational model was characterized by scale over stealth. The group operated in standard Chinese business hours (Beijing time) and used a relatively small number of malware families across a large target base, which ultimately enabled Mandiant's comprehensive tracking and attribution.
+**Movement and persistence.** The group used public password-dumping tools, pass-the-hash, and Remote Desktop to move between computers. It ran commands on other systems with PsExec or the Windows Task Scheduler (`at.exe`), and connected to their shared folders. It stayed inside networks by installing several backdoors and by using stolen logins for VPNs and web portals such as Outlook Web Access.
+
+**Theft.** GETMAIL pulled messages from Outlook archive files, and MAPIGET took them from Exchange servers. Files were packed into password-protected RAR archives, split into parts, and sent out by FTP or through a backdoor.
+
+**Infrastructure.** Over two years, Mandiant confirmed 937 command servers on 849 IP addresses, most of them in China. It estimated the real total at more than 1,000.
 
 ## Attribution
 
-The attribution of APT1 to PLA Unit 61398 rests on multiple lines of evidence. Mandiant's 2013 report traced the group's operations to a specific building in Shanghai's Pudong New Area, matching known PLA Unit 61398 facilities. The analysis correlated C2 infrastructure registration data, operator personas, and operational patterns with the unit.
+Mandiant tied the group to the PLA General Staff Department's 3rd Department, 2nd Bureau, known by the cover number 61398. It pointed to matching missions, to connections that mostly came from addresses registered in Shanghai, and to the unit's 12-story building in the city's Pudong district. Mandiant also described three online personas behind the operations: UglyGorilla, DOTA, and SuperHard.
 
-In May 2014, the U.S. Department of Justice indicted five named PLA officers of Unit 61398 for economic espionage and computer fraud. The indictment identified specific victims and attributed particular intrusions to individual operators. This was the first time the U.S. government brought criminal charges against state-sponsored hackers.
+On May 19, 2014, the U.S. Department of Justice announced 31 counts against Wang Dong, Sun Kailiang, Wen Xinyu, Huang Zhenyu, and Gu Chunhui. The counts include computer fraud, economic espionage, and theft of trade secrets. Attorney General Eric Holder called them the first charges against a state actor for this type of hacking. The charges are allegations, and the defendants are presumed innocent unless proven guilty.
+
+A Chinese Foreign Ministry spokesman questioned Mandiant's report in February 2013 and said the origin of cyberattacks is hard to trace.
+
+### After Exposure
+
+APT1 slowed down after the 2013 report but did not stop at once. In May 2013, Mandiant put its activity at 60 to 70 percent of the earlier level, with attacks coming from different servers. In 2014, Mandiant said the group had returned to consistent intrusion activity about 160 days after it was exposed.
+
+In 2018, McAfee found code from the Comment Crew implant Seasalt in a campaign it called Operation Oceansalt, aimed mainly at South Korea. McAfee did not conclude that APT1 was back. It said another group might have obtained the code or might be planting a false trail.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: APT1 relied on spearphishing links (T1566.002) and spearphishing attachments (T1566.001) as primary initial access vectors. Emails were crafted with industry-specific lures relevant to each target.
+**Initial Access**: Spearphishing with attachments (T1566.001) and links (T1566.002).
 
-**Persistence**: The group used scheduled tasks (T1053), Windows services (T1543.003), and registry run keys (T1547.001) to maintain persistence across system reboots.
+**Execution**: Windows command shell and batch scripts (T1059.003), and remote commands through the Task Scheduler (T1053.002).
 
-**Credential Access**: OS credential dumping (T1003) using custom and publicly available tools enabled the group to harvest domain credentials for lateral movement.
+**Credential Access**: Credentials dumped from memory with Mimikatz (T1003.001).
 
-**Lateral Movement**: Remote Desktop Protocol (T1021.001) and SMB/Windows Admin Shares (T1021.002) were the primary lateral movement mechanisms.
+**Lateral Movement**: Remote Desktop (T1021.001) and pass-the-hash (T1550.002).
 
-**Exfiltration**: Data was staged in RAR archives and exfiltrated over C2 channels (T1041). The group used FTP (T1048.003) as an alternative exfiltration method.
+**Collection**: Email taken from Exchange servers (T1114.002) and from local Outlook files (T1114.001), and files packed with RAR (T1560.001).
+
+On December 24, 2026, technique entries for PowerShell, Windows services, and registry run keys were removed because the sources checked for this update did not support them.
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT1](https://attack.mitre.org/groups/G0006/) — MITRE ATT&CK, 2025-04-25
-- [U.S. Department of Justice: Charges Against Five Chinese Military Hackers](https://www.justice.gov/opa/pr/us-charges-five-chinese-military-hackers-cyber-espionage-against-us-corporations-and-labor) — U.S. Department of Justice, 2014-05-19
-- [Mandiant: APT1 - Exposing One of China's Cyber Espionage Units](https://www.mandiant.com/resources/apt1-exposing-one-of-chinas-cyber-espionage-units) — Mandiant, 2013-02-18
+- [Mandiant: APT1: Exposing One of China's Cyber Espionage Units (report copy hosted by Brown University)](https://cs.brown.edu/courses/cs180/sources/2013_Mandiant_APT1_Report.pdf) — Mandiant, 2013-02-19
+- [Mandiant: Mandiant Exposes APT1 – One of China's Cyber Espionage Units – and Releases 3,000 Indicators](https://cloud.google.com/blog/topics/threat-intelligence/mandiant-exposes-apt1-chinas-cyber-espionage-units/) — Mandiant, 2013-02-19
+- [U.S. Department of Justice: U.S. Charges Five Chinese Military Hackers for Cyber Espionage Against U.S. Corporations and a Labor Organization for Commercial Advantage](https://www.justice.gov/archives/opa/pr/us-charges-five-chinese-military-hackers-cyber-espionage-against-us-corporations-and-labor) — U.S. Department of Justice, 2014-05-19
+- [MITRE ATT&CK: APT1](https://attack.mitre.org/groups/G0006/) — MITRE ATT&CK, 2026-07-31
+- [Malpedia: APT1](https://malpedia.caad.fkie.fraunhofer.de/actor/apt1) — Malpedia, 2026-12-24
+- [Council on Foreign Relations: PLA Unit 61398](https://www.cfr.org/cyber-operations/pla-unit-61398) — Council on Foreign Relations, 2026-12-24
+- [Krebs on Security: Chinese Hackers Blamed for Intrusion at Energy Industry Giant Telvent](https://krebsonsecurity.com/2012/09/chinese-hackers-blamed-for-intrusion-at-energy-industry-giant-telvent) — Krebs on Security, 2012-09-26
+- [Fox Business: Report: Chinese Army Unit Behind Many Cyber Attacks on U.S.](https://www.foxbusiness.com/features/report-chinese-army-unit-behind-many-cyber-attacks-on-u-s) — Fox Business, 2013-02-19
+- [PCWorld: Chinese hackers resume attacks on U.S. targets](https://www.pcworld.com/article/451956/chinese-hackers-resume-attacks-on-u-s-targets.html) — PCWorld, 2013-05-20
+- [The Hacker News: APT Groups Return - Chinese Hackers Resume Cyber Espionage Operations](https://thehackernews.com/2014/04/apt-groups-return-chinese-hackers.html) — The Hacker News, 2014-04-11
+- [McAfee: 'Operation Oceansalt' Delivers Wave After Wave](https://www.mcafee.com/blogs/other-blogs/mcafee-labs/operation-oceansalt-delivers-wave-after-wave/) — McAfee, 2018-10-17
