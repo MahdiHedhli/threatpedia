@@ -211,6 +211,13 @@ sources:
     publicationDate: "2026-12-10"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    publisher: "GitHub"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-10"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://krebsonsecurity.com/2026/08/two-alleged-teampcp-hackers-arrested-in-australia/"
     publisher: "KrebsOnSecurity"
     publisherType: media
@@ -283,7 +290,7 @@ Checkmarx reported a second set of malicious artifacts on April 22, including a 
 
 SecurityScorecard dates this worm's use by TeamPCP from April 29 to May 19. The waves hit SAP-related npm packages, then [TanStack](/incidents/tanstack-npm-supply-chain-compromise-2026/) and others from May 11, and finally the [@antv packages](/incidents/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-th-2026/) on May 19. Socket linked the SAP wave to TeamPCP with medium confidence. Akamai says TeamPCP claimed the May 11 wave.
 
-TeamPCP also claimed the [theft of GitHub's internal repositories](/incidents/github-internal-repository-theft-via-compromised-nx-console-vscode-extension-2026/) and asked at least $50,000 for the data. GitHub confirmed that about 3,800 repositories were affected but named no actor.
+TeamPCP also claimed the [theft of GitHub's internal repositories](/incidents/github-internal-repository-theft-via-compromised-nx-console-vscode-extension-2026/) and asked at least $50,000 for the data. GitHub's final review in December 2026 put the number copied at about 4,300 but named no actor.
 
 ### 2026 -- Source Code Release and Copycats
 
@@ -352,6 +359,7 @@ No source cited here reports state direction. The arrests in Australia do not es
 - [SANS Internet Storm Center: TeamPCP Supply Chain Campaign: Activity Through 2026-06-07](https://isc.sans.edu/diary/33060) — SANS Internet Storm Center, 2026-06-08
 - [SecurityScorecard: The TeamPCP Alliance: First Came Collaboration, Then Betrayal](https://securityscorecard.com/blog/the-teampcp-alliance-first-came-collaboration-then-betrayal/) — SecurityScorecard, 2026-10-27
 - [SecurityScorecard: TeamPCP Part 2: The Threat Outlived Its Makers](https://securityscorecard.com/blog/teampcp-part-2-the-threat-outlived-its-makers/) — SecurityScorecard, 2026-12-10
+- [GitHub: Update on the May 2026 GitHub security incident](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) — GitHub, 2026-12-10
 - [KrebsOnSecurity: Two Alleged ‘TeamPCP’ Hackers Arrested in Australia](https://krebsonsecurity.com/2026/08/two-alleged-teampcp-hackers-arrested-in-australia/) — KrebsOnSecurity, 2026-08-27
 - [The Hacker News: TeamPCP Linked To Redis Attacks Dating Back To 2020 And Later Supply Chain Campaign](https://thehackernews.com/2026/08/teampcp-linked-to-redis-attacks-dating.html) — The Hacker News, 2026-08-07
 - [TechCrunch: Mercor says it was hit by cyberattack tied to compromise of open source LiteLLM project](https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/) — TechCrunch, 2026-03-31
