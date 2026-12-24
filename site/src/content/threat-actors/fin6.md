@@ -3,79 +3,110 @@ name: "FIN6"
 aliases:
   - "ITG08"
   - "Skeleton Spider"
+  - "Magecart Group 6"
+  - "Storm-0538"
+  - "TAAL"
+  - "Camouflage Tempest"
 affiliation: "Cybercriminal"
 motivation: "Financial"
 status: active
 country: "Unknown"
 firstSeen: "2015"
-lastSeen: "2022"
+lastSeen: "2025"
 targetSectors:
   - "Retail"
   - "Hospitality"
   - "E-commerce"
-  - "Financial Services"
+  - "Engineering"
+  - "Human Resources"
 targetGeographies:
   - "United States"
   - "Europe"
-  - "Global"
 tools:
   - "FrameworkPOS"
-  - "GratefulPOS"
   - "More_eggs"
+  - "Cobalt Strike"
   - "Metasploit"
+  - "Mimikatz"
+  - "Windows Credential Editor"
+  - "AdFind"
   - "LockerGoga"
   - "Ryuk"
 mitreMappings:
   - techniqueId: "T1566.001"
     techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    notes: "FIN6 has used spear-phishing emails with malicious attachments to gain initial access to target environments."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records emails with malicious attachments."
+  - techniqueId: "T1566.003"
+    techniqueName: "Spearphishing via Service"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "DomainTools describes operators who pose as job applicants on LinkedIn and Indeed to reach recruiters."
+  - techniqueId: "T1204.002"
+    techniqueName: "Malicious File"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "DomainTools describes a ZIP file with a disguised shortcut that installs More_eggs when opened."
   - techniqueId: "T1059.001"
     techniqueName: "PowerShell"
     tactic: "Execution"
-    notes: "FIN6 has used PowerShell for execution and post-exploitation activity within compromised environments."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records PowerShell used to run shellcode and to reach merchant networks."
+  - techniqueId: "T1059.007"
+    techniqueName: "JavaScript"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records malicious JavaScript placed on online stores to steal card data."
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Persistence"
-    notes: "FIN6 has used legitimate credentials obtained through credential harvesting to maintain persistence and move laterally."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes stolen credentials used to move through a victim's network."
   - techniqueId: "T1003.001"
     techniqueName: "LSASS Memory"
     tactic: "Credential Access"
-    notes: "FIN6 has used credential harvesting tools to dump credentials from LSASS memory on compromised hosts."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records Windows Credential Editor used to dump credentials."
+  - techniqueId: "T1003.003"
+    techniqueName: "NTDS"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records copying of the Active Directory database."
   - techniqueId: "T1021.001"
     techniqueName: "Remote Desktop Protocol"
     tactic: "Lateral Movement"
-    notes: "FIN6 has used RDP to move laterally through victim networks following initial compromise and credential harvesting."
-  - techniqueId: "T1021.002"
-    techniqueName: "SMB/Windows Admin Shares"
-    tactic: "Lateral Movement"
-    notes: "FIN6 has used SMB and Windows admin shares for lateral movement within victim environments."
-  - techniqueId: "T1056.001"
-    techniqueName: "Keylogging"
-    tactic: "Collection"
-    notes: "FIN6 has used keyloggers as part of its credential and payment card data collection operations."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes lateral movement over Remote Desktop Protocol."
   - techniqueId: "T1005"
     techniqueName: "Data from Local System"
     tactic: "Collection"
-    notes: "FIN6 has used FrameworkPOS and GratefulPOS to scrape payment card data from the memory of point-of-sale processes."
-  - techniqueId: "T1074.001"
-    techniqueName: "Local Data Staging"
-    tactic: "Collection"
-    notes: "FIN6 has staged collected payment card data locally before exfiltration."
-  - techniqueId: "T1041"
-    techniqueName: "Exfiltration Over C2 Channel"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records payment card data collected from compromised systems."
+  - techniqueId: "T1048.003"
+    techniqueName: "Exfiltration Over Unencrypted Non-C2 Protocol"
     tactic: "Exfiltration"
-    notes: "FIN6 has exfiltrated collected data over the same command-and-control channel used for post-exploitation activity."
-  - techniqueId: "T1105"
-    techniqueName: "Ingress Tool Transfer"
-    tactic: "Command and Control"
-    notes: "FIN6 has transferred tools and payloads including FrameworkPOS and GratefulPOS to compromised systems during operations."
-  - techniqueId: "T1071.001"
-    techniqueName: "Web Protocols"
-    tactic: "Command and Control"
-    notes: "FIN6 has used HTTP/HTTPS for command-and-control communications in observed intrusions."
-attributionConfidence: A3
-attributionRationale: "Documented through multiple independent vendor and research investigations with consistent TTPs, tooling, and targeting patterns. No public government indictment or country-level attribution in available reporting."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records stolen card data sent to remote servers in HTTP POST requests."
+  - techniqueId: "T1685"
+    techniqueName: "Disable or Modify Tools"
+    tactic: "Defense Impairment"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records a script called kill.bat used to disable antivirus software."
+attributionConfidence: A2
+attributionRationale: "FireEye, IBM, CrowdStrike, Microsoft, and MITRE ATT&CK all track this criminal group, mostly from their own investigations. None of the sources cited names its members or its country."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-08
@@ -84,93 +115,134 @@ tags:
   - "fin6"
   - "payment-card-theft"
   - "pos-malware"
-  - "ransomware-affiliate"
+  - "more-eggs"
+  - "fake-resumes"
 sources:
   - url: "https://attack.mitre.org/groups/G0037/"
     publisher: "MITRE ATT&CK"
-    publisherType: vendor
+    publisherType: research
     reliability: R1
-    publicationDate: "2025-01-14"
-    accessDate: "2026-05-08"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://cloud.google.com/blog/topics/threat-intelligence/pick-six-intercepting-a-fin6-intrusion"
-    publisher: "Google Cloud"
+    publisher: "Mandiant"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2019-11-07"
-    accessDate: "2026-05-08"
+    publicationDate: "2019-04-05"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://ctid.mitre.org/projects/fin6-adversary-emulation-plan/"
-    publisher: "MITRE CTID"
+  - url: "https://socprime.com/news/fin6-uses-trickbots-anchor-malware-framework/"
+    publisher: "SOC Prime"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2020-06-01"
-    accessDate: "2026-05-08"
+    publicationDate: "2020-04-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.cnbc.com/2016/04/20/what-one-criminal-gang-does-with-stolen-credit-cards.html"
+    publisher: "CNBC"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2016-04-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://dti.domaintools.com/research/skeleton-spider-trusted-cloud-malware-delivery"
+    publisher: "DomainTools"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-06-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/fin6-recruitment-scam-malware-campaign"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-06-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/defender-xdr/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-FIN6 is a financially motivated group active since at least 2015, documented primarily for theft of payment card data from point-of-sale (POS) systems in retail and hospitality environments. The group is tracked under multiple vendor designations including ITG08 (IBM X-Force) and Skeleton Spider (CrowdStrike). FIN6 has used spear-phishing for initial access, credential harvesting tools for lateral movement, and specialized POS RAM-scraping malware — FrameworkPOS and GratefulPOS — to collect payment card data from the memory of POS processes. Harvested card data has been sold through underground marketplaces.
+FIN6 is a criminal group that became known for stealing payment card data from shops and hotels and selling it online. It has been active since at least 2015. CrowdStrike calls it Skeleton Spider, and IBM calls it ITG08.
 
-Beginning around 2018, public reporting documented FIN6 activity associated with ransomware deployment against compromised enterprise environments, representing an operational shift or expansion from card theft to extortion. Available evidence does not establish FIN6's country of origin or identify specific operators.
+The group has changed its methods several times. It moved from checkout terminals to online stores. In 2019, Mandiant linked it to ransomware attacks. In June 2025, DomainTools described FIN6 operators posing as job applicants to infect the computers of recruiters.
+
+That 2025 campaign is the latest activity described in the sources cited here.
 
 ## Notable Campaigns
 
-### 2015–2018 — Payment Card Harvesting Operations
+### 2014-2016 — Payment Card Theft
 
-FIN6's documented early operations focused on compromising retail and hospitality organizations to steal payment card data. The group used spear-phishing to obtain an initial foothold, followed by credential harvesting to enable lateral movement across POS infrastructure. FrameworkPOS and GratefulPOS were deployed to scrape card data from the memory of POS processes, with collected data staged locally before exfiltration. MITRE ATT&CK documentation and the Mandiant "Pick Six" intrusion report describe this operational pattern across multiple victim environments.
+In April 2016, FireEye said FIN6 had put malware on the point-of-sale systems of hospitality and retail companies. It linked one breach to more than 20 million stolen cards, mostly from the United States. The cards sold for an average of $21. FireEye calculated about $400 million if every card had sold at full price, but thought the real figure was lower. Some data had been on sale since 2014.
 
-Stolen payment card data was subsequently advertised and sold on underground markets, indicating a direct monetization pipeline rather than state-directed collection. The consistency of targeting across unrelated retail and hospitality organizations reflects an opportunistic, financially-driven operation.
+### 2018-2019 — Ransomware
 
-### 2018–2022 — Ransomware Deployment and Expanded Operations
+In April 2019, Mandiant said it had stopped a FIN6 intrusion at an engineering company that did not handle payment cards. It linked the group to earlier intrusions, going back to July 2018, that ended with Ryuk or LockerGoga ransomware and had reportedly cost victims tens of millions of dollars. Mandiant also warned that some FIN6 members might have been carrying out these attacks on their own.
 
-MITRE ATT&CK reporting documents FIN6 activity associated with the deployment of ransomware, including LockerGoga and Ryuk, against compromised enterprise environments. This expansion — whether representing direct deployment or facilitation through partnerships with ransomware operators — marked an expansion of the group's monetization methods beyond payment card theft. The consistent use of prior FIN6 TTPs for initial access and lateral movement in these cases supports attribution to the same operational cluster.
+### 2020 — Online Stores and TrickBot
 
-E-commerce targeting also emerged in this period alongside continued brick-and-mortar retail operations, with the More_eggs JScript backdoor observed as an initial-stage implant in multiple campaigns attributed to FIN6.
+MITRE ATT&CK says the group put code on online stores to steal card details. It lists the group under the name Magecart Group 6 as well, citing IBM.
+
+In April 2020, SOC Prime summarized findings by IBM X-Force that FIN6 was also using Anchor, a tool made by the TrickBot gang, in company networks.
+
+### 2025 — Fake Job Applicants
+
+DomainTools described operators who contacted recruiters on LinkedIn and Indeed and then sent emails that named a personal website with a resume. The address was not a clickable link, so the recruiter had to type it. The sites ran on Amazon Web Services. They gave a ZIP file with the More_eggs backdoor only to visitors who seemed to be using Windows on a home connection. Everyone else saw a harmless resume.
 
 ## Technical Capabilities
 
-FIN6 achieves initial access primarily through spear-phishing emails with malicious attachments. The More_eggs JScript backdoor has been used as an initial-stage implant to establish a foothold in target environments. Once inside, actors harvest credentials from LSASS memory and use those credentials to move laterally via RDP and SMB shares, ultimately reaching POS systems and other targeted hosts.
+**Card theft.** MITRE ATT&CK lists FrameworkPOS as the malware the group ran on checkout systems, along with scripts that copied card data from many systems at once.
 
-FrameworkPOS and GratefulPOS are the group's primary POS RAM-scraping tools. Both target the memory of POS processes to extract payment card track data. Collected card records are staged locally — typically compressed into archives — before exfiltration over the command-and-control channel. Metasploit has been observed in FIN6 intrusions for post-exploitation capability.
+**More_eggs.** This JavaScript backdoor is made by a separate criminal seller, known as Venom Spider or Golden Chickens, and offered as a service. Finding it does not prove that FIN6 is responsible.
 
-Exfiltration occurs over the group's C2 infrastructure using HTTP/HTTPS communications. FIN6 demonstrates consistent operational security awareness, including use of legitimate administrative tools to blend with normal network activity and minimize forensic footprint during lateral movement.
+**Inside the network.** The group uses stolen passwords and Remote Desktop to move between computers. MITRE ATT&CK lists Cobalt Strike, Metasploit, Mimikatz, and AdFind among its tools, as well as a script that turns off antivirus software.
+
+**Defense.** These steps answer the methods described above:
+
+- Give recruiters a safe way to open resumes, such as a separate computer or an online viewer, and block ZIP and shortcut files from applicants.
+- Block Windows Script Host where it is not needed.
+- Keep payment systems on a separate network, and encrypt card data at the terminal.
+- Watch the scripts on checkout pages for changes.
+- Limit Remote Desktop, and require multifactor authentication for administrators.
 
 ## Attribution
 
-FIN6 is documented by multiple independent security vendors including Mandiant (now part of Google), IBM X-Force, and CrowdStrike, as well as MITRE ATT&CK and the MITRE CTID adversary emulation project. Consistent TTPs, shared tooling, and overlapping targeting across independently investigated intrusions support treatment as a single distinct operational cluster.
+Security companies track FIN6 as one group. MITRE ATT&CK credits IBM for ITG08 and Magecart Group 6, and CrowdStrike for Skeleton Spider. It also lists TAAL and Camouflage Tempest, from Microsoft's naming guidance of 2023. Microsoft's current list, dated November 2026, does not include Camouflage Tempest and gives FIN6 and Skeleton Spider as other names for Storm-0538, a label it uses for groups it is still studying.
 
-No public government indictment or country-level attribution appears in available open-source reporting. The group's monetization model — selling stolen payment card data on underground markets and later deploying ransomware — is consistent with financially motivated cybercriminal operations without identified state nexus.
+None of these sources names members of the group or says which country they work from.
 
 ## MITRE ATT&CK Profile
 
-T1566.001 - Spearphishing Attachment: FIN6 has used spear-phishing emails with malicious attachments to gain initial access to target environments.
+**Initial Access**: Phishing attachments (T1566.001) and contact through job sites (T1566.003).
 
-T1078 - Valid Accounts: FIN6 has used legitimate credentials obtained through credential harvesting to maintain persistence and move laterally.
+**Execution**: Malicious files (T1204.002), PowerShell (T1059.001), and JavaScript (T1059.007).
 
-T1059.001 - PowerShell: FIN6 has used PowerShell for execution and post-exploitation activity within compromised environments.
+**Persistence**: Stolen accounts (T1078).
 
-T1003.001 - LSASS Memory: FIN6 has used credential harvesting tools to dump credentials from LSASS memory on compromised hosts.
+**Credential Access**: Credentials from memory (T1003.001) and from the Active Directory database (T1003.003).
 
-T1021.001 - Remote Desktop Protocol: FIN6 has used RDP to move laterally through victim networks following initial compromise and credential harvesting.
+**Lateral Movement**: Remote Desktop Protocol (T1021.001).
 
-T1021.002 - SMB/Windows Admin Shares: FIN6 has used SMB and Windows admin shares for lateral movement within victim environments.
+**Collection**: Payment card data from compromised systems (T1005).
 
-T1056.001 - Keylogging: FIN6 has used keyloggers as part of its credential and payment card data collection operations.
+**Exfiltration**: Card data sent over HTTP (T1048.003).
 
-T1005 - Data from Local System: FIN6 has used FrameworkPOS and GratefulPOS to scrape payment card data from the memory of point-of-sale processes.
-
-T1074.001 - Local Data Staging: FIN6 has staged collected payment card data locally before exfiltration.
-
-T1041 - Exfiltration Over C2 Channel: FIN6 has exfiltrated collected data over the same command-and-control channel used for post-exploitation activity.
-
-T1105 - Ingress Tool Transfer: FIN6 has transferred tools and payloads including FrameworkPOS and GratefulPOS to compromised systems during operations.
-
-T1071.001 - Web Protocols: FIN6 has used HTTP/HTTPS for command-and-control communications in observed intrusions.
+**Defense Impairment**: Disabled antivirus software (T1685).
 
 ## Sources & References
 
-- [MITRE ATT&CK: FIN6 (G0037)](https://attack.mitre.org/groups/G0037/) — MITRE ATT&CK, 2025-01-14
-- [Google Cloud: Pick Six: Intercepting a FIN6 Intrusion](https://cloud.google.com/blog/topics/threat-intelligence/pick-six-intercepting-a-fin6-intrusion) — Google Cloud, 2019-11-07
-- [MITRE CTID: FIN6 Adversary Emulation Plan](https://ctid.mitre.org/projects/fin6-adversary-emulation-plan/) — MITRE CTID, 2020-06-01
+- [MITRE ATT&CK: FIN6 (G0037)](https://attack.mitre.org/groups/G0037/) — MITRE ATT&CK, 2026-07-31
+- [Mandiant: Pick-Six: Intercepting a FIN6 Intrusion, an Actor Recently Tied to Ryuk and LockerGoga Ransomware](https://cloud.google.com/blog/topics/threat-intelligence/pick-six-intercepting-a-fin6-intrusion) — Mandiant, 2019-04-05
+- [SOC Prime: FIN6 Uses TrickBot's Anchor Malware Framework](https://socprime.com/news/fin6-uses-trickbots-anchor-malware-framework/) — SOC Prime, 2020-04-09
+- [CNBC: What one criminal gang does with stolen credit cards](https://www.cnbc.com/2016/04/20/what-one-criminal-gang-does-with-stolen-credit-cards.html) — CNBC, 2016-04-20
+- [DomainTools: Eggs in a Cloudy Basket: Skeleton Spider's Trusted Cloud Malware Delivery](https://dti.domaintools.com/research/skeleton-spider-trusted-cloud-malware-delivery) — DomainTools, 2025-06-10
+- [The Record: FIN6 cybercriminals pose as job seekers on LinkedIn to hack recruiters](https://therecord.media/fin6-recruitment-scam-malware-campaign) — The Record, 2025-06-11
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/defender-xdr/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
