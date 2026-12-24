@@ -2,57 +2,67 @@
 name: "Conti"
 aliases:
   - "Conti Ransomware Group"
-affiliation: "Russia-aligned"
+affiliation: "Cybercriminal (ransomware)"
 motivation: "Financial / Ransomware Extortion"
 status: "inactive"
 country: "Russia"
-firstSeen: "2020"
+firstSeen: "2019"
 lastSeen: "2022"
 targetSectors:
   - "Healthcare"
   - "Emergency Services"
+  - "Government"
 targetGeographies:
+  - "United States"
   - "Ireland"
+  - "Costa Rica"
   - "International"
 tools:
   - "Conti ransomware"
-  - "Cobalt Strike"
-  - "BazarLoader"
   - "TrickBot"
+  - "Cobalt Strike"
   - "Mimikatz"
   - "Rclone"
-  - "AnyDesk"
+  - "Router Scan"
 mitreMappings:
   - techniqueId: "T1566.001"
     techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    notes: "Used spearphishing attachments and malicious links to deliver BazarLoader and TrickBot as initial access vectors into target networks."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "CISA, the FBI and NSA list spearphishing with malicious attachments among the ways in; the Irish health service attack began with a malicious Excel file sent by email."
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "Deployed Conti ransomware to encrypt files across compromised networks using ChaCha20 and RSA-4096 encryption."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records a separate AES-256 key per file, protected by an RSA-4096 public key unique to each victim."
   - techniqueId: "T1490"
     techniqueName: "Inhibit System Recovery"
     tactic: "Impact"
-    notes: "Deleted volume shadow copies and disabled backup mechanisms to prevent recovery without paying the ransom."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records deletion of volume shadow copies with vssadmin."
+  - techniqueId: "T1489"
+    techniqueName: "Service Stop"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records Conti stopping up to 146 security, backup, database and email services."
   - techniqueId: "T1021.002"
     techniqueName: "SMB/Windows Admin Shares"
     tactic: "Lateral Movement"
-    notes: "Propagated across target networks using SMB and Windows Admin Shares to spread the ransomware payload."
-  - techniqueId: "T1219"
-    techniqueName: "Remote Access Tools"
-    tactic: "Command and Control"
-    notes: "Used Cobalt Strike and legitimate remote access tools including AnyDesk for persistent command and control and operator access."
-  - techniqueId: "T1003.001"
-    techniqueName: "LSASS Memory"
-    tactic: "Credential Access"
-    notes: "Used Mimikatz and similar tooling to dump credentials from LSASS memory to support lateral movement."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records Conti spreading over SMB and encrypting files on other hosts."
   - techniqueId: "T1027"
     techniqueName: "Obfuscated Files or Information"
-    tactic: "Defense Evasion"
-    notes: "Used obfuscation techniques in tooling and scripts to evade detection by endpoint security products during intrusion operations."
-attributionConfidence: "A2"
-attributionRationale: "CISA, FBI, and NSA jointly assessed Conti as operated by Russia-based cybercriminals. The group's operational patterns and infrastructure are consistent with a Russia-based criminal operation. The specific organizational relationship to Russian state intelligence services is not established in available public reporting."
+    tactic: "Stealth"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records code obfuscation, encrypted DLLs and hidden Windows API calls."
+attributionConfidence: "A1"
+attributionRationale: "U.S. prosecutors have charged four Russian nationals as Conti conspirators, and a Ukrainian national who pleaded guilty was sentenced in September 2026. The four have not been tried. U.S. Treasury says members of the related Trickbot group are associated with Russian intelligence services; no source reviewed says a state directed Conti."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-12
@@ -64,71 +74,184 @@ tags:
   - "healthcare"
   - "critical-infrastructure"
 sources:
-  - url: "https://www.cisa.gov/news-events/alerts/2021/09/22/conti-ransomware"
-    publisher: "CISA"
-    publisherType: "government"
-    reliability: "R1"
-    publicationDate: "2021-09-22"
-    accessDate: "2026-05-12"
-    archived: false
-  - url: "https://www.cisa.gov/news-events/news/updated-conti-ransomware"
-    publisher: "CISA"
+  - url: "https://media.defense.gov/2021/Sep/22/2002859507/-1/-1/0/CSA_CONTI_RANSOMWARE_20210922.PDF"
+    publisher: "NSA"
     publisherType: "government"
     reliability: "R1"
     publicationDate: "2022-03-09"
-    accessDate: "2026-05-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.aha.org/system/files/media/file/2021/05/fbi-tlp-white-report-conti-ransomware-attacks-impact-healthcare-and-first-responder-networks-5-20-21.pdf"
+    publisher: "FBI"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2021-05-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/multiple-foreign-nationals-charged-connection-trickbot-malware-and-conti-ransomware"
+    publisher: "U.S. Department of Justice"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2023-09-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/ukrainian-national-sentenced-four-years-prison-wire-fraud-conspiracy-connection-conti"
+    publisher: "U.S. Department of Justice"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2026-09-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/usao-mdtn/conti-ransomware-2"
+    publisher: "U.S. Department of Justice"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2026-11-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks"
+    publisher: "U.S. Department of Justice"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2026-12-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://home.treasury.gov/news/press-releases/jy1714"
+    publisher: "U.S. Department of the Treasury"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2023-09-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hse.ie/eng/services/publications/conti-cyber-attack-on-the-hse-full-report.pdf"
+    publisher: "Health Service Executive (Ireland)"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2021-12-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/software/S0575/"
+    publisher: "MITRE ATT&CK"
+    publisherType: "research"
+    reliability: "R1"
+    publicationDate: "2025-04-16"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.chainalysis.com/blog/2022-crypto-crime-report-preview-ransomware/"
     publisher: "Chainalysis"
     publisherType: "research"
     reliability: "R2"
-    publicationDate: "2022-01-20"
-    accessDate: "2026-05-12"
+    publicationDate: "2022-02-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.rapid7.com/blog/post/2022/03/01/conti-ransomware-group-internal-chats-leaked-over-russia-ukraine-conflict/"
+    publisher: "Rapid7"
+    publisherType: "vendor"
+    reliability: "R2"
+    publicationDate: "2022-03-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/conti-ransomware-gang-digital-infrastructure-shut-down/"
+    publisher: "The Record"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2022-05-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/alleged-conti-trickbot-gang-leader-unmasked/"
+    publisher: "SecurityWeek"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2025-06-02"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Conti was a Russia-aligned ransomware-as-a-service (RaaS) operation active from approximately 2020 through early 2022. CISA, FBI, and NSA jointly documented the group in advisory AA21-265A as responsible for over 400 attacks against organizations worldwide. MITRE ATT&CK tracks associated activity under G0098.
+Conti was a ransomware operation first observed in December 2019 that shut down in May 2022. Its operators stole data, encrypted networks and threatened to publish what they had taken. The U.S. Justice Department puts the number of victims at more than 1,000 worldwide and says the FBI estimated payments above $150 million as of January 2022.
 
-The group operated a double-extortion model: encrypting victim data while simultaneously threatening to publish exfiltrated files on a dedicated leak site ("Conti News") if ransom demands were not met. Conti functioned as a ransomware-as-a-service platform, with a core team providing tooling, infrastructure, and negotiation support to a network of affiliates who conducted intrusions independently.
+It worked differently from most ransomware-as-a-service programs. CISA, the FBI and NSA said the developers probably paid the people who deployed the malware a wage, not a share of each ransom.
+
+Four Russian nationals charged as members in 2023 have not been tried. A Ukrainian national, Oleksii Lytvynenko, pleaded guilty and was sentenced to four years in a U.S. prison on September 10, 2026.
+
+*Corrected 2026-12-24: An earlier version said CISA, the FBI and NSA had attributed Conti to Russia-based criminals in advisory AA21-265A. That advisory makes no statement about Russia. The attribution below rests on U.S. charges, court documents and sanctions.*
 
 ## Notable Campaigns
 
-A Conti attack targeted Ireland's Health Service Executive (HSE) in May 2021. The attack disrupted hospital IT systems across Ireland, forcing the cancellation of outpatient appointments and diagnostic services. The Irish government declined to pay the ransom; the decryption key was subsequently provided.
+### May 2021: Ireland's Health Service Executive
 
-CISA advisory AA21-265A documented over 400 attacks globally against organizations in healthcare, emergency services, law enforcement, emergency medical services, and 911 dispatch centers. Ransom demands in documented cases ranged up to $25 million. The advisory noted a targeting pattern against healthcare and first-responder networks.
+A malicious Excel file emailed on March 16, 2021 led to the infection of one workstation two days later. The attackers ran the ransomware at 1:00 a.m. on May 14. The health service shut down its IT systems, many hospitals canceled outpatient appointments and staff went back to paper. Management reported that 80 percent of its IT environment was encrypted. The health service and the Irish government said they would not pay. On May 20 the attackers posted a link to a decryption key, which responders confirmed worked the next day.
+
+### 2020 to 2021: U.S. healthcare and first responders
+
+An FBI alert dated May 20, 2021 counted at least 16 Conti attacks on U.S. healthcare and first responder networks within a year, among more than 400 victims worldwide, over 290 of them in the United States. It said recent demands had reached $25 million. A federal indictment in the Southern District of California covers the May 1, 2021 attack on Scripps Health.
+
+### 2022: Costa Rica
+
+Conti attacked Costa Rican government systems and demanded $20 million, which the government had not paid when the gang took its own infrastructure offline.
+
+### Leak and shutdown
+
+After Russia invaded Ukraine in February 2022, Conti announced support for the Russian government, then reworded the statement two days later. On February 27 a Twitter account called ContiLeaks began publishing the group's internal chats. On May 19, 2022, Conti took down its negotiation site and much of its other infrastructure. Researchers at AdvIntel expected its members to continue in smaller or existing groups.
+
+### December 2026: Akira action
+
+The Conti name is no longer used, but U.S. authorities say some of its people carried on. On December 14, 2026, the Justice Department announced an international operation against [Akira](/threat-actors/akira-ransomware/). It said court documents describe a Russia-based group led by former Conti leaders, and listed Conti, Karakurt and Royal among the brands the organization had used in earlier ransom notes. The announcement named none of those leaders.
 
 ## Technical Capabilities
 
-Conti's intrusion chain typically began with phishing-delivered malware — primarily BazarLoader and TrickBot — or exploitation of internet-facing vulnerabilities. Post-access activity consistently followed a pattern documented across the CISA advisory and corroborating incident reporting: Cobalt Strike deployment for command and control, credential harvesting via Mimikatz, lateral movement using Windows administrative tools and SMB shares, and bulk data staging and exfiltration using Rclone or similar utilities prior to ransomware deployment.
+The joint advisory lists several ways in: spearphishing with attachments or links, stolen or weak Remote Desktop Protocol credentials, phone calls, fake software promoted in search results, other malware networks and known flaws in internet-facing systems. The FBI said the actors spent between four days and three weeks inside a network, on average, before encrypting it.
 
-The ransomware payload used a combination of ChaCha20 for file encryption and RSA-4096 for key protection. Deployment followed a structured affiliate playbook, as documented in CISA advisory AA21-265A, covering disabling security software, deleting shadow copies, and deploying the encryptor across the network. The group maintained support infrastructure including negotiation teams, leak site operators, and technical staff, consistent with its RaaS operating model.
+Tools and flaws named in official documents include:
+
+- **TrickBot and Cobalt Strike** for access and control (FBI).
+- **Mimikatz, Windows Sysinternals and Kerberos attacks** to gather credentials (joint advisory).
+- **Router Scan** to guess passwords on routers, cameras and storage devices (joint advisory).
+- **Rclone** to copy data out (joint advisory).
+- **PrintNightmare (CVE-2021-34527), Zerologon (CVE-2020-1472) and 2017 SMB flaws** to raise privileges and spread (joint advisory).
+
+The ransomware uses a separate AES-256 key for each file and protects those keys with an RSA-4096 public key. It stops up to 146 security, backup, database and email services, deletes shadow copies and spreads through SMB shares.
+
+Chainalysis calculated that Conti took at least $180 million from victims in 2021, the most of any ransomware strain that year.
 
 ## Attribution
 
-CISA, FBI, and NSA jointly attributed Conti activity to Russia-based cybercriminals in advisory AA21-265A and subsequent updates. The advisory did not identify specific individuals or organizational sponsors. The Russia-based assessment is supported by operational patterns, infrastructure, and the group's own February 2022 public statement expressing support for the Russian government.
+Charges are allegations unless a guilty plea is noted. Status is as of the latest official statement found on December 24, 2026.
 
-The relationship between Conti and Russian state intelligence services is not established in available public reporting. The group operated as a criminal enterprise; its public alignment statement and operational geography are consistent with a Russia-based criminal operation that is tolerated or not actively suppressed by Russian authorities, which is a distinct assessment from state direction or sponsorship.
+| Person | Alleged or admitted role | Status |
+|---|---|---|
+| Oleksii Lytvynenko | Joined a Conti team and was told to code a loader; personally harmed at least 12 companies | Ukrainian national. Arrested in Ireland in July 2023 and later extradited. Pleaded guilty to wire fraud conspiracy on June 10, 2026. Sentenced to four years on September 10, 2026. A sealed restitution order followed in November 2026. |
+| Maksim Galochkin | Allegedly altered Conti to avoid antivirus detection; also charged over Scripps Health | Russian national. Charged September 2023; sanctioned. No arrest found. |
+| Maksim Rudenskiy | Alleged developer and supervisor of other developers | Russian national. Charged September 2023; sanctioned. No arrest found. |
+| Mikhail Tsarev | Alleged manager | Russian national. Charged September 2023; sanctioned. No arrest found. |
+| Andrey Zhuykov | Alleged systems administrator | Russian national. Charged September 2023; sanctioned. No arrest found. |
+
+In 2025 Germany's Federal Criminal Police Office named Vitaly Kovalev as the alleged founder and leader of the TrickBot gang, known as "Stern". No official statement cited here says that Kovalev led Conti.
+
+The U.S. Treasury says members of the Trickbot group are associated with Russian intelligence services. It does not say that a government directed Conti's attacks. MITRE ATT&CK links Conti to the group it calls [Wizard Spider](/threat-actors/wizard-spider/).
 
 ## MITRE ATT&CK Profile
 
-T1566.001 - Spearphishing Attachment: Initial access relied primarily on phishing with malicious attachments delivering BazarLoader or TrickBot.
-
-T1003.001 - LSASS Memory: Credential access used LSASS memory dumping via Mimikatz.
-
-T1021.002 - SMB/Windows Admin Shares: Operators moved laterally through compromised environments using SMB and Windows Admin Shares.
-
-T1027 - Obfuscated Files or Information: Intrusion activity relied on obfuscated tooling and scripts designed to evade endpoint detection.
-
-T1219 - Remote Access Tools: Operators used Cobalt Strike and legitimate remote access tools including AnyDesk.
-
-T1486 - Data Encrypted for Impact: The ransomware deployment phase encrypted data across compromised networks.
-
-T1490 - Inhibit System Recovery: Operators inhibited recovery by deleting shadow copies and disabling backup mechanisms.
+- **T1566.001, Spearphishing Attachment:** Malicious documents sent by email, as in the Irish health service attack.
+- **T1021.002, SMB/Windows Admin Shares:** The ransomware spreads over SMB and encrypts remote hosts.
+- **T1027, Obfuscated Files or Information:** Obfuscated code, encrypted DLLs and hidden API calls.
+- **T1489, Service Stop:** Security, backup, database and email services are stopped.
+- **T1490, Inhibit System Recovery:** Volume shadow copies are deleted.
+- **T1486, Data Encrypted for Impact:** Files are encrypted with AES-256 and RSA-4096.
 
 ## Sources & References
 
-- [CISA: Advisory AA21-265A — Conti Ransomware](https://www.cisa.gov/news-events/alerts/2021/09/22/conti-ransomware) — CISA, 2021-09-22
-- [CISA: Updated Conti Ransomware Advisory](https://www.cisa.gov/news-events/news/updated-conti-ransomware) — CISA, 2022-03-09
-- [Chainalysis: 2022 Crypto Crime Report — Ransomware](https://www.chainalysis.com/blog/2022-crypto-crime-report-preview-ransomware/) — Chainalysis, 2022-01-20
+- [NSA: Conti Ransomware (joint advisory AA21-265A)](https://media.defense.gov/2021/Sep/22/2002859507/-1/-1/0/CSA_CONTI_RANSOMWARE_20210922.PDF) — NSA, 2022-03-09
+- [FBI: Conti Ransomware Attacks Impact Healthcare and First Responder Networks](https://www.aha.org/system/files/media/file/2021/05/fbi-tlp-white-report-conti-ransomware-attacks-impact-healthcare-and-first-responder-networks-5-20-21.pdf) — FBI, 2021-05-20
+- [U.S. Department of Justice: Multiple Foreign Nationals Charged in Connection with Trickbot Malware and Conti Ransomware Conspiracies](https://www.justice.gov/opa/pr/multiple-foreign-nationals-charged-connection-trickbot-malware-and-conti-ransomware) — U.S. Department of Justice, 2023-09-07
+- [U.S. Department of Justice: Ukrainian National Sentenced to Four Years in Prison for Wire Fraud Conspiracy in Connection with Conti Ransomware](https://www.justice.gov/opa/pr/ukrainian-national-sentenced-four-years-prison-wire-fraud-conspiracy-connection-conti) — U.S. Department of Justice, 2026-09-10
+- [U.S. Department of Justice: Conti Ransomware (case page, Middle District of Tennessee)](https://www.justice.gov/usao-mdtn/conti-ransomware-2) — U.S. Department of Justice, 2026-11-16
+- [U.S. Department of Justice: U.S. and Foreign Partners Disrupt One of the World's Largest Ransomware Networks](https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks) — U.S. Department of Justice, 2026-12-14
+- [U.S. Department of the Treasury: United States and United Kingdom Sanction Additional Members of the Russia-Based Trickbot Cybercrime Gang](https://home.treasury.gov/news/press-releases/jy1714) — U.S. Department of the Treasury, 2023-09-07
+- [Health Service Executive (Ireland): Conti cyber attack on the HSE: Independent Post Incident Review](https://www.hse.ie/eng/services/publications/conti-cyber-attack-on-the-hse-full-report.pdf) — Health Service Executive (Ireland), 2021-12-03
+- [MITRE ATT&CK: Conti, Software S0575](https://attack.mitre.org/software/S0575/) — MITRE ATT&CK, 2025-04-16
+- [Chainalysis: As Ransomware Payments Continue to Grow, So Too Does Ransomware's Role in Geopolitical Conflict](https://www.chainalysis.com/blog/2022-crypto-crime-report-preview-ransomware/) — Chainalysis, 2022-02-10
+- [Rapid7: Conti Ransomware Group Internal Chats Leaked Over Russia-Ukraine Conflict](https://www.rapid7.com/blog/post/2022/03/01/conti-ransomware-group-internal-chats-leaked-over-russia-ukraine-conflict/) — Rapid7, 2022-03-01
+- [The Record: Notorious cybercrime gang Conti 'shuts down,' but its influence and talent are still out there](https://therecord.media/conti-ransomware-gang-digital-infrastructure-shut-down/) — The Record, 2022-05-20
+- [SecurityWeek: Alleged Conti, TrickBot Gang Leader Unmasked](https://www.securityweek.com/alleged-conti-trickbot-gang-leader-unmasked/) — SecurityWeek, 2025-06-02
