@@ -26,6 +26,7 @@ tags:
   - online-scam
   - online-gambling
   - investment-scam
+  - scam-centers
   - law-enforcement
 sources:
   - url: "https://inp.polri.go.id/artikel/batam-immigration-arrests-210-foreigners-in-massive-online-investment-scam-raid"
@@ -33,143 +34,173 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2026-05-09"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://en.antaranews.com/news/415123/indonesia-detains-210-foreigners-in-major-online-investment-scam-raid"
     publisher: "ANTARA News"
     publisherType: media
     reliability: R1
     publicationDate: "2026-05-08"
-    accessDate: "2026-06-06"
-    archived: false
-  - url: "https://www.channelnewsasia.com/asia/indonesia-batam-online-scam-raid-foreign-nationals-detained-baloi-6109136"
-    publisher: "Channel NewsAsia"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-05-08"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.pbs.org/newshour/world/indonesian-police-arrest-321-foreigners-in-online-gambling-crackdown"
     publisher: "PBS NewsHour"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-05-09"
-    accessDate: "2026-06-06"
+    publicationDate: "2026-05-10"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://jakartaglobe.id/news/bali-police-uncover-alleged-international-cyber-scamming-ring"
-    publisher: "Jakarta Globe"
+  - url: "https://news.detik.com/berita/d-8487958/polda-bali-gerebek-markas-scam-internasional-di-kuta-30-orang-diamankan"
+    publisher: "detikNews"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-05-16"
-    accessDate: "2026-06-06"
+    publicationDate: "2026-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://en.vietnamplus.vn/indonesia-investigates-suspected-transnational-online-scam-ring-after-26-foreigners-detained-post342235.vnp"
+    publisher: "VietnamPlus"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/11/indonesia-deports-92-chinese-nationals-over-alleged-scam-operation"
+    publisher: "The Star"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-07-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.liputan6.com/regional/read/8264295/terlibat-dugaan-trading-scam-25-wn-vietnam-dideportasi-dari-batam"
+    publisher: "Liputan6"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-08-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://news.detik.com/berita/d-8800065/fakta-terkini-ratusan-wna-tersangka-judol-hayam-wuruk-segera-diadili"
+    publisher: "detikNews"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-12-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://literasihukum.com/berita/279-tersangka-judi-online-hayam-wuruk-dilimpahkan"
+    publisher: "Literasi Hukum"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-12-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://literasihukum.com/berita/bareskrim-jaringan-judi-online-291-tersangka-perputaran-rp489-miliar"
+    publisher: "Literasi Hukum"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-12-21"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: "T1566"
-    techniqueName: "Phishing"
-    tactic: "Initial Access"
-    attack-version: "v19"
-    confidence: "probable"
-    evidence: "Indonesian National Police and ANTARA described alleged fraudulent trading applications used to target overseas victims; Jakarta Globe reported a separate cyber-scamming ring that used online communications to deceive victims."
   - techniqueId: "T1583.006"
     techniqueName: "Web Services"
     tactic: "Resource Development"
     attack-version: "v19"
-    confidence: "probable"
-    evidence: "PBS NewsHour reported that Indonesian police described more than 70 online gambling websites and at least 75 betting platforms tied to the Jakarta operation."
+    confidence: "possible"
+    evidence: "Indonesian police tied the Jakarta site to online gambling websites, 143 by the December 2026 count."
 ---
 
 ## Summary
 
-In May 2026, Indonesian authorities reported multiple enforcement actions against alleged cyber-enabled fraud and online gambling operations. The reported activity included a Batam immigration raid involving 210 foreign nationals suspected of operating an international online investment scam, a Jakarta police operation involving 321 foreign nationals suspected of running online gambling websites, and Bali police reporting a separate alleged international cyber-scamming ring.
+Indonesian authorities announced three separate actions against suspected online fraud and gambling operations in May 2026. Immigration officers in Batam detained 210 foreigners in a suspected investment scam, police in Jakarta arrested 321 foreigners in an online gambling case, and police in Bali detained 30 people at a guest house in Kuta.
 
-The cases were geographically and procedurally distinct. The public sources connect them through Indonesian law-enforcement activity against online scams, investment fraud, and illegal digital betting, but they do not establish a single named threat actor or one unified campaign. Attribution therefore remains Unknown.
-
-The most source-supported technical and operational details concern the Batam and Jakarta cases. In Batam, authorities said the suspected operation used fraudulent trading applications and seized computers, laptops, phones, and passports. In Jakarta, police said the suspected operation involved dozens of online gambling websites and seized digital devices, passports, cash, and other equipment.
+The cases have since moved in different directions. Indonesia deported 92 Chinese nationals from the Batam group in July. In the Jakarta case, police handed 279 foreign suspects to prosecutors in mid-December 2026, and no trial date had been set. Nothing in the sources ties the three operations to one group. The accusations have not been tested in court.
 
 ## Technical Analysis
 
-The Batam case centered on Baloi View Apartments and a nearby residence in Riau Islands province. Indonesian National Police reporting, citing immigration authorities, said 210 foreign nationals were detained after a coordinated raid and that the fifth floor of the apartment complex allegedly functioned as an operational hub. ANTARA reported that the enforcement action followed a month-long intelligence operation after suspicious movements were detected in mid-April 2026.
+**Batam.** Officials said the group used fake trading apps to sell fictitious stock and foreign-exchange investments. About 60 officers raided the Baloi View Apartments and a nearby residence on May 6, after four weeks of surveillance. They described the fifth floor of the building as a command center. In May, officials said the targets were in Europe and Vietnam. In July, they said all the victims were Chinese residents, and that this was why the Chinese suspects were deported.
 
-Authorities described a suspected investment-fraud workflow rather than malware deployment. ANTARA quoted officials saying the alleged operation used fake trading applications offered to overseas communities to take victims' money, with fictitious stock and foreign-exchange investment themes. The reported target geography for that suspected fraud was overseas, specifically Europe and Vietnam.
+**Jakarta.** Police first said the commercial building, near the city's Chinatown, was a hub for more than 70 gambling websites. By December the count was 143, linked to Latin American and Asian countries. Investigators said suspects promoted the sites on social media and used accounts in other people's names.
 
-The Jakarta case involved alleged online gambling infrastructure. PBS NewsHour, carrying Associated Press reporting, said police arrested 321 foreign nationals at a commercial building near Jakarta's Chinatown section and described the location as a hub for more than 70 online gambling websites. The same reporting said police believed the group operated at least 75 betting platforms and targeted players outside Indonesia.
-
-Public reporting on the Bali case is thinner. Jakarta Globe reported that Bali police uncovered an alleged international cyber-scamming ring and framed it as part of broader Indonesian enforcement against cyber-enabled fraud. The available sources do not provide enough technical detail to cluster the Bali case with the Batam and Jakarta operations beyond the shared cyber-scam enforcement context.
+**Bali.** Police said the Kuta operation was still in a preparation and training stage. They reported finding scripts and materials for posing as foreign law enforcement officers.
 
 ## Attack Chain
 
-### Stage 1: Suspected scam infrastructure established
+These were fraud and gambling operations rather than network intrusions. No technical indicators were published.
 
-In Batam, authorities said the suspected operation used apartments and a nearby residence as operational space, including a floor described as a command center. In Jakarta, police described a commercial-building site used to support online gambling websites. The public sources do not identify how those locations were obtained or who financed the operations.
+### Stage 1: Setting Up Sites
 
-### Stage 2: Overseas victims targeted
+Groups worked from apartments in Batam, a commercial building in Jakarta, and a guest house in Kuta.
 
-Batam officials said the suspected investment-fraud operation used fake trading applications and fictitious stock and foreign-exchange themes to target overseas victims. Jakarta police said the suspected online gambling operation targeted players outside Indonesia. The public sources do not provide confirmed victim counts for each operation.
+### Stage 2: Reaching Targets
 
-### Stage 3: Enforcement raids conducted
+Officials described fake trading apps in the Batam case and social media promotion of gambling sites in the Jakarta case.
 
-The Batam immigration raid took place on May 6, 2026 after weeks of surveillance. The Jakarta raid took place during the same week, with police publicly describing the arrests on May 9. Bali police separately reported uncovering an alleged cyber-scamming ring later in May.
+### Stage 3: Taking Money
 
-### Stage 4: Devices and documents seized
-
-In Batam, authorities reported seizing 131 computers, 93 laptops, 492 mobile phones, and 198 passports. In Jakarta, PBS NewsHour reported that police seized computers, mobile phones, passports, cash in multiple currencies, and other equipment believed to have supported gambling operations.
+Batam victims were allegedly persuaded to pay into investments that did not exist.
 
 ## Impact Assessment
 
-The Batam raid detained 210 foreign nationals: 125 Vietnamese nationals, 84 Chinese nationals, and one Myanmar national, according to Indonesian National Police and ANTARA reporting. Officials said 163 were men and 47 were women. Authorities also reported that 209 of the 210 were using temporary visit stays, raising immigration-law concerns in addition to any suspected criminal conduct.
+- **Batam:** 210 people detained: 163 men and 47 women. The first count was 125 Vietnamese, 84 Chinese, and one Myanmar national; the number of Chinese nationals was later corrected to 92. Officials seized 131 computers, 93 laptops, 492 phones, and 198 passports, and said 209 of the detainees held temporary visit permits.
+- **Jakarta:** 321 people arrested, including 228 Vietnamese and 57 Chinese nationals. Police eventually named 291 suspects, four of them Indonesian. Seized cash came to about 1.88 billion rupiah. Police put the network's turnover at about 489 billion rupiah, an estimate they based on analysis by Indonesia's financial intelligence agency.
+- **Bali:** 26 foreigners and four Indonesians detained. The foreigners were from the Philippines, China, Taiwan, Kenya, and Malaysia.
 
-The Jakarta operation involved 321 foreign nationals, mainly from Vietnam, according to PBS NewsHour. Police said 275 had been formally named as suspects as of the public briefing, while others remained under questioning. Reported nationalities included Vietnamese, Chinese, Lao, Myanmar, Thai, Malaysian, and Cambodian nationals.
+The reports used here give no total for victims or for victims' losses in any of the three cases.
 
-The direct victim impact remains uncertain in the public record. Authorities described overseas victims or users as targets of fraudulent trading applications and online gambling platforms, but the cited sources do not provide a confirmed loss amount or verified victim count. The strongest confirmed impact is law-enforcement disruption: hundreds of foreign nationals detained, large volumes of computing equipment seized, and multiple alleged operational sites disrupted.
-
-These cases also raise a labor-risk dimension common to regional scam-center reporting. The public sources for this incident do not establish forced labor in the Batam, Jakarta, or Bali cases, so coercion should not be inferred for the detained individuals without further evidence.
+Some of the people found at these sites may be victims. The Bali raid followed a report from the Philippine Embassy that its citizens might be held and forced to work on scams, and police widened the case to suspected confinement and human trafficking.
 
 ## Attribution
 
-No named threat actor has been confirmed. The public sources attribute the cases to suspected online investment fraud, online gambling, or cyber-scamming operations, but they do not identify a single organizer, criminal group, or campaign name covering the reported raids.
-
-The threat actor remains Unknown. The cited sources support describing suspected transnational cyber-enabled fraud and online gambling operations, but not a specific actor attribution or relationship between all enforcement actions.
+No organizer or criminal group has been publicly named in the reports used here. Literasi Hukum, an Indonesian legal news site, said three foreigners described as leaders in the Jakarta case were handed to prosecutors separately in November 2026.
 
 ## Timeline
 
-### 2026-04 — Batam surveillance period begins
+### 2026-04-27 — Kuta Raid
 
-ANTARA reported that the Batam crackdown began in mid-April 2026 after intelligence detected suspicious movements at Baloi View Apartments.
+Police detain 26 foreigners in Bali, according to VietnamPlus.
 
-### 2026-05-06 — Batam immigration raid
+### 2026-05-06 — Batam Raid
 
-A joint task force raided Baloi View Apartments and a nearby residence in Batam. Authorities detained 210 foreign nationals and seized computers, laptops, phones, and passports.
+Immigration officers detain 210 foreigners.
 
-### 2026-05-08 — Batam case publicly reported
+### 2026-05-07 — Jakarta Raid
 
-ANTARA reported the Batam detention and described the suspected international online investment scam, fake trading applications, and immigration-law concerns.
+Police search two floors of an office tower on Hayam Wuruk street in West Jakarta, according to Literasi Hukum.
 
-### 2026-05-09 — Indonesian National Police publishes Batam summary
+### 2026-05-09 — Jakarta Arrests Announced
 
-Indonesian National Police published an English-language summary of the Batam immigration arrests and the suspected investment-scam operation.
+Police say 321 foreigners were arrested and 275 had been named as suspects.
 
-### 2026-05-09 — Jakarta online gambling arrests reported
+### 2026-05-13 — Bali Case Presented
 
-PBS NewsHour reported that Indonesian police arrested 321 foreign nationals in a Jakarta online gambling crackdown and said the suspected operation involved more than 70 online gambling websites.
+Police report 30 people detained and a widened trafficking inquiry.
 
-### 2026-05-16 — Bali cyber-scamming case reported
+### 2026-07 — Chinese Nationals Deported from Batam
 
-Jakarta Globe reported that Bali police uncovered an alleged international cyber-scamming ring.
+Indonesia sends 92 people to China and bans them from returning for life.
+
+### 2026-08-05 — Vietnamese Nationals Deported from Batam
+
+Twenty-five people are deported in a Batam trading-scam case. The Liputan6 report does not say whether they were part of the May 6 group.
+
+### 2026-12-15 — Jakarta Suspects Handed to Prosecutors
+
+The West Jakarta prosecutor's office takes over 279 suspects on gambling and money laundering allegations. The gambling offense carries up to nine years in prison.
 
 ## Remediation & Mitigation
 
-Financial institutions, payment processors, cryptocurrency services, and consumer-protection teams should monitor for fake trading applications and online investment platforms that target overseas users while operating from Southeast Asian hosting, call-center, or apartment-based infrastructure.
+Check whether an investment firm is licensed by the financial regulator in your country before installing its app or sending money. Be wary of trading offers that arrive through messages or social media, and of anyone claiming to be a foreign police officer. Report suspected fraud to your bank and the police quickly, and keep messages and payment records.
 
-Law-enforcement and platform-trust teams should preserve seized-device and server evidence before takedown, including domain registrations, chat accounts, payment rails, betting-platform administration panels, and account credentials found on workstations or mobile devices. Cross-border evidence sharing is likely needed when suspects, victims, operators, and infrastructure span multiple jurisdictions.
-
-Users should treat unsolicited investment offers, foreign-exchange trading applications, and online gambling platforms promoted through direct messages or social channels as high-risk unless independently verified. Victims should report suspected fraud to local law enforcement and financial institutions quickly enough to preserve transaction records.
-
-Immigration and labor authorities should screen detained workers for possible coercion indicators, including confiscated documents, debt bondage, restricted movement, or threats from operators. Public reporting for these specific cases does not confirm forced labor, but regional scam-center investigations often require parallel criminal and victim-protection review.
+Authorities and support groups dealing with scam sites should screen the workers for signs of trafficking, such as confiscated passports or restricted movement.
 
 ## Sources & References
 
 - [Indonesian National Police: Batam Immigration Arrests 210 Foreigners in Massive Online Investment Scam Raid](https://inp.polri.go.id/artikel/batam-immigration-arrests-210-foreigners-in-massive-online-investment-scam-raid) — Indonesian National Police, 2026-05-09
 - [ANTARA News: Indonesia detains 210 foreigners in major online investment scam raid](https://en.antaranews.com/news/415123/indonesia-detains-210-foreigners-in-major-online-investment-scam-raid) — ANTARA News, 2026-05-08
-- [Channel NewsAsia: Around 200 foreigners detained over suspected online scam operation, say Batam authorities](https://www.channelnewsasia.com/asia/indonesia-batam-online-scam-raid-foreign-nationals-detained-baloi-6109136) — Channel NewsAsia, 2026-05-08
-- [PBS NewsHour: Indonesian police arrest 321 foreigners in online gambling crackdown](https://www.pbs.org/newshour/world/indonesian-police-arrest-321-foreigners-in-online-gambling-crackdown) — PBS NewsHour, 2026-05-09
-- [Jakarta Globe: Bali Police Uncover Alleged International Cyber Scamming Ring](https://jakartaglobe.id/news/bali-police-uncover-alleged-international-cyber-scamming-ring) — Jakarta Globe, 2026-05-16
+- [PBS NewsHour: Indonesian police arrest 321 foreigners in online gambling crackdown](https://www.pbs.org/newshour/world/indonesian-police-arrest-321-foreigners-in-online-gambling-crackdown) — PBS NewsHour, 2026-05-10
+- [detikNews: Polda Bali Gerebek Markas Scam Internasional di Kuta, 30 Orang Diamankan](https://news.detik.com/berita/d-8487958/polda-bali-gerebek-markas-scam-internasional-di-kuta-30-orang-diamankan) — detikNews, 2026-05-13
+- [VietnamPlus: Indonesia investigates suspected transnational online scam ring after 26 foreigners detained](https://en.vietnamplus.vn/indonesia-investigates-suspected-transnational-online-scam-ring-after-26-foreigners-detained-post342235.vnp) — VietnamPlus, 2026-05-05
+- [The Star: Indonesia deports 92 Chinese nationals over alleged scam operation](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/11/indonesia-deports-92-chinese-nationals-over-alleged-scam-operation) — The Star, 2026-07-11
+- [Liputan6: Terlibat Dugaan Trading Scam, 25 WN Vietnam Dideportasi dari Batam](https://www.liputan6.com/regional/read/8264295/terlibat-dugaan-trading-scam-25-wn-vietnam-dideportasi-dari-batam) — Liputan6, 2026-08-07
+- [detikNews: Fakta Terkini Ratusan WNA Tersangka Judol Hayam Wuruk Segera Diadili](https://news.detik.com/berita/d-8800065/fakta-terkini-ratusan-wna-tersangka-judol-hayam-wuruk-segera-diadili) — detikNews, 2026-12-16
+- [Literasi Hukum: 279 Tersangka Judi Online Hayam Wuruk Dilimpahkan, Jaksa Targetkan Dakwaan dalam Sepekan](https://literasihukum.com/berita/279-tersangka-judi-online-hayam-wuruk-dilimpahkan) — Literasi Hukum, 2026-12-15
+- [Literasi Hukum: Bareskrim Paparkan Jaringan Judi Online 291 Tersangka, Perputaran Rp489 Miliar](https://literasihukum.com/berita/bareskrim-jaringan-judi-online-291-tersangka-perputaran-rp489-miliar) — Literasi Hukum, 2026-12-21
