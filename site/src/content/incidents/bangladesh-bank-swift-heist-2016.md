@@ -31,167 +31,221 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2018-09-06"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.justice.gov/usao-cdca/press-release/file/1091951/dl
     publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2018-06-08"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-02-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://home.treasury.gov/news/press-releases/sm774
+    publisher: U.S. Department of the Treasury
+    publisherType: government
+    reliability: R1
+    publicationDate: "2019-09-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.courtlistener.com/opinion/9479754/bangladesh-bank-v-rizal-commercial-banking-corp/
+    publisher: New York Appellate Division
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-02-29"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.newyorkfed.org/newsevents/statements/2016/0623-2016
     publisher: Federal Reserve Bank of New York
     publisherType: government
     reliability: R1
     publicationDate: "2016-06-23"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.baesystems.com/en-uk/insight/two-bytes-to-951m
     publisher: BAE Systems
     publisherType: vendor
     reliability: R1
     publicationDate: "2016-04-26"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.swift.com/news-events/press-releases/swift-launches-customer-security-programme-reinforce-security-global-banking-system
     publisher: SWIFT
     publisherType: vendor
     reliability: R1
     publicationDate: "2016-05-27"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://attack.mitre.org/groups/G0082/
     publisher: MITRE ATT&CK
     publisherType: research
     reliability: R1
-    publicationDate: "2026-05-17"
-    accessDate: "2026-05-17"
+    publicationDate: "2026-10-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://fortune.com/2016/03/10/typo-bangladesh-bank-heist/
+    publisher: Fortune
+    publisherType: media
+    reliability: R2
+    publicationDate: "2016-03-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://en.prothomalo.com/business/local/muiv3a7hyx
+    publisher: Prothom Alo
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-01-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.dhakatribune.com/amp/bangladesh/crime/412942/bb-reserve-heist-draft-chargesheet-names-atiur
+    publisher: Dhaka Tribune
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.tbsnews.net/bangladesh/bangladesh-bank-reserve-heist-probe-report-deferred-100th-time-1613416
+    publisher: The Business Standard
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-25"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1566.001
-    techniqueName: Spearphishing Attachment
+  - techniqueId: T1566.002
+    techniqueName: Spearphishing Link
     tactic: Initial Access
-    attackVersion: "v19.0"
-    confidence: confirmed
-    evidence: The DOJ complaint describes spear-phishing messages sent to Bangladesh Bank employees and forensic evidence that payload links were downloaded inside the bank.
-  - techniqueId: T1565.002
-    techniqueName: Transmitted Data Manipulation
+    attack-version: "v19"
+    confidence: probable
+    evidence: "The U.S. criminal complaint describes emails sent to Bangladesh Bank recipients in February 2015 with links that may have hosted the malware used to get in."
+  - techniqueId: T1565.001
+    techniqueName: Stored Data Manipulation
     tactic: Impact
-    attackVersion: "v19.0"
-    confidence: confirmed
-    evidence: DOJ reporting describes fraudulently authenticated SWIFT messages that directed payment activity from Bangladesh Bank's New York Fed account.
+    attack-version: "v19"
+    confidence: probable
+    evidence: "BAE Systems describes malware that worked with the local SWIFT Alliance Access software to cover the attackers' tracks. MITRE ATT&CK records APT38 altering SWIFT transaction databases."
   - techniqueId: T1657
     techniqueName: Financial Theft
     tactic: Impact
-    attackVersion: "v19.0"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: DOJ and MITRE ATT&CK both describe the Bangladesh Bank operation as an $81 million theft tied to North Korean financial operations.
+    evidence: "The U.S. Justice Department says $81 million was stolen from Bangladesh Bank."
 ---
 
 ## Summary
 
-The Bangladesh Bank SWIFT heist was a February 2016 intrusion and fraudulent-transfer operation against Bangladesh Bank, the central bank of Bangladesh. The operators compromised the bank's network, accessed computer terminals connected to its SWIFT processing environment, and sent authenticated-looking payment messages that directed funds from Bangladesh Bank's account at the Federal Reserve Bank of New York to accounts in Asia.
+In February 2016, hackers broke into the network of Bangladesh Bank, the country's central bank, and used its SWIFT connection to send forged payment orders. The orders told the Federal Reserve Bank of New York to move money out of the bank's account there. Four payments worth $81 million reached accounts in the Philippines. Most of that money has never been recovered.
 
-The attempted theft totaled $951 million. Most requested transfers did not complete, but $81 million was stolen. The event became a reference case for cyber-enabled financial theft because the operators combined bank-network compromise, knowledge of interbank payment operations, and tooling designed to interfere with local SWIFT records.
+The attackers had asked for far more. BAE Systems puts the attempted total at $951 million. The U.S. Treasury gives $851 million. A U.S. criminal complaint says only that it approached $1 billion.
 
-The New York Fed stated in June 2016 that the incident was not caused by a breach or compromise of its systems. SWIFT separately stated in May 2016 that its network, software, and core messaging services had not been compromised, while announcing a customer security program focused on customer-managed SWIFT environments.
+The United States attributes the theft to North Korean government hackers known as [Lazarus Group](/threat-actors/lazarus-group/). Neither SWIFT's own network nor the New York Fed's systems were breached, according to those two organizations.
 
 ## Technical Analysis
 
-The public technical record describes an intrusion into Bangladesh Bank rather than a compromise of SWIFT's central network or the New York Fed. DOJ reporting says the operators compromised Bangladesh Bank's network with spear-phishing emails, accessed terminals that interfaced with SWIFT, and then sent fraudulent SWIFT messages directing transfers from the bank's New York Fed account.
+SWIFT is the messaging service that banks use to send each other payment instructions. The attackers did not break SWIFT itself. They took control of the bank's own computers that connect to it and sent messages that looked genuine.
 
-The DOJ criminal complaint describes activity that began before the February 2016 transfers. It says spear-phishing links were sent to Bangladesh Bank employees in 2015 and that forensic analysis later found downloads from those payload links. The same complaint describes a backdoor in the bank network that communicated through a protocol designed to resemble TLS traffic, could transfer files, create zip archives, and execute files, and was assessed as sharing traits with Lazarus Group malware.
-
-Before the fraudulent transfer messages were sent, the operators moved laterally toward Bangladesh Bank's SWIFTLIVE system. The complaint describes that system as the core component of the bank's SWIFT processing environment, using SWIFT Alliance Access to transmit and receive financial messages while retaining local copies and print or database records.
-
-BAE Systems identified malware linked to the heist that interacted with local SWIFT Alliance Access software. Its analysis described tooling intended to cover the operators' tracks as forged payment instructions were sent, delaying detection and giving more time for laundering activity after transfers left the victim account.
+BAE Systems analyzed malware linked to the theft. It worked with SWIFT Alliance Access, the software a bank runs to connect to the network, and was meant to hide the forged orders from staff. The attackers could configure it for use against other banks.
 
 ## Attack Chain
 
-### Stage 1: Targeted Spear-Phishing
+### Stage 1: Research and Phishing
 
-The operators sent spear-phishing messages to Bangladesh-based bank employees. The DOJ complaint later tied payload downloads inside Bangladesh Bank to links used in those messages.
+According to the complaint, the group was researching banks in Bangladesh by October 2014. One email account sent phishing messages to 16 addresses on January 29, 2015, and to 10 people at Bangladesh Bank on February 23.
 
-### Stage 2: Internal Access and Backdoor Deployment
+### Stage 2: Bank Accounts for the Money
 
-Forensic analysis described in the DOJ complaint found follow-on movement inside the Bangladesh Bank network and a backdoor that used a FakeTLS-like communication protocol. The malware could transfer files, create archives, and execute files.
+In May 2015, accounts were opened in invented names at a branch of Rizal Commercial Banking Corporation (RCBC) in the Philippines.
 
-### Stage 3: Movement Toward SWIFT Processing
+### Stage 3: Reaching the SWIFT System
 
-The operators moved from compromised systems toward the bank's SWIFTLIVE system, which handled SWIFT Alliance Access operations for payment-message processing.
+A New York court ruling says the attackers had access to the bank's SWIFT system, called SWIFTLIVE, by January 2016.
 
-### Stage 4: Fraudulent Payment Messages
+### Stage 4: Forged Orders
 
-The operators sent fraudulently authenticated SWIFT messages that instructed the Federal Reserve Bank of New York to transfer funds from Bangladesh Bank's account to recipient accounts in Asia.
+The theft began after the close of business on February 4, 2016, during a holiday weekend in Bangladesh. The court counted 36 payment orders, and Treasury says there were more than 36. Nearly all were first rejected because they lacked routing information, so the attackers sent corrected versions.
 
-### Stage 5: Record Interference and Laundering Window
+### Stage 5: Partial Block
 
-BAE Systems described local malware designed to interact with SWIFT Alliance Access software and help hide fraudulent activity. That interference likely reduced the chance of immediate detection while money movement and laundering activity proceeded.
+Four orders totaling $81 million went through. A fifth, for $20 million to a group in Sri Lanka, was stopped. The attackers had misspelled "foundation" as "fandation," and a bank handling the payment asked about it.
+
+### Stage 6: Laundering
+
+The money passed through RCBC accounts and a money transfer company, and then through casinos in the Philippines.
 
 ## Impact Assessment
 
-The attempted theft was $951 million, with $81 million stolen. The financial loss, the attempted scale, and the targeting of a central bank made the incident a benchmark for cyber-enabled attacks against payment operations.
+The U.S. complaint called this the largest successful cyber theft from a financial institution at the time it was filed, in June 2018.
 
-The operational impact extended beyond Bangladesh Bank. The incident exposed how a compromise of a customer's local banking environment could be used to submit payment messages through legitimate interbank workflows. It also created pressure on banks, payment operators, and central-bank service providers to reassess monitoring, authentication, reconciliation, and incident-response controls around high-value payment systems.
-
-SWIFT's May 2016 customer security program response focused on customer-controlled infrastructure. SWIFT said fraudulent payment cases had occurred in customer local environments and that its network, software, and core messaging services had not been compromised.
+Figures for the loss differ because some include the stopped payment. U.S. authorities and the court use $81 million, and Treasury says about $80 million. Bangladeshi investigators use $101 million, which adds the $20 million sent to Sri Lanka. That sum was returned. Prothom Alo reported in January 2026 that about $14 million more had been recovered by other means.
 
 ## Attribution
 
-The strongest public attribution comes from the U.S. Department of Justice. In September 2018, DOJ unsealed charges against Park Jin Hyok and described him as part of a North Korean government-sponsored hacking team known publicly as Lazarus Group. DOJ identified the Bangladesh Bank theft as one of the conspiracy's operations.
+On September 6, 2018, the U.S. Justice Department announced charges against Park Jin Hyok, a North Korean programmer, over this theft, the 2014 attack on Sony Pictures, and the WannaCry malware. In February 2021 it announced an indictment of Park and two other men, Jon Chang Hyok and Kim Il. It describes them as members of units of North Korea's military intelligence agency. The charges are allegations, and the defendants are presumed innocent unless proven guilty.
 
-The DOJ complaint linked the Bangladesh Bank activity to Lazarus Group through spear-phishing infrastructure, malware traits, North Korean IP address use, related accounts, and overlaps with other intrusions. MITRE ATT&CK tracks the financial-operations cluster as APT38, a North Korean state-sponsored group associated with the Reconnaissance General Bureau, and lists the 2016 Bank of Bangladesh heist among its operations.
+Treasury said in 2019 that a sub-group called Bluenoroff carried out the theft jointly with Lazarus Group. MITRE ATT&CK lists the theft under [APT38](/threat-actors/apt38/), its name for North Korea's bank-robbing hackers.
 
-North Korean group labels overlap in public reporting. For this incident, Lazarus Group is the umbrella attribution used in DOJ charging material, while APT38/Bluenoroff is the more specific financial-theft cluster used by MITRE and many industry sources.
+Bangladesh Bank is suing RCBC and others in New York. In February 2024 an appeals court dismissed some claims and some defendants and let the rest of the case continue.
+
+In Bangladesh, police prepared a draft charge sheet in 2026 naming 64 people and organizations and asked the attorney general for advice. On November 25, 2026, a court postponed the investigation report for the 100th time and set a new date of December 30.
 
 ## Timeline
 
-### 2015-01-29 to 2015-02-24 — Payload Downloads Observed
+### 2015-01-29 — Phishing Emails
 
-The DOJ complaint says at least three Bangladesh Bank computers attempted to download files from links associated with spear-phishing messages during this period.
+The first phishing messages described in the U.S. complaint are sent.
 
-### 2015-03 — Backdoor Activity Identified
+### 2015-05-15 — Accounts Opened
 
-Forensic analysis described in the DOJ complaint found that the operators had moved within Bangladesh Bank's network and saved a backdoor that communicated through a FakeTLS-like protocol.
+Accounts in false names are opened at RCBC.
 
-### 2016-01-29 — Movement Toward SWIFTLIVE
+### 2016-02-04 — Theft Begins
 
-The DOJ complaint says the operators engaged in lateral movement shortly before the fraudulent transfers, including movement to Bangladesh Bank's SWIFTLIVE system.
+Forged payment orders are sent to the New York Fed. The money reaches RCBC on February 5.
 
-### 2016-02 — Fraudulent Transfer Operation
+### 2016-04 — Malware Analysis
 
-The operators sent fraudulent SWIFT payment messages. DOJ later stated that $81 million was stolen from Bangladesh Bank in February 2016.
+BAE Systems publishes its findings.
 
-### 2016-04-26 — BAE Systems Publishes Malware Analysis
+### 2016-05-27 — SWIFT Security Program
 
-BAE Systems published analysis of malware linked to the heist and described tooling that interacted with local SWIFT Alliance Access software.
+SWIFT announces a program to strengthen its customers' security.
 
-### 2016-05-27 — SWIFT Announces Customer Security Program
+### 2018-09-06 — First U.S. Charges
 
-SWIFT announced a customer security program to strengthen security across the financial community and customer-managed SWIFT infrastructure.
+The Justice Department announces charges against Park Jin Hyok.
 
-### 2016-06-23 — New York Fed Issues Statement
+### 2021-02-17 — Wider Indictment
 
-The New York Fed stated that the Bangladesh Bank incident was not caused by a breach or compromise of New York Fed systems and described additional monitoring and broader payment-system security work.
-
-### 2018-09-06 — DOJ Unseals North Korea-Linked Charges
-
-DOJ announced charges against Park Jin Hyok and tied the Bangladesh Bank theft to the same North Korean conspiracy associated with Lazarus Group.
+Two more alleged North Korean hackers are charged with Park.
 
 ## Remediation & Mitigation
 
-The heist reinforced that payment security depends on both central messaging networks and local customer environments. SWIFT's response emphasized baseline security requirements for customer-managed SWIFT infrastructure, expanded information sharing, stronger security requirements for customer software, and additional protection and detection mechanisms.
+SWIFT's Customer Security Programme sets security controls for banks that connect to its network. Banks should follow its current version. Steps that address this attack:
 
-Banks operating SWIFT-connected environments should segment payment systems from general user networks, enforce phishing-resistant authentication for payment operators and administrators, monitor for unusual SWIFT message creation or printing behavior, and reconcile outgoing messages against independent business approvals. Logging and monitoring should cover local SWIFT Alliance Access hosts, surrounding databases, file shares, printers, privileged sessions, and outbound command-and-control paths.
-
-Incident response should include procedures for rapidly validating pending payment messages, contacting correspondent banks and central-bank service providers, preserving local SWIFT logs, and coordinating with law enforcement before attackers can erase records or move funds through laundering channels.
+- Separate the computers that run SWIFT software from the rest of the bank's network.
+- Require multifactor authentication for payment operators and administrators.
+- Compare payments sent with the bank's own records through a separate system, so that malware on the SWIFT computers cannot hide a payment.
+- Alert on payment orders sent outside business hours, to new recipients, or in unusual numbers.
+- Keep staff available on weekends and holidays to answer questions from other banks and stop payments.
 
 ## Sources & References
 
 - [U.S. Department of Justice: North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and) — U.S. Department of Justice, 2018-09-06
-- [U.S. Department of Justice: Criminal Complaint Against Park Jin Hyok](https://www.justice.gov/usao-cdca/press-release/file/1091951/dl) — U.S. Department of Justice, 2018-06-08
+- [U.S. Department of Justice: Criminal Complaint, United States v. Park Jin Hyok](https://www.justice.gov/usao-cdca/press-release/file/1091951/dl) — U.S. Department of Justice, 2018-06-08
+- [U.S. Department of Justice: Three North Korean Military Hackers Indicted in Wide-Ranging Scheme to Commit Cyberattacks and Financial Crimes Across the Globe](https://www.justice.gov/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and) — U.S. Department of Justice, 2021-02-17
+- [U.S. Department of the Treasury: Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups](https://home.treasury.gov/news/press-releases/sm774) — U.S. Department of the Treasury, 2019-09-13
+- [New York Appellate Division: Bangladesh Bank v. Rizal Commercial Banking Corp.](https://www.courtlistener.com/opinion/9479754/bangladesh-bank-v-rizal-commercial-banking-corp/) — New York Appellate Division, 2024-02-29
 - [Federal Reserve Bank of New York: Statement Regarding Cyber Efforts](https://www.newyorkfed.org/newsevents/statements/2016/0623-2016) — Federal Reserve Bank of New York, 2016-06-23
 - [BAE Systems: Two bytes to $951m](https://www.baesystems.com/en-uk/insight/two-bytes-to-951m) — BAE Systems, 2016-04-26
 - [SWIFT: Swift launches customer security programme to reinforce the security of the global banking system](https://www.swift.com/news-events/press-releases/swift-launches-customer-security-programme-reinforce-security-global-banking-system) — SWIFT, 2016-05-27
-- [MITRE ATT&CK: APT38](https://attack.mitre.org/groups/G0082/) — MITRE ATT&CK, 2026-05-17
+- [MITRE ATT&CK: APT38 (G0082)](https://attack.mitre.org/groups/G0082/) — MITRE ATT&CK, 2026-10-09
+- [Fortune: How a Typo Helped Stop a $1 Billion Bank Heist](https://fortune.com/2016/03/10/typo-bangladesh-bank-heist/) — Fortune, 2016-03-10
+- [Prothom Alo: Bangladesh bank reserve heist: Submission of investigation report postponed for 92nd time](https://en.prothomalo.com/business/local/muiv3a7hyx) — Prothom Alo, 2026-01-13
+- [Dhaka Tribune: BB Reserve Heist: Draft chargesheet names Atiur Rahman among accused](https://www.dhakatribune.com/amp/bangladesh/crime/412942/bb-reserve-heist-draft-chargesheet-names-atiur) — Dhaka Tribune, 2026-06-17
+- [The Business Standard: Bangladesh Bank reserve heist probe report deferred for 100th time](https://www.tbsnews.net/bangladesh/bangladesh-bank-reserve-heist-probe-report-deferred-100th-time-1613416) — The Business Standard, 2026-11-25
