@@ -6,8 +6,8 @@ attackType: Email Worm
 severity: high
 sector: Cross-Sector
 geography: Global
-threatActor: Onel de Guzman (suspected)
-attributionConfidence: A3
+threatActor: Onel de Guzman
+attributionConfidence: A1
 reviewStatus: draft_ai
 confidenceGrade: A
 generatedBy: kernel-k
@@ -24,145 +24,193 @@ tags:
   - mirc
   - social-engineering
   - file-overwrite
-  - cert-cc
   - philippines
 sources:
-  - url: https://www.gao.gov/products/t-aimd-00-181
+  - url: https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-181/html/GAOREPORTS-T-AIMD-00-181.htm
     publisher: U.S. Government Accountability Office
     publisherType: government
     reliability: R1
     publicationDate: "2000-05-18"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.sei.cmu.edu/documents/507/2000_019_001_496188.pdf
-    publisher: Carnegie Mellon Software Engineering Institute
-    publisherType: research
+  - url: https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-171/html/GAOREPORTS-T-AIMD-00-171.htm
+    publisher: U.S. Government Accountability Office
+    publisherType: government
     reliability: R1
-    publicationDate: "2000-05-09"
-    accessDate: "2026-04-29"
+    publicationDate: "2000-05-10"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://archives.fbi.gov/archives/news/testimony/cyber-security
     publisher: FBI
     publisherType: government
     reliability: R1
     publicationDate: "2001-08-29"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://threats.kaspersky.com/en/threat/LoveLetter
+    publisher: Kaspersky
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2000-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://csrc.nist.gov/csrc/media/publications/shared/documents/itl-bulletin/itlbul2000-06.pdf
+    publisher: NIST
+    publisherType: government
+    reliability: R1
+    publicationDate: "2000-06-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.computerweekly.com/news/252481937/Revealed-The-man-behind-the-first-major-computer-virus-pandemic
+    publisher: Computer Weekly
+    publisherType: media
+    reliability: R2
+    publicationDate: "2020-04-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://vuls.cert.org/confluence/x/hwDKBQ
+    publisher: CERT/CC
+    publisherType: research
+    reliability: R1
+    publicationDate: "2000-05-09"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1566.001
     techniqueName: "Spearphishing Attachment"
     tactic: Initial Access
-    notes: The worm arrived as an email with the subject "ILOVEYOU" and a VBS attachment named "LOVE-LETTER-FOR-YOU.TXT.VBS".
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "GAO describes email carrying an attachment named LOVE-LETTER-FOR-YOU.TXT.VBS."
+    notes: The mailing was indiscriminate, sent to every address book entry, rather than targeted.
   - techniqueId: T1204.002
     techniqueName: "Malicious File"
     tactic: Execution
-    notes: Infection required the recipient to open the attached VBS file.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "GAO states that systems were not affected unless the recipient ran the attached file."
+    notes: Infection depended on the recipient opening the attached script.
   - techniqueId: T1059.005
     techniqueName: "Visual Basic"
     tactic: Execution
-    notes: The worm payload was written in VBScript and required Windows Scripting Host to run.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Kaspersky describes a VBS worm that runs only where Windows Scripting Host is installed."
+    notes: The worm was a Visual Basic Script file.
+  - techniqueId: T1547.001
+    techniqueName: "Registry Run Keys / Startup Folder"
+    tactic: Persistence
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Kaspersky reports that the worm registered its files under the local machine Run keys."
+    notes: The entries restarted the worm at each Windows boot.
+  - techniqueId: T1485
+    techniqueName: "Data Destruction"
+    tactic: Impact
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "GAO and Kaspersky report that the worm overwrote victims' files with its own code."
+    notes: Script and image files were overwritten; MP2 and MP3 originals were hidden instead.
 ---
 
 ## Summary
 
-The ILOVEYOU worm outbreak began spreading globally on May 4, 2000 through email messages that used the subject line "ILOVEYOU" and an attachment named `LOVE-LETTER-FOR-YOU.TXT.VBS`. CERT/CC described it as a malicious VBScript worm that could also spread through Windows file sharing, Internet Relay Chat, USENET, and possibly webpages after a user executed the script.
+The ILOVEYOU worm, also called Love Letter and the Love Bug, spread around the world on May 4, 2000. It arrived as an email with the subject line "ILOVEYOU" and an attachment named `LOVE-LETTER-FOR-YOU.TXT.VBS`. Opening the attachment ran a script that mailed the worm to everyone in the victim's Microsoft Outlook address books and overwrote files on the computer.
 
-The outbreak disrupted both public- and private-sector operations. GAO reported that the worm affected most federal agencies, while an archived FBI testimony later stated that at least 14 federal agencies were penetrated. CERT/CC reported on May 8, 2000 that it had received reports from more than 650 sites indicating that more than 500,000 individual systems were affected.
+The U.S. General Accounting Office (GAO, since renamed the Government Accountability Office) told Congress that by 6:00 p.m. that day the CERT Coordination Center had received more than 400 direct reports involving more than 420,000 Internet hosts. By May 8, CERT/CC's own count was more than 500,000 affected systems at more than 650 sites. GAO said the worm hit most U.S. federal agencies as well as large companies, the International Monetary Fund, and the British Parliament.
 
-The public investigative record in the sources available here points to the Philippines and names Onel de Guzman as the suspected author, but the case did not end in a conviction. The incident remains a reference point for email-borne malware, cross-network self-propagation, and the operational risk created when scripting, address-book automation, and user trust are combined.
+The FBI traced the worm to the Philippines within 24 hours. Onel de Guzman was charged there in June 2000, but the charges were dropped in August because the country had no computer crime law that fit. In an interview published in April 2020 he admitted that he wrote and released it.
 
 ## Technical Analysis
 
-CERT/CC stated that the Love Letter worm affected systems running Microsoft Windows with Windows Scripting Host enabled. GAO described the attachment as a Visual Basic Script file and noted that systems were not affected unless the recipient opened and ran the attachment.
+The worm was a Visual Basic Script file. Kaspersky's entry says it ran only on systems with Windows Scripting Host, which came by default with Windows 98 and Windows 2000, and that its mailing routine worked only with Outlook 98 or Outlook 2000. GAO noted that recipients who did not run the attachment were not affected.
 
-Once executed, the worm attempted to send copies of itself through Microsoft Outlook to all entries in all address books. CERT/CC also documented additional propagation paths through Windows file sharing, IRC, USENET, and possibly webpages. In IRC environments, the worm created a `script.ini` file so that mIRC would send a copy of the worm to users who joined infected channels.
+Once running, the worm did four things:
 
-The payload also altered local files and system settings. CERT/CC reported that the worm replaced `.vbs` and `.vbe` files with copies of itself, converted several other script-related file types to `.vbs`, added `.vbs` copies alongside `.jpg` and `.jpeg` files, and hid original `.mp3` and `.mp2` files while dropping script copies in the same directories. CERT/CC further reported that the worm changed Internet Explorer start-page settings toward URLs associated with `WIN-BUGSFIX.exe`, and GAO reported that it attempted to install a password-stealing program that would activate after Internet Explorer was opened and the system was rebooted.
+- **Mailed itself.** It sent copies to all entries in the victim's Outlook address books. GAO contrasted this with the Melissa virus of 1999, which used only the first 50.
+- **Spread through chat.** Where it found the mIRC chat client, it wrote a new `SCRIPT.INI` file that sent the worm to people joining the same channel.
+- **Overwrote files.** Copies on shared network drives could infect other people who opened them, according to CERT/CC. Kaspersky reports that `.vbs` and `.vbe` files were replaced with the worm's code. Files of types `.js`, `.jse`, `.css`, `.wsh`, `.sct`, and `.hta` were overwritten and renamed to `.vbs`. JPEG images were overwritten and given an added `.vbs` extension. For MP2 and MP3 files, the worm placed a `.vbs` copy beside each one and hid the original.
+- **Tried to steal passwords.** It changed the Internet Explorer start page so that the browser would fetch a password-stealing program, `WIN-BUGSFIX.EXE`, from one of four web addresses.
 
-The operational damage came from both propagation volume and file manipulation. GAO reported overwhelmed email systems and lost files, while CERT/CC warned that file recovery could be difficult or impossible because affected files were overwritten by worm code rather than simply deleted.
+It also added registry entries so that it restarted with Windows.
 
 ## Attack Chain
 
-### Stage 1: Social Engineering Email Delivery
+### Stage 1: Delivery
 
-Recipients received email messages with the subject line "ILOVEYOU" and a VBS attachment named `LOVE-LETTER-FOR-YOU.TXT.VBS`. CERT/CC reported that the message body read, "kindly check the attached LOVELETTER coming from me."
+The victim received an email with the subject "ILOVEYOU," often from someone they knew, because the worm mailed from infected users' address books.
 
-### Stage 2: User Execution of the Script
+### Stage 2: Execution
 
-The worm required the recipient to open the attachment on a Windows system with Windows Scripting Host enabled. GAO noted that deleting the email without running the attachment was sufficient to avoid infection.
+The victim opened the attachment, which ran through Windows Scripting Host.
 
-### Stage 3: Outlook Address Book Propagation
+### Stage 3: Spread
 
-After execution, the worm attempted to use Microsoft Outlook to send copies of itself to all entries in all address books. GAO contrasted this behavior with Melissa, which had mailed itself only to the first 50 contacts in a victim's Outlook address book.
+The worm mailed itself to all Outlook address book entries and set up mIRC to pass it on to other chat users.
 
-### Stage 4: Secondary Spread Through Files and IRC
+### Stage 4: Damage
 
-CERT/CC reported that the worm replaced or added script copies to several file types on fixed and network drives, creating additional execution paths when users later opened those files. It also created an mIRC script so that infected users would automatically send the worm to other IRC participants through DCC file transfer.
-
-### Stage 5: System and Network Degradation
-
-As infected systems sent large volumes of mail and modified local or shared files, organizations experienced email outages, network congestion, and cleanup workload. CERT/CC reported considerable network degradation from the mail, file, and web traffic generated by the worm.
+It overwrote script and image files, hid music files, and tried to download the password-stealing program. The volume of mail overloaded email systems.
 
 ## Impact Assessment
 
-The early spread was broad. GAO reported that by 6:00 p.m. on May 4, 2000, CERT/CC had received more than 400 direct reports involving more than 420,000 Internet hosts. CERT/CC then reported on May 8 that more than 650 individual sites had reported more than 500,000 affected systems.
+GAO named AT&T, TWA, and Ford Motor Company among the large corporations affected, and listed the International Monetary Fund, the British Parliament, and Belgium's banking system among those hit abroad. GAO testimony of May 10, 2000 said the worm had reportedly penetrated at least 14 U.S. federal agencies, including the Department of Defense, the Social Security Administration, and the Central Intelligence Agency. An FBI official gave the same count in 2001.
 
-The disruption crossed sectors and borders. GAO reported that large corporations including AT&T, TWA, and Ford Motor Company were affected, along with media outlets, state governments, school systems, and credit unions. GAO also reported international disruption affecting the International Monetary Fund, the British Parliament, Belgium's banking system, and organizations across multiple European countries.
-
-Federal impact was also material. GAO stated that most federal agencies were affected and that some incurred system and file damage while many others spent substantial staff time restoring email service. The archived FBI testimony later stated that at least 14 federal agencies were penetrated, including the Department of Defense, the Social Security Administration, the CIA, NASA, and congressional offices.
-
-The total economic loss remained uncertain in the contemporary record. GAO said initial damage estimates ranged from $100 million to over $10 billion, but it also stated that it did not have a basis for commenting on the overall loss because affected organizations were unlikely to fully disclose the true extent of their damage.
+There is no reliable total for the damage. GAO said early estimates ran from $100 million to more than $10 billion worldwide, did not say who had made them, and said it had no basis for commenting on the overall loss. A figure of 45 million infected machines in 24 hours is often repeated; the 2020 Computer Weekly report that includes it gives no source. The same report notes that much of the disruption came from organizations cutting off their own networks.
 
 ## Attribution
 
-The archived FBI testimony states that investigative work by the FBI's New York Field Office, with assistance from the National Infrastructure Protection Center, traced the source of the worm to the Philippines within 24 hours. The FBI then worked with the Philippines' National Bureau of Investigation to identify the perpetrator.
+An FBI official testified in August 2001 that the bureau's New York Field Office, with the National Infrastructure Protection Center, traced the worm to the Philippines within 24 hours and worked with the Philippine National Bureau of Investigation to identify the person responsible. Onel de Guzman was charged on June 29, 2000 with fraud, theft, malicious mischief, and violation of the Devices Regulation Act. Philippine judicial authorities dropped the charges in August 2000. The FBI said the prosecution was hampered by the lack of a specific computer crime statute. Nobody was convicted.
 
-That same testimony states that Onel de Guzman was charged on June 29, 2000 with fraud, theft, malicious mischief, and violation of the Devices Regulation Act. It also states that the charges were dropped in August by Philippine judicial authorities and that the prosecution was hampered by the lack of a specific computer crime statute at the time.
-
-Onel de Guzman is identified as a suspected individual author rather than a judicially confirmed perpetrator. The available sources do not support state or organized-crime attribution.
+In 2000, de Guzman said only that it was possible he had released the worm by accident. In an interview with journalist Geoff White, published by Computer Weekly on April 21, 2020, he said he had created and released it. He described it as a reworked version of an earlier program for stealing dial-up Internet passwords, which he wanted because he could not afford access. He said he had not meant it to spread worldwide and regretted the damage. He also said that he was the only author and that a fellow student who had come under suspicion had nothing to do with it.
 
 ## Timeline
 
-### 2000-05-04 — Outbreak Begins
+### 2000-05-04 — Worm Spreads Worldwide
 
-The ILOVEYOU worm began spreading globally through email messages carrying the `LOVE-LETTER-FOR-YOU.TXT.VBS` attachment.
+By 6:00 p.m., the CERT Coordination Center had more than 400 direct reports involving more than 420,000 Internet hosts, according to GAO.
 
-### 2000-05-04 — Rapid Reporting and Federal Warning Activity
+### 2000-05-08 — CERT/CC Updates Its Count
 
-GAO reported that private-sector and federal warning channels began circulating alerts during the morning of May 4, and that CERT/CC had received more than 400 direct reports involving more than 420,000 Internet hosts by 6:00 p.m.
+Reports to CERT/CC now covered more than 650 sites and more than 500,000 systems.
 
-### 2000-05-08 — CERT/CC Reports More Than 500,000 Affected Systems
+### 2000-05-10 and 2000-05-18 — GAO Testifies to Congress
 
-CERT/CC reported that it had received reports from more than 650 sites indicating that more than 500,000 individual systems were affected.
-
-### 2000-05-18 — GAO Testifies on Federal Response
-
-GAO testified before the U.S. Senate on the worm's spread, federal impact, and the need for improved national alert and coordination capabilities.
+GAO described the effect on federal agencies and called for better alerts and coordination.
 
 ### 2000-06-14 — Philippines Approves E-Commerce Act
 
-The archived FBI testimony states that the Philippines approved the E-Commerce Act, which criminalized computer hacking and virus propagation.
+The act made hacking and spreading viruses crimes, according to the FBI testimony.
 
-### 2000-06-29 — Charges Filed Against Onel de Guzman
+### 2000-06-29 — De Guzman Charged
 
-According to the archived FBI testimony, Philippine authorities charged Onel de Guzman with fraud, theft, malicious mischief, and violation of the Devices Regulation Act.
+Philippine authorities charged Onel de Guzman under existing laws.
 
 ### 2000-08 — Charges Dropped
 
-The archived FBI testimony states that the charges were later dropped in August 2000 by Philippine judicial authorities.
+Philippine judicial authorities dropped the case.
+
+### 2020-04-21 — De Guzman Admits Authorship
+
+Computer Weekly published the interview in which he said he had created and released the worm.
 
 ## Remediation & Mitigation
 
-CERT/CC recommended that users update anti-virus products, because vendors had released updated tools and virus databases for the worm. It also recommended disabling Windows Scripting Host, which the worm required for execution, while noting that doing so could remove desired functionality.
+At the time, GAO advised agencies to keep antivirus software current, improve intrusion detection, and train users to be careful with email attachments. CERT/CC recommended disabling Windows Scripting Host where possible and turning off automatic file reception in chat clients. NIST reported in June 2000 that Microsoft had released an Outlook patch to stop worms from mailing themselves to address book contacts.
 
-CERT/CC also recommended disabling active scripting in Internet Explorer, disabling automatic DCC reception in IRC clients, and using email filtering to block known ILOVEYOU subject lines and executable attachment types. It cautioned that subject-line filters alone would not stop variants that changed the email subject.
+The same general measures still apply to script-based email threats:
 
-GAO framed the broader lesson as a warning and coordination problem as much as a malware problem. Its testimony argued that ILOVEYOU showed the difficulty of issuing timely warnings for information-based threats and the need for stronger national warning capabilities across government and private-sector networks.
-
-Modern defenses against ILOVEYOU-like behavior include blocking scriptable attachments, restricting programmatic access to address books, disabling unnecessary legacy scripting features, and treating trusted-sender email as untrusted until the attachment origin is verified through another channel.
+- Block script attachments such as `.vbs`, `.js`, and `.hta` at the mail gateway.
+- Disable Windows Script Host and VBScript where they are not needed.
+- Show file extensions, so that a name ending in `.TXT.VBS` is not mistaken for a text file.
+- Keep offline backups, because overwritten files cannot be recovered by removing the malware.
 
 ## Sources & References
 
-- [U.S. Government Accountability Office: Critical Infrastructure Protection: 'ILOVEYOU' Computer Virus Highlights Need for Improved Alert and Coordination Capabilities](https://www.gao.gov/products/t-aimd-00-181) — U.S. Government Accountability Office, 2000-05-18
-- [Carnegie Mellon Software Engineering Institute: CERT Advisory CA-2000-04 Love Letter Worm](https://www.sei.cmu.edu/documents/507/2000_019_001_496188.pdf) — Carnegie Mellon Software Engineering Institute, 2000-05-09
+- [U.S. Government Accountability Office: Critical Infrastructure Protection: "ILOVEYOU" Computer Virus Highlights Need for Improved Alert and Coordination Capabilities](https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-181/html/GAOREPORTS-T-AIMD-00-181.htm) — U.S. Government Accountability Office, 2000-05-18
+- [U.S. Government Accountability Office: Information Security: "ILOVEYOU" Computer Virus Emphasizes Critical Need for Agency and Governmentwide Improvements](https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-171/html/GAOREPORTS-T-AIMD-00-171.htm) — U.S. Government Accountability Office, 2000-05-10
 - [FBI: Cyber Security](https://archives.fbi.gov/archives/news/testimony/cyber-security) — FBI, 2001-08-29
+- [Kaspersky: LoveLetter](https://threats.kaspersky.com/en/threat/LoveLetter) — Kaspersky, 2000-05-05
+- [NIST: Mitigating Emerging Hacker Threats](https://csrc.nist.gov/csrc/media/publications/shared/documents/itl-bulletin/itlbul2000-06.pdf) — NIST, 2000-06-01
+- [Computer Weekly: Revealed: The man behind the first major computer virus pandemic](https://www.computerweekly.com/news/252481937/Revealed-The-man-behind-the-first-major-computer-virus-pandemic) — Computer Weekly, 2020-04-21
+- [CERT/CC: CERT Advisory CA-2000-04 Love Letter Worm](https://vuls.cert.org/confluence/x/hwDKBQ) — CERT/CC, 2000-05-09

@@ -7,7 +7,7 @@ severity: high
 sector: "Multi-Sector"
 geography: "Global"
 threatActor: "Unknown"
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: "draft_ai"
 confidenceGrade: C
 generatedBy: "dangermouse-bot"
@@ -15,9 +15,9 @@ generatedDate: 2026-04-18
 cves:
   - "CVE-2026-33825"
 relatedSlugs:
-  - "chrome-cve-2026-5281-zero-day"
-  - "forticlient-ems-cve-2026-35616"
-  - "langflow-cve-2026-33017-rce-exploitation"
+  - "bluehammer-windows-defender-lpe-2026"
+  - "microsoft-defender-cve-2026-41091"
+  - "microsoft-defender-cve-2026-45498"
 tags:
   - "zero-day"
   - "windows-defender"
@@ -27,119 +27,165 @@ tags:
   - "microsoft-defender"
   - "toctou"
   - "path-confusion"
+  - "cisa-kev"
+  - "ransomware"
 sources:
   - url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33825"
     publisher: "Microsoft Security Response Center"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2026-04-14"
-    accessDate: "2026-04-18"
+    publicationDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-33825"
     publisher: "National Vulnerability Database"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-04-14"
-    accessDate: "2026-04-18"
+    publicationDate: "2026-07-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.huntress.com/blog/nightmare-eclipse-intrusion"
+    publisher: "Huntress"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-04-20"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.bleepingcomputer.com/news/security/disgruntled-researcher-leaks-bluehammer-windows-zero-day-exploit/"
     publisher: "BleepingComputer"
     publisherType: media
     reliability: R2
     publicationDate: "2026-04-06"
-    accessDate: "2026-04-18"
-    archived: false
-  - url: "https://www.bleepingcomputer.com/news/microsoft/microsoft-april-2026-patch-tuesday-fixes-167-flaws-2-zero-days/"
-    publisher: "BleepingComputer"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-04-14"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.bleepingcomputer.com/news/security/recently-leaked-windows-zero-days-now-exploited-in-attacks/"
     publisher: "BleepingComputer"
     publisherType: media
     reliability: R2
     publicationDate: "2026-04-17"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-new-defender-zero-days-exploited-in-attacks/"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/security/cisa-windows-bluehammer-flaw-now-exploited-by-ransomware-gangs/"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/bluehammer-vulnerability-exploited-in-ransomware-attacks/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-30"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1068"
     techniqueName: "Exploitation for Privilege Escalation"
     tactic: "Privilege Escalation"
-    notes: "Public BlueHammer reporting describes a local privilege escalation path from low privilege to SYSTEM through Microsoft Defender."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft describes a local elevation of privilege in Defender, and Huntress saw the BlueHammer exploit used in an intrusion."
+  - techniqueId: "T1078"
+    techniqueName: "Valid Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: probable
+    evidence: "Huntress says the intrusion it investigated likely began with compromised FortiGate SSL VPN credentials."
 ---
 
-## Executive Summary
+## Summary
 
-BlueHammer is the public name given to a Microsoft Defender local privilege-escalation exploit that was publicly released in early April 2026. At disclosure, the exploit was unpatched and therefore a true zero-day by Microsoft's own definition. Microsoft later tracked the underlying vulnerability as CVE-2026-33825 and addressed it in the April 14, 2026 security updates.
+BlueHammer is an exploit for a flaw in Microsoft Defender, tracked as CVE-2026-33825. A researcher who uses the names Nightmare Eclipse and Chaotic Eclipse published it in early April 2026, before a fix existed, in protest at how Microsoft had handled the report. It lets someone who can already run code on a Windows computer raise their privileges to SYSTEM.
 
-Public reporting supports three high-confidence facts. First, the exploit was publicly released by a researcher using the aliases Chaotic Eclipse and Nightmare-Eclipse. Second, independent reporting and Microsoft's later advisory align on the fact that the underlying issue allowed local privilege escalation in Microsoft Defender. Third, Huntress later observed the exploit being used in intrusions, with BlueHammer activity reportedly seen as early as April 10, 2026.
+Microsoft fixed the flaw on April 14, 2026. Security company Huntress traced use of the exploit to April 10, four days earlier. CISA added the flaw to its Known Exploited Vulnerabilities (KEV) catalog on April 22 and set a federal deadline of May 6. At the end of June it updated the entry to say that ransomware attackers use the flaw.
 
-What is not supportable at the same confidence level is the full, highly specific exploit chain described in earlier drafts. Microsoft and NVD publicly describe the flaw far more narrowly as insufficient granularity of access control in Microsoft Defender. The mechanical details beyond that come from researcher code, community reverse engineering, and media reporting rather than from a Microsoft technical write-up.
+No attacker or ransomware group has been named. Technical details, indicators, and version checks are on the [CVE-2026-33825 page](/zero-days/bluehammer-windows-defender-lpe-2026/).
 
 ## Technical Analysis
 
-Microsoft's current public description for CVE-2026-33825 is concise: "Insufficient granularity of access control in Microsoft Defender allows an authorized attacker to elevate privileges locally." NVD reflects the same description and a 7.8 CVSS 3.1 score from Microsoft.
+Microsoft's description is brief: access control in Defender is not detailed enough (CWE-1220), so an authorized local attacker can gain higher privileges. It scores the flaw 7.8 (High) under CVSS 3.1. The flaw is in the Defender Antimalware Platform, in versions before 4.18.26030.3011.
 
-BleepingComputer reported that BlueHammer was publicly described by Will Dormann as a local privilege-escalation flaw combining TOCTOU behavior and path confusion to reach the Security Account Manager and ultimately SYSTEM-level compromise. That is useful context for defenders, but it should be treated as third-party analysis of the public exploit rather than as vendor-confirmed root cause language.
+The rest comes from outside researchers. Analyst Will Dormann confirmed to BleepingComputer that the exploit works. He said it combines a timing flaw with confusion over file paths, and gives access to the Security Account Manager (SAM) database, where Windows keeps the password hashes of local accounts. He also said it is not easy to use. The researcher warned that the published code has bugs, and some testers could not make it work on Windows Server.
 
-The safest technical framing for the incident corpus is therefore:
+## Attack Chain
 
-- BlueHammer was a locally exploitable Microsoft Defender privilege-escalation flaw.
-- A public proof of concept existed before a patch was available.
-- Microsoft later mapped the issue to CVE-2026-33825 and shipped a fix on April 14, 2026.
-- The exploit was subsequently observed in real intrusions.
+This is the one intrusion that Huntress has described publicly.
 
-## Timeline
+### Stage 1: Access Through a VPN
 
-### 2026-04-03 — Public PoC Released
+Huntress says the attacker likely got in with stolen FortiGate SSL VPN credentials. It saw sessions for the same account from addresses in Russia, Singapore, and Switzerland. The VPN session it describes first dates from April 15, five days after the BlueHammer file was blocked, and Huntress does not explain the gap.
 
-Chaotic Eclipse published a GitHub repository for the BlueHammer exploit under the Nightmare-Eclipse handle, turning the issue into a public zero-day.
+### Stage 2: Attempts to Gain Higher Privileges
 
-### 2026-04-06 — Independent Reporting and Validation
+The attacker tried to run BlueHammer from a user's Pictures folder and later tried two more tools by the same researcher, RedSun and UnDefend. Defender blocked and quarantined the BlueHammer file on April 10. Huntress says none of the three appears to have succeeded.
 
-BleepingComputer reported on the disclosure, including Will Dormann's assessment that the exploit worked and enabled local privilege escalation to SYSTEM in supported scenarios.
+### Stage 3: Reconnaissance and Tunneling
 
-### 2026-04-14 — Microsoft Ships a Fix
-
-Microsoft addressed the issue as CVE-2026-33825 in the April 2026 Patch Tuesday release, including Microsoft Defender Antimalware Platform version 4.18.26030.3011.
-
-### 2026-04-17 — Exploitation in Intrusions Reported
-
-BleepingComputer reported Huntress observations that BlueHammer had been used in attacks since April 10, alongside the related RedSun and UnDefend exploit families.
+The attacker typed commands to list privileges, saved credentials, and domain groups, and ran a tunneling tool that Huntress calls BeigeBurrow.
 
 ## Impact Assessment
 
-BlueHammer is a post-compromise amplifier, not an initial-access vector. An attacker still needs local code execution or an existing foothold first. Once that foothold exists, however, BlueHammer can materially raise the severity of the intrusion by converting low-privilege access into SYSTEM-level control.
+BlueHammer does not let anyone into a computer. It makes an existing intrusion worse, because an attacker with SYSTEM privileges has full control of the machine.
 
-That makes the real-world risk substantial for phishing, malware, VPN-compromise, or other intrusion scenarios where attackers already have code execution on a host but need privilege escalation to persist, dump credentials, disable defenses, or move laterally.
+The number of victims is not public. CISA has not said which ransomware attacks used the flaw, and SecurityWeek noted that the agency does not notify users when it adds a ransomware link to an entry. Microsoft's own advisory, last updated on April 30, did not confirm attacks as of June 30.
 
-## Historical Context
+## Attribution
 
-The public BlueHammer story has two separate attribution questions that should not be blurred together.
+Who published the exploit is known by alias only. Who used it is not known at all. Huntress did not link the intrusion to a group, and neither CISA nor the press has named a ransomware operation. Nothing cited here ties the researcher to any attack.
 
-First, the exploit's public disclosure is tied to Chaotic Eclipse / Nightmare-Eclipse. That identifies the public discloser of the exploit code, not the threat actor using it operationally.
+## Timeline
 
-Second, Microsoft's patched CVE entry credits Zen Dodd and Yuanpei XU (HUST) with Diffract for discovering the flaw that Microsoft fixed as CVE-2026-33825. Public reporting indicates Microsoft now treats BlueHammer as that same vulnerability, but the available public record does not justify naming any specific threat cluster as the operator behind early exploitation.
+### 2026-04-03 — Exploit Published
 
-## MITRE ATT&CK Mapping
+The researcher releases the BlueHammer code. This is BleepingComputer's date. Huntress gives April 2.
 
-T1068 — Exploitation for Privilege Escalation
-BlueHammer is fundamentally a local privilege-escalation path used to turn an existing foothold into higher-privilege access.
+### 2026-04-10 — First Known Use
+
+Defender blocks the exploit on a computer that Huntress later investigates.
+
+### 2026-04-14 — Fix Released
+
+Microsoft publishes CVE-2026-33825 and fixes it in Defender Antimalware Platform 4.18.26030.3011.
+
+### 2026-04-17 — Attacks Reported
+
+BleepingComputer reports that Huntress has seen all three exploits in use. RedSun and UnDefend have no fix at this point.
+
+### 2026-04-22 — Added to the KEV Catalog
+
+CISA sets a deadline of May 6, 2026, according to the National Vulnerability Database. BleepingComputer gives May 7.
+
+### 2026-05-19 — RedSun and UnDefend Fixes
+
+Microsoft publishes advisories and fixes for [CVE-2026-41091](/zero-days/microsoft-defender-cve-2026-41091/) and [CVE-2026-45498](/zero-days/microsoft-defender-cve-2026-45498/). BleepingComputer identifies them as RedSun and UnDefend.
+
+### 2026-06-30 — Ransomware Use Reported
+
+BleepingComputer and SecurityWeek report that CISA has marked the BlueHammer flaw as used in ransomware attacks.
 
 ## Remediation & Mitigation
 
-1. Ensure Microsoft Defender Antimalware Platform version 4.18.26030.3011 or later is installed.
-2. Validate that endpoints are actually receiving Defender platform updates, not just signature updates.
-3. Treat any system exposed to the public PoC before April 14 as potentially vulnerable if an attacker already had local code execution.
-4. Review incident timelines for suspicious local privilege-escalation activity beginning in early April 2026, especially where defenders also observed VPN abuse, hands-on-keyboard activity, or rapid privilege jumps.
-5. Preserve caution around detailed exploit mechanics that came only from community reverse engineering. Defensive hunting should prioritize the vendor-confirmed privilege-escalation risk and the existence of active exploitation, not overfit to one community write-up.
+- Check that every computer runs Defender Antimalware Platform 4.18.26040.7 or later and Malware Protection Engine 1.1.26080.3 or later. Older engines are open to later flaws listed on the [CVE-2026-41091 page](/zero-days/microsoft-defender-cve-2026-41091/). The platform version that fixed BlueHammer, 4.18.26030.3011, is still open to CVE-2026-45498, which is also under attack. This page named only the older version until 2026-12-24.
+- To check, open Windows Security, then Virus & threat protection, Settings, and About.
+- Find out why any computer is behind. Defender updates itself by default, so an old version can mean that updates are failing or blocked.
+- Treat any BlueHammer alert as a sign that an intruder is already inside, even if Defender blocked the file.
+- Review VPN logs for one account that signs in from several countries within a short time.
 
 ## Sources & References
 
-- [Microsoft Security Response Center — CVE-2026-33825](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33825)
-- [National Vulnerability Database — CVE-2026-33825](https://nvd.nist.gov/vuln/detail/CVE-2026-33825)
-- [BleepingComputer — Disgruntled researcher leaks "BlueHammer" Windows zero-day exploit](https://www.bleepingcomputer.com/news/security/disgruntled-researcher-leaks-bluehammer-windows-zero-day-exploit/)
-- [BleepingComputer — Microsoft April 2026 Patch Tuesday fixes 167 flaws, 2 zero-days](https://www.bleepingcomputer.com/news/microsoft/microsoft-april-2026-patch-tuesday-fixes-167-flaws-2-zero-days/)
-- [BleepingComputer — Recently leaked Windows zero-days now exploited in attacks](https://www.bleepingcomputer.com/news/security/recently-leaked-windows-zero-days-now-exploited-in-attacks/)
+- [Microsoft Security Response Center: Microsoft Defender Elevation of Privilege Vulnerability](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33825) — Microsoft Security Response Center, 2026-04-30
+- [National Vulnerability Database: CVE-2026-33825 Detail](https://nvd.nist.gov/vuln/detail/CVE-2026-33825) — National Vulnerability Database, 2026-07-24
+- [Huntress: Nightmare-Eclipse Tooling Seen in Real-World Intrusion](https://www.huntress.com/blog/nightmare-eclipse-intrusion) — Huntress, 2026-04-20
+- [BleepingComputer: Disgruntled researcher leaks "BlueHammer" Windows zero-day exploit](https://www.bleepingcomputer.com/news/security/disgruntled-researcher-leaks-bluehammer-windows-zero-day-exploit/) — BleepingComputer, 2026-04-06
+- [BleepingComputer: Recently leaked Windows zero-days now exploited in attacks](https://www.bleepingcomputer.com/news/security/recently-leaked-windows-zero-days-now-exploited-in-attacks/) — BleepingComputer, 2026-04-17
+- [BleepingComputer: Microsoft warns of new Defender zero-days exploited in attacks](https://www.bleepingcomputer.com/news/security/microsoft-warns-of-new-defender-zero-days-exploited-in-attacks/) — BleepingComputer, 2026-05-21
+- [BleepingComputer: CISA: Windows BlueHammer flaw now exploited by ransomware gangs](https://www.bleepingcomputer.com/news/security/cisa-windows-bluehammer-flaw-now-exploited-by-ransomware-gangs/) — BleepingComputer, 2026-06-30
+- [SecurityWeek: BlueHammer Vulnerability Exploited in Ransomware Attacks](https://www.securityweek.com/bluehammer-vulnerability-exploited-in-ransomware-attacks/) — SecurityWeek, 2026-06-30

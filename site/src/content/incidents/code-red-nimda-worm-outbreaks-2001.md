@@ -7,14 +7,18 @@ severity: high
 sector: Cross-Sector
 geography: Global
 threatActor: Unknown
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: draft_ai
 confidenceGrade: A
 generatedBy: kernel-k
 generatedDate: 2026-04-30
-cves: []
+cves:
+  - CVE-2001-0500
+  - CVE-2000-0884
+  - CVE-2001-0154
 relatedSlugs:
   - iloveyou-worm-outbreak-2000
+  - sql-slammer-worm-2003
 tags:
   - code-red
   - nimda
@@ -25,144 +29,221 @@ tags:
   - denial-of-service
   - email-worm
   - caida
-  - cert-cc
 sources:
   - url: https://www.caida.org/archive/code-red/
     publisher: CAIDA
     publisherType: research
     reliability: R1
     publicationDate: "2001-07-24"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033
+    publisher: Microsoft
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2001-06-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://news.microsoft.com/2001/07/30/government-and-industry-groups-warn-code-red-internet-worm-ready-for-serious-strike-urge-preventative-measures/
     publisher: Microsoft
     publisherType: vendor
     reliability: R2
     publicationDate: "2001-07-30"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.sei.cmu.edu/documents/508/2001_019_001_496192.pdf
-    publisher: Carnegie Mellon Software Engineering Institute
-    publisherType: research
-    reliability: R1
-    publicationDate: "2001-12-31"
-    accessDate: "2026-04-30"
-    archived: false
-  - url: https://georgewbush-whitehouse.archives.gov/pcipb/
-    publisher: The White House
+  - url: https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-01-1073T/html/GAOREPORTS-GAO-01-1073T.htm
+    publisher: U.S. Government Accountability Office
     publisherType: government
     reliability: R1
-    publicationDate: "2003-02-01"
-    accessDate: "2026-04-30"
+    publicationDate: "2001-08-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://archives.fbi.gov/archives/news/testimony/cyber-security
+    publisher: FBI
+    publisherType: government
+    reliability: R1
+    publicationDate: "2001-08-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.f-secure.com/v-descs/nimda
+    publisher: F-Secure
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2001-09-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-020
+    publisher: Microsoft
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2001-03-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://kb.cert.org/vuls/id/111677
+    publisher: CERT/CC
+    publisherType: research
+    reliability: R1
+    publicationDate: "2000-11-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-044
+    publisher: Microsoft
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2001-08-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.nextgov.com/digital-government/2001/09/worm-not-linked-to-attacks/215562/
+    publisher: Nextgov
+    publisherType: media
+    reliability: R2
+    publicationDate: "2001-09-19"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1190
     techniqueName: Exploit Public-Facing Application
     tactic: Initial Access
-    notes: Code Red exploited a Microsoft IIS Indexing Service buffer overflow, and Nimda exploited IIS directory traversal vulnerabilities and earlier web-server backdoors.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "CAIDA describes Code Red's use of the IIS .ida overflow; F-Secure describes Nimda's use of the IIS Unicode flaw."
+    notes: Both worms infected Internet-facing IIS servers without user action.
   - techniqueId: T1566.001
     techniqueName: "Spearphishing Attachment"
     tactic: Initial Access
-    notes: CERT/CC reported that Nimda propagated by email with a MIME message carrying an executable attachment named readme.exe.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "F-Secure reports that Nimda mass-mailed itself with an attachment named README.EXE."
+    notes: Applies to Nimda only; the mailing was indiscriminate.
+  - techniqueId: T1189
+    techniqueName: "Drive-by Compromise"
+    tactic: Initial Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "F-Secure reports that Nimda altered pages on infected servers so that visiting browsers were infected."
+    notes: Applies to Nimda only.
   - techniqueId: T1498
     techniqueName: Network Denial of Service
     tactic: Impact
-    notes: Code Red generated worm traffic and a timed denial-of-service phase, while CERT/CC reported denial-of-service effects from Nimda scanning and email propagation.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "CAIDA describes Code Red's timed flood against www1.whitehouse.gov."
+    notes: Applies to Code Red only.
 ---
 
 ## Summary
 
-The Code Red and Nimda worm outbreaks were a sequence of Internet-scale malware events in 2001 that targeted Microsoft IIS and Windows environments. Code Red began infecting unpatched IIS servers in July 2001, with later Code Red variants and Code Red II continuing to exploit the same IIS Indexing Service vulnerability. Nimda appeared in September 2001 and combined email, network-share, compromised-web-site, and IIS exploitation paths.
+Three separate worms hit Microsoft's web server software, Internet Information Services (IIS), in the summer and autumn of 2001. Code Red began to spread on July 12, Code Red II on August 4, and Nimda on September 18. They were different programs, but all relied on weaknesses for which Microsoft had already published patches.
 
-CAIDA measured Code Red version 2 infecting more than 359,000 machines in less than 14 hours on July 19, 2001. Microsoft's July 30, 2001 joint government-industry warning said Code Red had infected more than 350,000 systems between July 12 and July 19 and slowed Internet performance by 40% on July 19. CERT/CC later described Nimda as a multi-vector worm affecting Windows clients and servers through email, open network shares, compromised websites, IIS directory traversal exploitation, and backdoors left by earlier worms.
+The Cooperative Association for Internet Data Analysis (CAIDA) measured the largest burst: a second version of Code Red infected more than 359,000 computers in less than 14 hours on July 19. The worm was programmed to flood the White House website, whose numerical Internet address had to be changed.
 
-The outbreaks were not a single malware family. Code Red, Code Red II, and Nimda used different code and propagation logic, but together they marked an early period when unpatched web servers, email clients, and exposed Windows services allowed worms to create global operational disruption within hours.
+Nimda needed no single route. It spread by email, through shared folders, from infected websites to visitors' browsers, and by attacking IIS servers, including those that Code Red II had left with a backdoor. Nobody has been publicly identified as the author of any of the three.
 
 ## Technical Analysis
 
-Code Red exploited Microsoft IIS systems susceptible to the IIS Indexing Service buffer overflow described in CERT advisory CA-2001-13. CAIDA reported that the first Code Red incarnation began infecting hosts on July 12, 2001 and used a static seed for random address generation. A July 19 variant used a random seed and spread faster because each infected host probed a different set of addresses.
+**Code Red** used a buffer overflow in `idq.dll`, the IIS extension for indexing queries (CVE-2001-0500). A long web request was enough to run code with full control of the server, even if the indexing service was turned off. Microsoft published the patch, MS01-033, on June 18, 2001, crediting eEye Digital Security, and the worm followed 24 days later.
 
-The worm's behavior varied by version. CAIDA reported that Code Red version 1 and version 2 were memory-resident and could be removed by rebooting, though unpatched systems could be reinfected. Code Red version 1 could deface pages on English-language systems and had a timed denial-of-service phase targeting `www1.whitehouse.gov`. Code Red II appeared on August 4, 2001, used the same IIS vulnerability, and installed a backdoor that allowed remote root-level access on infected systems.
+The first version chose its targets from a list that was the same on every infected machine, so it spread slowly. The version that appeared at about 10:00 UTC on July 19 used a random list and spread much faster. Both lived only in memory: a reboot removed them, but an unpatched server could be infected again. Both versions also defaced some web pages with the words "Hacked by Chinese."
 
-Nimda broadened the propagation model. CERT/CC reported that Nimda spread by email, open network shares, browsing compromised websites, active scanning for IIS directory traversal vulnerabilities, and scanning for backdoors left by Code Red II and sadmind/IIS. CERT/CC also reported that Nimda modified web documents and executable files and created many copies of itself under different names.
+**Code Red II** used the same flaw but was, in CAIDA's words, "completely unrelated" to the original. It installed a backdoor that gave remote attackers full access, so a reboot did not clean the server.
 
-The shared technical lesson was patch latency. Microsoft's joint warning said the Code Red worm exploited a flaw discovered in June 2001 and that Microsoft had already published a remedy. CERT/CC's Nimda advisory linked Nimda's IIS exploitation to known vulnerabilities and earlier backdoors. The outbreaks showed how exposed services and already-patched vulnerabilities could still drive global compromise when vulnerable systems remained online.
+**Nimda** combined several methods, according to F-Secure:
+
+- **Email.** It mailed itself with an attachment named `README.EXE`. A flaw in Internet Explorer 5.01 and 5.5 (CVE-2001-0154) could launch the attachment automatically. Microsoft had patched that flaw on March 29, 2001, in MS01-020.
+- **Web servers.** It attacked IIS through the Unicode directory traversal flaw (CVE-2000-0884), public since October 2000, and through backdoors such as the one left by Code Red II.
+- **Web browsing.** It altered pages on infected servers so that visitors' browsers received the worm.
+- **Shared folders.** It copied itself onto network shares.
+
+Nimda also infected local program files, shared the `C:` drive with full access, and added a guest account to the system. It affected Windows 95, 98, Me, NT 4, and 2000.
 
 ## Attack Chain
 
-### Stage 1: Vulnerable IIS Exposure
+### Stage 1: Finding Targets
 
-Code Red scanned TCP port 80 and attempted to exploit IIS hosts vulnerable to the Indexing Service buffer overflow. Nimda also targeted IIS servers, including systems vulnerable to directory traversal and systems already carrying backdoors from earlier worms.
+All three worms scanned the Internet for IIS servers. Nimda also collected email addresses from infected computers.
 
-### Stage 2: Automated Exploitation
+### Stage 2: Entry
 
-Code Red sent crafted HTTP requests to trigger the IIS vulnerability. Nimda used multiple delivery paths, including active web-server scanning and email delivery of an executable attachment.
+Code Red and Code Red II sent a request that triggered the indexing overflow. Nimda used the Unicode flaw, existing backdoors, email, web pages, or shared folders.
 
-### Stage 3: Worm Execution and Local Changes
+### Stage 3: Changes to the System
 
-Code Red executed in memory on vulnerable IIS systems and could deface web pages depending on host language and variant. Code Red II installed a backdoor. Nimda modified web documents and executable files and created copies of itself under multiple names.
+Code Red defaced some sites and stayed in memory. Code Red II installed a backdoor. Nimda altered web pages and program files and opened up file sharing.
 
-### Stage 4: Self-Propagation
+### Stage 4: Spread and Disruption
 
-Infected systems scanned for additional targets. CAIDA reported that the July 19 Code Red variant used randomized address generation and reached peak infection rates above 2,000 new hosts per minute. Nimda propagated through email, file shares, compromised websites, IIS exploitation, and existing backdoors.
-
-### Stage 5: Network and Service Impact
-
-Scanning, email propagation, web defacement, and backdoor installation created operational disruption. Microsoft reported Internet slowdown during Code Red, and CERT/CC reported denial-of-service effects from Nimda network scanning and email propagation.
+Infected machines scanned for more targets. On set days of the month, Code Red switched to flooding `www1.whitehouse.gov`.
 
 ## Impact Assessment
 
-Code Red's measured spread was rapid. CAIDA reported more than 359,000 infected machines in less than 14 hours on July 19, 2001. It also reported that 43% of infected hosts were in the United States, followed by Korea, China, and Taiwan, and that infected hosts included `.MIL` and `.GOV` systems.
+Counts of Code Red infections differ with the method and the period covered:
 
-Microsoft's July 30 warning framed Code Red as an Internet-infrastructure risk rather than only a web-server incident. The warning said the worm could slow Internet use for businesses and home users, that the flooding of probes could make transactions fail, and that some sites could become unreachable as networks or routers were overwhelmed.
+- **CAIDA:** more than 359,000 computers in less than 14 hours on July 19. About 43 percent were in the United States, 11 percent in South Korea, 5 percent in China, and 4 percent in Taiwan.
+- **National Infrastructure Protection Center:** more than 250,000 systems within nine hours of a single day.
+- **Joint alert of July 29** by government and industry groups, including Microsoft: more than 350,000 systems between July 12 and 19. It also said the worm slowed Internet performance by 40 percent on July 19.
+- **SANS Internet Storm Center**, cited by the FBI: 661,044 unique addresses by August 8, with 150,000 to 175,000 machines infected at that point.
+- **Computer Economics**, cited by the General Accounting Office (GAO, now the Government Accountability Office): 975,000 servers in total.
 
-Nimda created a different kind of scale problem by combining client and server propagation. CERT/CC reported that Nimda affected Windows 95, 98, ME, NT, and 2000 clients and Windows NT and 2000 servers. Its ability to move through email, open shares, compromised websites, vulnerable IIS servers, and earlier worm backdoors made cleanup and containment broader than a single patch action on web servers.
+The most-quoted cost, about $2.4 billion for Code Red, is an estimate by the consulting firm Computer Economics, repeated by the FBI and GAO in testimony on August 29, 2001.
 
-The combined event showed that Internet worms could move faster than many enterprise patch cycles. Systems for alerting, patch deployment, perimeter filtering, email attachment handling, and exposed-service inventory became central lessons from the 2001 outbreak sequence. The White House's later National Strategy to Secure Cyberspace framed national cyber defense as a coordinated effort across federal, state, local, private-sector, and individual participants.
+GAO told Congress that the Defense Department briefly shut its public websites, that Treasury's Financial Management Service was infected and disconnected itself from the Internet, and that the worm reportedly affected Hotmail, Qwest's Internet customers, and FedEx deliveries. No comparable count or cost for Nimda appears in the sources consulted here.
 
 ## Attribution
 
-The sources used here do not identify a confirmed author or sponsor for Code Red, Code Red II, or Nimda. CAIDA noted that Code Red defaced some pages with the phrase "Hacked by Chinese," but also stated that there was no evidence supporting or refuting the involvement of Chinese hackers with Code Red.
+No author has been publicly identified. GAO's testimony said Code Red was believed to have started at a university in Guangdong, China, without giving evidence. CAIDA wrote that there was no evidence either for or against the involvement of Chinese hackers, despite the defacement text.
 
-The available record supports unknown authorship. It does not support state attribution, organized-crime attribution, or a named individual actor.
+Nimda appeared one week after the September 11 attacks. Attorney General John Ashcroft said at the time that there was no evidence linking the two. F-Secure notes that Nimda contains a hidden text string mentioning "R.P.China"; such a string can be written by anyone.
 
 ## Timeline
 
-### 2001-06-18 — IIS Indexing Service Vulnerability Disclosed
+### 2001-06-18 — Patch for the Indexing Flaw
 
-CAIDA reported that eEye released information on June 18, 2001 about the IIS `.ida` buffer-overflow vulnerability later used by Code Red.
+Microsoft published MS01-033, and eEye published details of the flaw.
 
-### 2001-07-12 — Code Red Version 1 Begins Spreading
+### 2001-07-12 — Code Red Appears
 
-CAIDA reported that the first Code Red incarnation began infecting unpatched IIS web servers on July 12, 2001.
+The first, slow-spreading version began to infect unpatched IIS servers.
 
-### 2001-07-19 — Code Red Version 2 Rapid Spread
+### 2001-07-19 — Rapid Spread
 
-CAIDA reported that a random-seed variant appeared around 10:00 UTC on July 19 and infected more than 359,000 machines in less than 14 hours.
+The second version infected more than 359,000 computers in less than 14 hours.
 
-### 2001-07-30 — Joint Code Red Warning
+### 2001-07-29 — Joint Alert
 
-Microsoft published a joint government-industry warning urging IIS operators to take preventative action before the worm's next propagation window.
+Government and industry groups warned that Code Red would start spreading again on July 31.
 
 ### 2001-08-04 — Code Red II Appears
 
-CAIDA reported that Code Red II began exploiting the same IIS vulnerability on August 4, 2001 and installed a backdoor on infected systems.
+A separate worm used the same flaw to install backdoors.
 
-### 2001-09-18 — CERT/CC Issues Nimda Advisory
+### 2001-08-15 — Cumulative IIS Patch
 
-CERT/CC issued CA-2001-26 for the Nimda worm, describing its email, network-share, compromised-web-site, IIS exploitation, and backdoor-scanning propagation mechanisms.
+Microsoft published MS01-044, which included all earlier IIS 5.0 patches.
+
+### 2001-09-18 — Nimda Appears
+
+The CERT Coordination Center saw a large rise in scanning that morning.
 
 ## Remediation & Mitigation
 
-The immediate Code Red mitigation was to patch IIS systems vulnerable to the Indexing Service buffer overflow and remove infections from compromised hosts. Microsoft's joint warning emphasized that there was no master switch for Code Red and that affected IIS operators needed to apply the published remedy.
+Patching IIS stopped Code Red. Servers that had been hit by Code Red II needed more: the federal incident response center, FedCIRC, advised reformatting the disk and reinstalling the software, because the backdoor remained after patching. F-Secure likewise recommended rebuilding web servers compromised by Nimda. MS01-020 or Internet Explorer 6 closed the hole that let email attachments run by themselves.
 
-CERT/CC's Nimda guidance centered on patching vulnerable systems, filtering hostile traffic where feasible, updating anti-virus tools, disabling unnecessary services, and removing both the worm and backdoors left by previous malware. Because Nimda used email, file shares, web browsing, IIS exploitation, and existing backdoors, mitigation required endpoint, server, and network controls together.
+The products involved are long out of support and should not be in use. The general lessons still hold:
 
-Modern controls for similar outbreaks include exposed-service inventory, emergency patch deployment, attachment and script filtering, egress controls for worm scanning, web-server hardening, and detection for rapid scanning from internal hosts. The 2001 sequence also supports separating eradication from vulnerability removal: rebooting or deleting worm files is insufficient when the original exposed vulnerability remains reachable.
+- Patch Internet-facing servers within days of a critical fix.
+- Remove server features that are not used; Code Red's target ran even where indexing was turned off.
+- Rebuild a server that may have a backdoor instead of only patching it.
+- Block outbound connections that web servers do not need, which limits a worm's spread.
 
 ## Sources & References
 
 - [CAIDA: CAIDA Analysis of Code-Red](https://www.caida.org/archive/code-red/) — CAIDA, 2001-07-24
+- [Microsoft: Microsoft Security Bulletin MS01-033 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033) — Microsoft, 2001-06-18
 - [Microsoft: Government and Industry Groups Warn "Code Red" Internet Worm Ready for Serious Strike; Urge Preventative Measures](https://news.microsoft.com/2001/07/30/government-and-industry-groups-warn-code-red-internet-worm-ready-for-serious-strike-urge-preventative-measures/) — Microsoft, 2001-07-30
-- [Carnegie Mellon Software Engineering Institute: 2001 CERT Advisories](https://www.sei.cmu.edu/documents/508/2001_019_001_496192.pdf) — Carnegie Mellon Software Engineering Institute, 2001-12-31
-- [The White House: The National Strategy to Secure Cyberspace](https://georgewbush-whitehouse.archives.gov/pcipb/) — The White House, 2003-02-01
+- [U.S. Government Accountability Office: Information Security: Code Red, Code Red II, and SirCam Attacks Highlight Need for Proactive Measures](https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-01-1073T/html/GAOREPORTS-GAO-01-1073T.htm) — U.S. Government Accountability Office, 2001-08-29
+- [FBI: Cyber Security](https://archives.fbi.gov/archives/news/testimony/cyber-security) — FBI, 2001-08-29
+- [F-Secure: Net-Worm:W32/Nimda](https://www.f-secure.com/v-descs/nimda) — F-Secure, 2001-09-18
+- [Microsoft: Microsoft Security Bulletin MS01-020 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-020) — Microsoft, 2001-03-29
+- [CERT/CC: Microsoft IIS 4.0 / 5.0 vulnerable to directory traversal via extended unicode in url](https://kb.cert.org/vuls/id/111677) — CERT/CC, 2000-11-20
+- [Microsoft: Microsoft Security Bulletin MS01-044 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-044) — Microsoft, 2001-08-15
+- [Nextgov: Worm not linked to attacks](https://www.nextgov.com/digital-government/2001/09/worm-not-linked-to-attacks/215562/) — Nextgov, 2001-09-19
