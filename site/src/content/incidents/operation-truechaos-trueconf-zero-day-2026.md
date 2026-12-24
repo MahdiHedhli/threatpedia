@@ -14,7 +14,9 @@ generatedBy: kernel-k
 generatedDate: 2026-04-29
 cves:
   - "CVE-2026-3502"
-relatedSlugs: []
+relatedSlugs:
+  - "trueconf-cve-2026-3502"
+  - "operation-truechaos"
 tags:
   - "zero-day"
   - "supply-chain"
@@ -30,114 +32,141 @@ sources:
     publisherType: research
     reliability: R1
     publicationDate: "2026-03-31"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-3502"
     publisher: "National Vulnerability Database"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-03-30"
-    accessDate: "2026-04-18"
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://trueconf.com/blog/update/trueconf-8-5-3"
     publisher: "TrueConf"
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-04-01"
-    accessDate: "2026-04-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.bleepingcomputer.com/news/security/hackers-exploit-trueconf-zero-day-to-push-malicious-software-updates/"
     publisher: "BleepingComputer"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-02"
-    accessDate: "2026-04-18"
+    publicationDate: "2026-04-01"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1195.002"
     techniqueName: "Compromise Software Supply Chain"
     tactic: "Initial Access"
-    notes: "Attackers abused the trusted update relationship between an on-premises TrueConf server and downstream clients."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that the attacker replaced the client update package on a government-run TrueConf server, which then offered it to connected clients."
   - techniqueId: "T1574.001"
     techniqueName: "DLL"
     tactic: "Execution"
-    attack-version: "v19.0"
-    confidence: "confirmed"
-    evidence: "Check Point reported DLL sideloading through PowerISO components dropped by the trojanized update package."
-    notes: "Check Point reported DLL sideloading through PowerISO components dropped by the trojanized update package."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that a benign PowerISO program dropped by the update loaded the malicious 7z-x64.dll."
+  - techniqueId: "T1548.002"
+    techniqueName: "Bypass User Account Control"
+    tactic: "Privilege Escalation"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that the attacker used the auto-elevated iscsicpl.exe to load a malicious iscsiexe.dll without a UAC prompt."
+  - techniqueId: "T1547.001"
+    techniqueName: "Registry Run Keys / Startup Folder"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point lists a Run key value named UpdateCheck that points to the PowerISO program."
 ---
 
 ## Summary
 
-Operation TrueChaos is the name Check Point Research gave to a March 2026 intrusion cluster that abused the TrueConf Windows client update path in Southeast Asian government environments. The campaign centered on CVE-2026-3502, a flaw that allowed a compromised on-premises TrueConf server to offer a malicious client update without adequate integrity verification on the endpoint.
+Operation TrueChaos is Check Point Research's name for attacks on government entities in Southeast Asia that it saw at the beginning of 2026. The attackers took control of a TrueConf video conferencing server run by a government IT department and used it to send a malicious client update to dozens of government entities in one country. Check Point did not name the country.
 
-In the cases described publicly, the attacker used the trusted update relationship to deliver a trojanized installer that still advanced the TrueConf client version while also dropping malicious components for follow-on execution. Public reporting supports a narrow but high-impact supply-chain framing: the attacker did not compromise a global vendor build system, but it did compromise a customer-operated update source that served many downstream government users.
+The attack relied on CVE-2026-3502, a flaw in the TrueConf client for Windows that was unpatched at the time. The client installed updates from its server without checking that they were genuine. TrueConf fixed the flaw in client version 8.5.3, released in March 2026.
+
+Check Point attributes the activity to a Chinese-nexus actor with moderate confidence. TrueConf's own software build process was not reported as compromised.
 
 ## Technical Analysis
 
-Check Point Research and the National Vulnerability Database described the core flaw as a trust failure in the TrueConf Windows client update mechanism. When a connected on-premises server advertised a newer client build, the endpoint could download the server-hosted package without sufficiently verifying its integrity or authenticity. That meant a threat actor who gained control of the on-premises server could substitute a malicious package in place of a legitimate update.
+The TrueConf client gets new versions from the organization's own on-premises server. Client versions 8.1.0 through 8.5.2 downloaded and applied that code without verifying it, so anyone able to change the package on the server could run code on connected clients. The National Vulnerability Database (NVD) lists a CVSS 3.1 score of 7.8. The vector requires adjacent access, high privileges, and user interaction, which fits an attacker who already controls the server.
 
-Check Point reported that the observed malicious package preserved the expected software-upgrade behavior while also dropping files used for DLL sideloading and follow-on activity. The reported chain included `poweriso.exe`, a malicious `7z-x64.dll`, and later abuse of the auto-elevated `iscsicpl.exe` path. Check Point also linked the post-exploitation infrastructure to Havoc command-and-control activity with high confidence.
+The malicious package really did upgrade the client, from 8.5.1 to 8.5.2, the current version at the time. It also dropped a benign PowerISO program and a malicious `7z-x64.dll` that the program loaded.
+
+Check Point did not recover the final payload. It assesses with high confidence that it was an implant for the open-source Havoc framework, based on traffic to a Havoc command server and a related sample tied to the same infrastructure. File hashes, addresses, and hunting guidance are on the [CVE-2026-3502](/zero-days/trueconf-cve-2026-3502/) page.
 
 ## Attack Chain
 
-### Stage 1: On-Premises TrueConf Server Compromise
+### Stage 1: Control of the TrueConf Server
 
-The public reporting supports initial control of a customer-operated TrueConf server rather than compromise of TrueConf's central software build pipeline. That server-side access let the attacker change what connected clients received during routine update checks.
+The attacker gained control of an on-premises server operated by a government IT department. Check Point does not say how.
 
-### Stage 2: Trojanized Update Delivery
+### Stage 2: Replaced Update Package
 
-The attacker replaced the expected client update with a malicious package that still appeared to perform a normal version upgrade. Because the client trusted the server-provided package, downstream endpoints accepted the update path.
+The attacker swapped the client update on that server for a malicious one.
 
-### Stage 3: DLL Sideloading Setup
+### Stage 3: Update Installed by Users
 
-Check Point reported that the delivered package wrote `poweriso.exe` together with a malicious `7z-x64.dll`, creating a DLL sideloading path during execution. That gave the attacker code execution while preserving the appearance of legitimate software activity.
+The infection probably began with a link sent to the target. It opened the installed TrueConf client, which showed a prompt saying a newer version was available. The client then installed the package without an integrity check.
 
-### Stage 4: Privilege Escalation and Follow-On Access
+### Stage 4: Sideloading and Follow-On Activity
 
-The observed chain then used the auto-elevated `iscsicpl.exe` path together with a malicious DLL to bypass User Account Control. Check Point linked the resulting post-exploitation activity to Havoc infrastructure used for further operator access.
+The PowerISO program loaded the malicious DLL. The attacker ran basic system and network checks and fetched more tools. They then abused the auto-elevated `iscsicpl.exe` to load `iscsiexe.dll`, which bypassed User Account Control and kept the implant running.
 
 ## Impact Assessment
 
-The public reporting describes a governmental IT environment that served dozens of government entities inside one Southeast Asian country. Because many downstream users depended on the same on-premises TrueConf update source, compromise of that server created a scalable access path into multiple government endpoints.
+One compromised server gave the attacker a path into dozens of government entities, because all of them took updates from it. Check Point did not publish the number of infected computers or say what data, if any, was taken.
 
-The resulting impact extended beyond software tampering. Once the malicious update executed, the attacker gained a route for follow-on reconnaissance, privilege escalation, and persistent access in sensitive government environments. That makes the incident operationally significant even though the abused trust relationship was local to the victim deployment rather than global to every TrueConf customer.
+The abused trust was local to that deployment. Other TrueConf customers were exposed to the same flaw only if an attacker could control their server or the path that delivers updates.
 
 ## Attribution
 
-Check Point assessed the activity with moderate confidence as Chinese-nexus based on victimology, infrastructure, and observed tradecraft. The public evidence supports a regional espionage framing, but it does not name a specific public threat-actor cluster with sufficient confidence for a narrower attribution.
+Check Point's assessment of a Chinese-nexus actor, made with moderate confidence, rests on three points: tactics such as DLL sideloading, command servers hosted on Alibaba Cloud and Tencent, and a choice of victims that fits Chinese strategic interests. It names no specific group.
 
-The safest public posture is therefore to keep the actor field at "Chinese-nexus (unattributed)" while preserving the attribution-confidence qualifier in body text rather than treating the activity as definitively tied to a named APT.
+Check Point also saw ShadowPad malware used against the same victim in the same period. It said this could mean shared tools or access, or several China-aligned actors working against one target. BleepingComputer noted that the Chinese cluster Amaranth Dragon has used Havoc in similar attacks, which is not evidence that it was involved here.
 
 ## Timeline
 
-### 2026-03-30 — NVD publishes the CVE entry
+### 2026 (Early) — Attacks Observed
 
-The National Vulnerability Database published CVE-2026-3502 and described the TrueConf update-path trust failure that allowed malicious packages to be served from a compromised on-premises server.
+Check Point sees the flaw used against government entities in Southeast Asia and reports it to TrueConf.
 
-### 2026-03-31 — Check Point discloses Operation TrueChaos
+### 2026-03 — Fix Released
 
-Check Point Research published the campaign analysis, described the observed exploitation chain, and tied the activity to Southeast Asian government targets.
+TrueConf releases client version 8.5.3. Check Point gives the month but not the day.
 
-### 2026-04-01 — TrueConf releases version 8.5.3
+### 2026-03-30 — CVE Record Published
 
-TrueConf published its 8.5.3 release notes as the vendor fix path for the vulnerable client update behavior.
+CVE-2026-3502 is published and appears in the NVD.
 
-### 2026-04-02 — BleepingComputer amplifies the incident details
+### 2026-03-31 — Research Published
 
-BleepingComputer summarized the Check Point findings and highlighted the use of the TrueConf zero-day to push malicious software updates.
+Check Point Research describes Operation TrueChaos.
+
+### 2026-04-01 — Release Post
+
+TrueConf publishes its blog post on 8.5.3, which mentions security updates for March 2026.
+
+### 2026-04-02 — CISA KEV Addition
+
+CISA adds the flaw to its Known Exploited Vulnerabilities catalog, with a deadline of April 16, 2026, for federal agencies.
 
 ## Remediation & Mitigation
 
-1. Upgrade TrueConf Windows clients to version 8.5.3 or later.
-2. Audit on-premises TrueConf servers for unauthorized changes to client update files and expected update-package locations.
-3. Investigate endpoints where `poweriso.exe`, `7z-x64.dll`, or unexpected update artifacts appeared in the reported execution path.
-4. Hunt for signs of follow-on activity associated with the reported DLL sideloading and Havoc-linked command-and-control behavior.
-5. Treat affected environments as possible espionage intrusions and rotate credentials, preserve forensic evidence, and expand host and network review beyond the initial update event.
+1. Update every TrueConf client for Windows to 8.5.3 or later. NVD gives the exact fixed build as 8.5.3.884. Get the installer from TrueConf directly, not from a server that may be compromised.
+2. Compare the client installers stored on each on-premises TrueConf server with copies from the vendor, and look for unexpected changes.
+3. Look for `poweriso.exe`, `7z-x64.dll`, or `iscsiexe.dll` on computers where they are not expected.
+4. If any are found, treat both the server and its clients as compromised. Preserve evidence and change credentials used on those systems. Updating the client does not remove an implant.
+5. Keep the TrueConf server itself current. Attackers have since exploited separate flaws in it, described on the [CVE-2026-3502](/zero-days/trueconf-cve-2026-3502/) page.
+
+Correction, 2026-12-24: this page previously dated the release of version 8.5.3 to April 1, 2026. That is the date of TrueConf's blog post; Check Point and BleepingComputer say the fix came out in March.
 
 ## Sources & References
 
 - [Check Point Research: Operation TrueChaos: 0-Day Exploitation Against Southeast Asian Government Targets](https://research.checkpoint.com/2026/operation-truechaos-0-day-exploitation-against-southeast-asian-government-targets/) — Check Point Research, 2026-03-31
-- [National Vulnerability Database: CVE-2026-3502](https://nvd.nist.gov/vuln/detail/CVE-2026-3502) — National Vulnerability Database, 2026-03-30
+- [National Vulnerability Database: CVE-2026-3502](https://nvd.nist.gov/vuln/detail/CVE-2026-3502) — National Vulnerability Database, 2026-06-17
 - [TrueConf: TrueConf 8.5.3: Useful Changes and Improvements](https://trueconf.com/blog/update/trueconf-8-5-3) — TrueConf, 2026-04-01
-- [BleepingComputer: Hackers exploit TrueConf zero-day to push malicious software updates](https://www.bleepingcomputer.com/news/security/hackers-exploit-trueconf-zero-day-to-push-malicious-software-updates/) — BleepingComputer, 2026-04-02
+- [BleepingComputer: Hackers exploit TrueConf zero-day to push malicious software updates](https://www.bleepingcomputer.com/news/security/hackers-exploit-trueconf-zero-day-to-push-malicious-software-updates/) — BleepingComputer, 2026-04-01
