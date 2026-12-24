@@ -17,59 +17,94 @@ firstSeen: "2017"
 lastSeen: "2026"
 targetSectors:
   - "Government"
+  - "Local Government"
   - "Telecommunications"
   - "Defense"
-  - "Finance"
   - "Oil and Natural Gas"
-  - "Local Government"
+  - "Finance"
+  - "Technology"
+  - "Manufacturing"
+  - "Education"
 targetGeographies:
   - "Middle East"
+  - "Israel"
+  - "Egypt"
   - "Asia"
   - "Africa"
   - "Europe"
   - "North America"
 tools:
   - "POWERSTATS"
-  - "POWGOOP"
-  - "MORIAGENT"
+  - "PowGoop"
+  - "Mori"
   - "Small Sieve"
-  - "Canopy"
-  - "STARWHALE"
+  - "Canopy (STARWHALE)"
   - "GRAMDOOR"
+  - "MuddyViper"
+  - "Fooder"
+  - "Dindoor"
+  - "Fakeset"
   - "ScreenConnect"
+  - "Rclone"
   - "LaZagne"
   - "Mimikatz"
 mitreMappings:
   - techniqueId: "T1566.001"
     techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    notes: "MuddyWater has used targeted spearphishing emails with malicious attachments and links to begin intrusions."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "ESET described malicious attachments sent in August 2026 through a compromised Israeli IT vendor."
+  - techniqueId: "T1566.002"
+    techniqueName: "Spearphishing Link"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Mandiant described job-promotion emails with a link to an archive on a cloud storage service."
   - techniqueId: "T1190"
     techniqueName: "Exploit Public-Facing Application"
     tactic: "Initial Access"
-    notes: "Public reporting and CISA advisory material describe exploitation of known vulnerabilities, including Microsoft Exchange and Netlogon issues."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The 2022 joint advisory lists exploitation of the Microsoft Exchange flaw CVE-2020-0688."
   - techniqueId: "T1059.001"
     techniqueName: "PowerShell"
     tactic: "Execution"
-    notes: "The group has repeatedly used obfuscated PowerShell for payload execution and command-and-control functions."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The 2022 joint advisory describes POWERSTATS as a PowerShell backdoor."
+  - techniqueId: "T1219"
+    techniqueName: "Remote Access Tools"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK, Mandiant, and ESET all describe the use of ScreenConnect."
   - techniqueId: "T1003.001"
     techniqueName: "LSASS Memory"
     tactic: "Credential Access"
-    notes: "MuddyWater tooling and procedures include credential-dumping activity using tools such as Mimikatz and related utilities."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Mandiant saw Windows Task Manager used to dump the memory of lsass.exe."
   - techniqueId: "T1105"
     techniqueName: "Ingress Tool Transfer"
     tactic: "Command and Control"
-    notes: "The group has staged and transferred additional malware, remote access tools, and scripts during post-compromise operations."
-  - techniqueId: "T1074"
-    techniqueName: "Data Staged"
-    tactic: "Collection"
-    notes: "MITRE reporting documents local data staging during MuddyWater-linked activity."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records malware used to bring more files onto victim systems."
   - techniqueId: "T1041"
     techniqueName: "Exfiltration Over C2 Channel"
     tactic: "Exfiltration"
-    notes: "MITRE reporting documents exfiltration over command-and-control or cloud storage services in MuddyWater-linked activity."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records stolen data received on command-and-control infrastructure."
+  - techniqueId: "T1567.002"
+    techniqueName: "Exfiltration to Cloud Storage"
+    tactic: "Exfiltration"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Symantec saw an attempt to copy backups to a Wasabi storage bucket with Rclone. It could not tell whether it worked."
 attributionConfidence: A1
-attributionRationale: "U.S. Cyber Command and a joint FBI/CISA/CNMF/NCSC-UK advisory publicly identify MuddyWater as a subordinate element within Iran's Ministry of Intelligence and Security."
+attributionRationale: "A February 2022 advisory from the FBI, CISA, the U.S. Cyber National Mission Force, and the UK National Cyber Security Centre calls MuddyWater a subordinate element within Iran's Ministry of Intelligence and Security."
 reviewStatus: "draft_ai"
 generatedBy: "kernel-k"
 generatedDate: 2026-05-06
@@ -87,80 +122,128 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2022-02-24"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.cybercom.mil/Media/News/Article/2897570/iranian-intel-cyber-suite-of-malware-uses-open-source-tools/"
     publisher: "U.S. Cyber Command"
     publisherType: government
     reliability: R1
     publicationDate: "2022-01-12"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://attack.mitre.org/groups/G0069/"
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2026-04-23"
-    accessDate: "2026-05-06"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-10-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us"
+    publisher: "Symantec"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-03-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/us/about/newsroom/research/iran-muddywater-critical-infrastructure-israel-egypt-snake-game-eset-research/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-12-02"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://cloud.google.com/blog/topics/threat-intelligence/telegram-malware-iranian-espionage/"
     publisher: "Mandiant"
     publisherType: vendor
     reliability: R1
     publicationDate: "2022-02-24"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-MuddyWater is an Iranian state-sponsored cyber-espionage group publicly identified by U.S. Cyber Command and a joint advisory from the FBI, CISA, U.S. Cyber Command Cyber National Mission Force (CNMF), and UK NCSC as a subordinate element within Iran's Ministry of Intelligence and Security (MOIS). The group is tracked by MITRE ATT&CK as G0069 and is also reported under aliases including Static Kitten, Seedworm, TEMP.Zagros, MERCURY, Mango Sandstorm, and Earth Vetala.
+MuddyWater is an Iranian espionage group active since at least 2017. The U.S. and UK governments say it is part of Iran's Ministry of Intelligence and Security (MOIS). It targets government, telecommunications, defense, and energy organizations in the Middle East and well beyond. Other names for it include Seedworm, Static Kitten, TEMP.Zagros, and Mango Sandstorm.
 
-Public government and research reporting describes MuddyWater as active since at least 2017. Its operations have targeted government and private-sector organizations across telecommunications, defense, local government, finance, and oil and natural gas sectors in the Middle East, Asia, Africa, Europe, and North America. MuddyWater maintains an espionage-focused profile, with technical activity built around phishing, exploitation of known vulnerabilities, remote access tooling, credential collection, and post-compromise staging.
+The group is active. In March 2026 Symantec reported it inside the networks of a U.S. bank, a U.S. airport, and other organizations. ESET saw it go quiet when the war with Iran began in late February and early March, then return. In August 2026 it was sending phishing emails to targets in Israel and the United States.
 
 ## Notable Campaigns
 
-### 2017-present — Government and Commercial Network Targeting
+### November 2021 — Middle East Government Customer
 
-The 2022 joint cybersecurity advisory describes MuddyWater activity against government and commercial networks across multiple regions. The advisory identifies telecommunications, defense, local government, and oil and natural gas organizations as part of the observed target set and provides intrusion patterns including spearphishing, exploitation of known vulnerabilities, and the use of open-source tools.
+Mandiant responded to a break-in at a government customer in the Middle East. Emails with a job-promotion lure led to an archive that installed ScreenConnect, a legitimate remote access program. Mandiant tracks the intruders as UNC3313 and assesses with moderate confidence that they are associated with MuddyWater.
 
-### 2021 — Middle East Government Intrusion Tracked by Mandiant
+### January-February 2022 — Government Disclosures
 
-Mandiant reported a 2021 intrusion at a Middle East government customer under the UNC3313 cluster. Mandiant assessed with moderate confidence that UNC3313 was associated with TEMP.Zagros, which public reporting associates with MuddyWater. The intrusion involved targeted phishing, public remote-access software, and malware families including GRAMDOOR and STARWHALE.
+U.S. Cyber Command published technical details of the group's malware in January 2022. In February the FBI, CISA, the Cyber National Mission Force, and the UK's National Cyber Security Centre issued a joint advisory. It listed telecommunications, defense, local government, and oil and natural gas targets in Asia, Africa, Europe, and North America.
 
-### 2022 — Public Disclosure of MOIS-Linked Malware Activity
+### 2025 — Israel and Egypt
 
-U.S. Cyber Command's Cyber National Mission Force publicly disclosed malware samples and tools associated with Iranian intelligence actors tracked as MuddyWater. The disclosure described the group's use of open-source tools, side-loading DLLs, obfuscated PowerShell, and JavaScript components used to connect to attacker-controlled infrastructure.
+ESET reported in December 2025 on a campaign against Israeli organizations in technology, engineering, manufacturing, local government, and education, with one confirmed target in Egypt. The attackers used a new backdoor, MuddyViper. Some versions of its loader, Fooder, posed as the classic Snake game.
+
+### February-March 2026 — U.S. and Canadian Networks
+
+Symantec found activity from early February 2026 at a U.S. bank, a U.S. airport, a software company that supplies the defense and aerospace industries, and nonprofit organizations in the United States and Canada. At the software company, the Israeli operation appeared to be the target. Two new backdoors were involved, Dindoor and Fakeset. Symantec tied them to the group through reused code-signing certificates.
+
+### August 2026 — Phishing Through an Israeli IT Vendor
+
+ESET said the group used a compromised IT vendor in Israel to email malicious attachments to targets in Israel and the United States. Opening one installed ScreenConnect.
 
 ## Technical Capabilities
 
-MuddyWater operations rely on social engineering and known-vulnerability exploitation rather than only custom malware. Public reporting describes spearphishing emails, malicious documents, archive files, and links used to initiate access. The group has also exploited publicly known vulnerabilities and used legitimate remote access or remote management tools to maintain access in victim environments.
+**Getting in.** Phishing is the usual start, often from hijacked accounts. The group has also exploited known flaws. The 2022 advisory names CVE-2020-0688 in Microsoft Exchange and CVE-2020-1472 in Netlogon.
 
-The group's tooling has included POWERSTATS, POWGOOP, MORIAGENT, Small Sieve, Canopy, STARWHALE, and GRAMDOOR. CISA and MITRE reporting also document PowerShell, JavaScript, Visual Basic, command shell activity, DLL side-loading, credential-dumping utilities, and staged tool transfer during post-compromise operations.
+**Remote access software.** MITRE ATT&CK records ScreenConnect, AteraAgent, SimpleHelp, Action1, Level, and PDQ. These are legitimate programs, so their presence alone may not raise an alarm.
 
-MuddyWater's tradecraft includes obfuscating scripts, using legitimate administrative tools, collecting credentials, and transferring additional payloads after initial access. MuddyWater is a persistent intelligence-collection group that blends custom tooling with publicly available offensive security tools and remote access software.
+**Malware in the 2022 advisory.** PowGoop is a loader. Small Sieve is a Python backdoor. Canopy is also called STARWHALE. Mori hides its traffic in DNS requests. POWERSTATS is a PowerShell backdoor.
+
+**Newer malware.** MuddyViper runs commands, moves files, and steals Windows logins and browser data. Dindoor runs on Deno, a JavaScript runtime. Fakeset is written in Python.
+
+**Taking data.** Symantec saw an attempt to copy backups from the software company to Wasabi cloud storage with the Rclone tool. It could not tell whether the copy succeeded.
+
+**Defense.** The joint advisory recommends patching known exploited flaws first, requiring multifactor authentication for webmail, VPNs, and critical systems, limiting administrator rights, controlling which programs can run, and training users to report phishing. Organizations that do not use a given remote access product can block it.
 
 ## Attribution
 
-Attribution to Iran's Ministry of Intelligence and Security is documented in the public record. U.S. Cyber Command stated in January 2022 that MuddyWater is a subordinate element within MOIS, and the February 2022 joint advisory from FBI, CISA, CNMF, and UK NCSC repeated that assessment while describing global government and commercial targeting.
+The 2022 joint advisory calls MuddyWater a subordinate element within MOIS and says it has run broad campaigns for the ministry since about 2018. The same advisory lists Earth Vetala, MERCURY, Static Kitten, Seedworm, and TEMP.Zagros as names for the group. Microsoft's name is Mango Sandstorm. MITRE ATT&CK adds TA450 (Proofpoint) and MuddyKrill (Cloudflare).
 
-MITRE lists Earth Vetala, MERCURY, Static Kitten, Seedworm, TEMP.Zagros, Mango Sandstorm, TA450, and MuddyKrill as associated group names for MuddyWater. These names are considered public tracking aliases or overlapping reporting labels; attribution of Iran-nexus activity to MuddyWater requires direct evidence or cited source linkage.
+MuddyWater sometimes works alongside other Iranian teams. ESET saw it overlap in early 2025 with Lyceum, a subgroup of [OilRig](/threat-actors/apt34-oilrig/), and suggested that MuddyWater may obtain access for other Iran-aligned groups.
+
+**Correction, December 24, 2026.** Earlier versions of this page listed Canopy and STARWHALE as two tools and named a tool "MORIAGENT". The joint advisory treats Canopy and STARWHALE as one, and calls the DNS backdoor Mori.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: MuddyWater uses spearphishing attachments and links (T1566.001) and has exploited public-facing applications or known vulnerabilities (T1190) to gain initial access.
+**Initial Access**: Phishing attachments (T1566.001), phishing links (T1566.002), and flaws in internet-facing servers (T1190).
 
-**Execution**: The group uses PowerShell (T1059.001), Windows command shell, JavaScript, and Visual Basic execution paths to run payloads and post-compromise scripts.
+**Execution**: PowerShell (T1059.001).
 
-**Credential Access**: Public reporting describes credential-dumping activity, including LSASS memory access (T1003.001) and use of credential theft utilities such as LaZagne.
+**Credential Access**: Memory of the Windows LSASS process (T1003.001).
 
-**Command and Control**: MuddyWater has transferred tools into victim environments (T1105), used HTTP-based communications, and relied on public or legitimate infrastructure and remote access software during operations.
+**Command and Control**: Remote access programs (T1219) and tool downloads (T1105).
 
-**Collection and Exfiltration**: MITRE reporting documents local data staging, archive creation, and exfiltration over command-and-control or cloud storage services in MuddyWater-linked activity.
+**Exfiltration**: Command-and-control channels (T1041) and cloud storage (T1567.002).
 
 ## Sources & References
 
 - [CISA: Iranian Government-Sponsored Actors Conduct Cyber Operations Against Global Government and Commercial Networks](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-055a) — CISA, 2022-02-24
 - [U.S. Cyber Command: Iranian intel cyber suite of malware uses open source tools](https://www.cybercom.mil/Media/News/Article/2897570/iranian-intel-cyber-suite-of-malware-uses-open-source-tools/) — U.S. Cyber Command, 2022-01-12
-- [MITRE ATT&CK: MuddyWater](https://attack.mitre.org/groups/G0069/) — MITRE ATT&CK, 2026-04-23
+- [MITRE ATT&CK: MuddyWater](https://attack.mitre.org/groups/G0069/) — MITRE ATT&CK, 2026-07-31
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
+- [ESET: APT Activity Report, April 2026-September 2026](https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf) — ESET, 2026-10-28
+- [Symantec: Seedworm: Iranian APT on Networks of U.S. Bank, Airport, Software Company](https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us) — Symantec, 2026-03-05
+- [ESET: Iran's MuddyWater targets critical infrastructure in Israel and Egypt, masquerades as Snake game – ESET Research discovers](https://www.eset.com/us/about/newsroom/research/iran-muddywater-critical-infrastructure-israel-egypt-snake-game-eset-research/) — ESET, 2025-12-02
 - [Mandiant: Left On Read: Telegram Malware Spotted in Latest Iranian Cyber Espionage Activity](https://cloud.google.com/blog/topics/threat-intelligence/telegram-malware-iranian-espionage/) — Mandiant, 2022-02-24
