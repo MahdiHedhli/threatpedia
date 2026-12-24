@@ -24,124 +24,184 @@ tags:
   - energy-sector
   - cutting-sword-of-justice
 sources:
+  - url: https://www.spa.gov.sa/1024835
+    publisher: Saudi Press Agency
+    publisherType: government
+    reliability: R1
+    publicationDate: "2012-08-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://content.govdelivery.com/accounts/USDOD/bulletins/571813
+    publisher: U.S. Department of Defense
+    publisherType: government
+    reliability: R1
+    publicationDate: "2012-10-11"
+    accessDate: "2026-12-24"
+    archived: false
   - url: https://attack.mitre.org/software/S0140/
-    publisher: MITRE
+    publisher: MITRE ATT&CK
     publisherType: research
     reliability: R1
     publicationDate: "2024-11-17"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://securelist.com/shamoon-the-wiper-further-details-part-ii/57784/
+    publisher: Kaspersky
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2012-09-11"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.cfr.org/cyber-operations/compromise-of-saudi-aramco-and-rasgas
     publisher: Council on Foreign Relations
     publisherType: research
     reliability: R2
     publicationDate: "2012-08-01"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.spa.gov.sa/1024835
-    publisher: Saudi Press Agency
-    publisherType: government
-    reliability: R1
-    publicationDate: "2012-08-27"
-    accessDate: "2026-04-30"
+  - url: https://cyberlaw.ccdcoe.org/wiki/Shamoon_%282012%29
+    publisher: NATO CCDCOE
+    publisherType: research
+    reliability: R2
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.computerworld.com/article/2491501/malware-vulnerabilities/kill-timer-found-in-shamoon-malware-suggests-possible-connection-to-saudi-ar.html
+    publisher: Computerworld
+    publisherType: media
+    reliability: R2
+    publicationDate: "2012-08-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://phys.org/news/2012-09-virus-gulf.pdf
+    publisher: Associated Press
+    publisherType: media
+    reliability: R2
+    publicationDate: "2012-09-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.mprnews.org/story/2012/10/12/iran-hackers-behind-gulf-oil-cyberattacks-us-says
+    publisher: Associated Press
+    publisherType: media
+    reliability: R2
+    publicationDate: "2012-10-12"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1485
     techniqueName: Data Destruction
     tactic: Impact
-    notes: CFR reports that Shamoon wiped data from approximately 35,000 Saudi Aramco computers, and MITRE documents the malware family as destructive wiper software.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK says Shamoon overwrites operating system files with image data."
   - techniqueId: T1561.002
-    techniqueName: "Disk Structure Wipe"
+    techniqueName: Disk Structure Wipe
     tactic: Impact
-    notes: MITRE states that Shamoon has been seen overwriting disk structures such as the master boot record, contributing to systems becoming unbootable after the attack.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK says Shamoon overwrites disk structures such as the master boot record."
+  - techniqueId: T1021.002
+    techniqueName: SMB/Windows Admin Shares
+    tactic: Lateral Movement
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK says Shamoon copies itself to other computers through network shares."
+  - techniqueId: T1529
+    techniqueName: System Shutdown/Reboot
+    tactic: Impact
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK says Shamoon restarts the system after wiping."
 ---
 
 ## Summary
 
-The Shamoon attack against Saudi Aramco on August 15, 2012 was a destructive corporate cyber incident documented by multiple public sources. The Council on Foreign Relations states that threat actors wiped data from approximately 35,000 computers belonging to Saudi Aramco, while the Saudi Press Agency later reported that about 30,000 workstations were affected and restored.
+On August 15, 2012, a destructive virus hit the office network of Saudi Aramco, Saudi Arabia's state oil company. The company said about 30,000 workstations were affected. The Council on Foreign Relations gives a figure of about 35,000. Oil production continued because the systems that run it were on separate networks.
 
-The malware involved in the attack is identified as Shamoon, also called Disttrack. MITRE describes Shamoon as wiper malware first used in 2012, while CFR says the malware stole passwords, wiped data, and prevented computers from rebooting. Public reporting also linked a follow-on disruption at RasGas in Qatar less than two weeks later, although the public record is more cautious on whether every technical detail of that later event matched the Saudi Aramco case.
+The malware is known as Shamoon or Disttrack. It overwrites files with part of a picture of a burning U.S. flag and leaves computers unable to start. A group calling itself the Cutting Sword of Justice claimed the attack. Unnamed U.S. intelligence sources blamed Iran.
 
-The attack was strategically significant because it showed that destructive malware could impose business disruption even when industrial production systems remained isolated. Saudi Press Agency reported that Saudi Aramco's production plants and hydrocarbon exploration systems were unaffected, but the business network impact still required an extensive internal recovery effort.
+On August 27, a virus also hit the office computers of RasGas, a gas producer in Qatar.
 
 ## Technical Analysis
 
-MITRE's Shamoon software profile describes the malware as Windows wiper malware used in 2012 and later reappearing in 2016 and 2018. MITRE states that Shamoon attempts to overwrite operating system files and disk structures, including the master boot record, and can reboot systems after wiping is complete. Those characteristics align with CFR's description of a malware event that wiped data and rendered machines unable to boot.
+Kaspersky described three main parts: a program that installs the others, a communication module, and a wiper. The wiper uses a commercial disk driver, Eldos RawDisk, to write directly to the disk. It ran on a trial license key, so the malware first set the computer's clock to a day between August 1 and 20, 2012, to keep the trial valid.
 
-The public record available in the selected sources is stronger on destructive outcome than on the exact 2012 intrusion sequence. CFR says Shamoon stole passwords and wiped data. MITRE separately documents Shamoon as malware that has used HTTP for command-and-control, copied itself to remote machines, and used Windows service or task-based execution in some observed cases, but those family-level behaviors may not directly apply to the Saudi Aramco intrusion itself.
+The malware checks for a fixed start time, August 15, 2012 at 08:08 UTC. That matches the start of the Aramco attack given by the group that claimed it, 11:08 a.m. in Saudi Arabia. MITRE ATT&CK says Shamoon copies itself to other computers over network shares and restarts each one after wiping it.
 
-The malware was designed for disruption rather than covert persistence. The incident did not center on ransomware demands or data-theft monetization. It centered on destroying workstation data at scale and forcing a large enterprise to isolate, rebuild, and restore large parts of its business computing environment.
+Kaspersky found several mistakes in the code and called its authors skillful amateurs.
+
+At first the link to Aramco was not certain. In September 2012, Kaspersky said it could not definitively confirm that Shamoon was responsible. In October, U.S. Defense Secretary Leon Panetta said publicly that Shamoon had infected Aramco's computers.
 
 ## Attack Chain
 
-### Stage 1: Initial Compromise Remained Publicly Unclear
+### Stage 1: Access
 
-The selected sources do not provide a definitive, incident-specific public account of the original intrusion vector into Saudi Aramco. No further inference on the entry path is drawn from the available sources.
+How the attackers got in has not been officially explained. A summary by NATO's cyber defense center, drawn from press reports, says an insider with privileged access released the malware.
 
-### Stage 2: Malware Deployment in the Corporate Windows Environment
+### Stage 2: Spread and Wiping
 
-CFR reports that malware used in the incident stole passwords, wiped data, and prevented computers from rebooting. MITRE describes Shamoon as Windows malware associated with destructive wiping operations, consistent with deployment inside the enterprise workstation environment rather than industrial control systems.
+The malware spread across the office network and began wiping at the set time.
 
-### Stage 3: Coordinated Data and Disk Destruction
+### Stage 3: Isolation
 
-MITRE states that Shamoon has been seen overwriting operating system files and disk structures such as the master boot record. CFR's account of the Saudi Aramco incident describes a destructive event that wiped data on tens of thousands of computers and left them unbootable.
+Aramco cut its systems off from outside access for several days.
 
-### Stage 4: Corporate IT Disruption
+### Stage 4: Further Posts
 
-As the destructive phase spread, Saudi Aramco isolated electronic systems from outside access. Saudi Press Agency later reported that the virus had impacted about 30,000 workstations but did not affect the company's isolated production and exploration systems.
-
-### Stage 5: Related Regional Follow-on Activity
-
-CFR reports that less than two weeks after the Aramco incident, RasGas in Qatar was also knocked offline by suspected state-sponsored attackers. Public reporting treats the RasGas case as closely related in timing and context, even where the exact technical overlap remained less explicit than in the Saudi Aramco case.
+NATO's cyber defense center says the attackers posted Aramco account details online on August 29, including the chief executive's, to show that they still had access.
 
 ## Impact Assessment
 
-The Saudi Aramco incident caused business IT damage. CFR states that approximately 35,000 computers were wiped. Saudi Press Agency later reported that about 30,000 workstations were affected and that main internal network services had to be restored before employees fully resumed normal business.
+Saudi Aramco said on August 27 that it had restored its main internal network services and had cleaned the affected workstations and returned them to use. Panetta gave a harsher account. He said that more than 30,000 computers were made useless and had to be replaced.
 
-The destructive scope mattered because Saudi Aramco was and remains one of the world's largest oil companies. Even though the malware did not affect production plants or hydrocarbon exploration systems, the attack demonstrated that destructive endpoint attacks on business networks could still create operational strain, recovery cost, and reputational impact.
+Exploration and production were not affected. At RasGas, technicians were still repairing office systems more than a week after the attack there, but gas production continued. The Associated Press reported in September 2012 that experts suspected Shamoon at both companies but that evidence was limited.
 
-The event also helped define a category of state-linked or state-adjacent destructive cyber operations aimed at commercial infrastructure. CFR characterizes the case as a signal of growing Iranian cyber capability and willingness to use destructive cyber effects in regional competition, while still relying on intelligence-based attribution rather than public technical proof alone.
+New versions of Shamoon appeared in 2016 and 2018.
 
 ## Attribution
 
-Attribution should remain explicit but cautious. CFR says hackers calling themselves the "Cutting Sword of Justice" claimed responsibility for the Saudi Aramco incident. The same CFR account states that U.S. intelligence sources attributed the attack to Iran and lists Iran as the suspected state sponsor.
+The Cutting Sword of Justice described the attack as retaliation against the Saudi royal family. Nothing public shows who its members were. MITRE ATT&CK describes it as an Iranian group.
 
-MITRE's Shamoon software page says the malware was first used in 2012 by an Iranian group known as the "Cutting Sword of Justice." That is stronger than a generic unknown attribution, but it does not constitute public judicial proof tying the Saudi Aramco event to a single confirmed state command structure.
+In October 2012, a former U.S. official told the Associated Press that U.S. authorities believed Iranian hackers were responsible, probably with support from the government in Tehran. A serving official said a state was behind the attacks but did not name it. Neither offered evidence. Panetta spoke about Iran's cyber activity in the same speech but did not directly blame it for these attacks.
 
-The incident is documented as a claimed Cutting Sword of Justice operation with suspected Iran-linked sponsorship or direction based on U.S. intelligence reporting, without independent technical proof in the public record.
+The sources reviewed contain no indictment or formal government attribution for this attack.
 
 ## Timeline
 
-### 2012-08-15 — Saudi Aramco Systems Are Hit
+### 2012-08-15 — Saudi Aramco Hit
 
-Saudi Press Agency later reported that the malicious virus impacted Saudi Aramco on August 15, 2012. CFR places the incident in August 2012 and describes it as the wiping of data from roughly 35,000 computers.
+The virus disrupts the office network, and the company disconnects it from outside access.
 
-### 2012-08-15 — External Connectivity Is Restricted
+### 2012-08-27 — Recovery Announced and RasGas Hit
 
-Saudi Aramco isolated electronic systems from outside access as a precaution after the disruption was identified. The isolation helped protect production systems but underscored the scale of the workstation compromise.
+Saudi Aramco says its main network services are working again. A virus strikes RasGas the same day.
 
-### 2012-08-Late — RasGas Suffers Related Disruption
+### 2012-09-11 — Kaspersky Analysis
 
-CFR reports that less than two weeks after the Aramco incident, RasGas in Qatar was also knocked offline by suspected state-sponsored attackers.
+Kaspersky publishes details of the wiper and the flag image.
 
-### 2012-08-27 — Saudi Aramco Reports Main Network Recovery
+### 2012-10-11 — Panetta Speech
 
-Saudi Press Agency reported that Saudi Aramco had restored all of its main internal network services affected by the virus and that the impacted workstations had been cleaned and returned to service.
-
-### 2017-05-31 — MITRE Creates Shamoon Software Entry
-
-MITRE later formalized Shamoon as ATT&CK software entry S0140, documenting the malware family as destructive wiper software first used in 2012 and later observed again in subsequent Gulf-region attacks.
+The U.S. defense secretary names Shamoon as the malware used at Aramco.
 
 ## Remediation & Mitigation
 
-The Saudi Aramco case reinforced the value of network segregation for industrial organizations. Saudi Press Agency reported that production plants and hydrocarbon exploration systems were unaffected because they operated on isolated network systems. That separation limited the attack's effect to business computing rather than core operational technology.
+Saudi Aramco's production kept running because its operating systems were isolated from the office network. Other steps that follow from how Shamoon works:
 
-For Windows enterprise environments, the broader lessons are endpoint hardening, credential protection, privileged-access control, rapid isolation capability, and recovery planning for destructive malware rather than only data theft. MITRE's Shamoon profile shows why organizations also need to plan for disk destruction and unbootable systems, not just file encryption or network outages.
-
-The incident also showed the importance of crisis recovery at scale. Restoring tens of thousands of workstations is a logistics problem as much as a malware problem. Business continuity planning, clean image availability, offline restoration paths, and segmentation between office IT and industrial operations all reduce the blast radius of destructive malware events.
+- Restrict connections between workstations, especially administrative network shares.
+- Limit the use of domain administrator accounts, and do not reuse local administrator passwords.
+- Keep offline backups and clean system images, and practice rebuilding large numbers of computers at once.
+- Alert on unexpected disk drivers, new Windows services, and changes to the system clock.
+- Prepare a way to disconnect parts of the network quickly.
 
 ## Sources & References
 
-- [MITRE: Shamoon (S0140)](https://attack.mitre.org/software/S0140/) — MITRE, 2024-11-17
-- [Council on Foreign Relations: Compromise of Saudi Aramco and RasGas](https://www.cfr.org/cyber-operations/compromise-of-saudi-aramco-and-rasgas) — Council on Foreign Relations, 2012-08-01
 - [Saudi Press Agency: Saudi Aramco Restarts All Main Internal Network Services Impacted By A Malicious Virus](https://www.spa.gov.sa/1024835) — Saudi Press Agency, 2012-08-27
+- [U.S. Department of Defense: Remarks by Secretary Panetta on Cybersecurity to the Business Executives for National Security, New York City](https://content.govdelivery.com/accounts/USDOD/bulletins/571813) — U.S. Department of Defense, 2012-10-11
+- [MITRE ATT&CK: Shamoon (S0140)](https://attack.mitre.org/software/S0140/) — MITRE ATT&CK, 2024-11-17
+- [Kaspersky: Shamoon The Wiper: Further Details (Part II)](https://securelist.com/shamoon-the-wiper-further-details-part-ii/57784/) — Kaspersky, 2012-09-11
+- [Council on Foreign Relations: Compromise of Saudi Aramco and RasGas](https://www.cfr.org/cyber-operations/compromise-of-saudi-aramco-and-rasgas) — Council on Foreign Relations, 2012-08-01
+- [NATO CCDCOE: Shamoon (2012)](https://cyberlaw.ccdcoe.org/wiki/Shamoon_%282012%29) — NATO CCDCOE, 2026-12-24
+- [Computerworld: Kill timer found in Shamoon malware suggests possible connection to Saudi Aramco attack](https://www.computerworld.com/article/2491501/malware-vulnerabilities/kill-timer-found-in-shamoon-malware-suggests-possible-connection-to-saudi-ar.html) — Computerworld, 2012-08-23
+- [Associated Press: Virus origin in Gulf computer attacks in question](https://phys.org/news/2012-09-virus-gulf.pdf) — Associated Press, 2012-09-04
+- [Associated Press: Iran hackers behind Gulf oil cyberattacks, U.S. says](https://www.mprnews.org/story/2012/10/12/iran-hackers-behind-gulf-oil-cyberattacks-us-says) — Associated Press, 2012-10-12

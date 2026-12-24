@@ -6,8 +6,8 @@ attackType: Distributed Denial of Service
 severity: critical
 sector: Technology
 geography: Global
-threatActor: Unknown
-attributionConfidence: A6
+threatActor: Unnamed individuals
+attributionConfidence: A1
 reviewStatus: draft_ai
 confidenceGrade: A
 generatedBy: kernel-k
@@ -23,128 +23,177 @@ tags:
   - botnet
   - internet-infrastructure
 sources:
-  - url: "https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets"
-    publisher: "CISA"
+  - url: https://www.justice.gov/opa/pr/individual-pleads-guilty-participating-internet-things-cyberattack-2016
+    publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
-    publicationDate: "2016-10-14"
-    accessDate: "2026-05-08"
+    publicationDate: "2020-12-09"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.justice.gov/archives/opa/pr/justice-department-announces-charges-and-guilty-pleas-three-computer-crime-cases-involving"
-    publisher: "U.S. Department of Justice"
+  - url: https://faculty.cc.gatech.edu/~mbailey/publications/usesec17_mirai.pdf
+    publisher: USENIX Security Symposium
+    publisherType: research
+    reliability: R1
+    publicationDate: "2017-08-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/archives/opa/pr/justice-department-announces-charges-and-guilty-pleas-three-computer-crime-cases-involving
+    publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2017-12-13"
-    accessDate: "2026-05-08"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.thousandeyes.com/blog/dyn-dns-ddos-attack/"
-    publisher: "ThousandEyes"
+  - url: https://www.justice.gov/usao-ak/pr/hackers-cooperation-fbi-leads-substantial-assistance-other-complex-cybercrime
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2018-09-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.thousandeyes.com/blog/dyn-dns-ddos-attack/
+    publisher: ThousandEyes
     publisherType: vendor
     reliability: R1
-    publicationDate: "2016-10-21"
-    accessDate: "2026-05-08"
+    publicationDate: "2016-10-25"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.akamai.com/it/newsroom/press-release/akamai-releases-third-quarter-2016-state-of-the-internet-security-report1"
-    publisher: "Akamai"
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2016-11-15"
-    accessDate: "2026-05-08"
+  - url: https://www.computerworld.com/article/1669928/ddos-attack-on-dyn-came-from-100000-infected-devices.html
+    publisher: Computerworld
+    publisherType: media
+    reliability: R2
+    publicationDate: "2016-10-26"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1498
-    techniqueName: Network Denial of Service
+  - techniqueId: T1498.001
+    techniqueName: "Direct Network Flood"
     tactic: Impact
-    notes: The attack used distributed traffic to disrupt Dyn's managed DNS infrastructure, making downstream customer services unreachable for many users.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The 2017 USENIX paper records SYN, ACK, and GRE IP floods against Dyn."
+    notes: Most commands were TCP SYN floods against port 53, the DNS port.
+  - techniqueId: T1584.005
+    techniqueName: "Botnet"
+    tactic: Resource Development
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The plea announced by the Justice Department covers creating a botnet from a Mirai variant."
+    notes: The botnet consisted of compromised Internet-connected devices.
+  - techniqueId: T1078.001
+    techniqueName: "Default Accounts"
+    tactic: Initial Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The USENIX paper describes Mirai logging in over Telnet with a list of 62 username and password pairs."
+    notes: This is how devices were recruited, not how Dyn was attacked.
 ---
 
 ## Summary
 
-On October 21, 2016, a series of distributed denial-of-service attacks targeted Dyn, a managed DNS provider whose customers included multiple internet services. Because Dyn provided authoritative DNS service for many domains, disruption to Dyn's infrastructure made affected customer services difficult or impossible to reach for users in parts of North America and Europe.
+On October 21, 2016, a botnet of hijacked cameras, video recorders, and routers flooded Dyn, a New Hampshire company that ran domain name (DNS) service for many large websites. Twitter, Amazon, PayPal, Netflix, Spotify, GitHub, and others could not be reached, or worked only at times, for several hours.
 
-The attack paired internet infrastructure dependence with an Internet-of-Things botnet. CISA had warned a week earlier that Mirai and similar IoT botnets could execute DDoS attacks after the Mirai source code was released publicly. ThousandEyes reported that Mirai-infected consumer devices were one source of the Dyn attack traffic, while noting that the exact target and complete traffic composition were not fully known from public evidence.
+The devices were infected with a variant of Mirai, malware whose source code had been published three weeks earlier. In December 2020 a person who was a minor at the time of the offense pleaded guilty in U.S. federal court to taking part in the attack. The Justice Department said the target was Sony's PlayStation Network and that Dyn was hit as a result. The court has not released the person's name.
 
-The incident did not involve public evidence of data theft from Dyn customers. Its impact was availability-focused: DNS resolution failures and packet loss made services intermittently unreachable. The event became a baseline case for IoT device hardening, DNS dependency risk, and the systemic effects of DDoS attacks against shared internet infrastructure.
+The three creators of the original Mirai pleaded guilty in a separate case; the announcement of their pleas does not mention Dyn.
 
 ## Technical Analysis
 
-Dyn's role in the incident was authoritative DNS service. When users attempted to reach a customer domain and did not already have a fresh DNS answer cached, recursive resolvers needed to query Dyn-operated authoritative servers. If those servers were unavailable or unreachable, customer services could appear offline even when their application infrastructure remained operational.
+DNS turns a website's name into the address computers use. Dyn answered those requests for its customers. When its servers were overloaded, the customers' own systems were still running, but users' devices could not find them unless the address was already stored nearby.
 
-ThousandEyes observed the disruption in multiple phases over roughly 18 hours. The first phase centered on the U.S. East Coast and expanded into other regions. A later phase produced global impact, with monitoring data showing that between 25 and 75 percent of queries to Dyn went unanswered in observed vantage points during parts of the event.
+Mirai scanned the Internet for devices that accepted Telnet connections on TCP ports 23 and 2323, and tried a list of 62 factory-set usernames and passwords. Its source code was released on September 30, 2016, which allowed others to build their own botnets.
 
-The botnet component came from Mirai and related IoT malware activity. CISA described Mirai as malware that scanned for vulnerable IoT devices and attempted access with a short list of common default usernames and passwords. Affected device classes included routers, cameras, and digital video recorders. Akamai's Q3 2016 reporting described Mirai as driving two high-volume DDoS attacks observed earlier in the quarter, showing that the same malware family had already reached high-volume attack capacity before the Dyn incident.
+Researchers who tracked Mirai for seven months published details of the Dyn attack at the USENIX Security Symposium in 2017. They attributed it to one group of Mirai servers, which they called Cluster 6 and which was separate from the original botnet. They recorded:
+
+- 23 attack commands against Dyn between 11:07 and 16:55 UTC, at first mostly short SYN floods on the DNS port, then attacks lasting one and five hours; and
+- a further 10-hour command against Dyn and PlayStation systems from 22:17 UTC.
+
+They compared 107,000 addresses that attacked Dyn with addresses they had seen scanning for Mirai; 71 percent matched. Dyn's own estimate was about 100,000 devices, with Mirai as the main source. ThousandEyes had earlier passed on a Dyn figure of tens of millions of addresses, and noted that the number of real devices was likely to be much lower.
 
 ## Attack Chain
 
-### Stage 1: IoT Device Compromise
+### Stage 1: Building the Botnet
 
-Mirai scanned the internet for exposed IoT devices using default or weak credentials. CISA reported that Mirai used a short dictionary of common usernames and passwords and targeted device classes such as routers, network-enabled cameras, and digital video recorders.
+In September and October 2016 the group used a Mirai variant to take over devices that still had default passwords.
 
-### Stage 2: Botnet Assembly
+### Stage 2: Attack on PlayStation Name Servers
 
-Compromised devices enrolled into a botnet that could receive instructions from its operators. CISA warned that publication of Mirai source code created increased risk that additional actors could generate related botnets.
+The operators aimed at Sony's gaming network. The researchers found that PlayStation name server addresses in the attack commands belonged to Dyn.
 
-### Stage 3: DNS Infrastructure Targeting
+### Stage 3: Overload at Dyn
 
-On October 21, 2016, traffic was directed at Dyn's managed DNS infrastructure. ThousandEyes reported a series of DDoS attacks against Dyn over the course of the day, with Mirai-infected consumer devices identified as one source of attack traffic.
+The floods disrupted Dyn's service for its other customers as well.
 
-### Stage 4: Authoritative DNS Unavailability
+### Stage 4: Recovery
 
-The attack impaired Dyn's ability to answer DNS queries for customer domains. As cached DNS records expired or users made fresh lookups, affected services became unreachable for users whose resolvers could not obtain answers from Dyn.
-
-### Stage 5: Mitigation and Recovery
-
-Dyn and upstream network providers mitigated the attack in phases. ThousandEyes observed that most services were no longer affected after the main mitigation window, although some attack traffic and blackholing effects continued into the following morning.
+ThousandEyes measured disruption over about 18 hours.
 
 ## Impact Assessment
 
-The incident disrupted access to internet services rather than compromising those services directly. ThousandEyes named affected Dyn customers and monitored services including Spotify, Amazon, HBO Now, Twitter, GitHub, Pinterest, CNN, and others, and observed more than 1,200 impacted domains in its monitored set during one hour of the outage.
+ThousandEyes found that 25 to 75 percent of queries to Dyn went unanswered during the worst phase, when the effects were worldwide. In a single hour it saw more than 1,200 affected domains among those it monitored.
 
-The operational impact affected services across multiple sectors because DNS is a shared dependency. A DDoS attack against one managed DNS provider created cascading availability problems for unrelated customer services, including media, software development, social networking, commerce, and SaaS platforms. Users experienced service outages even when the downstream service providers' application stacks were not themselves the primary DDoS target.
-
-The longer-term impact was the security lesson around unmanaged IoT devices. CISA's guidance emphasized replacing default passwords, disabling unnecessary services such as UPnP, monitoring Telnet-related activity, and applying vendor updates. The incident also reinforced the need for DNS redundancy, DDoS mitigation planning, and dependency mapping for internet-facing services.
+The Justice Department named Twitter, Amazon, PayPal, Tumblr, Netflix, and Southern New Hampshire University among the affected sites. Sony estimated its lost net revenue at about $2.7 million. The sources cited here give no reliable total for other companies and report no theft of data.
 
 ## Attribution
 
-Public sources do not establish a confirmed actor responsible for launching the Dyn DDoS attack. The attack used Mirai-infected devices, but public reporting did not identify the operator that directed the traffic at Dyn.
+On December 9, 2020, the Justice Department announced that an individual had pleaded guilty to acts of federal juvenile delinquency: conspiring with others to commit computer fraud and abuse by operating a botnet and intentionally damaging a computer. According to the department, the group wanted to take the PlayStation Network offline for a sustained period. The name was withheld because the person was a minor at the time. Sentencing was set for January 7, 2021; no public record of the outcome was found.
 
-The U.S. Department of Justice later announced guilty pleas from Paras Jha, Josiah White, and Dalton Norman for creating and operating Mirai and related botnets. DOJ stated that the original Mirai botnet targeted IoT devices, reached hundreds of thousands of compromised devices at peak, and was used to conduct DDoS attacks before Jha posted Mirai source code on an underground forum in September 2016.
+This matches the 2017 research, which concluded that the attack was not aimed only at Dyn and that the operator was probably targeting gaming systems.
 
-That DOJ case supports attribution for the creation and operation of the original Mirai botnet. It does not, by itself, establish that those defendants launched the Dyn attack. The specific Dyn incident actor remains unknown, though Mirai is identified as the malware and botnet family involved.
+Paras Jha, Josiah White, and Dalton Norman pleaded guilty in December 2017 to creating and running the original Mirai botnet. The Justice Department's announcement does not mention Dyn. In September 2018 each was sentenced to five years of probation and 2,500 hours of community service, and they were ordered to pay $127,000 in restitution, after helping the FBI with other cases.
 
 ## Timeline
 
-### 2016-09 — Mirai Source Code Published
+### 2016-08-01 — First Mirai Scan Seen
 
-After high-volume Mirai-driven DDoS activity earlier in 2016, Mirai source code was posted publicly, allowing other actors to build or modify related IoT botnets.
+Researchers recorded a first test scan.
 
-### 2016-10-14 — CISA Issues Mirai DDoS Alert
+### 2016-09-30 — Source Code Released
 
-CISA published Alert TA16-288A warning that Mirai and other IoT botnets could execute DDoS attacks and recommending hardening steps for exposed IoT devices.
+Mirai's source code was posted publicly. The Justice Department says Jha posted it.
 
-### 2016-10-21 — Dyn DNS Infrastructure Attacked
+### 2016-10-21 — Dyn Attacked
 
-Dyn experienced multiple DDoS waves against its managed DNS infrastructure. ThousandEyes observed regional and global availability effects across affected customer domains.
+The first commands were sent at 11:07 UTC, and new attacks continued into the night.
 
-### 2016-11-15 — Akamai Publishes Q3 Mirai Context
+### 2016-10-26 — Dyn's Estimate
 
-Akamai reported that two of the largest DDoS attacks it observed in Q3 2016 used the Mirai botnet and described Mirai as a marker of the growing DDoS risk from internet-connected devices.
+Dyn put the number of devices at about 100,000, according to Computerworld.
 
-### 2017-12-13 — DOJ Announces Mirai Guilty Pleas
+### 2017-12-13 — Mirai Creators' Pleas Announced
 
-The U.S. Department of Justice announced guilty pleas from three defendants for creating and operating Mirai and related botnets that infected hundreds of thousands of IoT devices.
+Three men admitted creating the original Mirai botnet.
+
+### 2018-09-18 — Mirai Creators Sentenced
+
+The court imposed probation, community service, and restitution.
+
+### 2020-12-09 — Guilty Plea for the Dyn Attack
+
+The Justice Department announced the plea of a person who had been a minor in 2016.
 
 ## Remediation & Mitigation
 
-CISA's immediate IoT remediation guidance focused on removing Mirai from infected devices by disconnecting them, rebooting to clear memory-resident malware, changing default passwords before reconnecting, and applying vendor security updates where available.
+For companies that depend on outside DNS service:
 
-Preventive controls include eliminating default credentials, disabling unnecessary exposure such as UPnP, monitoring Telnet-related traffic on ports 23/TCP and 2323/TCP, and watching for outbound traffic patterns associated with botnet registration or command-and-control activity. Organizations operating DNS or other internet infrastructure should also maintain DDoS mitigation capacity, upstream coordination paths, and tested incident-response procedures.
+- Use two independent DNS providers for important domains, and test that each can carry the load alone.
+- Set record lifetimes with an outage in mind; longer lifetimes keep more users connected.
+- List shared providers, such as DNS and content delivery networks, in continuity plans.
 
-For service operators, the Dyn incident remains a dependency-risk case. DNS providers, CDNs, and other shared infrastructure should be included in availability modeling. Customers should understand DNS failover behavior, authoritative-provider concentration, TTL choices, and the operational impact of a provider outage on user-facing availability.
+For owners and makers of connected devices:
+
+- Change default passwords and turn off Telnet and other remote access that is not needed.
+- Restart an infected device to clear Mirai, which does not survive a reboot, and change its password before reconnecting it, or it can be infected again.
+- Keep devices off the public Internet where possible, and replace those that no longer get updates.
+- Watch for devices that scan TCP ports 23 and 2323.
+
+An earlier version said that no one had been held responsible for the attack on Dyn. That was corrected on 2026-12-24, because of the guilty plea announced in December 2020.
 
 ## Sources & References
 
-- [CISA: Heightened DDoS Threat Posed by Mirai and Other Botnets](https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets) — CISA, 2016-10-14
+- [U.S. Department of Justice: Individual Pleads Guilty to Participating in Internet-of-Things Cyberattack in 2016](https://www.justice.gov/opa/pr/individual-pleads-guilty-participating-internet-things-cyberattack-2016) — U.S. Department of Justice, 2020-12-09
+- [USENIX Security Symposium: Understanding the Mirai Botnet](https://faculty.cc.gatech.edu/~mbailey/publications/usesec17_mirai.pdf) — USENIX Security Symposium, 2017-08-16
 - [U.S. Department of Justice: Justice Department Announces Charges and Guilty Pleas in Three Computer Crime Cases Involving Significant DDoS Attacks](https://www.justice.gov/archives/opa/pr/justice-department-announces-charges-and-guilty-pleas-three-computer-crime-cases-involving) — U.S. Department of Justice, 2017-12-13
-- [ThousandEyes: The DDoS Attack on Dyn's DNS Infrastructure](https://www.thousandeyes.com/blog/dyn-dns-ddos-attack/) — ThousandEyes, 2016-10-21
-- [Akamai: Akamai Releases Third Quarter 2016 State of the Internet / Security Report](https://www.akamai.com/it/newsroom/press-release/akamai-releases-third-quarter-2016-state-of-the-internet-security-report1) — Akamai, 2016-11-15
+- [U.S. Department of Justice: Hackers' Cooperation with FBI Leads to Substantial Assistance in Other Complex Cybercrime Investigations](https://www.justice.gov/usao-ak/pr/hackers-cooperation-fbi-leads-substantial-assistance-other-complex-cybercrime) — U.S. Department of Justice, 2018-09-18
+- [ThousandEyes: The DDoS Attack on Dyn's DNS Infrastructure](https://www.thousandeyes.com/blog/dyn-dns-ddos-attack/) — ThousandEyes, 2016-10-25
+- [Computerworld: DDoS attack on Dyn came from 100,000 infected devices](https://www.computerworld.com/article/1669928/ddos-attack-on-dyn-came-from-100000-infected-devices.html) — Computerworld, 2016-10-26

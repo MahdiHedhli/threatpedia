@@ -27,148 +27,201 @@ tags:
   - microsoft
   - fox-it
 sources:
+  - url: https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html
+    publisher: Google
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2011-08-29"
+    accessDate: "2026-12-24"
+    archived: false
   - url: https://learn.microsoft.com/en-us/security-updates/securityadvisories/2011/2607712
     publisher: Microsoft
     publisherType: vendor
     reliability: R1
     publicationDate: "2011-08-29"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/
     publisher: Mozilla
     publisherType: vendor
     reliability: R1
     publicationDate: "2011-09-02"
-    accessDate: "2026-04-30"
-    archived: false
-  - url: https://security.googleblog.com/2011/08/
-    publisher: Google
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2011-08-29"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm
     publisher: Fox-IT
     publisherType: research
     reliability: R1
     publicationDate: "2011-09-05"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.securityweek.com/hacker-forces-diginotar-bankruptcy/
+    publisher: SecurityWeek
+    publisherType: media
+    reliability: R2
+    publicationDate: "2011-09-20"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://onderzoeksraad.nl/en/onderzoek/the-diginotar-incident/
     publisher: Dutch Safety Board
     publisherType: government
     reliability: R1
     publicationDate: "2012-06-28"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://zoek.officielebekendmakingen.nl/blg-191225.pdf
+    publisher: Fox-IT
+    publisherType: research
+    reliability: R1
+    publicationDate: "2012-08-13"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: T1190
+    techniqueName: Exploit Public-Facing Application
+    tactic: Initial Access
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: Fox-IT's final report says the intruder first got in through public web servers running an outdated version of DotNetNuke with known flaws.
+  - techniqueId: T1588.004
+    techniqueName: Digital Certificates
+    tactic: Resource Development
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The intruder used DigiNotar's own certificate authority servers to issue at least 531 rogue certificates.
   - techniqueId: T1557
     techniqueName: Adversary-in-the-Middle
     tactic: Credential Access
-    notes: Fraudulent DigiNotar certificates were used in attempted SSL man-in-the-middle attacks against Google users, allowing an attacker on a network path to impersonate trusted services.
-  - techniqueId: T1588.004
-    techniqueName: "Digital Certificates"
-    tactic: Resource Development
-    notes: The attacker obtained fraudulent certificates from a trusted certificate authority and used that trust relationship to support spoofing and interception activity.
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: Google reported attempted man-in-the-middle attacks on its users with a fraudulent DigiNotar certificate, mainly affecting people in Iran.
+  - techniqueId: T1070
+    techniqueName: Indicator Removal
+    tactic: Stealth
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: Fox-IT found evidence that log files stored on compromised servers had been tampered with.
 ---
 
 ## Summary
 
-The DigiNotar compromise was a 2011 breach of a Dutch certificate authority that resulted in fraudulent TLS certificates for Google and other domains. Google reported attempted SSL man-in-the-middle attacks against Google users on August 29, 2011, and Microsoft warned that fraudulent DigiNotar certificates could be used for spoofing, phishing, or man-in-the-middle attacks across supported Windows releases.
+DigiNotar was a Dutch certificate authority: a company that browsers and operating systems trusted to vouch for the identity of websites. In June and July 2011 an intruder took over its systems and issued at least 531 rogue certificates, including one that covered Google and all of its subdomains.
 
-Mozilla removed DigiNotar from its trusted root program after DigiNotar confirmed that more than 200 certificates had been issued against more than 20 domains and after the scope of the breach remained uncertain. Fox-IT's interim investigation later identified 531 fraudulent certificates, found evidence of administrator-level compromise across DigiNotar certificate-authority systems, and linked observed misuse of the fraudulent Google certificate primarily to requesting IP addresses in Iran.
+That certificate was used for weeks to intercept the traffic of about 300,000 people, almost all of them in Iran. The interception became public at the end of August 2011. Browser and operating system makers then stopped trusting DigiNotar, and the company was declared bankrupt in September 2011.
 
-The incident damaged trust in DigiNotar's certificate authority operations and affected Dutch government PKI services that depended on DigiNotar-controlled infrastructure. The Dutch Safety Board later concluded that the reliability of PKI certificates used in government digital communication had been compromised because DigiNotar's systems were hacked.
+DigiNotar had found some of the rogue certificates in July and revoked them but, according to Mozilla, did not tell browser makers.
 
 ## Technical Analysis
 
-DigiNotar operated several certificate authorities, including public SSL services and certificates tied to the Dutch government's PKIoverheid program. Certificate authorities are trusted because browsers and operating systems rely on them to verify that a presented certificate belongs to the domain a user is visiting. A fraudulent certificate from a trusted authority can let an attacker impersonate a service during encrypted web sessions.
+The security firm Fox-IT investigated the breach and published an interim report on September 5, 2011 and a final report dated August 13, 2012. The final report supersedes the first in several places.
 
-The incident first became public after a fraudulent certificate for Google domains was presented to users. Google reported attempted SSL man-in-the-middle attacks, and Mozilla said Google informed it that at least one fraudulent certificate for public Google websites had been issued by DigiNotar. Microsoft described the risk as spoofing, phishing, or man-in-the-middle attacks against browser users.
+**Entry.** The intruder broke into the outer part of the network on June 17, 2011 through web servers running outdated versions of the DotNetNuke content management system with known flaws. The certificate authority servers could not be reached directly from the Internet, but the firewall had many exceptions, and the intruder tunneled inward through systems already compromised.
 
-Fox-IT's interim report described the extent of the compromise. Investigators found that hackers had obtained administrator rights on multiple DigiNotar systems, including CA systems, and that malicious tools and certificate-generation scripts were present. Fox-IT also reported deleted log traces, unpatched public web servers, missing antivirus protection on investigated servers, and weak separation between critical CA systems and management infrastructure.
+**Control.** All of the certificate authority servers belonged to one Windows domain, so a single domain administrator login opened all of them. The final report says that all eight were compromised. The interim report also found no antivirus software on the servers it examined and a password weak enough to guess by brute force.
 
-The certificate inventory remained difficult to bound because at least one fraudulent Google certificate was not found in the CA system records. Fox-IT therefore monitored OCSP responder traffic to identify known and unknown certificate serial numbers and changed DigiNotar's OCSP response behavior so unknown serials under its authority would be treated as revoked.
+**Issuance.** Attempts to sign certificates began on July 2, and the first rogue certificate was issued on July 10. The final list of 531 is described as not exhaustive. Logs were kept on the same servers the intruder controlled and had been tampered with, so missing entries prove nothing. Fox-IT found no proof of rogue certificates from the Dutch government's PKIoverheid program but could not rule them out.
+
+**Interception.** A certificate for a domain is useful only to someone who can also redirect that domain's traffic. Fox-IT considered DNS cache poisoning the most likely method. Users could then have been shown a false Google site, or had their real traffic read, with no browser warning. Google said that Chrome users were protected because the browser detected the fraudulent certificate.
 
 ## Attack Chain
 
-### Stage 1: Certificate Authority Environment Compromise
+### Stage 1: Web Server Compromise
 
-The attacker gained administrator-level access inside DigiNotar's environment. Fox-IT reported traces of hacker activity on CA servers and described all CA servers as members of the same Windows domain, giving an attacker with domain administrator rights access to the certificate authority environment.
+The intruder exploited outdated web servers in mid-June 2011.
 
-### Stage 2: Fraudulent Certificate Issuance
+### Stage 2: Movement to the Certificate Servers
 
-Fraudulent certificates were generated from DigiNotar-controlled certificate authorities. DigiNotar initially detected 128 rogue certificates on July 19, 2011, found another 129 during analysis on July 20, and later identified additional certificates, including a fraudulent Google certificate that had been created on July 10.
+Compromised systems were used as stepping stones to the certificate authority servers, where the intruder held domain administrator rights.
 
-### Stage 3: Use Against Google Users
+### Stage 3: Rogue Certificates
 
-Google reported attempted SSL man-in-the-middle attacks against Google users. Fox-IT's OCSP analysis associated the fraudulent Google certificate with about 300,000 unique requesting IP addresses, with more than 99 percent originating from Iran.
+At least 531 certificates were issued from July 10.
 
-### Stage 4: Trust-Store Revocation
+### Stage 4: Interception
 
-Browser and operating-system vendors removed trust in DigiNotar certificates. Microsoft added DigiNotar roots to the Untrusted Certificate Store, Mozilla removed DigiNotar from its trusted root program, and Mozilla later removed the temporary exemption for Dutch government-related DigiNotar certificates after the Dutch government's assessment changed.
-
-### Stage 5: Government and PKI Response
-
-The Dutch government and Dutch Safety Board examined the effects on public-sector digital communication. The Dutch Safety Board later reported that the reliability of government PKI certificates had been compromised because DigiNotar's systems were hacked.
+The Google certificate was used against users in Iran. Requests to check it rose sharply from August 4.
 
 ## Impact Assessment
 
-The immediate user impact centered on certificate trust and encrypted web sessions. A fraudulent certificate could make a spoofed service appear legitimate to a browser or operating system that still trusted DigiNotar. Google, Mozilla, and Microsoft described the threat in terms of man-in-the-middle attacks, spoofing, phishing, and potential credential or session interception.
+Fox-IT counted 298,140 unique IP addresses that had checked the rogue Google certificate. It called this a rough estimate of the number of users, since addresses can be shared and some browsers do not make the check. The interim report placed more than 99 percent of addresses in Iran, and the final report about 95 percent. Email contents and Google login details may have been exposed.
 
-Fox-IT identified 531 fraudulent certificates in the interim investigation. The observed misuse around the Google certificate was concentrated in Iran, where Fox-IT identified about 300,000 unique requesting IP addresses in OCSP logs. Fox-IT noted that email and login cookies could have been intercepted if users connected through the fraudulent certificate.
+In the Netherlands the breach undermined government services, because DigiNotar also issued certificates under PKIoverheid. The Dutch Safety Board later examined how the government protects its digital communication with citizens.
 
-The operational impact extended to the certificate authority ecosystem. Mozilla removed DigiNotar from its trusted root program, Microsoft revoked trust through Windows updates, and Dutch government-related certificates were also affected after initial trust exceptions were withdrawn. The Dutch Safety Board framed the case as a public-administration digital safety issue because citizens needed to trust government digital communication.
+DigiNotar filed for bankruptcy on September 19, 2011 and was declared bankrupt by a Dutch court the next day, eight months after VASCO Data Security had bought it for $12.9 million.
 
 ## Attribution
 
-Public reporting does not identify a confirmed organization or state sponsor responsible for the DigiNotar compromise. Fox-IT reported that a script left the phrase "Janam Fadaye Rahbar" and noted that the same text had appeared in the Comodo breach investigation earlier in 2011, but that evidence does not establish a confirmed actor identity.
+No one has been officially named in the sources cited here. Fox-IT's final report says that several independent traces point to a perpetrator in Iran, including an address that showed briefly without the intruder's usual proxy. It passed identifying details to the Dutch authorities and did not publish them.
 
-Fox-IT assessed that the domain list and the concentration of affected users in Iran suggested an objective of intercepting private communications in Iran. Available public evidence supports unknown attribution rather than naming a confirmed actor.
+A phrase left in a script on a DigiNotar server had also been found after the breach of the certificate company Comodo in March 2011, which suggests a link. A person using the name "Comodohacker" claimed responsibility and said they had acted alone. That is the hacker's own claim.
+
+Fox-IT did not say that the Iranian state was responsible.
 
 ## Timeline
 
-### 2011-07-10 — Fraudulent Google Certificate Created
+### 2011-06-17 — First Intrusion
 
-Fox-IT reported that the rogue Google certificate later observed in use had been created on July 10, 2011.
+The outer network was breached through web servers.
 
-### 2011-07-19 — DigiNotar Detects Rogue Certificates
+### 2011-07-10 — First Rogue Certificates
 
-Fox-IT reported that DigiNotar detected 128 rogue certificates during a daily security check on July 19 and revoked them.
+The Google certificate was among those created on this day.
 
-### 2011-07-20 — Additional Certificates Detected
+### 2011-07-19 — DigiNotar Finds Rogue Certificates
 
-During follow-up analysis, DigiNotar detected another 129 fraudulent certificates, which were revoked on July 21.
+The company found 128 and revoked them. Another 129 were found the next day, and more were revoked on July 21 and 27.
 
-### 2011-08-29 — Public Disclosure and Vendor Response
+### 2011-08-04 — Certificate Used in Iran
 
-Google reported attempted SSL man-in-the-middle attacks against Google users, Mozilla reported the fraudulent Google certificate issue, and Microsoft published Security Advisory 2607712.
+Checks of the Google certificate rose sharply.
 
-### 2011-09-02 — Mozilla Removes DigiNotar Trust
+### 2011-08-28 — Discovery
 
-Mozilla described the removal of DigiNotar from its trusted root program and later removed the Dutch government certificate exemption after the government's assessment changed.
+A Gmail user in Iran posted on a Google support forum about a browser warning caused by the rogue certificate.
 
-### 2011-09-05 — Fox-IT Publishes Interim Report
+### 2011-08-29 — Vendors Respond
 
-Fox-IT published the Operation Black Tulip interim report, identifying 531 fraudulent certificates and describing compromise across DigiNotar's certificate authority environment.
+DigiNotar revoked the certificate. Google and Microsoft published notices.
 
-### 2012-06-28 — Dutch Safety Board Publishes Report
+### 2011-09-02 — Mozilla Explains Full Removal
 
-The Dutch Safety Board published its investigation into the DigiNotar incident and the safeguards for Dutch government digital communication.
+Mozilla dropped an exemption for Dutch government certificates after the government withdrew its assurance.
+
+### 2011-09-05 — Interim Report
+
+Fox-IT's first findings were published.
+
+### 2011-09-19 — Bankruptcy Filing
+
+DigiNotar filed for bankruptcy. A Dutch court declared it bankrupt on September 20.
+
+### 2012-06-28 — Dutch Safety Board Report
+
+The board published its investigation.
+
+### 2012-08-13 — Final Report
+
+Fox-IT completed its definitive report.
 
 ## Remediation & Mitigation
 
-Vendor remediation focused on removing trust in DigiNotar certificates. Microsoft shipped updates that placed DigiNotar root certificates into the Windows Untrusted Certificate Store, and Mozilla removed DigiNotar from its trusted root program. Users and organizations needed to apply browser and operating-system updates so fraudulent DigiNotar certificates would no longer be accepted.
+Trust was withdrawn by software updates. Microsoft's update KB2616676 placed eleven DigiNotar root certificates in the Windows Untrusted Certificate Store, and Google and Mozilla rejected all of the company's certificates. Organizations that used DigiNotar had to obtain certificates elsewhere.
 
-DigiNotar-specific containment included revoking known fraudulent certificates, monitoring OCSP requests, changing OCSP behavior for unknown serial numbers, and replacing affected certificates. Organizations using DigiNotar certificates needed to migrate to certificates issued by trusted authorities.
+The case supports these measures for certificate authorities and other operators of trusted infrastructure:
 
-The longer-term mitigation is stronger certificate authority governance and incident transparency. The case showed that certificate authorities require segmented CA infrastructure, protected audit logs, secure monitoring, timely vendor notification, and documented escalation paths when certificate mis-issuance affects public trust stores or government services.
+- Keep signing systems separate from office and web networks, and do not join them to one shared domain.
+- Store logs where someone who controls the servers cannot change them.
+- Tell browser makers at once when a rogue certificate is found.
+- Patch public web servers, which are often the way in.
+
+An earlier version relied only on the interim report and did not explain how the intruder got in. It was updated on 2026-12-24 from Fox-IT's final report.
 
 ## Sources & References
 
-- [Microsoft: Security Advisory 2607712](https://learn.microsoft.com/en-us/security-updates/securityadvisories/2011/2607712) — Microsoft, 2011-08-29
+- [Google: An update on attempted man-in-the-middle attacks](https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html) — Google, 2011-08-29
+- [Microsoft: Microsoft Security Advisory 2607712: Fraudulent Digital Certificates Could Allow Spoofing](https://learn.microsoft.com/en-us/security-updates/securityadvisories/2011/2607712) — Microsoft, 2011-08-29
 - [Mozilla: DigiNotar Removal Follow Up](https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/) — Mozilla, 2011-09-02
-- [Google: August 2011 Online Security Blog](https://security.googleblog.com/2011/08/) — Google, 2011-08-29
-- [Fox-IT: DigiNotar Certificate Authority Breach Operation Black Tulip](https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm) — Fox-IT, 2011-09-05
-- [Dutch Safety Board: The DigiNotar Incident](https://onderzoeksraad.nl/en/onderzoek/the-diginotar-incident/) — Dutch Safety Board, 2012-06-28
+- [Fox-IT: Interim Report: DigiNotar Certificate Authority breach "Operation Black Tulip"](https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm) — Fox-IT, 2011-09-05
+- [SecurityWeek: Hacker Forces DigiNotar Into Bankruptcy](https://www.securityweek.com/hacker-forces-diginotar-bankruptcy/) — SecurityWeek, 2011-09-20
+- [Dutch Safety Board: The DigiNotar incident](https://onderzoeksraad.nl/en/onderzoek/the-diginotar-incident/) — Dutch Safety Board, 2012-06-28
+- [Fox-IT: Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach](https://zoek.officielebekendmakingen.nl/blg-191225.pdf) — Fox-IT, 2012-08-13
