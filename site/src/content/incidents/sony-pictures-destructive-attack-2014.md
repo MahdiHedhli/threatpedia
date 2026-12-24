@@ -13,7 +13,10 @@ confidenceGrade: A
 generatedBy: kernel-k
 generatedDate: 2026-04-30
 cves: []
-relatedSlugs: [lazarus-group]
+relatedSlugs:
+  - lazarus-group
+  - bangladesh-bank-swift-heist-2016
+  - wannacry-ransomware-2017
 tags:
   - sony-pictures
   - destructive-malware
@@ -26,142 +29,182 @@ tags:
   - confidential-communications
   - the-interview
 sources:
-  - url: https://www.fbi.gov/contact-us/field-offices/sandiego/news/press-releases/update-on-sony-investigation
-    publisher: FBI
-    publisherType: government
-    reliability: R1
-    publicationDate: "2014-12-19"
-    accessDate: "2026-04-30"
-    archived: false
   - url: https://www.justice.gov/archives/opa/pr/update-sony-investigation
     publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2014-12-19"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.justice.gov/archives/opa/press-release/file/1092091/dl
     publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2018-06-08"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
     publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2018-09-06"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-02-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.computerworld.com/article/1629560/hack-to-cost-sony-35-million-in-it-repairs-2.html
+    publisher: Computerworld
+    publisherType: media
+    reliability: R2
+    publicationDate: "2015-02-04"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: T1566.002
+    techniqueName: Spearphishing Link
+    tactic: Initial Access
+    attackVersion: v19.0
+    confidence: probable
+    evidence: The 2018 criminal complaint says a September 25, 2014 email with a link to a malicious file appears to be how the intruders got into Sony Pictures.
+  - techniqueId: T1561.002
+    techniqueName: Disk Structure Wipe
+    tactic: Impact
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The complaint says the harmful component overwrote the master file table and the master boot record.
   - techniqueId: T1485
     techniqueName: Data Destruction
     tactic: Impact
-    notes: The FBI and DOJ described destructive malware that rendered thousands of Sony Pictures computers inoperable, while the criminal complaint described overwriting disk structures.
-  - techniqueId: T1566.001
-    techniqueName: Spearphishing Attachment
-    tactic: Initial Access
-    notes: The DOJ criminal complaint described spear-phishing emails sent to Sony Pictures employees before the overt destructive phase.
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The FBI said the attack used data deletion malware and made thousands of Sony Pictures computers inoperable.
 ---
 
 ## Summary
 
-The Sony Pictures destructive attack was a 2014 intrusion against Sony Pictures Entertainment that combined destructive malware, data theft, public leaks, and threats. The FBI said Sony Pictures confirmed in late November 2014 that it had been targeted by a cyber attack that destroyed systems and stole proprietary information, employee personally identifiable information, and confidential communications.
+On November 24, 2014 workstations at Sony Pictures Entertainment showed a message from a group calling itself Guardians of Peace. Malware then wiped thousands of the company's computers. The attackers had already stolen films, employee records, and private correspondence, and they released them over the following weeks.
 
-A group calling itself Guardians of Peace claimed responsibility for the attack. The FBI concluded on December 19, 2014 that the North Korean government was responsible, citing malware similarities, infrastructure overlap, and links to earlier North Korea-attributed activity.
+The group also threatened Sony Pictures, its employees, and theaters showing its films. U.S. prosecutors say the motive was "The Interview," a comedy about the assassination of North Korea's leader.
 
-The U.S. Department of Justice later unsealed a criminal complaint against Park Jin Hyok, alleging that he was a member of a North Korean government-sponsored hacking team known in the private sector as Lazarus Group and that the same conspiracy included the Sony Pictures attack, the Bangladesh Bank theft, WannaCry, and other activity.
+The FBI blamed the North Korean government on December 19, 2014. The Justice Department charged one North Korean programmer in 2018 and two more in 2021. The charges are allegations, and all three are presumed innocent.
 
 ## Technical Analysis
 
-The public technical record describes both access activity and destructive payload effects. The FBI described the intrusion as involving destructive malware, theft of proprietary and personal data, and confidential communications exposure. The attack rendered thousands of Sony Pictures computers inoperable and forced the company to take its computer network offline.
+The 2018 criminal complaint against Park Jin Hyok is the most detailed public account. It says that targeting of Sony Pictures began in September 2014. Several emails were sent to employees, with lures that included a film festival invitation and a copied Facebook security alert.
 
-The 2018 DOJ criminal complaint describes alleged preparation and access. It describes spear-phishing emails sent to Sony Pictures employees in 2014 and states that some accounts were not accessed after the first Guardians of Peace email on November 21, which the complaint viewed as consistent with the accounts being used to gain access before the rest of the attack was implemented.
+One message, sent on September 25, 2014, linked to a file made to look like an Adobe Flash item. According to the complaint this appears to be how the intruders got in. Malware tied to it contacted an address in China between September 26 and October 6.
 
-The complaint also describes destructive behavior that impaired later forensics. It states that the harmful component overwrote the master file table and master boot record, making a reconstruction of activity during the intrusion unavailable through forensic analysis. Connection logs still showed when confidential Sony Pictures data had been exfiltrated.
+The complaint also describes the wiper, known as Destover. One sample had the names of about 10,000 Sony Pictures computers written into its code. The destructive part overwrote the master file table and the master boot record. Investigators could therefore not fully reconstruct the intrusion from the machines themselves, although connection logs showed when data had left.
+
+The FBI listed three technical reasons for blaming North Korea in 2014: links between the wiper and earlier malware known to be North Korean, overlap in the infrastructure used, and similarities to the March 2013 attack on South Korean banks and broadcasters.
 
 ## Attack Chain
 
-### Stage 1: Spear-Phishing and Pre-Attack Access
+### Stage 1: Spearphishing
 
-The DOJ complaint described spear-phishing messages to Sony Pictures employees, including a message sent on October 15, 2014 from an account connected to other infrastructure discussed in the complaint. The complaint treated this activity as part of the access path into Sony Pictures.
+Targeted emails went to employees from September 2014. A September 25 message is the likely entry point.
 
 ### Stage 2: Data Theft
 
-The FBI reported that proprietary information, employee personally identifiable information, and confidential communications were stolen. The DOJ complaint said confidential data had been exfiltrated and later distributed through email, social media, and public links.
+Company data, employees' personal information, and internal messages were copied out before the destructive phase.
 
-### Stage 3: Destructive Malware Deployment
+### Stage 3: Demand
 
-The destructive phase rendered thousands of Sony Pictures computers inoperable. The DOJ complaint described disk-structure damage involving the master file table and master boot record, which limited reconstruction of the intrusion through endpoint forensics.
+On November 21 a sender using the name "Frank David" wrote to the company under the heading "Notice to Sony Pictures Entertainment Inc."
 
-### Stage 4: Public Claim and Leak Activity
+### Stage 4: Destruction
 
-Guardians of Peace claimed responsibility and distributed stolen material. The DOJ complaint described emails, social media activity, public links, and releases of confidential financial records, employee data, and pre-release film material.
+On November 24 the Guardians of Peace message appeared on workstations, and the wiper damaged thousands of computers.
 
-### Stage 5: Threats Around Film Distribution
+### Stage 5: Leaks and Threats
 
-The FBI reported threats against Sony Pictures, employees, and theaters that distributed its movies. The DOJ complaint later described additional targeting of a movie theater chain where "The Interview" was scheduled to be shown.
+Stolen films and files were released through social media pages and public links into December. Threats were made against employees and theaters. The complaint says the same group also targeted a theater company that was due to show the film.
 
 ## Impact Assessment
 
-The operational impact centered on destructive malware and business disruption. The FBI said the attack rendered thousands of Sony Pictures computers inoperable and forced the company to take its entire computer network offline.
+Sony Pictures took its whole network offline. The complaint says that between 7,500 and 8,000 workstations were disconnected from the Internet.
 
-The confidentiality impact included proprietary information, employee personally identifiable information, and confidential communications. The DOJ complaint described stolen data being distributed publicly and included pre-release movie material, internal documents, and financial records in the categories of leaked information.
+In February 2015 Sony said the attack had cost $15 million in investigation and repair costs in the quarter to December 31, 2014. It expected $35 million for the full financial year to March 31, 2015, mainly for restoring financial and IT systems.
 
-The use of public threats and demands distinguished the incident from data theft events that do not involve public exposure. Guardians of Peace issued demands and threats tied to Sony Pictures and theaters distributing "The Interview." The FBI characterized the attack as an effort to harm a U.S. business and suppress the right of expression.
+The stolen material included films, internal files and correspondence, and the personal information of employees.
 
 ## Attribution
 
-The attribution is based on public U.S. government findings. The FBI concluded on December 19, 2014 that the North Korean government was responsible for the Sony Pictures attack, citing malware-code similarities, encryption and data-deletion similarities, infrastructure overlap, and similarity to a 2013 attack against South Korean banks and media outlets.
+The U.S. government has attributed the attack to North Korea in three steps:
 
-The DOJ's 2018 charging announcement and criminal complaint connected the Sony Pictures attack to Park Jin Hyok, Chosun Expo Joint Venture, and a North Korean government-sponsored hacking team known in private-sector reporting as Lazarus Group. The 2018 DOJ criminal complaint provides the public basis for the U.S. government's attribution.
+- **December 19, 2014:** the FBI said it had enough information to conclude that the North Korean government was responsible.
+- **September 6, 2018:** the Justice Department unsealed a complaint against Park Jin Hyok, who it said worked for Chosun Expo Joint Venture, a North Korean government front company, and belonged to the team known to security firms as Lazarus Group. The same complaint covers the 2016 theft from Bangladesh Bank and the WannaCry ransomware.
+- **February 17, 2021:** an indictment added Jon Chang Hyok and Kim Il, and described all three as members of units of the Reconnaissance General Bureau, North Korea's military intelligence agency.
 
 ## Timeline
 
-### 2014-10-15 — Spear-Phishing Email Described in DOJ Complaint
+### 2014-09 — Targeting Begins
 
-The DOJ complaint described a spear-phishing email sent to a Sony Pictures employee from an account later connected to other accounts and infrastructure discussed in the investigation.
+The complaint says that reconnaissance and spearphishing aimed at the company began in September 2014.
 
-### 2014-11-21 — Guardians of Peace Email Sent
+### 2014-09-25 — Likely Entry Point
 
-The DOJ complaint references the first Guardians of Peace email on November 21, 2014, before the overt destructive phase became public.
+An employee received an email linking to a malicious file.
 
-### 2014-11-24 — Destructive Attack Becomes Overt
+### 2014-10-15 — Further Spearphishing
 
-Sony Pictures workstations displayed a Guardians of Peace message and the destructive phase became visible inside the company.
+An email with the subject "Getting Recruited By Sony Pictures Entertainment" was sent.
 
-### 2014-12-05 — Additional Guardians of Peace Email
+### 2014-11-21 — First Message to the Company
 
-The DOJ complaint described another email sent to Sony Pictures employees claiming to be from the head of Guardians of Peace.
+The email from "Frank David" arrived.
 
-### 2014-12-17 — Additional Stolen Data Disseminated
+### 2014-11-24 — Wiper Attack
 
-The DOJ complaint said new sets of stolen Sony Pictures data were disseminated by the subjects on December 17, 2014.
+The Guardians of Peace message appeared and systems were destroyed.
 
-### 2014-12-19 — FBI Attributes the Attack to North Korea
+### 2014-12-05 — Further Email
 
-The FBI publicly concluded that the North Korean government was responsible for the Sony Pictures attack.
+Employees received a message from someone claiming to lead the group.
 
-### 2018-06-08 — Criminal Complaint Filed
+### 2014-12-17 — More Data Released
 
-The criminal complaint against Park Jin Hyok was filed in the Central District of California.
+New sets of stolen data were distributed.
 
-### 2018-09-06 — DOJ Unseals Charges
+### 2014-12-19 — FBI Statement
 
-The DOJ unsealed the complaint and announced charges tied to Sony Pictures, WannaCry, Bangladesh Bank, and other activity.
+The FBI named North Korea.
+
+### 2018-06-08 — Complaint Filed
+
+The complaint against Park was filed in federal court in Los Angeles.
+
+### 2018-09-06 — Complaint Unsealed
+
+The Justice Department announced the charges.
+
+### 2021-02-17 — Expanded Indictment
+
+Charges against three men were announced.
 
 ## Remediation & Mitigation
 
-Sony Pictures reported the incident and requested FBI assistance. The FBI emphasized that the timing of the report helped investigators identify the source of the attacks.
+Sony Pictures disconnected its network and brought in the FBI. The Justice Department said in 2018 that it had given victims specific information on how they were targeted, so that they could clean up and prevent further intrusions.
 
-The incident reinforced several defensive priorities: phishing-resistant access controls, email attachment controls, endpoint detection, backup and recovery readiness, destructive-malware playbooks, network isolation, and tested processes for taking affected environments offline without losing investigative evidence.
+General measures that fit this kind of attack:
 
-The DOJ said the FBI and prosecutors provided victims and private-sector partners with information about accounts, tactics, and techniques used by the conspiracy to support remediation and disruption. For similar incidents, organizations need offline backups, recovery exercises, privileged-access controls, and legal and communications plans for simultaneous destructive malware, data exposure, and public threats.
+- Keep backups offline and rehearse rebuilding many machines at once.
+- Block or closely inspect links in email that lead to executable files.
+- Limit administrative accounts that can reach every workstation, since a wiper needs that reach.
+- Send logs to a separate system. Here, connection logs survived when the disks did not.
+- Prepare for data theft, extortion, and destruction happening together.
+
+An earlier version presented the October 15 email as the way in. This was corrected on 2026-12-24, because the complaint points to the September 25 message.
 
 ## Sources & References
 
-- [FBI: Update on Sony Investigation](https://www.fbi.gov/contact-us/field-offices/sandiego/news/press-releases/update-on-sony-investigation) — FBI, 2014-12-19
-- [U.S. Department of Justice: Update on Sony Investigation](https://www.justice.gov/archives/opa/pr/update-sony-investigation) — U.S. Department of Justice, 2014-12-19
+- [U.S. Department of Justice: Update in Sony Investigation](https://www.justice.gov/archives/opa/pr/update-sony-investigation) — U.S. Department of Justice, 2014-12-19
 - [U.S. Department of Justice: Criminal Complaint Against Park Jin Hyok](https://www.justice.gov/archives/opa/press-release/file/1092091/dl) — U.S. Department of Justice, 2018-06-08
 - [U.S. Department of Justice: North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and) — U.S. Department of Justice, 2018-09-06
+- [U.S. Department of Justice: Three North Korean Military Hackers Indicted in Wide-Ranging Scheme to Commit Cyberattacks and Financial Crimes Across the Globe](https://www.justice.gov/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and) — U.S. Department of Justice, 2021-02-17
+- [Computerworld: Hack to cost Sony $35 million in IT repairs](https://www.computerworld.com/article/1629560/hack-to-cost-sony-35-million-in-it-repairs-2.html) — Computerworld, 2015-02-04
