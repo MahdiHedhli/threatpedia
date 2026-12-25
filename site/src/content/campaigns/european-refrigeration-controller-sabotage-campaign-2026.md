@@ -92,6 +92,13 @@ sources:
     publicationDate: "2026-12-03"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2023-25914"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-12-03"
+    accessDate: "2026-12-25"
+    archived: false
   - url: "https://www.sentinelone.com/labs/defrost-and-disrupt-an-assessment-of-europe-s-refrigeration-attacks/"
     publisher: "SentinelOne"
     publisherType: vendor
@@ -133,6 +140,13 @@ sources:
     reliability: R2
     publicationDate: "2026-11-03"
     accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.retaildetail.eu/news/food/refrigerated-display-cases-at-delhaize-supermarkets-hacked/"
+    publisher: "RetailDetail"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-11-02"
+    accessDate: "2026-12-25"
     archived: false
   - url: "https://www.lemondeinformatique.fr/cybersecurite-conformite/2026-11-06-l-etablissement-francais-du-sang-touche-par-une-cyberattaque"
     publisher: "Le Monde Informatique"
@@ -243,7 +257,7 @@ Entry in November is less clear. The Hacker News reported Danfoss as saying that
 The public reporting cited here does not establish that a specific CVE was used in the sabotage. DomainTools says exploitation of known Danfoss flaws has not been shown to be the cause. Several later findings can give a different impression:
 
 - **CVE-2026-129713**, a critical flaw in the Danfoss AK-SM 8xxA series, had no patch when BleepingComputer covered it on November 25. Danfoss planned a fix for version 5.5.x. That coverage does not say the flaw was used in the attacks. It does report the Belgian supplier Sabcobel as saying the attackers used the same vulnerability seen in France, without naming one. ANSSI's account of the French cases points to exposed interfaces and weak passwords instead.
-- **CVE-2025-41450**, an authentication flaw in AK-SM 8xxA versions before 4.2, and **CVE-2023-25915**, a flaw in AK-SM 800A versions before 3.3, were added to CISA's Known Exploited Vulnerabilities catalog on November 25. The listings show that exploitation has occurred, not where or by whom. Sekoia could not confirm that CVE-2025-41450 was used in the October wave.
+- **CVE-2025-41450**, an authentication flaw in AK-SM 8xxA versions before 4.2, and **CVE-2023-25915**, a flaw in AK-SM 800A versions before 3.3, were added to CISA's Known Exploited Vulnerabilities catalog on November 25. NVD shows that **CVE-2023-25914**, which lets a logged-in user read system files on the same older AK-SM 800A versions, was added that day too. The listings show that exploitation has occurred, not where or by whom. Sekoia could not confirm that CVE-2025-41450 was used in the October wave.
 - **An undisclosed flaw** was tried against four Sekoia decoy controllers on the evening of November 1. The request aimed to rename a user account and was blocked. Sekoia calls it potentially linked to the second wave and does not name an operator.
 
 ### Scale and damage
@@ -260,7 +274,7 @@ The public reporting cited here does not establish that a specific CVE was used 
 
 C4 names Casino, Leclerc, Coopérative U, Metro, Carrefour, and Intermarché among the affected brands, along with small butchers, a slaughterhouse, and cooperative food plants. It also says several Schneider Electric devices at small French hydroelectric plants were targeted at the same time, with moderate effects.
 
-November counts vary with the date of the report. By November 3, The Hacker News had listed incidents in Belgium, Luxembourg, Sweden, Estonia, Ireland, the Netherlands, Finland, Portugal, and Italy. The reported numbers were smaller than in France: 13 SuperValu shops in Ireland, seven Intermarché shops in Portugal, and at least 17 businesses in the Netherlands. The cause was still under investigation in some cases, including Finland. DomainTools later added Romania, Germany, and Switzerland.
+November counts vary with the date of the report. By November 3, The Hacker News had listed incidents in Belgium, Luxembourg, Sweden, Estonia, Ireland, the Netherlands, Finland, Portugal, and Italy. At least 40 Delhaize stores in Belgium had refrigeration tampered with overnight into November 2, RetailDetail reported. The reported numbers were smaller than in France: 13 SuperValu shops in Ireland, seven Intermarché shops in Portugal, and at least 17 businesses in the Netherlands. The cause was still under investigation in some cases, including Finland. DomainTools later added Romania, Germany, and Switzerland.
 
 The French blood service said no blood product was lost or altered. The attack reached cold stores maintained by a contractor. Separate monitoring and alarms caught the temperature change, and some plasma was moved to other facilities.
 
@@ -393,12 +407,14 @@ Items 1 to 8 draw on CERT-FR's alert and the U.S. fact sheet, which overlap clos
 - [CERT-EU: Cyber Brief 26-12 - November 2026](https://cert.europa.eu/publications/threat-intelligence/cb26-12/) — CERT-EU, 2026-12-01
 - [National Vulnerability Database: CVE-2023-25915](https://nvd.nist.gov/vuln/detail/CVE-2023-25915) — National Vulnerability Database, 2026-12-03
 - [National Vulnerability Database: CVE-2025-41450](https://nvd.nist.gov/vuln/detail/CVE-2025-41450) — National Vulnerability Database, 2026-12-03
+- [National Vulnerability Database: CVE-2023-25914](https://nvd.nist.gov/vuln/detail/CVE-2023-25914) — National Vulnerability Database, 2026-12-03
 - [SentinelOne: Defrost and Disrupt | An Assessment of Europe's Refrigeration Attacks](https://www.sentinelone.com/labs/defrost-and-disrupt-an-assessment-of-europe-s-refrigeration-attacks/) — SentinelOne, 2026-11-03
 - [DomainTools: European Refrigeration Systems Cyber Sabotage. An Intelligence Assessment Of The October–November 2026 Refrigeration Attacks](https://dti.domaintools.com/research/european-refrigeration-systems-cyber-sabotage) — DomainTools, 2026-11-13
 - [Sekoia: The cold chain on fire: Unpatched Danfoss controllers exploited](https://www.sekoia.com/blog/the-cold-chain-on-fire-unpatched-danfoss-controllers-exploited) — Sekoia, 2026-11-10
 - [The Record: France blames Iran for fridge cyberattacks, says some caused fires](https://therecord.media/france-blames-iran-for-fridge-cyberattacks) — The Record, 2026-11-09
 - [Yahoo Actualités: Cyberattaque contre des frigos : l'Iran mis en cause par la France, une enquête ouverte par le parquet](https://fr.news.yahoo.com/cyberattaque-contre-frigos-l-iran-201304973.html) — Yahoo Actualités, 2026-11-09
 - [The Hacker News: New Wave of Refrigeration Cyberattacks Hits Supermarkets Across Europe, Forcing Stores to Pull Food](https://thehackernews.com/2026/11/second-wave-of-cyberattacks-hits.html) — The Hacker News, 2026-11-03
+- [RetailDetail: Refrigerators at Delhaize and Carrefour supermarkets hacked](https://www.retaildetail.eu/news/food/refrigerated-display-cases-at-delhaize-supermarkets-hacked/) — RetailDetail, 2026-11-02
 - [Le Monde Informatique: L'Établissement français du sang touché par une cyberattaque](https://www.lemondeinformatique.fr/cybersecurite-conformite/2026-11-06-l-etablissement-francais-du-sang-touche-par-une-cyberattaque) — Le Monde Informatique, 2026-11-06
 - [ComplexDiscovery: France ties October supermarket fridge sabotage to Iran's IRGC and seeks arrest warrants](https://complexdiscovery.com/france-ties-october-supermarket-fridge-sabotage-to-irans-irgc-and-seeks-arrest-warrants/) — ComplexDiscovery, 2026-11-11
 - [Euronews: Iran rejects France's 'baseless accusations' on fridge cyberattacks](https://www.euronews.com/2026/11/11/iran-rejects-frances-baseless-accusations-on-fridge-cyberattacks) — Euronews, 2026-11-11
