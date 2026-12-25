@@ -34,12 +34,26 @@ sources:
     publicationDate: "2026-12-22"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US"
+    publisher: "Ivanti"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-29"
+    accessDate: "2026-12-29"
+    archived: false
+  - url: "https://status.ivanticloud.com/incidents/zjskqxlv6tcq"
+    publisher: "Ivanti"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-28"
+    accessDate: "2026-12-29"
+    archived: false
   - url: "https://status.ivanticloud.com/incidents/7s1snlgcr914"
     publisher: "Ivanti"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2026-12-24"
-    accessDate: "2026-12-24"
+    publicationDate: "2026-12-28"
+    accessDate: "2026-12-29"
     archived: false
   - url: "https://expel.com/blog/ivanti-itsm-incident-entra-app-access/"
     publisher: "Expel"
@@ -147,11 +161,11 @@ mitreMappings:
 
 In December 2026, attackers got into a database in Ivanti's cloud IT service management (ITSM) platform that held credentials customers had supplied to connect it to their own systems. The stolen credentials were then used to sign in to customers' Microsoft 365 environments, search mailboxes for more secrets, and in some cases add new credentials to keep access.
 
-Ivanti dates the first suspicious activity to December 17. It suspended all of its commercial ITSM cloud environments by December 21, and its status page still listed the service as suspended on December 24 at 18:56 UTC, with no restoration estimate. The company told cloud customers to treat every credential they had shared with the platform as compromised.
+Ivanti dates the first suspicious activity to December 17. It suspended all of its commercial ITSM cloud environments by December 21, and its advisory, updated on December 29, says the service remains suspended with no restoration estimate. The company told cloud customers to treat every credential they had shared with the platform as compromised.
 
-Microsoft tracks the activity as Storm-3429. It has not linked that name to a country or a known group. Hundreds of customers have reported attempts to use stolen credentials, according to Ivanti, which says the credentials were used in a limited number of environments. As of December 24, no source reviewed gives a count of compromised organizations or explains how the attackers reached the database.
+Microsoft tracks the activity as Storm-3429. It has not linked that name to a country or a known group. Hundreds of customers have reported attempts to use stolen credentials, according to Ivanti, which says the credentials were used in a limited number of environments. As of December 29, no source reviewed gives a count of compromised organizations or explains how the attackers reached the database.
 
-The investigation was still under way at that date. Ivanti's statements here come from its status page and from the outlets and security firms that quote its customer advisory.
+The investigation was still under way at that date. Ivanti's statements here come from its status pages, its customer advisory, and the outlets and security firms that quote that advisory.
 
 ## Technical Analysis
 
@@ -201,7 +215,9 @@ Where an application also had Azure access, the actor retrieved storage account 
 
 **Service outage.** Ivanti's status page lists 13 regional instances of ITSM and of its IT Asset Management service as down. SiliconANGLE reports that the second service was disabled as a precaution because it shares infrastructure with the first.
 
-**Customers.** Ivanti's figures measure different things. SecurityWeek reported on December 22 that Ivanti knew of only a handful of customers whose data may have been affected. CyberScoop reported that an Ivanti update the same day said hundreds of customers had reported attempts to use stolen credentials. The Hacker News says Ivanti put actual use at a limited number of environments, without a figure. Microsoft refers to multiple tenants and says each address in the main pool was used against 13 to 24 of them.
+On December 27, Ivanti moved its status updates to a [new notice](https://status.ivanticloud.com/incidents/zjskqxlv6tcq), citing a limitation in its status platform. It says this is the same incident, not a new one. The [original notice](https://status.ivanticloud.com/incidents/7s1snlgcr914) has been labeled "Resolved" since December 28, but its text says the service status has not changed. As of December 29, Ivanti's advisory promises customers at least a few days' notice before any tenant is turned back on. It says environments will be upgraded to version 2027.1 during restoration and that an outside incident response firm will provide attestation.
+
+**Customers.** Ivanti's figures measure different things. SecurityWeek reported on December 22 that Ivanti knew of only a handful of customers whose data may have been affected. Ivanti's advisory, as read on December 29, puts that number at one and says the investigation continues. CyberScoop reported that an Ivanti update on December 22 said hundreds of customers had reported attempts to use stolen credentials. The Hacker News says Ivanti put actual use at a limited number of environments, without a figure. Microsoft refers to multiple tenants and says each address in the main pool was used against 13 to 24 of them.
 
 **Not reported as affected.** SiliconANGLE reports that the on-premises and public sector versions of ITSM were not affected. The Hacker News says a separate FedRAMP environment, used for US government customers, stayed online with no impact seen. According to Help Net Security, Ivanti says no compromise has been reported outside the ITSM platform.
 
@@ -231,11 +247,17 @@ Ivanti tells all commercial cloud customers to consider shared credentials compr
 ### 2026-12-24 — Still offline
 The status page reports the suspension unchanged at 18:56.
 
+### 2026-12-27 — Status updates move
+Ivanti opens a new status notice at 19:33 for the same outage. It marks the original notice "Resolved" the next day, with service still suspended.
+
+### 2026-12-29 — No restoration date
+Ivanti updates its advisory. ITSM and IT Asset Management remain suspended.
+
 ## Remediation & Mitigation
 
 **For Ivanti ITSM cloud customers**
 
-- Replace every credential shared with the platform now, starting with email and identity integrations. Ivanti says matching changes on its side can wait until service returns, according to The Hacker News.
+- Replace every credential shared with the platform now, starting with email and identity integrations. Ivanti says this includes credentials shared with its IT Asset Management service. It also says matching changes on its side can wait until service returns, according to The Hacker News.
 - Remove all secrets on the affected applications, including older and test ones. Obsidian saw two different secrets accepted for one application.
 - Consider disabling the affected service principals during the investigation. Microsoft advises disabling them, not deleting them.
 - Check every application in the tenant, not only Ivanti's, for secrets, certificates, owners, or permissions added since December 17. Microsoft saw added secrets set to expire in December 2028.
@@ -257,14 +279,16 @@ The status page reports the suspension unchanged at 18:56.
 
 - User agents: `python-requests/2.31.0`, `Python-urllib/3.12`, and `curl/7.88.1`. Microsoft notes that all three are common.
 - Address seen by both Expel and Obsidian during later activity on December 20: `101.32.207[.]229`
-- Microsoft's post lists 24 addresses in total. Expel cautions that Ivanti's own list includes two registered to Microsoft, which should be reviewed in context and not blocked.
+- Microsoft's post lists 24 addresses in total. Expel cautioned that Ivanti's own list included two registered to Microsoft. Ivanti removed two Microsoft addresses as false positives on December 23, so blocklists built from earlier versions should be corrected.
 
 Nomios warns that finding none of the known indicators does not show that an environment is clean.
 
 ## Sources & References
 
 - [Microsoft: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) — Microsoft, 2026-12-22
-- [Ivanti: Ivanti IT Service Management Down](https://status.ivanticloud.com/incidents/7s1snlgcr914) — Ivanti, 2026-12-24
+- [Ivanti: Ivanti IT Service Management Security Incident](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US) — Ivanti, 2026-12-29
+- [Ivanti: Ivanti IT Service Management Down (current notice)](https://status.ivanticloud.com/incidents/zjskqxlv6tcq) — Ivanti, 2026-12-28
+- [Ivanti: Ivanti IT Service Management Down (original notice)](https://status.ivanticloud.com/incidents/7s1snlgcr914) — Ivanti, 2026-12-28
 - [Expel: Ivanti ITSM cloud incident: Entra app access via shared secrets](https://expel.com/blog/ivanti-itsm-incident-entra-app-access/) — Expel, 2026-12-22
 - [Obsidian Security: Ivanti Integration: Suspicious Client Secret Sign-Ins in Multiple Customer Tenants](https://www.obsidiansecurity.com/incident-watch/ivanti-integration-suspicious-client-secret-sign-ins-in-multiple-customer-tenants) — Obsidian Security, 2026-12-21
 - [Nomios: Ivanti ITSM incident: Technical analysis, Microsoft 365 threat hunting and remediation guidance](https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-technical-analysis/) — Nomios, 2026-12-22
