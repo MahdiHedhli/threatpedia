@@ -7,7 +7,7 @@ attackType: "Voice Phishing and Data Extortion"
 severity: high
 sector: "Financial Services, Legal, Healthcare, Technology, and Other Industries"
 geography: "Primarily the United States; also Australia and the United Kingdom"
-threatActor: "UNC6671 and related clusters"
+threatActor: "UNC6671 BlackFile"
 attributionConfidence: A3
 reviewStatus: draft_ai
 confidenceGrade: B
@@ -232,6 +232,8 @@ The companies agree on the method and on many of the links between brands. They 
 - **ReliaQuest:** Helix shares infrastructure traits with both BlackFile and ShinyHunters, but the evidence falls short of confirmed attribution.
 
 The role of [ShinyHunters](/threat-actors/shinyhunters/) is another point of difference. Microsoft connects Storm-3121 to it. Google assessed in May that ShinyHunters and UNC6671 operate independently, although UNC6671 had borrowed the ShinyHunters name in at least one threat. Falcon says on its leak site that it works only with Redact.
+
+The header names UNC6671 because that is Google's attribution. It is graded A3, medium confidence, because the single-group view rests on one vendor.
 
 No government has publicly named the people responsible in the sources reviewed.
 
