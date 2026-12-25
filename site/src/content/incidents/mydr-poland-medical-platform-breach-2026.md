@@ -48,6 +48,13 @@ sources:
     publicationDate: "2026-08-12"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://uodo.gov.pl/pl/138/4585"
+    publisher: "UODO"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-09-25"
+    accessDate: "2026-12-25"
+    archived: false
   - url: "https://nowybiuletyn.uodo.gov.pl/podsumowanie-miesiecy-lipiec-sierpien-2026-r/?pdf=3094"
     publisher: "UODO"
     publisherType: government
@@ -223,7 +230,7 @@ The Record reported on October 1 that "Fingerprint" had claimed the MyDr breach,
 
 **Motive is disputed.** Prime Minister Donald Tusk said on August 13 that the attack looked like an attempt to extort a ransom from the company. The NIL guide also refers to a ransom demand. Gawkowski said on the same day as Tusk that the data had not been used in any extortion attempt; asked whether the attackers had demanded a ransom, he said the information was classified. The attackers described their approach to MyDr as an offer to sell the results of a security audit. Rzeczpospolita reported that the person presents themselves as an ethical hacker, denies acting for profit, and says the data will not be put up for sale.
 
-The Medyc breach is a separate incident at another vendor, Qbusoft. Officials estimated that it could affect up to 5 million people. In late September, Gawkowski said the cybercrime bureau was examining it within a wider probe that includes MyDr.
+The Medyc breach is a separate incident at another vendor, Qbusoft. Poland's data protection authority, UODO, cited media reports that it could affect up to 5 million people. That matches the attackers' own claim. No official count was found in searches on December 25, 2026. In late September, Gawkowski said the cybercrime bureau was examining it within a wider probe that includes MyDr.
 
 ## Timeline
 
@@ -286,6 +293,7 @@ Alert Medyczny reports that UODO's inspection has finished without published res
 - [Polish Ministry of Digital Affairs: Reply to parliamentary interpellation no. 19215 (in Polish)](https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDXRJ9N/i19215-o1.pdf) — Polish Ministry of Digital Affairs, 2026-09-07
 - [Polish Police: Komunikat dotyczący wycieku danych pacjentów z systemu informatycznego](https://policja.pl/pol/aktualnosci/280723,Komunikat-dotyczacy-wycieku-danych-pacjentow-z-systemu-informatycznego.html) — Polish Police, 2026-08-18
 - [UODO: Administrator musi zgłosić wyciek, do którego doszło w podmiocie przetwarzającym](https://uodo.gov.pl/pl/138/4538) — UODO, 2026-08-12
+- [UODO: Miliony Polaków poszkodowane. Po nowym wycieku danych medycznych PUODO zapowiada kontrolę](https://uodo.gov.pl/pl/138/4585) — UODO, 2026-09-25
 - [UODO: Podsumowanie miesięcy: lipiec-sierpień 2026 r.](https://nowybiuletyn.uodo.gov.pl/podsumowanie-miesiecy-lipiec-sierpien-2026-r/?pdf=3094) — UODO, 2026-09-02
 - [Naczelna Izba Lekarska: Postępowanie po naruszeniu: gabinet korzystający z systemu MyDr](https://nil.org.pl/uploaded_files/art_1786618464_postepowanie-po-naruszeniu-mydr-przewodnik.pdf) — Naczelna Izba Lekarska, 2026-08-12
 - [Zaufana Trzecia Strona: Hakerzy twierdzą, że ukradli dane ponad 18 milionów Polek i Polaków z firmy MyDr](https://zaufanatrzeciastrona.pl/post/hakerzy-twierdza-ze-ukradli-dane-ponad-18-milionow-polek-i-polakow-z-firmy-mydr/) — Zaufana Trzecia Strona, 2026-08-10
