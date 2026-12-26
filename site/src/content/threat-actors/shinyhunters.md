@@ -292,12 +292,12 @@ The people charged or convicted so far come from different periods and countries
 
 **Convicted.** Sebastien Raoult, a French national, was arrested in Morocco in 2022 and extradited to the United States in January 2023. On January 9, 2024, Raoult was sentenced to three years in prison and ordered to pay more than $5 million in restitution for conspiracy to commit wire fraud and aggravated identity theft.
 
-**Charged in the United States.** An indictment returned in December 2025 and unsealed on December 21, 2026, names two French nationals:
+**Charged in the United States.** An indictment returned in December 2025 and unsealed on December 21, 2026, charges two French nationals:
 
-- Adel Zohair El Mainy is charged with conspiracy, conspiracy to commit wire fraud, wire fraud, and aggravated identity theft. Prosecutors allege that El Mainy extorted at least 30 organizations between July 2023 and June 2025, demanding more than $30 million and receiving more than $6.9 million.
-- Rafael Lenoir is charged with conspiracy and conspiracy to commit wire fraud.
+- One is charged with conspiracy, conspiracy to commit wire fraud, wire fraud, and aggravated identity theft. Prosecutors allege that this defendant extorted at least 30 organizations between July 2023 and June 2025, demanding more than $30 million and receiving more than $6.9 million.
+- The other is charged with conspiracy and conspiracy to commit wire fraud.
 
-Both are in custody in France, where they also face prosecution. The Justice Department says El Mainy was arrested in June 2025 and Lenoir in September 2025. KrebsOnSecurity gives June 2025 for both, spells Lenoir's first name Raphael, and lists Lenoir as a year older than the Justice Department does. The charges are allegations, and the release does not connect either defendant to the 2026 intrusions.
+Both are in custody in France, where they also face prosecution. The Justice Department says one was arrested in June 2025 and the other in September 2025, while KrebsOnSecurity gives June 2025 for both. The charges are allegations that have not been proven in court, and the release does not connect either defendant to the 2026 intrusions.
 
 **Suspect held in the Netherlands.** Dutch police arrested a 24-year-old man on September 15, 2026, on suspicion of taking part in a criminal organization. They did not name him. The FBI said he is one of the alleged leaders, and that the suspect and associates allegedly breached more than 140 organizations and took at least $70 million in extortion payments. He is also suspected of trying to arrange two killings abroad, which police describe as separate from the ShinyHunters investigation. At a hearing on December 21, prosecutors alleged that he led the group from March 2025 to September 2026, KrebsOnSecurity reported. He denied the murder-for-hire allegations and described his work for the group as server maintenance. The court kept him in custody.
 
