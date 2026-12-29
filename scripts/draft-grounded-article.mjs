@@ -228,7 +228,8 @@ function frontmatter(packet, createdAt) {
       `platform: ${yamlString(firstAffectedProduct(packet))}`,
       'severity: medium',
       'status: unknown',
-      'isZeroDay: true',
+      // Only a packet that records exploitation before disclosure supports the zero-day label.
+      `isZeroDay: ${packet.key_dates?.exploited_before_disclosure === 'yes'}`,
       `disclosedDate: ${yamlString(date)}`,
       `cisaKev: ${packet.kev_status?.in_kev ? 'true' : 'false'}`,
       'reviewStatus: "draft_ai"',

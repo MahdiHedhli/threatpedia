@@ -293,7 +293,7 @@ YAML frontmatter fields (all required unless marked optional):
   platform: string — affected software with version (e.g., "FortiClient EMS < 7.4.1")
   severity: enum — critical | high | medium | low
   status: enum (optional, default "unknown") — active | patched | mitigated | unknown
-  isZeroDay: boolean (optional, default true)
+  isZeroDay: boolean — true only when a cited source says the flaw was exploited before a fix or disclosure
   disclosedDate: date (optional) — when publicly disclosed
   patchDate: date (optional) — when vendor released fix
   researcher: string (optional) — who discovered it
@@ -331,7 +331,7 @@ How the vulnerability is exploited step-by-step:
 Signatures, behavioral indicators, log patterns to detect exploitation.
 
 ## Indicators of Compromise
-IOCs from observed exploitation. Grouped by type with ### headings.
+Optional: include only when a cited source lists indicators. Grouped by type with ### headings.
 
 ## Pre-Patch Mitigations
 Workarounds available before/without the patch.

@@ -1,0 +1,30 @@
+{
+  "unique-id": [
+    "site/src/content/incidents/art-template-npm-supply-chain-compromise-2026.md",
+    "site/src/content/incidents/cisa-contractor-aws-govcloud-key-exposure-2026.md",
+    "site/src/content/incidents/dutch-police-ncsc-disrupts-proxylib-linked-botnet-2026.md",
+    "site/src/content/incidents/fireeye-red-team-tools-breach-2020.md",
+    "site/src/content/incidents/indonesia-cyber-scam-center-raids-2026.md",
+    "site/src/content/incidents/interpol-operation-ramz-mena-cybercrime-crackdown-2026.md",
+    "site/src/content/incidents/mistral-ai-python-sdk-pypi-backdoor-2026.md",
+    "site/src/content/incidents/moveit-transfer-clop-mass-exploitation-2023.md",
+    "site/src/content/incidents/node-ipc-npm-supply-chain-attack-2026.md",
+    "site/src/content/incidents/scam-disruption-week-industrial-scam-crackdown-2026.md",
+    "site/src/content/incidents/tanstack-npm-supply-chain-compromise-2026.md",
+    "site/src/content/incidents/thorchain-gg20-vault-exploit-2026.md",
+    "site/src/content/incidents/twitter-social-engineering-attack-2020.md",
+    "site/src/content/incidents/volt-typhoon-critical-infrastructure-2023.md",
+    "site/src/content/zero-days/chromadb-pre-auth-rce-cve-2026-45829.md",
+    "site/src/content/zero-days/exim-bdat-use-after-free-cve-2026-45185.md",
+    "site/src/content/zero-days/microsoft-exchange-server-cve-2023-21529.md",
+    "site/src/content/zero-days/nx-nx-console-cve-2026-48027.md",
+    "site/src/content/zero-days/opendcim-install-config-poisoning-rce-chain-cve-2026-28515-cve-2026-28517.md",
+    "site/src/content/zero-days/palo-alto-networks-pan-os-cve-2026-0257.md",
+    "site/src/content/zero-days/papercut-ng-mf-cve-2023-27351.md",
+    "site/src/content/zero-days/tanstack-tanstack-cve-2026-45321.md"
+  ],
+  "source-authority": [
+    "site/src/content/incidents/fbi-dcsnet-surveillance-breach-2026.md",
+    "site/src/content/incidents/lg-energy-solution-cyberattack-2026.md"
+  ]
+}

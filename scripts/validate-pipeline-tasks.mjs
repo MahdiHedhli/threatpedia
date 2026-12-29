@@ -11,7 +11,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { SCHEMA_REVIEW_STATUSES } from './pipeline-schema.mjs';
+import { SCHEMA_MIN_SOURCES, SCHEMA_REVIEW_STATUSES } from './pipeline-schema.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -186,7 +186,7 @@ function validateAcceptance(task, issues, isNew) {
   }
 
   for (const [field, minimum] of [
-    ['min_sources', 0],
+    ['min_sources', SCHEMA_MIN_SOURCES],
     ['min_h2_sections', 1],
     ['min_mitre_mappings', 0],
   ]) {

@@ -54,7 +54,9 @@ manual operator use; do not wire into the scheduled flow.
 | `.github/workflows/pipeline-dispatcher.yml` | GitHub Actions cron workflow — dispatches tasks to agents | Hourly + manual dispatch |
 | `.github/workflows/pipeline-post-merge-audit.yml` | GitHub Actions push workflow — re-validates changed merged content on `main` and opens/updates an audit issue on failure | Push to `main` + manual dispatch |
 | `scripts/pipeline-run-task.mjs` | Node script — agent-agnostic task runner and validator | Invoked by the dispatcher, executed under the agent's subscription |
-| `scripts/validate-content-corpus.mjs` | Shared content validator for PR gating and post-merge audits | Invoked by workflows, reads newline-delimited changed-file lists |
+| `scripts/validate-content-corpus.mjs` | Shared content validator for PR gating and post-merge audits | Invoked by workflows, reads changed-file lists; `--all` checks the whole corpus |
+| `scripts/content-standards.mjs` + `scripts/text-safety.mjs` | The rules that CI and the author's own check share | Imported by both validators |
+| `scripts/check-indicators.mjs` | Looks for an article's indicators in the sources it cites | By hand; not part of CI |
 
 `.github/pipeline/config.yml` holds queue limits, circuit-breaker thresholds,
 validation gates, and discovery feed config. It is the single tunable knob
@@ -197,7 +199,9 @@ discovery queues are open, validated, and stable.
      The B1 queue remains `draftingAllowed: false`; approval is recorded in
      the B2 packet. The grounded drafter must write only from packet claims and
      packet source URLs. Placeholder URLs, unmarked factual sentences, and URLs
-     absent from the packet are fidelity failures. Supported archetype lanes are
+     absent from the packet are fidelity failures. Remove the
+     `<!-- claims: ... -->` markers before opening an article PR, because CI
+     rejects HTML comments. Supported archetype lanes are
      `incident`, `zero-day`, `campaign`, `threat-actor`, and `malware-family`.
      B2 does not authorize B3-scale backfill until a sample passes fidelity QA.
    - **VulnCheck KEV prefill:** operators may run
@@ -238,6 +242,14 @@ discovery queues are open, validated, and stable.
      `publisherType: government` source to match the Astro campaign schema;
      incidents, zero-days, and threat-actor articles require at least two
      non-media sources unless one government source is present.
+   - `scripts/content-standards.mjs` holds the rules that `--validate` and CI
+     both enforce: at least 3 sources, source authority, at least 1 ATT&CK
+     mapping (3 for threat actors), no editorial commentary words, an explicit
+     `isZeroDay`, an ID that no other article uses, and plain Markdown only
+     (see "Article text rules" below). A task's `acceptance` block can raise the
+     source and mapping minimums but not lower them.
+   - Zero-day articles include `Indicators of Compromise` only when a cited
+     source lists indicators. It goes right before `Disclosure Timeline`.
    - Article frontmatter may include an optional `generation` object for
      internal auditability. When present, it must include non-empty `provider`
      and `model` fields and may include `tool`, `agent`, `lane`, `surface`, and
@@ -379,7 +391,31 @@ same queue/validation path as discovery-generated tasks.
 | Pipeline heartbeat | `pipeline-dispatcher.yml`; one Issue labeled `pipeline/heartbeat` | No new task for 7 days, a discovery workflow that is not active, or no push for 45 days | `config.yml` (`supervision.*`) |
 | Circuit breaker | `pipeline-dispatcher.yml` (via `scripts/pipeline-config.mjs`) | 3 failures in 120min → Issue + halt; 60min cooldown | `config.yml` (`circuit_breaker.*`) |
 | Dependency blocking | `pipeline-dispatcher.yml` | Per-task `depends_on[]` | Task file |
-| Validation gates | `pipeline-run-task.mjs --validate` | See `config.yml` `validation.*` | `config.yml` |
+| Validation gates | `pipeline-run-task.mjs --validate` and `pipeline-validate.yml` | One rule set for both | `scripts/content-standards.mjs` |
+| Article PR scope | `pipeline-validate.yml` | An article PR may change only article files and `.github/pipeline/tasks/TASK-*.json`; anything else needs its own PR | Workflow |
+| Known failures | `scripts/content-baseline.json` | A listed failure warns; anything new fails. The file can only shrink | Script |
+
+**Article text rules:** articles are plain `.md`. CI rejects raw HTML and HTML
+comments outside code, `.mdx`, hidden or bidirectional characters, remote
+images, links that aren't http(s), `mailto:`, a site path or a `#fragment`,
+punycode or non-ASCII hosts, addresses with a user name in them, and link text
+that is, or contains, the address of a different site from the one it opens. Put
+placeholders such as `<version>` in backticks. Keep each inline code span on one
+line. The file name is the page address: no `slug` line, no subfolders.
+
+**Read these yourself:** the validator's report ends with the statements no
+script can judge: the `isZeroDay` value with the sentences about exploitation
+timing, and every sentence with a fixed version. It never affects the result.
+Compare each one with the cited sources before approving.
+
+**Baseline:** when an article listed in `scripts/content-baseline.json` is
+fixed, its entry becomes stale and the `--all` report asks for the line to be
+removed. That takes a separate PR, because article PRs can't change `scripts/`.
+
+**Indicator check:** `node scripts/check-indicators.mjs <article.md>` opens each
+cited source and reports every network or file indicator as found, not found, or
+unverified. A match shows only that the page contains the text, not that the
+indicator is malicious.
 
 **Public prose guardrails:** generated article body text must not leak internal
 workflow language such as "this article," "this report," `reviewStatus`,
@@ -660,12 +696,24 @@ fallback fires. There is no duplicated primary constant.
 
 ### Path A — `pipeline-validate.yml` (file-state rule)
 
-Fires on every PR that touches `site/src/content/**/*.md[x]`. It has no
-task-id context, so it distinguishes intent from what the git diff shows:
+Fires on every PR that touches `site/**`, `scripts/**`,
+`.github/pipeline/data/**` or the workflow itself. Every changed article is
+checked by the validator on `main`, not the copy in the PR. A PR with no articles
+runs its own validator over the whole corpus, plus the script tests. The report
+goes to the job summary; the PR comment and label are best effort, because a
+fork's token can't write.
+
+GitHub runs the workflow file from the PR itself, so this check can't protect
+itself. The control is the code owner's review of anything under `.github/`: look
+for it in the file list before trusting a green check. Two open PRs can also pick
+the same new ID and both pass; the post-merge audit catches that.
+
+The check has no task-id context, so it distinguishes intent from what the git
+diff shows:
 
 | File state on this PR | Required `reviewStatus` | Rationale |
 |---|---|---|
-| **New** (added, not on `main` before) | Must be `draft_ai` | Draft-generation — new articles begin as AI drafts awaiting review. |
+| **New** (added or renamed, not on `main` before) | Must be `draft_ai` | Draft-generation — new articles begin as AI drafts awaiting review. |
 | **Edited** (existed on `main`, modified) | Any schema-enum value | Review / backfill / reprocess work is allowed to preserve live states. No forced downgrade. |
 
 This is the hard gate a PR must pass before it can merge to `main`. It

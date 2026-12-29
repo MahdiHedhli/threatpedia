@@ -424,7 +424,7 @@ const zeroDays = defineCollection({
     platform: z.string(),
     severity: severity,
     status: z.enum(['active', 'patched', 'mitigated', 'unknown']).default('unknown'),
-    isZeroDay: z.boolean().default(true),
+    isZeroDay: z.boolean(),
     disclosedDate: z.coerce.date().optional(),
     patchDate: z.coerce.date().optional(),
     researcher: z.string().optional(),

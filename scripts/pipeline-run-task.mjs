@@ -37,9 +37,21 @@ import {
   SCHEMA_GENERATED_BY_VALUES,
   SCHEMA_MAPPING_CONFIDENCE_VALUES,
   SCHEMA_MITRE_TACTICS,
+  SCHEMA_OPTIONAL_H2_BY_TYPE,
   SCHEMA_REQUIRED_H2_BY_TYPE,
   SCHEMA_REVIEW_STATUSES,
 } from './pipeline-schema.mjs';
+import {
+  EDITORIAL_WORDS,
+  buildIdIndex,
+  formatSourceAuthorityRule,
+  getContentStandardResults,
+  getH2HeadingIssues,
+  getMinH2Sections,
+  getMinMitreMappings,
+  getMinSources,
+  readBaseline,
+} from './content-standards.mjs';
 import {
   getAtlasMappingValidationIssues,
   getFrameworkMappingValidationIssues,
@@ -52,46 +64,7 @@ const ROOT = resolve(__dirname, '..');
 const TASKS_DIR = resolve(ROOT, '.github/pipeline/tasks');
 const CONTENT_DIR = resolve(ROOT, 'site/src/content');
 
-// ── Editorial commentary words (EDIT-RULE-030) ─────────────────────────────
-const EDITORIAL_WORDS = [
-  'notably', 'significantly', 'interestingly', 'importantly',
-  'remarkably', 'unfortunately', 'surprisingly', 'crucially',
-  'strikingly', 'alarmingly', 'disturbingly', 'fascinatingly',
-  'sophisticated', 'unprecedented', 'exceptionally',
-];
-const EDITORIAL_RE = new RegExp(`\\b(${EDITORIAL_WORDS.join('|')})\\b`, 'gi');
 const SOURCE_BODY_LINE_RE = /^\s*-\s+\[(.+?):\s+(.+)\]\((https?:\/\/[^\s)]+)\)\s+([—–-])\s+(.+?),\s+(\d{4}-\d{2}-\d{2})\s*$/;
-const SOURCE_AUTHORITY_TYPES = new Set(['government', 'vendor', 'research', 'community']);
-
-function formatSourceAuthorityRule(taskType) {
-  if (taskType === 'campaign') {
-    return 'campaigns require at least 1 government source';
-  }
-  return 'non-campaign articles require at least 2 non-media sources unless 1 government source is present';
-}
-
-function getSourceAuthorityIssues(taskType, sources) {
-  if (!Array.isArray(sources) || sources.length === 0) return [];
-
-  const governmentCount = sources.filter(
-    (source) => String(source?.publisherType || '').trim() === 'government'
-  ).length;
-  const nonMediaCount = sources.filter((source) =>
-    SOURCE_AUTHORITY_TYPES.has(String(source?.publisherType || '').trim())
-  ).length;
-
-  if (taskType === 'campaign') {
-    return governmentCount > 0
-      ? []
-      : ['Campaign source policy: at least 1 source must have publisherType: "government".'];
-  }
-
-  if (governmentCount === 0 && nonMediaCount < 2) {
-    return ['Source authority policy: non-campaign articles need at least 2 non-media sources unless 1 government source is present.'];
-  }
-
-  return [];
-}
 
 // ── Stage-aware reviewStatus rule matching ─────────────────────────────────
 // A task's acceptance.review_status is a declarative contract the validator
@@ -301,7 +274,7 @@ ${SOURCE_SCHEMA}`,
   platform: string — affected software with version range
   severity: enum — critical | high | medium | low
   status: enum — active | patched | mitigated | unknown
-  isZeroDay: boolean (default true)
+  isZeroDay: boolean (required) — true only when a cited source says the flaw was exploited before a fix or disclosure; otherwise false
   disclosedDate: date (optional) — when publicly disclosed
   patchDate: date (optional) — when patch was released
   researcher: string (optional) — who discovered it
@@ -325,10 +298,10 @@ ${FRAMEWORK_MAPPING_SCHEMA}`,
   ## Summary — what the vulnerability is, scope of affected systems, significance
   ## Exploit Chain — step-by-step using ### Stage N: Title format
   ## Detection Guidance — network signatures, host indicators, log patterns
-  ## Indicators of Compromise — network, log, and host indicators
+  ## Indicators of Compromise — optional; include only when a cited source lists indicators, and only those indicators
   ## Disclosure Timeline — chronological using ### YYYY-MM-DD — Event format
   ## Sources & References — each source as a markdown hyperlink: [Publisher: Title](url). Must match frontmatter sources array.`,
-    requiredFields: ['title', 'cve', 'type', 'platform', 'severity', 'reviewStatus', 'generatedBy', 'generatedDate'],
+    requiredFields: ['title', 'cve', 'type', 'platform', 'severity', 'isZeroDay', 'reviewStatus', 'generatedBy', 'generatedDate'],
     idField: 'exploitId',
     idPattern: /^TP-EXP-\d{4}-\d{4}$/,
   },
@@ -346,7 +319,7 @@ function buildRules(task) {
   1. reviewStatus: ${formatReviewStatusRule(rsRule)}
   2. generatedBy MUST be one of the canonical agent identities (${SCHEMA_GENERATED_BY_VALUES.join(', ')})
   3. sources MUST be structured objects in frontmatter (not just prose in body)
-     — Minimum 3 source objects
+     — Minimum ${getMinSources(acceptance.min_sources)} source objects
      — ${formatSourceAuthorityRule(task.type)}
      — URLs must be real and verifiable (never fabricate)
      — Every source MUST have a publicationDate (for living resources like MITRE ATT&CK or NVD, use last-modified or access date)
@@ -356,7 +329,7 @@ function buildRules(task) {
   6. Every H2 heading must have a blank line before it
   7. Public article prose must not mention internal article/report/content-model framing, editorial workflow, reviewStatus values, attribution confidence labels, confidence grades, frontmatter, slugs, or collection/list/page terminology
   8. exploitId format is TP-EXP-YYYY-NNNN (year-namespaced per ADR 0007)
-  9. H2 headings must match the canonical set for ${task.type}: ${(SCHEMA_REQUIRED_H2_BY_TYPE[task.type] || []).join(' | ')}
+  9. H2 headings must match the canonical set for ${task.type}: ${(SCHEMA_REQUIRED_H2_BY_TYPE[task.type] || []).join(' | ')}${Object.keys(SCHEMA_OPTIONAL_H2_BY_TYPE[task.type] || {}).map(heading => ` (optional: ${heading})`).join('')}
   10. Sources & References body section must use markdown hyperlinks that exactly match frontmatter:
      — Format: - [Publisher: Title](https://...) — Publisher, YYYY-MM-DD
      — Every frontmatter source URL must appear in the body exactly once
@@ -368,7 +341,9 @@ function buildRules(task) {
   14. Optional generation metadata is allowed only in frontmatter, not public prose; if present it must include non-empty provider and model fields and may include lane/surface for provenance
   15. Do not add ATLAS because a topic is broadly AI-adjacent; require article evidence that an AI/ML system was targeted, abused as tooling, bypassed as a control, or compromised in the ML supply chain
   16. Canonical publisher aliases must be normalized in frontmatter and body
-  17. The Astro build must pass: cd site && npm run build`;
+  17. Plain Markdown only: no raw HTML, HTML comments, hidden characters, remote images, or links whose text names another site; put placeholders such as <version> in backticks
+  18. IDs must not be used by any other article
+  19. The Astro build must pass: cd site && npm run build`;
 }
 
 // ── CLI Parsing ─────────────────────────────────────────────────────────────
@@ -902,9 +877,9 @@ function buildPullRequestBody(task, articleFile) {
     '## Validation',
     '',
     `- Local validator: \`node scripts/pipeline-run-task.mjs --task ${task.task_id} --validate\``,
-    `- Minimum sources: \`${acceptance.min_sources ?? 3}\``,
-    `- Minimum H2 sections: \`${acceptance.min_h2_sections ?? 5}\``,
-    `- Minimum MITRE mappings: \`${acceptance.min_mitre_mappings ?? 1}\``,
+    `- Minimum sources: \`${getMinSources(acceptance.min_sources)}\``,
+    `- Minimum H2 sections: \`${getMinH2Sections(task.type, acceptance.min_h2_sections)}\``,
+    `- Minimum MITRE mappings: \`${getMinMitreMappings(task.type, acceptance.min_mitre_mappings)}\``,
     '',
     'Opened via the one-step pipeline wrapper so PR creation and task-state recording stay in sync.',
     '',
@@ -1146,10 +1121,10 @@ ${schema.bodySpec}
 ── ACCEPTANCE CRITERIA ────────────────────────────────────────────────────────
 
   frontmatter_valid:     ${acceptance.frontmatter_valid ?? true}
-  min_sources:           ${acceptance.min_sources ?? 3} (structured objects in frontmatter)
+  min_sources:           ${getMinSources(acceptance.min_sources)} (structured objects in frontmatter)
   source_authority:      ${formatSourceAuthorityRule(task.type)}
-  min_h2_sections:       ${acceptance.min_h2_sections ?? 5}
-  min_mitre_mappings:    ${acceptance.min_mitre_mappings ?? 1}
+  min_h2_sections:       ${getMinH2Sections(task.type, acceptance.min_h2_sections)}
+  min_mitre_mappings:    ${getMinMitreMappings(task.type, acceptance.min_mitre_mappings)}
   review_status:         ${formatReviewStatusRule(acceptance.review_status)}
   edit_rule_030:         no editorial commentary words
   astro_build:           must pass
@@ -1317,15 +1292,7 @@ function validateOutput(task, explicitFile) {
     }
 
     // ── 6. Structured sources in frontmatter ──────────────────────────────
-    const minSources = acceptance.min_sources ?? 3;
     const sources = Array.isArray(frontmatter.sources) ? frontmatter.sources : [];
-    const sourceCount = sources.length;
-
-    if (sourceCount < minSources) {
-      issues.push(`Only ${sourceCount} structured source(s) in frontmatter (need ${minSources}+). Sources must be YAML objects with url, publisher, publisherType, reliability — not just prose in the body.`);
-    }
-
-    issues.push(...getSourceAuthorityIssues(task.type, sources));
 
     for (let i = 0; i < sources.length; i++) {
       const source = sources[i] || {};
@@ -1341,11 +1308,7 @@ function validateOutput(task, explicitFile) {
     }
 
     // ── 7. MITRE mappings in frontmatter ──────────────────────────────────
-    const minMitre = acceptance.min_mitre_mappings ?? 1;
     const mitreMappings = Array.isArray(frontmatter.mitreMappings) ? frontmatter.mitreMappings : [];
-    if (mitreMappings.length < minMitre) {
-      issues.push(`Only ${mitreMappings.length} MITRE mapping(s) in frontmatter (need ${minMitre}+). Add mitreMappings array with techniqueId, techniqueName fields.`);
-    }
 
     issues.push(...getMitreMappingValidationIssues(mitreMappings));
 
@@ -1368,26 +1331,26 @@ function validateOutput(task, explicitFile) {
     issues.push(...getFrameworkMappingValidationIssues(frameworkMappings));
 
     // ── 8. Exact H2 section headings ───────────────────────────────────────
-    const requiredH2 = SCHEMA_REQUIRED_H2_BY_TYPE[task.type] || [];
     const actualH2 = getBodyH2Headings(body);
-    const minH2 = acceptance.min_h2_sections ?? requiredH2.length;
+    const minH2 = getMinH2Sections(task.type, acceptance.min_h2_sections);
 
     if (actualH2.length < minH2) {
       issues.push(`Only ${actualH2.length} H2 section(s) (need ${minH2}+)`);
     }
 
-    const missingH2 = requiredH2.filter(heading => !actualH2.includes(heading));
-    const unexpectedH2 = actualH2.filter(heading => !requiredH2.includes(heading));
-    const duplicateH2 = actualH2.filter((heading, index) => actualH2.indexOf(heading) !== index);
+    const h2Issues = getH2HeadingIssues(task.type, actualH2);
 
-    for (const heading of missingH2) {
+    for (const heading of h2Issues.missing) {
       issues.push(`Missing required H2 section: "${heading}"`);
     }
-    if (unexpectedH2.length > 0) {
-      issues.push(`Unexpected H2 section(s) for ${task.type}: ${unexpectedH2.join(', ')}`);
+    if (h2Issues.unexpected.length > 0) {
+      issues.push(`Unexpected H2 section(s) for ${task.type}: ${h2Issues.unexpected.join(', ')}`);
     }
-    if (duplicateH2.length > 0) {
-      issues.push(`Duplicate H2 section(s): ${[...new Set(duplicateH2)].join(', ')}`);
+    if (h2Issues.duplicate.length > 0) {
+      issues.push(`Duplicate H2 section(s): ${h2Issues.duplicate.join(', ')}`);
+    }
+    if (h2Issues.misplaced.length > 0) {
+      issues.push(`Misplaced H2 section(s): ${h2Issues.misplaced.join(', ')}`);
     }
 
     // ── 9. Sources section in body (exact format + URL parity) ────────────
@@ -1443,26 +1406,23 @@ function validateOutput(task, explicitFile) {
       }
     }
 
-    // ── 10. EDIT-RULE-030: editorial commentary words ─────────────────────
-    const bodyLines = body.split('\n');
-    const editorialHits = [];
-    for (let i = 0; i < bodyLines.length; i++) {
-      const line = bodyLines[i];
-      if (line.startsWith('#') || line.startsWith('```') || line.startsWith('  - url:')) continue;
-      if (/^\s*-\s*\[.*\]\(https?:\/\//.test(line)) continue;
-      const match = line.match(EDITORIAL_RE);
-      if (match) {
-        editorialHits.push({ line: i + 1, word: match[0], context: line.trim().substring(0, 80) });
-      }
-    }
-    if (editorialHits.length > 0) {
-      issues.push(`EDIT-RULE-030: ${editorialHits.length} editorial commentary word(s) found:`);
-      for (const hit of editorialHits.slice(0, 5)) {
-        issues.push(`  → line ${hit.line}: "${hit.word}" in "${hit.context}..."`);
-      }
-      if (editorialHits.length > 5) {
-        issues.push(`  → ...and ${editorialHits.length - 5} more`);
-      }
+    // ── 10. Rules shared with CI (scripts/content-standards.mjs) ──────────
+    const standards = getContentStandardResults({
+      type: task.type,
+      file: relative(ROOT, newFile),
+      frontmatter,
+      body,
+      content,
+      acceptance,
+      idIndex: buildIdIndex(ROOT),
+      baseline: readBaseline(resolve(__dirname, 'content-baseline.json')),
+    });
+    for (const { name, issues: found, known } of standards) {
+      if (found.length === 0) continue;
+      const list = known ? warnings : issues;
+      list.push(`${name}: ${found.length} issue(s)`);
+      for (const issue of found.slice(0, 5)) list.push(`  → ${issue}`);
+      if (found.length > 5) list.push(`  → ...and ${found.length - 5} more`);
     }
 
     // ── 11. Public prose guardrails ───────────────────────────────────────

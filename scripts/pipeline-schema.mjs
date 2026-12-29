@@ -117,6 +117,9 @@ export const SCHEMA_GENERATION_METADATA_FIELDS = Object.freeze([
   ...SCHEMA_GENERATION_METADATA_OPTIONAL_FIELDS,
 ]);
 
+/** Fewest sources any article may cite (DATA-STANDARDS RULE-004). A task may ask for more, not fewer. */
+export const SCHEMA_MIN_SOURCES = 3;
+
 /**
  * Exact H2 headings required per content type.
  * These are the canonical section names used for generation and validation.
@@ -154,10 +157,19 @@ export const SCHEMA_REQUIRED_H2_BY_TYPE = Object.freeze({
     'Summary',
     'Exploit Chain',
     'Detection Guidance',
-    'Indicators of Compromise',
     'Disclosure Timeline',
     'Sources & References',
   ]),
+});
+
+/**
+ * H2 headings that are allowed but not required, per content type, each with the
+ * heading it must come right before.
+ * Indicators of Compromise belongs in an article only when a cited source lists
+ * indicators (docs/DATA-STANDARDS-v1.0.md section 6).
+ */
+export const SCHEMA_OPTIONAL_H2_BY_TYPE = Object.freeze({
+  'zero-day': Object.freeze({ 'Indicators of Compromise': 'Disclosure Timeline' }),
 });
 
 /**
@@ -198,7 +210,9 @@ export const SCHEMA = Object.freeze({
     optionalFields: SCHEMA_GENERATION_METADATA_OPTIONAL_FIELDS,
     fields: SCHEMA_GENERATION_METADATA_FIELDS,
   }),
+  minSources: SCHEMA_MIN_SOURCES,
   requiredH2ByType: SCHEMA_REQUIRED_H2_BY_TYPE,
+  optionalH2ByType: SCHEMA_OPTIONAL_H2_BY_TYPE,
   canonicalPublisherAliases: SCHEMA_CANONICAL_PUBLISHER_ALIASES,
 });
 

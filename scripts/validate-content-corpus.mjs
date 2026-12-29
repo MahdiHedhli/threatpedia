@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { existsSync, readFileSync, writeFileSync } from 'fs';
+import { existsSync, lstatSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
@@ -12,9 +12,16 @@ import {
   SCHEMA_GENERATION_METADATA_REQUIRED_FIELDS,
   SCHEMA_GENERATED_BY_VALUES,
   SCHEMA_MITRE_TACTICS,
-  SCHEMA_REQUIRED_H2_BY_TYPE,
   SCHEMA_REVIEW_STATUSES,
 } from './pipeline-schema.mjs';
+import {
+  COLLECTION_BY_TYPE,
+  buildIdIndex,
+  getContentStandardResults,
+  getH2HeadingIssues,
+  listArticles,
+  readBaseline,
+} from './content-standards.mjs';
 import {
   getAtlasMappingValidationIssues,
   getFrameworkMappingValidationIssues,
@@ -24,6 +31,15 @@ import {
   getPublicProseGuardrailIssues,
   maskTextPreservingNewlines,
 } from './public-prose-guardrails.mjs';
+import {
+  COMMENT_LIMIT,
+  SUMMARY_LIMIT,
+  codePath,
+  escapeMarkdown,
+  getReadYourself,
+  renderReadYourself,
+  truncateReport,
+} from './validation-report.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -52,14 +68,22 @@ const ZERO_DAY_US_SPELLING_MAP = new Map([
   ['weaponisation', 'weaponization'],
   ['weaponised', 'weaponized'],
 ]);
+const FULL_TABLE_LIMIT = 20;
+
 function usage() {
   console.log(`Usage:
-  node scripts/validate-content-corpus.mjs --files-file <path> [--new-files-file <path>] [--json-out <path>]
+  node scripts/validate-content-corpus.mjs --files-file <path> [--new-files-file <path>] [options]
+  node scripts/validate-content-corpus.mjs --all [options]
 
 Options:
-  --files-file      Newline-delimited file containing changed article paths
-  --new-files-file  Optional newline-delimited file containing newly added article paths
+  --files-file      File listing changed article paths, separated by newlines or NULs (git diff -z)
+  --new-files-file  Optional file, same format, listing newly added article paths
+  --all             Check every article, and fail on baseline entries that no longer apply
+  --root            Repository tree to check (default: the one this script is in)
+  --baseline        Known failures (default: content-baseline.json next to this script)
+  --baseline-base   Earlier copy of the baseline; fail if an entry was added since then
   --json-out        Optional path to write machine-readable results
+  --markdown-out    Optional path to write the report, sized for a job summary
 `);
 }
 
@@ -68,16 +92,28 @@ function parseArgs(argv) {
     filesFile: null,
     newFilesFile: null,
     jsonOut: null,
+    markdownOut: null,
+    root: ROOT,
+    baseline: resolve(__dirname, 'content-baseline.json'),
+    baselineBase: null,
+    all: false,
+  };
+  const valueFlags = {
+    '--files-file': 'filesFile',
+    '--new-files-file': 'newFilesFile',
+    '--json-out': 'jsonOut',
+    '--markdown-out': 'markdownOut',
+    '--root': 'root',
+    '--baseline': 'baseline',
+    '--baseline-base': 'baselineBase',
   };
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--files-file') {
-      args.filesFile = argv[++i] || null;
-    } else if (arg === '--new-files-file') {
-      args.newFilesFile = argv[++i] || null;
-    } else if (arg === '--json-out') {
-      args.jsonOut = argv[++i] || null;
+    if (Object.hasOwn(valueFlags, arg)) {
+      args[valueFlags[arg]] = argv[++i] || null;
+    } else if (arg === '--all') {
+      args.all = true;
     } else if (arg === '--help' || arg === '-h') {
       usage();
       process.exit(0);
@@ -88,8 +124,8 @@ function parseArgs(argv) {
     }
   }
 
-  if (!args.filesFile) {
-    console.error('ERROR: --files-file is required');
+  if (Boolean(args.filesFile) === args.all || !args.root || !args.baseline) {
+    console.error('ERROR: pass either --files-file <path> or --all');
     usage();
     process.exit(1);
   }
@@ -98,8 +134,10 @@ function parseArgs(argv) {
 }
 
 function readListFile(filePath) {
-  if (!filePath || !existsSync(filePath)) return [];
-  return readFileSync(filePath, 'utf8')
+  if (!filePath) return [];
+  const text = readFileSync(filePath, 'utf8');
+  if (text.includes('\0')) return text.split('\0').filter(Boolean);
+  return text
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
@@ -286,15 +324,21 @@ function parseBodySourceEntries(sourcesBody) {
 }
 
 function detectType(file) {
-  if (file.includes('/incidents/')) return 'incident';
-  if (file.includes('/campaigns/')) return 'campaign';
-  if (file.includes('/threat-actors/')) return 'threat-actor';
-  if (file.includes('/zero-days/')) return 'zero-day';
-  return 'unknown';
+  const collection = /^(?:.*\/)?site\/src\/content\/([^/]+)\//.exec(file)?.[1];
+  return Object.keys(COLLECTION_BY_TYPE).find((type) => COLLECTION_BY_TYPE[type] === collection) || 'unknown';
 }
 
-function validateFile(file, newFiles) {
-  if (!existsSync(resolve(ROOT, file))) {
+function validateFile(file, { root, newFiles, baseline, idIndex }) {
+  const path = resolve(root, file);
+  if (existsSync(path) && !lstatSync(path).isFile()) {
+    return {
+      file,
+      type: detectType(file),
+      pass: false,
+      checks: [{ name: 'Regular file', pass: false, detail: 'An article must be a plain file, not a link or folder.' }],
+    };
+  }
+  if (!existsSync(path)) {
     return {
       file,
       type: detectType(file),
@@ -309,7 +353,7 @@ function validateFile(file, newFiles) {
     };
   }
 
-  const content = readFileSync(resolve(ROOT, file), 'utf8');
+  const content = readFileSync(path, 'utf8');
   const checks = [];
   let pass = true;
 
@@ -377,22 +421,15 @@ function validateFile(file, newFiles) {
   });
   if (generationIssues.length) pass = false;
 
-  const requiredH2 = SCHEMA_REQUIRED_H2_BY_TYPE[type] || [];
   const actualH2 = getBodyH2Headings(body);
-  const missingH2 = requiredH2.filter((heading) => !actualH2.includes(heading));
-  const unexpectedH2 = actualH2.filter((heading) => !requiredH2.includes(heading));
-  const duplicateH2 = actualH2.filter((heading, index) => actualH2.indexOf(heading) !== index);
-  const h2Pass = missingH2.length === 0 && unexpectedH2.length === 0 && duplicateH2.length === 0;
+  const h2Issues = Object.entries(getH2HeadingIssues(type, actualH2)).filter(([, headings]) => headings.length > 0);
+  const h2Pass = h2Issues.length === 0;
   checks.push({
     name: 'Canonical H2 headings',
     pass: h2Pass,
     detail: h2Pass
       ? `${actualH2.length} canonical headings present`
-      : [
-          missingH2.length ? `missing: ${missingH2.join(', ')}` : null,
-          unexpectedH2.length ? `unexpected: ${unexpectedH2.join(', ')}` : null,
-          duplicateH2.length ? `duplicate: ${[...new Set(duplicateH2)].join(', ')}` : null,
-        ].filter(Boolean).join(' · '),
+      : h2Issues.map(([problem, headings]) => `${problem}: ${headings.join(', ')}`).join(' · '),
   });
   if (!h2Pass) pass = false;
 
@@ -445,13 +482,6 @@ function validateFile(file, newFiles) {
   }
 
   const mitreMappings = Array.isArray(fm.mitreMappings) ? fm.mitreMappings : [];
-  checks.push({
-    name: 'MITRE mappings >= 1',
-    pass: mitreMappings.length >= 1,
-    detail: `Found ${mitreMappings.length} in frontmatter`,
-  });
-  if (mitreMappings.length < 1) pass = false;
-
   const invalidTactics = mitreMappings
     .map((mapping) => typeof mapping?.tactic === 'string' ? mapping.tactic.trim() : null)
     .filter(Boolean)
@@ -583,10 +613,46 @@ function validateFile(file, newFiles) {
     if (sourceMetadataMismatches.length > 0) pass = false;
   }
 
-  return { file, type, checks, pass };
+  // Rules shared with pipeline-run-task.mjs --validate.
+  for (const { rule, name, issues, known } of getContentStandardResults({ type, file, frontmatter: fm, body, content, idIndex, baseline })) {
+    const failed = issues.length > 0;
+    checks.push({
+      name,
+      rule,
+      pass: !failed || known,
+      ...(known ? { warning: true } : {}),
+      detail: failed
+        ? `${known ? 'known issue, please fix when you can: ' : ''}${issues.slice(0, 5).join(' | ')}${issues.length > 5 ? ` | and ${issues.length - 5} more` : ''}`
+        : undefined,
+    });
+    if (failed && !known) pass = false;
+  }
+
+  return { file, type, checks, pass, readYourself: getReadYourself({ type, frontmatter: fm, body }) };
 }
 
-function buildMarkdown(results) {
+/** Baseline entries whose article is gone or no longer breaks the rule. */
+function getStaleBaselineEntries(baseline, results) {
+  const warned = new Set(results.flatMap((result) =>
+    result.checks.filter((check) => check.warning).map((check) => `${check.rule}\0${result.file}`)));
+  return [...baseline].flatMap(([rule, files]) =>
+    [...files].filter((file) => !warned.has(`${rule}\0${file}`)).map((file) => `${rule}: ${file}`));
+}
+
+/** The baseline can only shrink. A rule that is new to it may bring its own first list. */
+function getAddedBaselineEntries(baseline, earlier) {
+  return [...baseline].flatMap(([rule, files]) =>
+    [...files].filter((file) => !earlier.get(rule)?.has(file)).map((file) => `${rule}: ${file}`));
+}
+
+function getExistingDuplicateIds(idIndex, files) {
+  const checked = new Set(files);
+  return [...idIndex]
+    .filter(([, holders]) => holders.length > 1 && !holders.some((holder) => checked.has(holder)))
+    .map(([id, holders]) => `${id}: ${holders.join(', ')}`);
+}
+
+function buildMarkdown(results, { baselineProblems, staleEntries, duplicateIds, all }) {
   let markdown = '## Pipeline Validation Report\n\n';
 
   if (results.length === 0) {
@@ -594,52 +660,101 @@ function buildMarkdown(results) {
     return markdown;
   }
 
-  const allPass = results.every((result) => result.pass);
-  for (const result of results) {
+  const allPass = results.every((result) => result.pass) && baselineProblems.length === 0;
+  const failed = results.filter((result) => !result.pass).length;
+  markdown += `${results.length} article(s) checked, ${failed} failed.\n\n`;
+
+  // Failures first, so that a shortened report still shows them.
+  const ordered = [...results].sort((a, b) => Number(a.pass) - Number(b.pass));
+  for (const result of ordered) {
+    const checks = results.length > FULL_TABLE_LIMIT
+      ? result.checks.filter((check) => !check.pass || check.warning)
+      : result.checks;
+    if (checks.length === 0) continue;
     const icon = result.pass ? ':white_check_mark:' : ':x:';
-    markdown += `### ${icon} \`${result.file}\` (${result.type || 'unknown'})\n\n`;
+    markdown += `### ${icon} ${codePath(result.file)} (${result.type || 'unknown'})\n\n`;
     markdown += '| Check | Result | Detail |\n|---|---|---|\n';
-    for (const check of result.checks) {
-      markdown += `| ${check.name} | ${check.pass ? ':heavy_check_mark:' : ':x:'} | ${check.detail || '-'} |\n`;
+    for (const check of checks) {
+      const mark = check.warning ? ':warning:' : check.pass ? ':heavy_check_mark:' : ':x:';
+      markdown += `| ${escapeMarkdown(check.name)} | ${mark} | ${escapeMarkdown(check.detail) || '-'} |\n`;
     }
     markdown += '\n';
+  }
+  if (results.length > FULL_TABLE_LIMIT) {
+    markdown += '_Only checks that failed or need attention are listed._\n\n';
+  }
+
+  for (const [title, entries] of [
+    ['Baseline problems', baselineProblems],
+    ['Fixed since: these baseline lines can go', staleEntries],
+    ['Duplicate IDs already in the corpus, not from this change', duplicateIds],
+  ]) {
+    if (entries.length === 0) continue;
+    markdown += `### ${title}\n\n${entries.map((entry) => `- ${escapeMarkdown(entry)}`).join('\n')}\n\n`;
   }
 
   markdown += allPass
     ? '\n**All validation checks passed.** :rocket:\n'
     : '\n**Some checks failed.** Please fix the issues above before merge.\n';
 
-  return markdown;
+  return all ? markdown : markdown + renderReadYourself(ordered);
+}
+
+function countByRule(results, matches) {
+  const counts = {};
+  for (const check of results.flatMap((result) => result.checks)) {
+    if (matches(check)) counts[check.rule || check.name] = (counts[check.rule || check.name] || 0) + 1;
+  }
+  return counts;
 }
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const files = [...new Set(readListFile(args.filesFile))];
+  const root = resolve(args.root);
+  const files = args.all ? listArticles(root) : [...new Set(readListFile(args.filesFile))];
   const newFiles = new Set(readListFile(args.newFilesFile));
-  const results = files
-    .map((file) => validateFile(file, newFiles))
-    .filter(Boolean);
+  const baseline = readBaseline(resolve(args.baseline));
+  const idIndex = buildIdIndex(root);
+  const results = files.map((file) => validateFile(file, { root, newFiles, baseline, idIndex }));
 
-  const allPass = results.every((result) => result.pass);
+  const baselineProblems = args.baselineBase
+    ? getAddedBaselineEntries(baseline, readBaseline(resolve(args.baselineBase))).map((entry) => `added, but the baseline can only shrink: ${entry}`)
+    : [];
+  // A fixed article must not block unrelated work, so this only asks for a cleanup.
+  const staleEntries = args.all ? getStaleBaselineEntries(baseline, results) : [];
+  const duplicateIds = getExistingDuplicateIds(idIndex, files);
+
+  const allPass = results.every((result) => result.pass) && baselineProblems.length === 0;
+  const markdown = buildMarkdown(results, { baselineProblems, staleEntries, duplicateIds, all: args.all });
   const payload = {
     allPass,
     summary: {
       totalFiles: results.length,
       passedFiles: results.filter((result) => result.pass).length,
       failedFiles: results.filter((result) => !result.pass).length,
+      failuresByRule: countByRule(results, (check) => !check.pass),
+      warningsByRule: countByRule(results, (check) => check.warning),
     },
+    baselineProblems,
+    staleEntries,
+    duplicateIds,
     results,
-    markdown: buildMarkdown(results),
+    markdown,
+    comment: truncateReport(markdown, COMMENT_LIMIT),
   };
 
   if (args.jsonOut) {
     writeFileSync(resolve(ROOT, args.jsonOut), JSON.stringify(payload, null, 2));
   }
+  if (args.markdownOut) {
+    writeFileSync(resolve(ROOT, args.markdownOut), truncateReport(markdown, SUMMARY_LIMIT));
+  }
 
   console.log(payload.markdown);
+  if (args.all) console.log(JSON.stringify(payload.summary, null, 2));
 
   if (!allPass) {
-    process.exit(1);
+    process.exitCode = 1;
   }
 }
 

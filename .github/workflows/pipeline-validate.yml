@@ -1,15 +1,23 @@
 name: "Pipeline: Validate Article PR"
 
+# Runs on pull_request, never pull_request_target: a pull request's files are
+# data here, and a fork's token is read-only. The validator comes from main, but
+# GitHub takes this workflow file from the pull request itself. So a change under
+# .github/ needs the code owner's own review before this check means anything.
+
 on:
   pull_request:
-    types: [opened, synchronize]
+    types: [opened, reopened, synchronize]
     paths:
-      - "site/src/content/**/*.md"
-      - "site/src/content/**/*.mdx"
+      - "site/**"
+      - "scripts/**"
+      - ".github/pipeline/data/**"
+      - ".github/workflows/pipeline-validate.yml"
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: write
@@ -18,6 +26,51 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sort changed files
+        id: scope
+        run: |
+          set -euo pipefail
+
+          # File names are untrusted: they stay in NUL-separated files and are
+          # only ever printed quoted. --no-renames keeps a renamed article "new".
+          git diff -z --name-only --no-renames origin/main...HEAD > "$RUNNER_TEMP/pr_files"
+          articles=0
+          : > "$RUNNER_TEMP/pr_other_files.txt"
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              site/src/content/incidents/*.md | site/src/content/incidents/*.mdx | \
+              site/src/content/campaigns/*.md | site/src/content/campaigns/*.mdx | \
+              site/src/content/threat-actors/*.md | site/src/content/threat-actors/*.mdx | \
+              site/src/content/zero-days/*.md | site/src/content/zero-days/*.mdx)
+                articles=$((articles + 1))
+                ;;
+              # Task state travels with the article it describes.
+              .github/pipeline/tasks/TASK-*.json) ;;
+              *) printf '%q\n' "$path" >> "$RUNNER_TEMP/pr_other_files.txt" ;;
+            esac
+          done < "$RUNNER_TEMP/pr_files"
+
+          mode=code
+          if [ "$articles" -gt 0 ]; then
+            mode=articles
+            if [ -s "$RUNNER_TEMP/pr_other_files.txt" ]; then mode=mixed; fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "$articles changed article(s), mode: $mode"
+
+          content=(
+            ':(glob)site/src/content/*/**/*.md'
+            ':(glob)site/src/content/*/**/*.mdx'
+          )
+          git diff -z --name-only --no-renames --diff-filter=d origin/main...HEAD -- "${content[@]}" \
+            > "$RUNNER_TEMP/pipeline_changed_files"
+          git diff -z --name-only --no-renames --diff-filter=A origin/main...HEAD -- "${content[@]}" \
+            > "$RUNNER_TEMP/pipeline_new_files"
+          git diff -z --name-only --no-renames --diff-filter=D origin/main...HEAD -- "${content[@]}" \
+            > "$RUNNER_TEMP/pipeline_deleted_files"
+          echo "deleted=$(tr -cd '\0' < "$RUNNER_TEMP/pipeline_deleted_files" | wc -c)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v6
         with:
@@ -25,127 +78,177 @@ jobs:
           cache: "npm"
           cache-dependency-path: site/package-lock.json
 
-      - name: Install dependencies
-        run: cd site && npm ci
-
-      - name: Install scripts dependencies
-        run: cd scripts && npm ci --no-audit --no-fund
-
-      - name: Identify changed articles
-        id: changed
+      - name: Get the validator from main
+        if: steps.scope.outputs.mode != 'code'
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trusted"
+          git archive origin/main scripts .github/pipeline/data | tar -x -C "$RUNNER_TEMP/trusted"
+          cd "$RUNNER_TEMP/trusted/scripts"
+          npm ci --no-audit --no-fund --ignore-scripts
 
-          ALL=$(git diff --name-only --diff-filter=d origin/main...HEAD -- 'site/src/content/**/*.md' 'site/src/content/**/*.mdx' | head -20)
-          NEW=$(git diff --name-only --diff-filter=A origin/main...HEAD -- 'site/src/content/**/*.md' 'site/src/content/**/*.mdx' | head -20)
-
-          printf '%s\n' "$ALL" > "$RUNNER_TEMP/pipeline_changed_files.txt"
-          printf '%s\n' "$NEW" > "$RUNNER_TEMP/pipeline_new_files.txt"
-
-          {
-            echo "files<<EOF"
-            echo "$ALL"
-            echo "EOF"
-            echo "count=$(echo "$ALL" | grep -c '.' || true)"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Run shared content validator
-        id: validate
-        if: steps.changed.outputs.count != '0'
+      - name: Check changed articles
+        id: articles
+        if: steps.scope.outputs.mode != 'code'
         continue-on-error: true
         run: |
-          node scripts/validate-content-corpus.mjs \
-            --files-file "$RUNNER_TEMP/pipeline_changed_files.txt" \
-            --new-files-file "$RUNNER_TEMP/pipeline_new_files.txt" \
-            --json-out "$RUNNER_TEMP/pipeline_validation.json"
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          node trusted/scripts/validate-content-corpus.mjs \
+            --root "$GITHUB_WORKSPACE" \
+            --files-file "$RUNNER_TEMP/pipeline_changed_files" \
+            --new-files-file "$RUNNER_TEMP/pipeline_new_files" \
+            --json-out "$RUNNER_TEMP/pipeline_validation.json" \
+            --markdown-out "$RUNNER_TEMP/pipeline_validation.md"
+
+      # Nothing from a mixed PR is installed or run.
+      - name: Install dependencies
+        if: steps.scope.outputs.mode != 'mixed'
+        run: |
+          npm --prefix site ci
+          npm --prefix scripts ci --no-audit --no-fund
+
+      - name: Test the changed scripts
+        id: tests
+        if: steps.scope.outputs.mode == 'code'
+        continue-on-error: true
+        run: npm --prefix scripts test
+
+      - name: Check every article with the changed scripts
+        id: corpus
+        if: steps.scope.outputs.mode == 'code'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          baseline=()
+          if git cat-file -e origin/main:scripts/content-baseline.json 2>/dev/null; then
+            git show origin/main:scripts/content-baseline.json > "$RUNNER_TEMP/main_baseline.json"
+            baseline=(--baseline-base "$RUNNER_TEMP/main_baseline.json")
+          fi
+          node scripts/validate-content-corpus.mjs --all "${baseline[@]}" \
+            --json-out "$RUNNER_TEMP/pipeline_validation.json" \
+            --markdown-out "$RUNNER_TEMP/pipeline_validation.md"
 
       - name: Build check
         id: build
-        if: steps.changed.outputs.count != '0'
+        if: steps.scope.outputs.mode != 'mixed'
         continue-on-error: true
         env:
           ENABLE_SUPPLY_CHAIN_PAGES: "true"
-        run: |
-          cd site && npm run build
+        run: npm --prefix site run build
 
-      - name: Publish validation report
-        if: steps.changed.outputs.count != '0'
+      - name: Write the report
+        id: report
+        if: always() && steps.scope.outcome == 'success'
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+          DELETED: ${{ steps.scope.outputs.deleted }}
+          ARTICLES: ${{ steps.articles.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          CORPUS: ${{ steps.corpus.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+        run: |
+          set -euo pipefail
+          passed=true
+          {
+            if [ "$MODE" = mixed ]; then
+              passed=false
+              echo '## Split this pull request'
+              echo
+              echo 'Articles can only travel with their task files. These files need a pull request of their own:'
+              echo
+              head -n 50 "$RUNNER_TEMP/pr_other_files.txt" | sed 's/^/    /'
+              echo
+            fi
+            if [ "$DELETED" != 0 ]; then
+              echo "## This pull request deletes $DELETED article(s)"
+              echo
+              echo 'It gets no validated label. Check that each one should go. A renamed article shows here too.'
+              echo
+              count=0
+              while IFS= read -r -d '' path && [ "$count" -lt 50 ]; do
+                printf '    %q\n' "$path"
+                count=$((count + 1))
+              done < "$RUNNER_TEMP/pipeline_deleted_files"
+              echo
+            fi
+            if [ "$MODE" = code ]; then
+              echo "Script tests: **$TESTS**"
+              echo
+              if [ "$TESTS" != success ] || [ "$CORPUS" != success ]; then passed=false; fi
+            elif [ "$ARTICLES" != success ]; then
+              passed=false
+            fi
+            if [ "$MODE" != mixed ]; then
+              echo "Site build: **$BUILD**"
+              echo
+              if [ "$BUILD" != success ]; then passed=false; fi
+            fi
+          } > "$RUNNER_TEMP/pipeline_status.md"
+
+          if [ ! -s "$RUNNER_TEMP/pipeline_validation.md" ]; then
+            passed=false
+            printf '## Pipeline Validation Report\n\n:x: The validator did not produce a report. Check the workflow log.\n' \
+              > "$RUNNER_TEMP/pipeline_validation.md"
+          fi
+          cat "$RUNNER_TEMP/pipeline_status.md" "$RUNNER_TEMP/pipeline_validation.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "passed=$passed" >> "$GITHUB_OUTPUT"
+
+      # Best effort: a fork's token can't write, and that must not fail the check.
+      - name: Comment and label
+        if: always() && steps.report.outcome == 'success'
+        continue-on-error: true
         uses: actions/github-script@v8
         env:
-          PIPELINE_VALIDATION_JSON: ${{ runner.temp }}/pipeline_validation.json
-          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          REPORT_DIR: ${{ runner.temp }}
+          PASSED: ${{ steps.report.outputs.passed }}
+          DELETED: ${{ steps.scope.outputs.deleted }}
         with:
           script: |
             const fs = require('fs');
+            const { join } = require('path');
 
-            const reportPath = process.env.PIPELINE_VALIDATION_JSON;
-            const buildOutcome = process.env.BUILD_OUTCOME || 'skipped';
-            let payload;
+            const dir = process.env.REPORT_DIR;
+            const passed = process.env.PASSED === 'true';
+            const jsonPath = join(dir, 'pipeline_validation.json');
+            const report = fs.existsSync(jsonPath)
+              ? JSON.parse(fs.readFileSync(jsonPath, 'utf8')).comment
+              : fs.readFileSync(join(dir, 'pipeline_validation.md'), 'utf8');
+            const status = fs.readFileSync(join(dir, 'pipeline_status.md'), 'utf8').slice(0, 5000);
+            // The marker finds this comment again on the next push.
+            const body = `<!-- Pipeline Validation Report -->\n${status}\n${report}`;
+            const target = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
 
-            if (fs.existsSync(reportPath)) {
-              payload = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
-            } else {
-              payload = {
-                allPass: false,
-                results: [],
-                markdown: '## Pipeline Validation Report\n\n:x: Shared validator did not produce a report. Check workflow logs.\n',
-              };
-            }
-
-            const buildPassed = buildOutcome === 'success';
-            const body = [
-              payload.markdown.trim(),
-              '## Build Check',
-              '',
-              buildPassed ? '**Build passed.** :rocket:' : '**Build failed.** Check workflow logs before merge.',
-              '',
-            ].join('\n');
-
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-
-            const botComment = comments.find((comment) =>
-              comment.user.type === 'Bot' && comment.body.includes('Pipeline Validation Report')
-            );
-
-            if (botComment) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: botComment.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
-
-            const overallPass = payload.allPass && buildPassed;
-
-            if (overallPass) {
-              await github.rest.issues.addLabels({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                labels: ['pipeline/validated'],
-              });
-            } else {
-              try {
-                await github.rest.issues.removeLabel({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  issue_number: context.issue.number,
-                  name: 'pipeline/validated',
+            try {
+              const comments = await github.paginate(github.rest.issues.listComments, { ...target, per_page: 100 });
+              const botComment = comments.find((comment) =>
+                comment.user.type === 'Bot' && comment.body.includes('Pipeline Validation Report')
+              );
+              if (botComment) {
+                await github.rest.issues.updateComment({
+                  owner: target.owner, repo: target.repo, comment_id: botComment.id, body,
                 });
-              } catch (error) {
-                if (error.status !== 404) throw error;
+              } else {
+                await github.rest.issues.createComment({ ...target, body });
               }
-              core.setFailed(buildPassed ? 'Article validation failed' : 'Article validation or build failed');
+
+              if (passed && process.env.DELETED === '0') {
+                await github.rest.issues.addLabels({ ...target, labels: ['pipeline/validated'] });
+              } else {
+                await github.rest.issues.removeLabel({ ...target, name: 'pipeline/validated' }).catch((error) => {
+                  if (error.status !== 404) throw error;
+                });
+              }
+            } catch (error) {
+              core.warning(`Could not update the comment or label (HTTP ${error.status || 'unknown'}). The report is in the job summary.`);
             }
+
+      - name: Result
+        if: always()
+        env:
+          PASSED: ${{ steps.report.outputs.passed }}
+        run: |
+          if [ "$PASSED" != true ]; then
+            echo "::error::Validation failed. The report is in the job summary."
+            exit 1
+          fi
