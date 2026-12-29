@@ -292,7 +292,7 @@ The people charged or convicted so far come from different periods and countries
 
 **Convicted.** Sebastien Raoult, a French national, was arrested in Morocco in 2022 and extradited to the United States in January 2023. On January 9, 2024, Raoult was sentenced to three years in prison and ordered to pay more than $5 million in restitution for conspiracy to commit wire fraud and aggravated identity theft.
 
-**Charged in the United States.** An indictment returned in December 2025 and unsealed on December 21, 2026, charges two French nationals:
+**Charged in the United States.** An indictment returned in December 2025 and unsealed on December 21, 2026, charges [two French nationals](/incidents/shinyhunters-breachforums-french-trial-2026/):
 
 - One is charged with conspiracy, conspiracy to commit wire fraud, wire fraud, and aggravated identity theft. Prosecutors allege that this defendant extorted at least 30 organizations between July 2023 and June 2025, demanding more than $30 million and receiving more than $6.9 million.
 - The other is charged with conspiracy and conspiracy to commit wire fraud.
