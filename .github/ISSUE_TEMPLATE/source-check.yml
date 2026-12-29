@@ -1,0 +1,103 @@
+name: "Report a source check"
+description: "Tell us whether a source cited in an article says what the article claims."
+title: "[SOURCE CHECK] "
+labels: ["community/source-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pick a claim in an article, open the source it cites and tell us what you found. A check that finds no problem is useful too. Report one claim per issue.
+
+        This issue is public. A maintainer reads it before anything changes on the site.
+
+  - type: input
+    id: article
+    attributes:
+      label: Article address
+      description: "The page on threatpedia.wiki."
+      placeholder: "https://threatpedia.wiki/zero-days/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim you checked
+      description: "Copy the sentence from the article."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: What you found
+      options:
+        - The source supports the claim
+        - The source supports only part of it
+        - The source doesn't mention it
+        - The source says something different
+        - The page is gone or has changed
+        - I couldn't open the page
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source address
+      description: "The source as the article cites it."
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote from the source
+      description: "The closest words in the source, copied exactly, in under 15 words. Leave it empty if the source doesn't mention the claim or you couldn't open the page."
+    validations:
+      required: false
+
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked
+      description: "Use YYYY-MM-DD."
+      placeholder: "2026-12-29"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Your connection to the source
+      description: "A connection doesn't rule a source out. It tells us to look for a second one."
+      options:
+        - No connection
+        - I wrote it, or I work for its publisher
+        - I work for an organization the article names
+        - Something else, explained below
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: "Optional. Write live malicious addresses as hxxps://bad[.]example so nobody opens one by accident."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: "I opened the source myself, or tried to. I didn't rely on a tool's summary of it."
+          required: true
+        - label: "Everything here is already public. It holds no leaked or victim data, passwords, malware or exploit code."
+          required: true
+        - label: "Any person I name is named in an official release, such as a court or government notice."
+          required: true
+        - label: "Threatpedia may use what I wrote here under CC BY-SA 4.0."
+          required: true

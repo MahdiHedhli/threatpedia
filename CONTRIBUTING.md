@@ -22,6 +22,23 @@ Board membership is by invitation only.
 
 ---
 
+## Report an Error or Suggest a Source
+
+You can help with published articles now. [Open an issue](https://github.com/MahdiHedhli/threatpedia/issues/new/choose) and pick a form:
+
+- **Report an error:** a fact in an article is wrong.
+- **Suggest a source or an update:** there is a better source, or something new has happened.
+- **Report a source check:** you compared a cited source with the article's claim.
+- **Submit Article Lead:** a topic has no article yet.
+
+Link the original source and copy a quote of under 15 words. Use public material only: no leaked or victim data, passwords, malware or exploit code. Issues are public, and what you write in them may be used under CC BY-SA 4.0.
+
+A maintainer reads each issue. An accepted change then goes through the same checks as any other.
+
+Please [report security problems privately](https://github.com/MahdiHedhli/threatpedia/security/advisories/new), not in an issue.
+
+---
+
 ## What's Coming
 
 When contribution guidelines are formalized, they will cover:
@@ -40,4 +57,4 @@ When contribution guidelines are formalized, they will cover:
 
 To discuss involvement or ask questions about the project, reach out via [threatpedia.wiki](https://threatpedia.wiki).
 
-*Last updated: April 2026*
+*Last updated: December 2026*

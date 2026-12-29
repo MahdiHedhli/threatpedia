@@ -1,4 +1,4 @@
-# Create and sync review labels on the repo
+# Create and sync review and community issue labels on the repo
 name: Sync Review Labels
 
 on:
@@ -27,6 +27,10 @@ jobs:
               { name: 'manifest-change', color: '64748b', description: 'PR modifies incidents/manifest.json' },
               { name: 'index-change', color: '64748b', description: 'PR modifies threat-actor-index.json' },
               { name: 'enrichment-only', color: '06b6d4', description: 'Updates to existing content — no new articles' },
+              { name: 'community/correction', color: 'f97316', description: 'Reader reports a wrong fact in an article' },
+              { name: 'community/source', color: '3b82f6', description: 'Reader suggests a source or a later development' },
+              { name: 'community/source-check', color: '06b6d4', description: 'Reader checked a cited source against its claim' },
+              { name: 'community/accepted', color: '22c55e', description: 'A maintainer accepted this for work' },
             ];
 
             for (const label of labels) {

@@ -1,0 +1,116 @@
+name: "Suggest a source or an update"
+description: "Point us to a better source, or to something that happened after an article was published."
+title: "[SOURCE] "
+labels: ["community/source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest one source or one development per issue. For a topic with no article yet, use Submit Article Lead instead.
+
+        This issue is public. A maintainer reads it before anything changes on the site.
+
+  - type: input
+    id: article
+    attributes:
+      label: Article address
+      description: "The page on threatpedia.wiki."
+      placeholder: "https://threatpedia.wiki/zero-days/..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you adding
+      options:
+        - A stronger source for something the article already says
+        - A new patch, advisory or fixed version
+        - New exploitation or new victims
+        - A new attribution, arrest, charge or sanction
+        - Another later development
+    validations:
+      required: true
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: What it supports or changes
+      description: "Copy the sentence it supports, or say in one or two sentences what is new."
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source address
+      description: "The public page that shows it. Link the original, not a search result or a shortened link."
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote from the source
+      description: "The words that matter most, copied exactly, in under 15 words."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: publisher
+    attributes:
+      label: Who published it
+      options:
+        - Vendor of the affected product
+        - Government agency, court or police
+        - CVE, NVD or another official record
+        - Security researcher or security company
+        - News outlet
+        - Someone else
+    validations:
+      required: true
+
+  - type: input
+    id: published
+    attributes:
+      label: Date published
+      description: "Optional. Use YYYY-MM-DD."
+      placeholder: "2026-12-29"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Your connection to the source
+      description: "A connection doesn't rule a source out. It tells us to look for a second one."
+      options:
+        - No connection
+        - I wrote it, or I work for its publisher
+        - I work for an organization the article names
+        - Something else, explained below
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: "Optional. Write live malicious addresses as hxxps://bad[.]example so nobody opens one by accident."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: "I opened the source myself. I didn't rely on a tool's summary of it."
+          required: true
+        - label: "Everything here is already public. It holds no leaked or victim data, passwords, malware or exploit code."
+          required: true
+        - label: "Any person I name is named in an official release, such as a court or government notice."
+          required: true
+        - label: "Threatpedia may use what I wrote here under CC BY-SA 4.0."
+          required: true

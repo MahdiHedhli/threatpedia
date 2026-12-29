@@ -1,16 +1,14 @@
 name: "Submit Article Lead"
-description: "Submit a cybersecurity incident, threat actor, campaign, or zero-day for article creation."
+description: "Suggest an incident, campaign, threat actor or zero-day that has no article yet."
 title: "[LEAD] "
 labels: ["pipeline/discovery", "pipeline/manual"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## Submit a Lead to the Pipeline
+        Suggest a topic that has no article yet. You need a topic and at least one public source.
 
-        Submit a link, tip, or topic for Threatpedia article creation. Your submission enters the discovery queue and will be triaged, drafted, validated, and published through the automated pipeline.
-
-        **You don't need to fill every field** — the minimum is a topic and at least one source URL. The more context you provide, the better the output.
+        This issue is public. A maintainer decides whether it becomes an article. To fix or update a published article, use one of the other forms.
 
   - type: dropdown
     id: type
@@ -119,3 +117,17 @@ body:
       placeholder: "e.g., This is related to the broader Scattered Spider campaign against retail..."
     validations:
       required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: "I opened each source myself. I didn't rely on a tool's summary of it."
+          required: true
+        - label: "Everything here is already public. It holds no leaked or victim data, passwords, malware or exploit code."
+          required: true
+        - label: "Any person I name is named in an official release, such as a court or government notice."
+          required: true
+        - label: "Threatpedia may use what I wrote here under CC BY-SA 4.0."
+          required: true

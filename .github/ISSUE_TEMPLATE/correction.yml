@@ -1,0 +1,105 @@
+name: "Report an error"
+description: "Tell us about a wrong fact in a published article."
+title: "[CORRECTION] "
+labels: ["community/correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report one error per issue. You need the article, the wrong text and a public source that shows the right answer.
+
+        This issue is public. A maintainer reads it before anything changes on the site.
+
+  - type: input
+    id: article
+    attributes:
+      label: Article address
+      description: "The page on threatpedia.wiki."
+      placeholder: "https://threatpedia.wiki/zero-days/..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is wrong
+      options:
+        - Affected or fixed version
+        - Exploitation status or zero-day claim
+        - Attribution or actor name
+        - Indicator, such as a domain, address or hash
+        - CVE number or severity score
+        - Date or timeline
+        - Victim, sector or number affected
+        - ATT&CK technique
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: What the article says now
+      description: "Copy the sentence from the article."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What it should say
+      description: "The right fact, in your own words. You don't need to write the final sentence."
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source address
+      description: "The public page that shows it. Link the original, not a search result or a shortened link."
+      placeholder: "https://"
+    validations:
+      required: true
+
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote from the source
+      description: "The words that show it, copied exactly, in under 15 words."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Your connection to the source
+      description: "A connection doesn't rule a source out. It tells us to look for a second one."
+      options:
+        - No connection
+        - I wrote it, or I work for its publisher
+        - I work for an organization the article names
+        - Something else, explained below
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: "Optional. Write live malicious addresses as hxxps://bad[.]example so nobody opens one by accident."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: "I opened the source myself. I didn't rely on a tool's summary of it."
+          required: true
+        - label: "Everything here is already public. It holds no leaked or victim data, passwords, malware or exploit code."
+          required: true
+        - label: "Any person I name is named in an official release, such as a court or government notice."
+          required: true
+        - label: "Threatpedia may use what I wrote here under CC BY-SA 4.0."
+          required: true
