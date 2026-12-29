@@ -190,7 +190,7 @@ Security company Dragos tracks a group called Voltzite, which it says is highly 
 
 Lumen first saw this relay network in November 2023, shortly before the KV Botnet was disrupted. The attackers' traffic passes through several hacked devices, the last of them in the United States, before it reaches the victim. Sessions are short, and the attackers clean up after each one.
 
-Lumen links the network to four confirmed attack campaigns that used unknown flaws and to one more that is likely. The products were Versa Director, N-able N-central, Cisco Catalyst SD-WAN, and VeloCloud Orchestrator, with Quest KACE as the likely case. All of them manage many other systems. Most targets were U.S. government bodies, defense contractors, and universities with defense ties. Hawaii, California, and Texas were hit most.
+Lumen links the network to four attack campaigns that it calls confirmed, all using unknown flaws, and to at least one more that it calls likely. The products were Versa Director, N-able N-central, Cisco Catalyst SD-WAN, and VeloCloud Orchestrator, with Quest KACE as the likely case. All of them manage many other systems. The targets included U.S. government bodies, defense contractors, telecommunications companies, and universities with defense ties. Hawaii, California, and Texas were hit most.
 
 One point is not settled. Cisco Talos credits malware used in the Cisco SD-WAN attacks to a group that it calls UAT-11473. It says that this group's infrastructure overlaps considerably with Silent Train.
 

@@ -111,12 +111,12 @@ No official update after August 5 was found in searches on December 25, 2026. Th
 | Flaw | Type | Fixed |
 |---|---|---|
 | [CVE-2026-56164](/zero-days/microsoft-sharepoint-server-cve-2026-56164/) | Missing authentication | July 2026; exploited before the fix |
-| CVE-2026-58644 | Remote code execution without a login | July 2026 |
+| [CVE-2026-58644](/zero-days/microsoft-sharepoint-server-cve-2026-58644/) | Remote code execution without a login | June 9, 2026; published by Microsoft on July 14 |
 | CVE-2026-50522 | Remote code execution | July 2026 |
 | [CVE-2026-45659](/zero-days/microsoft-sharepoint-server-cve-2026-45659/) | Remote code execution with an account | May 2026 |
 | [CVE-2026-32201](/zero-days/microsoft-sharepoint-server-cve-2026-32201/) | Spoofing | April 2026 |
 
-The table shows which SharePoint flaws were in use by attackers at the time. It is not a list of what was used against FOITT. Only three of the five were fixed in July, the month FOITT refers to.
+The table shows which SharePoint flaws were in use by attackers at the time. It is not a list of what was used against FOITT. Two of the five were fixed in July. A third, CVE-2026-58644, was announced in July, the month FOITT refers to, but Microsoft's June updates already contained its fix.
 
 **When the servers were patched.** FOITT says it began installing Microsoft's updates immediately after they were published. The Record places the patching on the day the intrusion was noticed. Neither says when each affected server received its update, so it is not known whether the attackers arrived before or after the fixes were in place.
 
