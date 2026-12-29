@@ -397,6 +397,9 @@ async function testAssignedOrphanedDraftAlertsWithoutFlapping() {
   assert.match(alert.body, /`pipeline\/TASK-2026-9999` holds a finished article/);
   assert.match(alert.body, /synthetic\.md/);
   assert.match(alert.body, /--task TASK-2026-9999 --open-pr/);
+  assert.match(alert.body, /git worktree add \.\.\/TASK-2026-9999 /);
+  assert.match(alert.body, /run `git status --short` again/);
+  assert.doesNotMatch(alert.body, /git checkout/);
 
   await runScenario({ mock });
   // Neither a failed lookup nor fresh activity on the ready issue may close it.

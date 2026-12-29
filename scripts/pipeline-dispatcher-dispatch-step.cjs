@@ -316,14 +316,18 @@ module.exports = async function runDispatcherDispatchStep({ github, context, cor
           `Branch \`${orphan.branch}\` holds a finished article for \`${task.task_id}\` (\`${orphan.path}\`), but it has no open PR, so nobody can review it.`,
         ],
         action: [
-          'To put it into review, check out the branch and open the PR with the task runner, which validates the article first:',
+          'To put it into review, check out the branch in a fresh worktree used only for this task, never in a shared checkout. Then open the PR with the task runner, which validates the article first:',
           '',
           '```bash',
-          `git fetch origin && git checkout ${orphan.branch}`,
+          'git fetch origin',
+          `git worktree add ../${task.task_id} ${orphan.branch}`,
+          `cd ../${task.task_id}`,
+          'npm --prefix scripts ci --no-audit --no-fund',
+          'git status --short',
           `node scripts/pipeline-run-task.mjs --task ${task.task_id} --open-pr`,
           '```',
           '',
-          'If the runner says the task must be locked, run it with `--lock`, then commit and push the task file before `--open-pr`. This alert closes on its own once an open PR covers the task.',
+          'If the runner says the task must be locked, run it with `--lock` in that same worktree, then run `git status --short` again. Commit and push only if it lists nothing but this task\'s JSON file, and run `--open-pr` after that. If any other path appears, or the branch is not the expected one, stop and start over from a new worktree. This alert closes on its own once an open PR covers the task.',
         ],
       };
     }
