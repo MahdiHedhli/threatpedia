@@ -1,7 +1,7 @@
 ---
 campaignId: "TP-CAMP-2026-0005"
 title: "Operation TrueChaos: TrueConf Supply Chain Pivot"
-startDate: 2026-01-15
+startDate: 2026-01-01
 endDate: 2026-03-31
 ongoing: false
 attackType: "Zero-Day Supply Chain / Espionage"
@@ -24,104 +24,161 @@ tags:
   - "supply-chain"
   - "espionage"
   - "southeast-asia"
+  - "havoc-c2"
+  - "dll-sideloading"
   - "cisa-kev"
 sources:
   - url: "https://research.checkpoint.com/2026/operation-truechaos-0-day-exploitation-against-southeast-asian-government-targets/"
     publisher: "Check Point Research"
-    publisherType: vendor
+    publisherType: research
     reliability: R1
     publicationDate: "2026-03-31"
-    accessDate: "2026-04-21"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-3502"
     publisher: "National Vulnerability Database"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-03-30"
-    accessDate: "2026-04-21"
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.helpnetsecurity.com/2026/04/02/trueconf-zero-day-vulnerability-cyber-espionage/"
+    publisher: "Help Net Security"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-02"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.bleepingcomputer.com/news/security/hackers-exploit-trueconf-zero-day-to-push-malicious-software-updates/"
     publisher: "BleepingComputer"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-04-02"
-    accessDate: "2026-04-21"
+    publicationDate: "2026-04-01"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1195.002"
     techniqueName: "Compromise Software Supply Chain"
     tactic: "Initial Access"
-    notes: "Adversaries abused the trusted TrueConf on-premises update relationship to distribute a trojanized client package."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that the attacker replaced the client update package on a government-run TrueConf server, which then offered it to connected clients."
   - techniqueId: "T1574.001"
     techniqueName: "DLL"
-    tactic: "Stealth"
-    notes: "Malicious updates dropped legitimate binaries with malicious DLLs to hijack execution through trusted process paths."
-  - techniqueId: "T1021.001"
-    techniqueName: "Remote Desktop Protocol"
-    tactic: "Lateral Movement"
-    notes: "Attackers utilized RDP for lateral movement across compromised government networks."
-  - techniqueId: "T1071.001"
-    techniqueName: "Web Protocols"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that a benign PowerISO program dropped by the update loaded the malicious 7z-x64.dll."
+  - techniqueId: "T1105"
+    techniqueName: "Ingress Tool Transfer"
     tactic: "Command and Control"
-    notes: "The campaign utilized HTTP/S for command-and-control communications, including interactions with Havoc infrastructure."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that the attacker fetched an archive of further tools from an FTP server."
+  - techniqueId: "T1548.002"
+    techniqueName: "Bypass User Account Control"
+    tactic: "Privilege Escalation"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point reports that the attacker used the auto-elevated iscsicpl.exe to load a malicious iscsiexe.dll."
+  - techniqueId: "T1547.001"
+    techniqueName: "Registry Run Keys / Startup Folder"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Check Point lists a Run key value named UpdateCheck that points to the PowerISO program."
 ---
 
 ## Executive Summary
 
-Operation TrueChaos is a targeted cyber-espionage campaign that emerged in early 2026, characterized by its abuse of the TrueConf video conferencing platform's update mechanism. The campaign primarily targeted government entities in Southeast Asia, leveraging a high-severity zero-day vulnerability (CVE-2026-3502) to execute a localized supply chain pivot.
+Operation TrueChaos is Check Point Research's name for a series of targeted attacks on government entities in Southeast Asia in early 2026. The attackers took control of a TrueConf video conferencing server run by a government IT department. They then used it to offer a malicious client update to dozens of government entities in one country, which Check Point did not name.
 
-The operation is defined by the strategic compromise of customer-operated, on-premises TrueConf servers. By gaining control of these central update sources, the adversary was able to distribute weaponized installer packages to dozens of downstream government agencies. Check Point Research, which discovered the activity, assesses with moderate confidence that the campaign is the work of a Chinese-nexus threat actor focused on regional intelligence collection.
+The attacks used CVE-2026-3502, a flaw in the TrueConf client for Windows that had no fix at the time. The client installed updates from its server without checking that they were genuine. Version 8.5.3, released in March 2026, fixes the flaw.
+
+Check Point says the choice of victims suggests an espionage motive. With moderate confidence, it links the activity to a Chinese-nexus actor. It names no specific group.
 
 ## Technical Analysis
 
-Operation TrueChaos relied on the exploitation of CVE-2026-3502, an improper verification of software updates flaw. The adversary demonstrated significant technical discipline, building malicious packages that successfully upgraded the victim's TrueConf version while simultaneously deploying stealthy post-exploitation components.
+Many organizations run TrueConf on their own server, and the Windows client gets new versions from that server. Client versions 8.1.0 through 8.5.2 ran the update without verifying it. Anyone who could change the package on the server could therefore run code on the clients that installed it. The attack abused trust within one deployment. TrueConf's own build process was not reported as compromised.
 
-The campaign utilized DLL sideloading as its primary defense evasion tactic. The trojanized installers dropped a legitimate binary (`poweriso.exe`) alongside a malicious payload (`7z-x64.dll`). This allowed the attackers to execute arbitrary code within a trusted process context. Following initial entry, the actors engaged in hands-on-keyboard activity, utilizing Havoc command-and-control infrastructure and custom UAC bypass techniques to secure deep persistence and perform reconnaissance across the compromised networks.
+The malicious package did what users expected and upgraded the client from 8.5.1 to 8.5.2, the current version at the time. It also dropped a benign PowerISO program and a malicious `7z-x64.dll`, which the program loaded.
+
+Check Point did not recover the final payload. It assesses with high confidence that it was an implant for Havoc, an open-source command-and-control framework. That view rests on traffic to a Havoc server and a related sample.
+
+The attribution to a Chinese-nexus actor rests on DLL sideloading, command servers hosted on Alibaba Cloud and Tencent, and a choice of victims that fits Chinese strategic interests. The same victim was also hit with ShadowPad malware in the same period. Check Point says this could mean shared tools or access, or several China-aligned actors working against one target.
 
 ## Attack Chain
 
-### Stage 1: Compromise of On-Premises Update Server
-The adversary gained control of customer-operated TrueConf servers within Southeast Asian government networks. The method of initial server compromise was not disclosed but provided the necessary foothold to tamper with the update mechanism.
+### Stage 1: Control of the TrueConf Server
 
-### Stage 2: Malicious Package Distribution
-The attacker replaced the legitimate `trueconf_client.exe` with a trojanized version. When connected clients checked for updates, the server advertised the malicious build, which the client downloaded and executed without performing adequate integrity or authenticity verification.
+The attacker gained control of an on-premises server operated by a government IT department. Check Point does not say how.
 
-### Stage 3: Execution and Defense Evasion
-Upon execution, the weaponized installer successfully updated the TrueConf client while dropping additional malicious files. The actor leveraged DLL sideloading through trusted application paths to bypass endpoint security controls and establish initial C2 communications.
+### Stage 2: Replaced Update Package
 
-### Stage 4: Post-Exploitation and Espionage
-The actors utilized the initial foothold to conduct hands-on-keyboard reconnaissance, credential harvesting, and lateral movement via RDP across the compromised governmental IT infrastructure, aimed at exfiltrating sensitive state communications.
+The attacker swapped the client update on the server for a malicious one.
+
+### Stage 3: Update Installed by Users
+
+The infection probably began with a link sent to the target. It opened the installed client, which showed an update prompt and then installed the package without an integrity check.
+
+### Stage 4: Sideloading
+
+The PowerISO program loaded the malicious DLL, which gave the attacker a foothold on the computer.
+
+### Stage 5: Follow-On Activity
+
+The attacker listed running processes, traced the network route to the internet, and fetched more tools from an FTP server. They abused the auto-elevated `iscsicpl.exe` to load `iscsiexe.dll`, which bypassed User Account Control and kept the implant running.
+
+Check Point's report does not describe movement to other computers, theft of credentials, or data taken from the victims.
 
 ## MITRE ATT&CK Mapping
 
-T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain: The campaign's core vector involved hijacking the TrueConf update flow from a compromised on-premises server.
+T1195.002 - Compromise Software Supply Chain: The attacker replaced the client update on a TrueConf server that its clients trusted.
 
-T1574.001 - DLL: Attackers used a combination of legitimate binaries and malicious DLLs to execute payloads and evade endpoint detection.
+T1574.001 - DLL: A benign PowerISO program loaded the malicious `7z-x64.dll`.
 
-T1021.001 - Remote Services: Remote Desktop Protocol: Adversaries were observed using RDP to pivot between agencies within the compromised governmental IT infrastructure.
+T1105 - Ingress Tool Transfer: The attacker fetched an archive of further tools from an FTP server.
 
-T1071.001 - Application Layer Protocol: Web Protocols: The campaign utilized HTTP/S for C2 communications, frequently interacting with the Havoc framework.
+T1548.002 - Bypass User Account Control: The attacker used `iscsicpl.exe` to load a malicious DLL with higher privileges.
+
+T1547.001 - Registry Run Keys / Startup Folder: A Run key value named `UpdateCheck` pointed to the PowerISO program.
 
 ## Timeline
 
-### 2026-01-15 — Campaign Emergence
-Check Point Research identifies early signs of targeted activity against Southeast Asian government entities utilizing on-premises TrueConf infrastructure.
+### 2026 (Early) — Attacks Observed
 
-### 2026-03-30 — Vulnerability Cataloging
-CVE-2026-3502 is formally cataloged to describe the improper update verification flaw in the TrueConf Windows client.
+Check Point sees attacks on government entities at the beginning of 2026. It gives no day or month, so the January 1 start date on this page is approximate. The March 31 end date is when the research was published, not a known end of the activity.
 
-### 2026-03-31 — Public Disclosure
-Operation TrueChaos is publicly disclosed, providing details on the supply chain pivot and observed TTPs used by the Chinese-nexus adversary.
+### 2026-03 — Fix Released
+
+TrueConf releases client version 8.5.3 after Check Point's report.
+
+### 2026-03-30 — CVE Record Published
+
+CVE-2026-3502 is published and appears in the National Vulnerability Database (NVD).
+
+### 2026-03-31 — Research Published
+
+Check Point Research describes Operation TrueChaos.
 
 ### 2026-04-02 — CISA KEV Addition
-CISA adds CVE-2026-3502 to the Known Exploited Vulnerabilities catalog, mandating remediation for federal agencies by mid-April.
+
+CISA adds the flaw to its Known Exploited Vulnerabilities catalog, with a deadline of April 16, 2026, for federal agencies.
 
 ## Remediation & Mitigation
 
-TrueConf has released desktop application version 8.5.3 to address the vulnerability. Organizations are urged to upgrade all Windows clients and audit on-premises TrueConf servers for unauthorized changes in update directories. Additionally, implementing strict API-layer access controls and monitoring for unauthorized RDP activity across internal segments can help mitigate the risk of similar supply chain pivots.
+1. Update every TrueConf client for Windows to 8.5.3 or later. NVD gives the exact fixed build as 8.5.3.884. Get the installer from TrueConf directly, not from a server that may be compromised.
+2. Compare the client installers stored on each on-premises TrueConf server with copies from the vendor, and look for unexpected changes.
+3. Look for `poweriso.exe`, `7z-x64.dll`, or `iscsiexe.dll` on computers where they are not expected, and for `update.7z` in the user's Adobe folder under `AppData`.
+4. If any are found, treat both the server and its clients as compromised. Updating the client does not remove an implant.
+
+File hashes, addresses, and hunting guidance are on the [CVE-2026-3502](/zero-days/trueconf-cve-2026-3502/) page. It also covers separate TrueConf Server flaws that attackers have used since.
+
+Correction, 2026-12-24: until this date the page said that the campaign began on January 15, 2026, and that the attackers moved between agencies over RDP, harvested credentials, and used HTTP or HTTPS for command and control. It also advised monitoring RDP for that reason. These statements were removed because no source reviewed supports them.
 
 ## Sources & References
 
 - [Check Point Research: Operation TrueChaos: 0-Day Exploitation Against Southeast Asian Government Targets](https://research.checkpoint.com/2026/operation-truechaos-0-day-exploitation-against-southeast-asian-government-targets/) — Check Point Research, 2026-03-31
-- [National Vulnerability Database: CVE-2026-3502 Detail](https://nvd.nist.gov/vuln/detail/CVE-2026-3502) — National Vulnerability Database, 2026-03-30
-- [BleepingComputer: Hackers Exploit TrueConf Zero-Day to Push Malicious Software Updates](https://www.bleepingcomputer.com/news/security/hackers-exploit-trueconf-zero-day-to-push-malicious-software-updates/) — BleepingComputer, 2026-04-02
+- [National Vulnerability Database: CVE-2026-3502](https://nvd.nist.gov/vuln/detail/CVE-2026-3502) — National Vulnerability Database, 2026-06-17
+- [Help Net Security: TrueConf zero-day vulnerability exploited to target government networks](https://www.helpnetsecurity.com/2026/04/02/trueconf-zero-day-vulnerability-cyber-espionage/) — Help Net Security, 2026-04-02
+- [BleepingComputer: Hackers exploit TrueConf zero-day to push malicious software updates](https://www.bleepingcomputer.com/news/security/hackers-exploit-trueconf-zero-day-to-push-malicious-software-updates/) — BleepingComputer, 2026-04-01

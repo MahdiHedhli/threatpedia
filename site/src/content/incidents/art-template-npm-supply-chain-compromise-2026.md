@@ -35,133 +35,166 @@ sources:
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-05-20"
-    accessDate: "2026-06-08"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://socket.dev/blog/coruna-respawned-compromised-art-template-npm-package"
     publisher: "Socket"
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-05-20"
-    accessDate: "2026-06-08"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.technadu.com/compromised-art-template-npm-package-delivers-coruna-like-ios-exploit/628212/"
-    publisher: "TechNadu"
-    publisherType: media
+  - url: "https://github.com/aui/blog/issues/3"
+    publisher: "aui"
+    publisherType: community
     reliability: R2
     publicationDate: "2026-05-21"
-    accessDate: "2026-06-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://registry.npmjs.org/art-template"
+    publisher: "npm"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-07-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://osv.dev/vulnerability/MAL-2026-4200"
+    publisher: "OSV"
+    publisherType: community
+    reliability: R2
+    publicationDate: "2026-07-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit"
+    publisher: "Google Threat Intelligence Group"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-03-03"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1195.001
     techniqueName: "Compromise Software Dependencies and Development Tools"
     tactic: Initial Access
-    attack-version: "v19.0"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "SafeDep and Socket reported that unauthorized art-template npm versions modified the package browser bundle to load attacker-controlled remote JavaScript when the bundle was used in web pages."
+    evidence: "SafeDep and Socket found remote-script loaders added to the browser bundle, lib/template-web.js, in malicious art-template releases on npm."
+  - techniqueId: T1189
+    techniqueName: "Drive-by Compromise"
+    tactic: Initial Access
+    attack-version: "v19"
+    confidence: probable
+    evidence: "SafeDep and Socket describe hidden iframes that led iPhone Safari visitors from sites using the bundle to browser exploit code. No infected visitor has been publicly confirmed."
 ---
 
 ## Summary
 
-On May 20, 2026, SafeDep and Socket reported that the npm package `art-template` had been compromised through unauthorized package versions that modified the browser bundle. SafeDep identified versions 4.13.3 through 4.13.6 as unauthorized, with versions 4.13.5 and 4.13.6 appending remote-script loaders to `lib/template-web.js`.
+`art-template` is a JavaScript template engine distributed through npm. SafeDep puts its use at about 33,600 downloads a week. Its original author sold the project in late 2024, and the new controllers later published malicious versions. On May 20, 2026, SafeDep and Socket reported that versions 4.13.5 and 4.13.6 made web pages load a remote script, which led iPhone users to browser exploit code. Version 4.13.3, from March 2025, had already carried a hidden loader. A fourth malicious version, 4.13.7, followed on June 27.
 
-The compromise affected browser-side consumers of `art-template`, not the server-side Node.js entry point. The injected code loaded JavaScript from `v3.jiathis[.]com`; SafeDep and Socket reported that the remote payload used referer-aware delivery, added Baidu Analytics tracking, and targeted iPhone Safari users through a hidden iframe chain.
+Only the browser bundle, `lib/template-web.js`, was altered. The people at risk were visitors to websites that served it, not the developers who installed the package.
 
-SafeDep reported that the final payload was the Coruna exploit kit, an iOS browser exploit framework associated with multiple iOS vulnerabilities including CVE-2024-23222. Public sources reviewed for this entry did not confirm any end-user compromise, exact npm account-takeover mechanism, or actor identity.
+Both companies link the May code to Coruna, an iOS exploit kit that Google described in March 2026. It covers iOS 13.0 through 17.2.1. No affected visitor has been publicly confirmed. Version 4.13.2, from 2018, is the last release that SafeDep recommends.
 
 ## Technical Analysis
 
-`art-template` is a JavaScript template engine that SafeDep described as having approximately 26,000 weekly downloads. The last known clean version in the reviewed reporting was 4.13.2, published in November 2018 by the original npm account `aui`.
+**Malicious versions**
 
-SafeDep reported a maintainer and publisher trail involving accounts that did not have prior history with the project. The unauthorized versions 4.13.3 and 4.13.4 appeared in March 2025, while 4.13.5 and 4.13.6 appeared in May 2026. The May 2026 versions appended a `loadScript` function to the browser bundle, loading `https://v3.jiathis[.]com/code/jia.js?uid=artemplate` in version 4.13.5 and `https://v3.jiathis[.]com/code/art.js` in version 4.13.6.
+| Version | Published on npm | Browser bundle |
+|---|---|---|
+| 4.13.3 | 2025-03-12 | Encoded loader for a script on `git.youzzjizz[.]com` |
+| 4.13.4 | 2025-03-14 | No injection found by SafeDep |
+| 4.13.5 | 2026-05-19 | Plain-text loader for `v3.jiathis[.]com/code/jia.js` |
+| 4.13.6 | 2026-05-20 | Plain-text loader for `v3.jiathis[.]com/code/art.js` |
+| 4.13.7 | 2026-06-27 | Loader for `v3.jiathis[.]com` hidden inside a webpack module |
 
-The execution trigger was limited to browser-side use of `lib/template-web.js`. SafeDep reported that the package did not add install hooks and that the Node.js entry point did not import the modified browser bundle. That scope means risk depended on whether affected applications shipped or loaded the compromised browser bundle in user-facing pages.
+The package gained no install scripts, and its Node.js entry point does not use the altered file. SafeDep found that the remote server returned the script only when a request carried a `Referer` header, so a simple download test could come back empty.
 
-Socket and SafeDep described the external payload as a multi-stage browser exploit chain. Socket reported that the payload included Safari and WebKit gating, browser fingerprinting, anti-headless checks, WebAssembly architecture fingerprinting, remote module loading, and persistent IP beaconing. SafeDep reported that iPhone users were routed through a hidden iframe chain to modules hosted under `utaq.cfww[.]shop`, with C2 synchronization at `l1ewsu3yjkqeroy[.]xyz`.
+**The May 2026 payload.** The script added Baidu Analytics tracking for all visitors. For iPhones it opened a hidden frame on `utaq.cfww[.]shop`, which loaded a heavily obfuscated program. That program fingerprinted the browser and sent the visitor's IP address and iOS version to `l1ewsu3yjkqeroy[.]xyz` every 10 seconds. Socket says it did nothing on Android, on other browsers, or on iOS 17.3 and later.
+
+**How far the exploit was traced.** The two analyses differ. SafeDep says it retrieved and analyzed 14 further modules and that their structure matches Coruna. Socket assessed with high confidence that the code is Coruna or a close derivative, but said it had not confirmed the later modules or the exploit chain itself.
+
+Google counts 23 exploits in five chains in Coruna. The newest chain relies on CVE-2024-23222, a WebKit flaw that Apple fixed in iOS 17.3 in January 2024.
 
 ## Attack Chain
 
-### Stage 1: Package ownership and publisher change
+### Stage 1: Control of the Project
 
-Public reporting described a change away from the original `aui` project identity and the appearance of new npm maintainers or publishers. SafeDep reported that three different npm accounts published unauthorized versions and that none was the original author.
+The original author says a company registered in Malaysia offered to buy the project in November 2024. After a contract and payment, the author handed over the npm package and the GitHub repository.
 
-### Stage 2: Unauthorized package publication
+### Stage 2: Malicious Releases
 
-Version 4.13.3 was published in March 2025 with obfuscated code, version 4.13.4 restored the full package without detected injection, and versions 4.13.5 and 4.13.6 were published in May 2026 with plaintext browser-side script loaders.
+Accounts with no earlier history on the project published the altered versions listed above.
 
-### Stage 3: Browser bundle loads remote JavaScript
+### Stage 3: Remote Script in Visitors' Browsers
 
-When an affected browser-side bundle executed in a web page, the appended `loadScript` function inserted a remote script element pointing to `v3.jiathis[.]com`.
+Any website that served the altered bundle made its visitors' browsers fetch a script chosen by the attackers.
 
-### Stage 4: Referer-aware payload delivery
+### Stage 4: iPhone Targeting
 
-SafeDep reported that requests without a `Referer` header returned effectively empty content, while requests resembling browser script loads returned JavaScript payloads. This behavior reduced visibility during simple command-line fetching.
-
-### Stage 5: iOS Safari targeting and exploit delivery
-
-The payload tracked visitors and targeted iPhone Safari users. SafeDep and Socket reported a hidden iframe and module-loading chain leading to a Coruna-like exploit framework for vulnerable iOS versions.
+In May 2026, iPhone Safari users were passed through hidden frames to the exploit code.
 
 ## Impact Assessment
 
-The most immediate impact was supply-chain exposure for projects that used affected `art-template` browser bundles. Affected versions could cause user browsers to load attacker-controlled JavaScript from remote infrastructure when a compromised bundle was served in a web application.
+SafeDep says it cannot tell whether any visitor was harmed by the exploit kit or by later redirects. No source gives a number of affected websites or devices.
 
-SafeDep reported that the external payload served Baidu Analytics tracking broadly and targeted iPhone users for further exploitation. Socket described the exploit path as rejecting non-target environments and using multiple fingerprinting and gating stages before final payload invocation.
+Google says the version of Coruna used by a group it calls UNC6691 steals financial information, including cryptocurrency wallet data. That describes the kit in other campaigns. It has not been shown to have happened here.
 
-The confirmed public impact remains bounded. SafeDep explicitly listed end-user impact and the exact account-takeover mechanism as unverified. Public sources also did not provide a confirmed count of affected websites, exploited devices, or stolen assets.
-
-The incident is separate from npm install-time credential-stealing campaigns such as Mini Shai-Hulud. The reviewed sources describe a browser-side package compromise and iOS exploit-delivery path, so this entry does not infer worm behavior, CI/CD credential theft, or campaign clustering.
+By July 3, SafeDep found that the exploit servers no longer resolved. The script address used by the package instead sent visitors to a gambling and adult site. The operators could therefore change what the package delivered without a new release.
 
 ## Attribution
 
-Attribution is Unknown. SafeDep identified npm publisher accounts and project-account anomalies, but did not confirm whether the same person controlled all accounts or whether multiple actors had access to the package.
+No one has been publicly identified as responsible. SafeDep calls the purchase acquisition fraud. The OSV database describes an account takeover instead, which does not match the author's account of a sale. The author also says that the new maintainers called the code in 4.13.3 simple statistics and "not a virus," and later deleted discussions of the matter.
 
-Socket linked the payload behavior to a Coruna-like iOS browser exploit framework. That technical resemblance does not establish actor attribution in the reviewed public sources.
+SafeDep says the infrastructure is consistent with UNC6691, which Google describes as a financially motivated actor operating from China. Socket says that link needs more analysis. Google has seen Coruna used by several unrelated groups, so the kit alone does not identify who was behind this.
 
 ## Timeline
 
-### 2018-11-13 — Last known clean version
+### 2018-11-13 — Last Recommended Version
 
-SafeDep identified `art-template` version 4.13.2, published by `aui`, as the last known clean version.
+The original author publishes 4.13.2.
 
-### 2024-11-27 — GitHub account rename observed
+### 2024-11-17 — Offer to Buy the Project
 
-SafeDep reported that the original GitHub identity `aui` redirected to `goofychris`, with repository metadata indicating an account rename rather than a new fork.
+The author receives the acquisition proposal. Control of the project passes to the buyer afterward.
 
-### 2025-03-12 — Unauthorized version 4.13.3 published
+### 2025-03-12 — First Malicious Version
 
-SafeDep reported that version 4.13.3 introduced obfuscated injection code and a stripped package layout.
+Version 4.13.3 is published. Version 4.13.4, without the injected code, follows on March 14.
 
-### 2025-03-14 — Version 4.13.4 published
+### 2026-05-19 to 2026-05-20 — New Malicious Versions and Disclosure
 
-SafeDep reported that version 4.13.4 restored the full package and did not show the same injection.
+Versions 4.13.5 and 4.13.6 are published. SafeDep and Socket publish their analyses on May 20.
 
-### 2026-05-19 — Version 4.13.5 published
+### 2026-06-27 — Version 4.13.7
 
-SafeDep and Socket reported that version 4.13.5 appended a browser-side loader for `v3.jiathis[.]com/code/jia.js?uid=artemplate`.
+Another malicious version is published from a new npm account.
 
-### 2026-05-20 — Version 4.13.6 and public disclosure
+### 2026-07-03 — Update on the Infrastructure
 
-SafeDep and Socket reported that version 4.13.6 appended a loader for `v3.jiathis[.]com/code/art.js`. SafeDep and Socket published their public analyses the same day.
+SafeDep reports 4.13.7, the loss of the exploit servers, and the redirect to a gambling and adult site.
 
-### 2026-05-21 — Corroborating coverage
+### 2026-12-24 — State of the npm Registry
 
-TechNadu published a summary of the compromise, the iOS Safari targeting path, and the reported exploit-delivery infrastructure.
+The registry no longer offers 4.13.5, 4.13.6, or 4.13.7. It still offers 4.13.3 with no deprecation warning, and 4.13.4 is the default version.
 
 ## Remediation & Mitigation
 
-Projects using `art-template` should remove versions 4.13.3 through 4.13.6 from dependency locks and artifacts. SafeDep identified 4.13.2 as the last known clean version in the reviewed reporting; teams should verify package status against current npm registry metadata and their own software-composition inventory before republishing or redeploying.
+- Pin `art-template` to 4.13.2, as SafeDep advises, or replace it. Do not accept updates automatically: the default version on npm still comes from the accounts that published the malicious ones.
+- Find out whether 4.13.3, 4.13.5, 4.13.6, or 4.13.7 ever reached production. Check lockfiles, built JavaScript files, private mirrors, and content delivery caches.
+- Search built files and caches for `v3.jiathis[.]com`, which 4.13.5 and 4.13.6 carry as plain text. Versions 4.13.3 and 4.13.7 encode the address, so a text search will miss them: compare `lib/template-web.js` with the copy in 4.13.2.
+- Search web and DNS logs for `v3.jiathis[.]com`, `git.youzzjizz[.]com`, `utaq.cfww[.]shop`, `l1ewsu3yjkqeroy[.]xyz`, and `test.airsplu[.]cn`, the redirect site SafeDep saw in July.
+- Remove old JiaThis share buttons as well. JiaThis was a legitimate Chinese sharing service, and SafeDep says the domain has changed hands since its registration lapsed around April 2025. A match may come from such a button and not from `art-template`, but the script it loads is no longer the original one.
+- If an altered bundle was served, rebuild from a clean version, clear the caches, and work out which visitors could have received it.
+- Do not rely only on scanners that use OSV. Its record lists all four malicious versions but also carries a withdrawn date of May 26, 2026.
+- Keep iPhones on the current iOS version. Google recommends Lockdown Mode for devices that cannot be updated.
 
-Teams that served affected browser bundles should treat web users as potentially exposed to remote script execution and browser exploit delivery. Practical response steps include:
-
-- Search built JavaScript assets for `v3.jiathis.com`, `jia.js?uid=artemplate`, and `art.js`.
-- Inspect web telemetry for requests to `v3.jiathis[.]com`, `utaq.cfww[.]shop`, and `l1ewsu3yjkqeroy[.]xyz`.
-- Rebuild browser assets from a known-clean dependency set.
-- Review content-security-policy controls to restrict unexpected third-party script and iframe loads.
-- Notify security teams responsible for any user-facing web applications that shipped affected bundles.
-
-Package maintainers should review npm account access, maintainer lists, publish history, and repository ownership changes. For high-risk browser libraries, maintainers should monitor diff changes in built distribution files, not only source files.
+Correction, 2026-12-24: this page previously listed affected versions only through 4.13.6 and described the releases as unauthorized. Version 4.13.7 is also malicious, and the releases came from the project's new owners after a sale.
 
 ## Sources & References
 
 - [SafeDep: art-template npm Hijack Delivers iOS Browser Exploit Kit](https://safedep.io/art-template-npm-supply-chain-compromise/) — SafeDep, 2026-05-20
 - [Socket: Coruna Respawned: Compromised art-template npm Package Leads to iOS Browser Exploit Kit](https://socket.dev/blog/coruna-respawned-compromised-art-template-npm-package) — Socket, 2026-05-20
-- [TechNadu: Compromised art-template npm Package Delivers Coruna-Like iOS Exploit](https://www.technadu.com/compromised-art-template-npm-package-delivers-coruna-like-ios-exploit/628212/) — TechNadu, 2026-05-21
+- [aui: The Takeover and Suspect Supply Chain Attack of art-template: A Detailed Account](https://github.com/aui/blog/issues/3) — aui, 2026-05-21
+- [npm: Registry metadata for art-template](https://registry.npmjs.org/art-template) — npm, 2026-07-14
+- [OSV: MAL-2026-4200: Malicious code in art-template (npm)](https://osv.dev/vulnerability/MAL-2026-4200) — OSV, 2026-07-14
+- [Google Threat Intelligence Group: Coruna: The Mysterious Journey of a Powerful iOS Exploit Kit](https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit) — Google Threat Intelligence Group, 2026-03-03

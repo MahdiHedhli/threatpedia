@@ -1,13 +1,13 @@
 ---
 eventId: TP-2015-0003
 title: U.S. Office of Personnel Management Breach
-date: 2015-06-01
+date: 2015-06-04
 attackType: Data Breach
 severity: critical
 sector: Government
 geography: United States
-threatActor: Unknown
-attributionConfidence: A6
+threatActor: "Unnamed China-linked actor"
+attributionConfidence: A1
 reviewStatus: draft_ai
 confidenceGrade: A
 generatedBy: kernel-k
@@ -29,110 +29,238 @@ sources:
     publisher: U.S. Office of Personnel Management
     publisherType: government
     reliability: R1
-    publicationDate: "2015-07-09"
-    accessDate: "2026-04-30"
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://oversight.house.gov/report/opm-data-breach-government-jeopardized-national-security-generation/
+    publisher: U.S. House Committee on Oversight and Government Reform
+    publisherType: government
+    reliability: R1
+    publicationDate: "2016-09-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://oversight.house.gov/wp-content/uploads/2016/09/Timeline-of-Key-Events-.pdf
+    publisher: U.S. House Committee on Oversight and Government Reform
+    publisherType: government
+    reliability: R1
+    publicationDate: "2016-09-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://krebsonsecurity.com/2016/09/congressional-report-slams-opm-on-data-breach/
+    publisher: Krebs on Security
+    publisherType: media
+    reliability: R2
+    publicationDate: "2016-09-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.nbcnews.com/tech/security/clapper-china-leading-suspect-opm-hack-n381881
+    publisher: NBC News
+    publisherType: media
+    reliability: R2
+    publicationDate: "2015-06-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.presidency.ucsb.edu/documents/press-briefing-the-national-cyber-strategy
+    publisher: The American Presidency Project
+    publisherType: research
+    reliability: R1
+    publicationDate: "2018-09-20"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.gao.gov/products/gao-17-614
     publisher: U.S. Government Accountability Office
     publisherType: government
     reliability: R1
     publicationDate: "2017-08-03"
-    accessDate: "2026-04-30"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.opm.gov/news/testimony/114th-congress/under-attack-federal-cybersecurity-and-the-opm-data-breach.pdf
-    publisher: U.S. Office of Personnel Management
+  - url: https://www.govexec.com/pay-benefits/2022/10/judge-finalized-63m-opm-hack-settlement-feds-two-months-damages/378950/
+    publisher: Government Executive
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-10-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.govexec.com/management/2026/05/10-years-after-opm-breach-identity-protection-services-affected-feds-expire/413336/
+    publisher: Government Executive
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/archives/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military
+    publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
-    publicationDate: "2015-06-25"
-    accessDate: "2026-04-30"
+    publicationDate: "2020-02-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.govexec.com/management/2026/08/opm-breach-victims-could-get-identity-protection-life/415167/
+    publisher: Government Executive
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-08-03"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: T1078
+    techniqueName: Valid Accounts
+    tactic: Initial Access
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The House Oversight Committee timeline says the intruder gained a foothold on May 7, 2014 with the credentials of a background investigation contractor.
+  - techniqueId: T1056.001
+    techniqueName: Keylogging
+    tactic: Collection
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: Krebs on Security, summarizing the House report, described keystroke-logging malware on the workstations of database administrators.
   - techniqueId: T1213
     techniqueName: Data from Information Repositories
     tactic: Collection
-    notes: OPM reported that background-investigation databases and personnel records were stolen; public sources do not establish a more specific initial-access technique.
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: OPM said background investigation and personnel records were stolen from its systems.
 ---
 
 ## Summary
 
-The U.S. Office of Personnel Management breach was a 2015 federal data breach involving two separate but related cybersecurity incidents. OPM said the incidents affected Federal Government employees, contractors, and others through the theft of personnel records and background-investigation records.
+Intruders stole personnel files and background investigation records from the U.S. Office of Personnel Management (OPM) in 2014 and early 2015. The agency disclosed the loss of personnel records on June 4, 2015 and the loss of background investigation data on July 9, 2015.
 
-OPM reported that approximately 21.5 million individuals were impacted by the background-investigation-records incident and approximately 4.2 million individuals were impacted by the personnel-records incident. Most people in the personnel-records incident were also affected by the background-investigation incident, while approximately 600,000 people were impacted only by the personnel-records incident.
+OPM's final figures are 21.5 million people in the background investigation incident and 4.2 million current and former federal employees in the personnel records incident. Most of the second group were also in the first, and about 600,000 were affected only by the personnel records theft. About 5.6 million records included fingerprints.
 
-The exposed data included Social Security numbers and other sensitive information. OPM said some background-investigation records included interview findings, approximately 5.6 million fingerprints, and usernames and passwords used by applicants to complete background-investigation forms.
+Senior U.S. officials, including the Attorney General in 2020, have publicly blamed China without publishing evidence.
 
 ## Technical Analysis
 
-The public OPM record describes the breach as malicious cyber activity that resulted in the exposure of background-investigation and personnel data. OPM said the background-investigation incident involved records for current, former, and prospective Federal employees and contractors, including people who applied for background investigations and non-applicants such as spouses or cohabitants.
+The fullest public account is a September 2016 report by the House Committee on Oversight and Government Reform. It describes two intrusions that it considered likely connected and possibly coordinated.
 
-Public records do not identify a specific initial-access method, malware family, command-and-control path, or confirmed intrusion timeline. Available documentation supports a finding that sensitive records were stolen from OPM-managed systems, but does not assign the intrusion to a named actor.
+**First intrusion.** The committee dated the earliest known access to OPM's network to July 2012. A third party told OPM about a breach in March 2014, and OPM watched that intruder until it expelled them on May 27, 2014. Before that, the intruder had taken documents describing the systems that held background investigation data.
 
-GAO reviewed OPM's post-breach security work and found that OPM had implemented or made progress toward implementing 19 US-CERT recommendations. GAO also found that some actions were incomplete or needed further improvement, including completion-date tracking, corrective-action validation, selected encryption requirements, and oversight of contractor-operated systems.
+**Second intrusion.** On May 7, 2014, while the first was still being watched, an intruder logged in with the credentials of KeyPoint, a contractor that carried out background investigations. They installed malware and set up a backdoor. The May 27 cleanup missed this foothold.
+
+According to Krebs on Security's summary of the report, OPM had seen keystroke-logging malware on the workstations of database administrators. The report concluded that two-factor authentication for remote logins, which OPM adopted in early 2015, would have cut off the second intruder had it come earlier.
+
+The committee's overall finding was that the breach had been preventable and that OPM's leaders had not acted on repeated warnings from the agency's inspector general.
 
 ## Attack Chain
 
-### Stage 1: Unauthorized Access to OPM Data Environments
+### Stage 1: Early Access and Reconnaissance
 
-OPM's public resource center states that malicious cyber activity affected OPM systems and resulted in the theft of personnel records and background-investigation records. Public records do not establish how access was first obtained.
+The first intruder was inside the network by July 2012 and later took technical documents about OPM's systems.
 
-### Stage 2: Collection of Personnel and Background-Investigation Records
+### Stage 2: Entry With Contractor Credentials
 
-The stolen background-investigation data included information from SF-86, SF-85, and SF-85P-style investigation processes. OPM described the affected data as including Social Security numbers, residency and education history, employment history, immediate family and acquaintance information, and health, criminal, or financial history provided during background investigations.
+The second intruder logged in on May 7, 2014 with a contractor's credentials, then installed malware and a backdoor.
 
-### Stage 3: Exposure of High-Sensitivity Identity Data
+### Stage 3: Reaching Sensitive Servers
 
-OPM reported that the personnel-records incident affected information such as full name, birth date, home address, and Social Security number. For the background-investigation incident, OPM reported that approximately 5.6 million affected records included fingerprints.
+In June 2014 a remote desktop session reached sensitive servers. The committee believed the intruder first reached the mainframe around this time.
 
-### Stage 4: Federal Response and Victim Support
+### Stage 4: Data Theft
 
-OPM said it partnered with US-CERT and the FBI to investigate and determine the potential impact. OPM also provided identity monitoring, credit monitoring, identity restoration, and identity-theft insurance services for impacted individuals and eligible dependent minor children.
+Background investigation data was taken in July and August 2014. Personnel records followed in December 2014, from an Interior Department data center that held OPM data. Fingerprint data appears to have been taken around March 26, 2015.
 
 ## Impact Assessment
 
-The impact was concentrated in federal personnel and background-investigation data. OPM reported approximately 21.5 million individuals affected by the background-investigation-records incident, including 19.7 million applicants and 1.8 million non-applicants. OPM separately reported approximately 4.2 million individuals affected by the personnel-records incident.
+Background investigation files hold far more than identity data. OPM listed Social Security numbers for all 21.5 million people, and said that usernames and passwords used to fill in the investigation forms were also taken. The files cover applicants for security clearances and, in many cases, their spouses or partners.
 
-The sensitivity of the data created identity and counterintelligence risk. The background-investigation data could include Social Security numbers, residency and education history, employment history, information about family members and contacts, health history, criminal history, financial history, interview findings, fingerprints, and account credentials used for background-investigation forms.
+Congress required identity protection for the victims, later extended to ten years with up to $5 million in insurance. Government Executive reported in May 2026 that OPM's two contracts with the provider were worth $340 million and up to $416 million.
 
-The public record also shows remediation obligations. GAO found that OPM had taken post-breach actions but had not completed all work needed to prevent, mitigate, and respond to breaches involving sensitive personal and background-investigation information.
+A class action over the breach was settled for $63 million, and a federal judge gave final approval in October 2022. Claimants had to show out-of-pocket costs or lost time. By May 2026 just over 5,000 people had received a total of $4.8 million, and the remaining $58.2 million had gone back to the Treasury.
 
 ## Attribution
 
-Official sources do not name a confirmed threat actor responsible for the OPM breach. OPM's public resource center discusses malicious cyber activity and its impact, while GAO focuses on OPM's controls and post-breach remediation status.
+Three senior U.S. officials have named China in public:
 
-Because available documentation does not establish a named actor, the attribution remains Unknown.
+- **James Clapper**, then Director of National Intelligence, called China "the leading suspect" at a conference in June 2015.
+- **John Bolton**, then National Security Adviser, referred to "the hacking of the Office of Personnel Management by China" at a White House briefing on September 20, 2018.
+- **William Barr**, then Attorney General, listed the theft of OPM's personnel records among examples of China's appetite for Americans' personal data when he announced charges in the Equifax case on February 10, 2020.
+
+None of them gave evidence or named a unit or group, and no charges for the OPM breach were found in a search on 2026-12-24. OPM's own pages do not name anyone. The House committee wrote of a "foreign adversary."
 
 ## Timeline
 
-### 2015-06-01 — OPM Identifies Related Personnel and Background-Investigation Incidents
+### 2012-07 — Earliest Known Access
 
-OPM said it announced two separate but related cybersecurity incidents in 2015 involving personnel records and background-investigation records. The public resource center describes the background-investigation discovery as occurring in June 2015.
+The House committee's timeline places the first known intrusion in this month.
 
-### 2015-06-25 — OPM Testifies Before Senate HSGAC
+### 2014-03 — First Intruder Detected
 
-OPM Director Katherine Archuleta testified before the Senate Committee on Homeland Security and Governmental Affairs in a hearing titled "Under Attack: Federal Cybersecurity and the OPM Data Breach."
+A third party identified the breach and OPM was notified.
 
-### 2015-07-09 — Impacted Population and Data Categories Clarified
+### 2014-05-07 — Second Intruder Enters
 
-OPM's public resource center records the impact as approximately 21.5 million individuals in the background-investigation-records incident and approximately 4.2 million individuals in the personnel-records incident.
+An intruder used a contractor's credentials to get into the network.
 
-### 2017-08-03 — GAO Publishes Post-Breach Security Review
+### 2014-05-27 — First Intruder Expelled
 
-GAO published GAO-17-614, finding that OPM had improved controls after the breaches but still needed further efforts.
+OPM removed the intruder it had been watching but not the second one.
 
-### 2022-07-06 — Settlement Notice Process Ordered
+### 2014-07 — Background Data Theft Begins
 
-OPM's resource center states that, in related multidistrict litigation, the court ordered the claims administrator to issue notice of settlement by July 6, 2022.
+Background investigation data was stolen in July and August. In the same month OPM acknowledged an earlier theft of material but said that no personal information had been lost.
+
+### 2014-12 — Personnel Records Stolen
+
+Records were taken from an Interior Department data center.
+
+### 2015-03-26 — Fingerprint Data
+
+The committee's timeline places the likely theft of fingerprint data around this date.
+
+### 2015-04-15 — Discovery
+
+OPM told US-CERT about suspicious traffic tied to the domain opmsecurity[.]org.
+
+### 2015-06-04 — Personnel Records Breach Disclosed
+
+OPM said that the records of 4.2 million people had been compromised.
+
+### 2015-07-09 — Background Investigation Breach Disclosed
+
+OPM announced the larger incident.
+
+### 2016-09-07 — House Report
+
+The Oversight Committee published its findings.
+
+### 2017-08-03 — GAO Review
+
+GAO found that OPM had completed 11 of 19 US-CERT recommendations and was still working on the rest.
+
+### 2020-02-10 — Attorney General Blames China
+
+The U.S. Attorney General cited the OPM theft while announcing the Equifax charges.
+
+### 2022-10-26 — Settlement Approved
+
+A judge approved the $63 million settlement.
+
+### 2026-05 — Protection Expiring
+
+Government Executive reported that coverage was ending for victims on the tenth anniversary of their enrollment. In August it reported that the program was due to close on September 30, and that members of Congress planned a bill to give victims protection for life.
 
 ## Remediation & Mitigation
 
-OPM's immediate public response included coordination with US-CERT and the FBI, notification support, a verification center, and identity-protection services. OPM described identity monitoring, credit monitoring, identity restoration, and identity-theft insurance for impacted individuals.
+GAO's 2017 review made five recommendations of its own, on tracking and checking fixes, using threat indicators, training, and quality assurance. GAO now lists all five as closed and implemented, the last of them in fiscal 2023.
 
-GAO's post-breach review identified specific control areas that remained important after the incident. Those areas included implementation of US-CERT recommendations, validation of corrective actions, encryption of stored and transmitted data on selected systems, and oversight of contractor-operated systems.
+People affected should check whether their coverage has ended. Notices began going out in late 2025, and the program was due to close on September 30, 2026. A credit freeze and regular checks of credit reports remain useful afterward, because Social Security numbers and fingerprints cannot be replaced like a password.
 
-For organizations that manage high-sensitivity identity data, the incident supports controls around inventorying high-value assets, encrypting sensitive data, monitoring privileged access to information repositories, validating remediation work, and testing contractor-operated system controls.
+For organizations, the case supports requiring multi-factor authentication for every remote login including contractors, searching for other footholds before announcing that an intruder is gone, and treating the theft of system documentation as a sign of a later attack.
+
+An earlier version said that the way in and the course of the intrusion were not publicly known. That was wrong and was corrected on 2026-12-24.
 
 ## Sources & References
 
-- [U.S. Office of Personnel Management: Cybersecurity Resource Center](https://www.opm.gov/cybersecurity-resource-center) — U.S. Office of Personnel Management, 2015-07-09
+- [U.S. Office of Personnel Management: Cybersecurity Resource Center](https://www.opm.gov/cybersecurity-resource-center) — U.S. Office of Personnel Management, 2026-12-24
+- [U.S. House Committee on Oversight and Government Reform: The OPM Data Breach: How the Government Jeopardized Our National Security for More than a Generation](https://oversight.house.gov/report/opm-data-breach-government-jeopardized-national-security-generation/) — U.S. House Committee on Oversight and Government Reform, 2016-09-07
+- [U.S. House Committee on Oversight and Government Reform: Timeline of Key Events](https://oversight.house.gov/wp-content/uploads/2016/09/Timeline-of-Key-Events-.pdf) — U.S. House Committee on Oversight and Government Reform, 2016-09-07
+- [Krebs on Security: Congressional Report Slams OPM on Data Breach](https://krebsonsecurity.com/2016/09/congressional-report-slams-opm-on-data-breach/) — Krebs on Security, 2016-09-07
+- [NBC News: China Is 'Leading Suspect' in OPM Hacks, Says Intelligence Chief James Clapper](https://www.nbcnews.com/tech/security/clapper-china-leading-suspect-opm-hack-n381881) — NBC News, 2015-06-25
+- [The American Presidency Project: Press Briefing on the National Cyber Strategy](https://www.presidency.ucsb.edu/documents/press-briefing-the-national-cyber-strategy) — The American Presidency Project, 2018-09-20
 - [U.S. Government Accountability Office: Information Security: OPM Has Improved Controls, but Further Efforts Are Needed](https://www.gao.gov/products/gao-17-614) — U.S. Government Accountability Office, 2017-08-03
-- [U.S. Office of Personnel Management: Under Attack: Federal Cybersecurity and the OPM Data Breach](https://www.opm.gov/news/testimony/114th-congress/under-attack-federal-cybersecurity-and-the-opm-data-breach.pdf) — U.S. Office of Personnel Management, 2015-06-25
+- [Government Executive: A Judge Has Finalized the $63M OPM Hack Settlement. Feds Now Have Two Months to Sign Up for Damages.](https://www.govexec.com/pay-benefits/2022/10/judge-finalized-63m-opm-hack-settlement-feds-two-months-damages/378950/) — Government Executive, 2022-10-26
+- [Government Executive: 10 years after OPM data breach, identity protection benefits for affected feds start to expire](https://www.govexec.com/management/2026/05/10-years-after-opm-breach-identity-protection-services-affected-feds-expire/413336/) — Government Executive, 2026-05-05
+- [U.S. Department of Justice: Attorney General William P. Barr Announces Indictment of Four Members of China's Military for Hacking into Equifax](https://www.justice.gov/archives/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military) — U.S. Department of Justice, 2020-02-10
+- [Government Executive: OPM breach victims could get identity protection for life](https://www.govexec.com/management/2026/08/opm-breach-victims-could-get-identity-protection-life/415167/) — Government Executive, 2026-08-03

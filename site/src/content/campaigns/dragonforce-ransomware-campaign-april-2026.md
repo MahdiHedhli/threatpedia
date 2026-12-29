@@ -1,8 +1,8 @@
 ---
 campaignId: "TP-CAMP-2026-0002"
-title: "DragonForce Multi-Sector Extortion Campaign - April 2026"
+title: "DragonForce Ransomware Claims - April 2026"
 startDate: 2026-04-01
-endDate: 2026-04-07
+endDate: 2026-04-30
 ongoing: false
 attackType: "Ransomware / Double Extortion"
 severity: high
@@ -23,134 +23,128 @@ tags:
   - "raas"
   - "multi-sector"
 sources:
-  - url: "https://www.cisa.gov/sites/default/files/2023-10/StopRansomware-Guide-508C-v3_1.pdf"
-    publisher: "CISA"
+  - url: "https://ccb.belgium.be/fr/open-media/1275/download"
+    publisher: "Centre for Cybersecurity Belgium"
     publisherType: government
     reliability: R1
-    publicationDate: "2023-10-19"
-    accessDate: "2026-04-18"
+    publicationDate: "2026-04-29"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.darktrace.com/blog/tracking-a-dragon-investigating-a-dragonforce-affiliated-ransomware-attack-with-darktrace"
-    publisher: "Darktrace"
-    publisherType: vendor
-    reliability: R2
-    publicationDate: "2025-11-05"
-    accessDate: "2026-05-04"
-    archived: false
-  - url: "https://www.ransomware.live/group/dragonforce"
-    publisher: "Ransomware.live"
+  - url: "https://comparitech.com/news/ransomware-roundup-april-2026"
+    publisher: "Comparitech"
     publisherType: research
     reliability: R2
-    publicationDate: "2026-05-04"
-    accessDate: "2026-05-04"
+    publicationDate: "2026-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026"
+    publisher: "Dragos"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-16"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.dexpose.io/dragonforce-strikes-at-packaging-in-latest-ransomware-attack/"
     publisher: "DeXpose"
     publisherType: research
-    reliability: R2
+    reliability: R3
     publicationDate: "2026-04-02"
-    accessDate: "2026-05-04"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.hendryadrian.com/belgian-listed-fountain-hit-by-ransomware-dragonforce-claims-attack-and-data-exfiltration/"
     publisher: "Hendry Adrian"
     publisherType: research
-    reliability: R2
+    reliability: R3
     publicationDate: "2026-04-07"
-    accessDate: "2026-05-04"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "DragonForce affiliates deployed ransomware payloads as the final coercive step of the extortion workflow."
-  - techniqueId: "T1567.002"
-    techniqueName: "Exfiltration to Cloud Storage"
-    tactic: "Exfiltration"
-    notes: "Public reporting on the April 2026 cluster described repeated pre-encryption data theft and leak-site pressure."
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
-    tactic: "Initial Access"
-    notes: "Vendor reporting on DragonForce intrusions repeatedly cites compromised credentials and affiliate-sourced access."
-  - techniqueId: "T1490"
-    techniqueName: "Inhibit System Recovery"
+    attack-version: "v19"
+    confidence: probable
+    evidence: "Fountain confirmed a ransomware attack that DragonForce then claimed; the Belgian cybersecurity center describes encryption as part of the group's double extortion."
+  - techniqueId: "T1657"
+    techniqueName: "Financial Theft"
     tactic: "Impact"
-    notes: "Ransomware playbooks associated with DragonForce include disabling recovery paths and deleting shadow copies."
+    attack-version: "v19"
+    confidence: probable
+    evidence: "The group threatened to publish AT Packaging's data unless a settlement was reached, according to DeXpose."
 ---
 
 ## Executive Summary
 
-This entry tracks a DragonForce-branded extortion cluster visible in public reporting across early April 2026, when multiple victim claims and secondary reporting tied the same ransomware brand to organizations in different sectors. The coverage is campaign-shaped rather than incident-shaped: the public record is stronger on the repeated use of the DragonForce extortion brand and leak-site workflow than on victim-by-victim forensic disclosure.
+DragonForce, a ransomware-as-a-service brand, listed 60 victims in April 2026, up from 54 in March, by Comparitech's count. That made it the third most active ransomware brand of the month, behind Qilin (105) and The Gentlemen (67). Only three of the 60 claims were confirmed by the organizations named.
 
-The strongest public evidence supports DragonForce as the extortion brand behind the cluster, but not every claimed victim detail or leak volume can be independently verified from public reporting alone. The April 2026 wave represents a campaign-level record of a multi-victim extortion push.
+No source reviewed describes these attacks as one coordinated operation. DragonForce rents its ransomware to affiliates who choose their own targets, so this page covers a month of claims made under one name. For the group itself, see the [DragonForce profile](/threat-actors/dragonforce/).
+
+*Corrected 2026-12-24: This page previously described a single "campaign" between April 1 and 7, with a shared attack chain. No source supports that, and the chain, three technique mappings and general statements about how victims were breached have been removed.*
 
 ## Technical Analysis
 
-DragonForce operates as a ransomware-as-a-service ecosystem. Public reporting from late 2025 into 2026 describes affiliates using common intrusion pathways such as purchased credentials, phishing, exposed remote administration surfaces, and vulnerable edge systems before shifting into credential theft, lateral movement, and data staging. Once inside a victim environment, the operators or affiliates move toward double extortion: steal data first, then encrypt systems and threaten publication on the leak site.
+How the attackers got in has not been published for any victim named here.
 
-The April 2026 cluster fits that model, though available documentation varies in detail across the claimed victims. Leak-site tracking and victim-specific reporting show DragonForce claims surfacing against multiple organizations in a short timeframe, including AT Packaging in the United States and Fountain in Belgium. Darktrace's November 2025 case study helps characterize DragonForce-affiliate tradecraft, but it does not independently verify each April 2026 victim claim. Available documentation provides more detail about the extortion workflow and branding consistency than about low-level per-victim forensic artifacts.
+What is known about the group's methods comes from other cases. The Centre for Cybersecurity Belgium (CCB), in a profile dated April 29, 2026, lists phishing, exploitation of known vulnerabilities and password guessing against remote desktop and VPN services as entry routes. It names SFTP, WebDAV, HTTP/S, FTP and cloud storage such as MEGA as ways data is taken out. It says the ransomware was built from two codebases, LockBit 3.0 and Conti V3.
 
-The campaign involved victims across multiple sectors within a short timeframe. Manufacturing, packaging, and other sectors appeared in the same public-claim window, suggesting either an active affiliate ecosystem or a coordinated announcement cycle under one extortion brand. Even where victim claims are not independently validated, the operational impact for listed organizations can include system outages, breach notification costs, regulatory exposure, and follow-on criminal use of stolen data.
+The CCB recorded two Belgian victims, one in construction and one in business services. It does not name them.
 
 ## Attack Chain
 
-### Stage 1: Access Acquisition
+### Stage 1: Attack and data theft
 
-Affiliates obtain access through a mix of compromised credentials, phishing, or exploitation of exposed systems.
+Fountain, a Belgian workplace coffee company, confirmed a ransomware attack in which data was taken. The order of events inside its network, including any encryption, has not been published.
 
-### Stage 2: Internal Reconnaissance
+### Stage 2: Public claim and pressure
 
-The operators map identity infrastructure, business systems, and data stores to identify high-leverage targets.
-
-### Stage 3: Data Theft
-
-Sensitive business and personal information is staged and exfiltrated before encryption so extortion pressure survives even if backups are restored.
-
-### Stage 4: Encryption and Coercion
-
-DragonForce payloads are deployed against reachable systems, followed by ransom demands and leak-site publication threats.
+DragonForce names organizations on its leak site and threatens to release their data if they do not pay. DeXpose reported such a threat against AT Packaging, a US packaging company. It cites only the group's statement, not a confirmation from the company.
 
 ## MITRE ATT&CK Mapping
 
-### Impact
-
-T1486 - Data Encrypted for Impact: DragonForce intrusions culminate in broad ransomware deployment against business systems.
-
-### Exfiltration
-
-T1567.002 - Exfiltration Over Web Service: Exfiltration to Cloud Storage: Public reporting on the April cluster repeatedly described pre-encryption data theft and leak pressure.
-
-### Initial Access
-
-T1078 - Valid Accounts: Access-broker credentials and other valid-account pathways remain common in DragonForce reporting.
-
-### Recovery Inhibition
-
-T1490 - Inhibit System Recovery: Ransomware tradecraft associated with DragonForce includes degrading recovery options before extortion.
+- **T1486, Data Encrypted for Impact:** Fountain confirmed a ransomware attack, and DragonForce claimed it.
+- **T1657, Financial Theft:** Threats to publish stolen data unless a victim settles.
 
 ## Timeline
 
-### 2026-04-01 to 2026-04-07 — Multi-Victim Claim Wave
+### 2026-03-31 — Fountain files a complaint
 
-DragonForce-linked victim disclosures and secondary reporting surface across a compressed window in early April 2026, indicating a campaign-level extortion burst rather than an isolated victim event.
+Fountain files a criminal complaint over the attack. The date of the attack itself is not given.
 
-### 2026-04-02 — AT Packaging Reporting Surfaces
+### 2026-04-01 — Fountain claimed
 
-Open-source reporting on AT Packaging helps anchor the broader cluster in a documented victim disclosure window tied to DragonForce-branded extortion claims.
+DragonForce claims the attack. Fountain has confirmed unauthorized access and data theft, and says it does not expect a large financial impact.
 
-### 2026-04-07 — Fountain Reporting Surfaces
+### 2026-04-02 — AT Packaging claimed
 
-Secondary reporting on Fountain adds another victim-specific disclosure inside the same early-April period, reinforcing that the campaign record is based on multiple public claims rather than one company event.
+DeXpose reports DragonForce's claim against AT Packaging.
+
+### 2026-04-29 — Belgian profile
+
+The CCB dates its profile of DragonForce, which counts more than 400 victims since the group appeared.
+
+### 2026-04-30 — Month ends with 60 claims
+
+One of the attacks counted that month was on Lift AG, a Swiss elevator company. Its systems were stabilized after four days, according to Comparitech.
+
+### 2026-11-16 — Activity falls
+
+Dragos reports 38 DragonForce claims against industrial organizations in the third quarter, half the 76 of the second quarter.
 
 ## Remediation & Mitigation
 
-Organizations facing DragonForce-style extortion risk should harden the parts of the environment that make affiliate operations cheap: exposed remote access, weak credential hygiene, under-monitored privileged accounts, and flat internal networks. Immutable backups, rapid credential rotation, and rehearsed ransomware response playbooks remain critical, but they are not enough if defenders do not also account for pre-encryption data theft.
+The CCB's account of entry routes points to familiar priorities:
 
-Detection should focus on the pre-impact stages as much as the encryption event itself: anomalous remote access, use of newly privileged accounts, unexpected bulk data staging, and sudden attempts to disable recovery controls. The extortion economy rewards actors who can steal data quietly before detonating the loud part of the attack.
+- Require multi-factor authentication on VPN and remote desktop access, and take remote desktop off the open internet.
+- Patch internet-facing systems quickly.
+- Watch for large outbound transfers, including to file-sharing services, since data is stolen before encryption.
+- Keep offline or immutable backups and test restoring from them. Backups do not undo data theft, so plan for that separately.
+
+Treat a leak-site listing as a claim until the organization confirms it.
 
 ## Sources & References
 
-- [CISA: #StopRansomware Guide](https://www.cisa.gov/sites/default/files/2023-10/StopRansomware-Guide-508C-v3_1.pdf) — CISA, 2023-10-19
-- [Darktrace: Tracking a Dragon - Investigating a DragonForce-Affiliated Ransomware Attack](https://www.darktrace.com/blog/tracking-a-dragon-investigating-a-dragonforce-affiliated-ransomware-attack-with-darktrace) — Darktrace, 2025-11-05
-- [Ransomware.live: DragonForce Group Profile](https://www.ransomware.live/group/dragonforce) — Ransomware.live, 2026-05-04
-- [DeXpose: DragonForce Strikes AT Packaging in Latest Ransomware Attack](https://www.dexpose.io/dragonforce-strikes-at-packaging-in-latest-ransomware-attack/) — DeXpose, 2026-04-02
-- [Hendry Adrian: Belgian-listed Fountain Hit by Ransomware; DragonForce Claims Attack and Data Exfiltration](https://www.hendryadrian.com/belgian-listed-fountain-hit-by-ransomware-dragonforce-claims-attack-and-data-exfiltration/) — Hendry Adrian, 2026-04-07
+- [Centre for Cybersecurity Belgium: Cyber Threat Intelligence Report: DragonForce](https://ccb.belgium.be/fr/open-media/1275/download) — Centre for Cybersecurity Belgium, 2026-04-29
+- [Comparitech: Ransomware roundup: April 2026](https://comparitech.com/news/ransomware-roundup-april-2026) — Comparitech, 2026-05-05
+- [Dragos: Industrial Ransomware Analysis for Q3 2026](https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026) — Dragos, 2026-11-16
+- [DeXpose: Dragonforce Strikes AT Packaging in Latest Ransomware Attack](https://www.dexpose.io/dragonforce-strikes-at-packaging-in-latest-ransomware-attack/) — DeXpose, 2026-04-02
+- [Hendry Adrian: Belgian-listed Fountain Hit by Ransomware; Dragonforce Claims Attack and Data Exfiltration](https://www.hendryadrian.com/belgian-listed-fountain-hit-by-ransomware-dragonforce-claims-attack-and-data-exfiltration/) — Hendry Adrian, 2026-04-07

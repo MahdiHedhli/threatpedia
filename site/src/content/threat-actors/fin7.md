@@ -1,126 +1,284 @@
 ---
 name: "FIN7"
 aliases:
-  - "Carbanak"
   - "Carbon Spider"
   - "ELBRUS"
   - "Sangria Tempest"
+  - "GOLD NIAGARA"
+  - "ITG14"
+  - "Carbanak Group"
   - "Navigator Group"
-affiliation: "Cybercriminal (Eastern European)"
+affiliation: "Cybercriminal"
 motivation: "Financial"
 status: active
 country: "Unknown"
 firstSeen: "2013"
 lastSeen: "2025"
 targetSectors:
-  - "Retail"
-  - "Hospitality"
   - "Restaurant"
+  - "Hospitality"
+  - "Retail"
   - "Financial Services"
-  - "Technology"
+  - "Software"
+  - "Medical Equipment"
+  - "Manufacturing"
 targetGeographies:
   - "United States"
-  - "Europe"
-  - "Global"
+  - "United Kingdom"
+  - "Australia"
+  - "France"
 tools:
   - "Carbanak"
   - "GRIFFON"
-  - "BIRDDOG"
-  - "BOOSTWRITE"
-  - "JSSLoader"
-  - "Lizar (Tirion)"
-  - "PowerPlant"
+  - "POWERPLANT"
+  - "BIRDWATCH / JSSLoader"
+  - "DICELOADER / Lizar"
+  - "POWERTRASH"
+  - "AvNeutralizer / AuKill"
+  - "NetSupport RAT"
   - "Cobalt Strike"
 mitreMappings:
   - techniqueId: "T1566.001"
-    techniqueName: "Phishing: Spearphishing Attachment"
+    techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    notes: "FIN7 conducts highly targeted spearphishing campaigns with malicious document attachments."
-  - techniqueId: "T1059.005"
-    techniqueName: "Command and Scripting Interpreter: Visual Basic"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The U.S. Justice Department describes emails with malicious attachments, backed up by phone calls."
+  - techniqueId: "T1195.002"
+    techniqueName: "Compromise Software Supply Chain"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes changed download links on a hacked website that led to a tampered remote access program."
+  - techniqueId: "T1190"
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "probable"
+    evidence: "SentinelOne attributes automated SQL injection attacks on public-facing applications in 2022 to the group with medium confidence."
+  - techniqueId: "T1204.002"
+    techniqueName: "Malicious File"
     tactic: "Execution"
-    notes: "Uses VBA macros in weaponized Office documents for initial payload delivery."
-  - techniqueId: "T1657"
-    techniqueName: "Financial Theft"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The U.S. Justice Department says opening the attached file started an adapted version of the Carbanak malware."
+  - techniqueId: "T1059.001"
+    techniqueName: "PowerShell"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes POWERPLANT, a PowerShell backdoor used in every FIN7 intrusion it saw in 2021."
+  - techniqueId: "T1059.007"
+    techniqueName: "JavaScript"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes GRIFFON, a JavaScript downloader."
+  - techniqueId: "T1078"
+    techniqueName: "Valid Accounts"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes stolen Remote Desktop credentials used to log in to a server in 2021."
+  - techniqueId: "T1021.004"
+    techniqueName: "SSH"
+    tactic: "Lateral Movement"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group used OpenSSH and Impacket to move through a network in April 2023."
+  - techniqueId: "T1685"
+    techniqueName: "Disable or Modify Tools"
+    tactic: "Defense Impairment"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "SentinelOne says the group developed AvNeutralizer, a tool that disables endpoint security software."
+  - techniqueId: "T1486"
+    techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "Steals payment card data from point-of-sale systems and conducts direct financial theft from banking systems."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group deployed Clop ransomware in April 2023."
 attributionConfidence: A1
-attributionRationale: "Multiple DOJ indictments of FIN7 members including a 2018 indictment of three Ukrainian nationals and the 2021 arrest and conviction of a high-level manager."
+attributionRationale: "U.S. courts sentenced three members between April 2021 and April 2022: Fedir Hladyr, Andrii Kolpakov, and Denys Iarmak. The Justice Department describes FIN7 as also known as the Carbanak Group and the Navigator Group. Links between FIN7 and individual ransomware attacks are vendor assessments."
 reviewStatus: "under_review"
 generatedBy: "penfold-bot"
 generatedDate: 2026-04-16
 tags:
   - "cybercriminal"
   - "fin7"
-  - "carbanak"
+  - "sangria-tempest"
+  - "carbon-spider"
   - "pos-malware"
+  - "ransomware"
   - "financial"
 sources:
-  - url: "https://attack.mitre.org/groups/G0046/"
-    publisher: "MITRE ATT&CK"
-    publicationDate: "2025-10-17"
-    publisherType: research
+  - url: "https://www.justice.gov/opa/pr/member-hacking-group-sentenced-scheme-compromised-tens-millions-debit-and-credit-cards"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
     reliability: R1
-    accessDate: "2026-04-16"
+    publicationDate: "2022-04-07"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.justice.gov/opa/pr/three-members-notorious-international-cybercrime-group-fin7-custody-role-attacking-over-100"
-    publisher: "US Department of Justice"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2018-08-01"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/alerts/2020/03/26/fin7-techniques"
-    publisher: "CISA"
+  - url: "https://www.justice.gov/usao-wdwa/united-states-vs-fedir-oleksiyovych-hladyr-united-states-vs-dmytro-valerievich-fedorov"
+    publisher: "U.S. Attorney's Office, Western District of Washington"
     publisherType: government
     reliability: R1
-    publicationDate: "2020-03-26"
-    accessDate: "2026-04-16"
+    publicationDate: "2022-11-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/groups/G0046/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/cybercrime-gang-sets-up-fake-company-to-hire-security-experts-to-aid-in-ransomware-attacks/"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-10-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/evolution-of-fin7"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2022-04-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2023/05/notorious-cyber-gang-fin7-returns-cl0p.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2023-05-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sentinelone.com/labs/fin7-reboot-cybercrime-gang-enhances-ops-with-new-edr-bypasses-and-automated-attacks/"
+    publisher: "SentinelOne"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-07-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.recordedfuture.com/research/grayalpha-uses-diverse-infection-vectors-deploy-powernet-loader-netsupport-rat"
+    publisher: "Recorded Future"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-06-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.cyfirma.com/research/adversary-unmasked-apt-quarterly-report/"
+    publisher: "CYFIRMA"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-10-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/defender-xdr/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-FIN7 (also known as Carbon Spider and frequently referred to in vendor reporting as Carbanak Group) is a financially motivated cybercriminal group that has been active since at least 2013. The group initially focused on stealing payment card data from point-of-sale (POS) systems at restaurant, hospitality, and retail companies in the United States. Public reporting often uses the Carbanak label in overlapping ways for the malware, campaigns, and operators, so the safest framing is that FIN7 is the primary criminal cluster behind much of that activity rather than that every "Carbanak" reference is a perfect one-to-one alias.
+FIN7 is a criminal group active since at least 2013. It became known for stealing payment cards and later worked with ransomware gangs. Microsoft calls it Sangria Tempest, and CrowdStrike calls it Carbon Spider.
 
-FIN7 is estimated to have stolen over $1 billion and compromised payment card data from over 1,000 restaurants, hotels, and retailers. Multiple members have been arrested and convicted, including three Ukrainian nationals indicted in 2018 and a high-level manager convicted in 2021. Despite law enforcement actions, the group has continued operations and evolved its tactics.
+In the United States alone, it stole more than 20 million card records from over 6,500 checkout terminals at more than 3,600 business locations, according to the Justice Department. Some estimates put victims' costs above $1 billion.
+
+Three members were sentenced to prison in the United States in 2021 and 2022, but the group carried on. SentinelOne found it selling a tool that disables security software, and Recorded Future described related fake software downloads that were still online in 2025.
 
 ## Notable Campaigns
 
-### 2015-2018 -- U.S. Restaurant and Retail POS Targeting
+### 2015-2018 — Restaurants, Hotels, and Shops
 
-FIN7 compromised over 100 U.S. restaurant chains, hotels, and retailers by deploying POS malware through carefully crafted spearphishing campaigns. The group stole millions of payment card numbers, which were sold on underground markets.
+FIN7 sent employees emails that looked like ordinary business, then often phoned to persuade them to open the attachment. The file installed an adapted version of the Carbanak malware. The Justice Department said in 2018 that the group had targeted more than 100 U.S. companies. Chipotle, Chili's, Arby's, Red Robin, and Jason's Deli had disclosed breaches. The group ran a fake security company, Combi Security, to look legitimate and to recruit hackers.
 
-### 2013-2016 -- Carbanak-Linked Banking Operations
+### 2020-2021 — Links to Ransomware
 
-FIN7 activity has long overlapped with reporting on the broader Carbanak intrusion set, which targeted financial institutions, ATM infrastructure, and internal banking systems. Because the Carbanak label has been used for malware, campaigns, and operators, the precise boundary varies by source even though FIN7 is consistently central to the tradecraft.
+Several companies tie FIN7 to ransomware, but they do not agree on its role. SentinelOne says it worked with REvil and Conti and then ran the [DarkSide](/threat-actors/darkside/) and BlackMatter services. Microsoft researchers also said it managed DarkSide. Mandiant was more careful. It found FIN7 in networks later hit by Maze, Ryuk, and ALPHV, and saw signs of a role in some DarkSide attacks. As of April 2022, it had not attributed any direct use of ransomware to the group.
 
-### 2022-2025 -- Ransomware Operations
+In October 2021, Gemini Advisory, part of Recorded Future, exposed a second fake company, Bastion Secure. It hired IT specialists through job sites and gave them real break-ins to carry out, without any document showing the customer had agreed.
 
-FIN7 transitioned to ransomware affiliate operations, partnering with REvil, Maze, DarkSide, and BlackBasta. The group created a fake cybersecurity company ("Bastion Secure") to recruit unwitting penetration testers for pre-ransomware intrusion activities.
+### 2021 — Hacked Download Site
+
+Mandiant said FIN7 changed the download links on a website that sold digital products, so that customers received a tampered copy of the Atera remote access program.
+
+### April 2023 — Clop Ransomware
+
+Microsoft saw the group deploy Clop ransomware, in its first ransomware campaign since late 2021.
+
+### 2022-2024 — Tools for Sale
+
+In July 2024, SentinelOne said FIN7 had used several false names on criminal forums to sell AvNeutralizer, also called AuKill, which disables security software. Attackers using Black Basta, AvosLocker, MedusaLocker, BlackCat, Trigona, and LockBit had used it. SentinelOne also linked the group, with medium confidence, to automated attacks on websites in 2022.
+
+### 2024-2025 — Fake Updates and Downloads
+
+Recorded Future described a cluster it calls GrayAlpha, which overlaps with FIN7. From April 2024, fake browser updates and fake 7-Zip download pages installed the NetSupport remote access tool. New 7-Zip pages appeared as late as April 2025.
+
+### 2026 — Unclear
+
+CYFIRMA counted four campaigns with FIN7-linked indicators between July and September 2026. Two of them were also matched to Lazarus Group, which CYFIRMA puts down to shared indicators. This is weaker evidence than a confirmed intrusion.
 
 ## Technical Capabilities
 
-FIN7 operates sophisticated spearphishing campaigns using meticulously crafted lure documents tailored to each target's industry. The group uses VBA macros, COM scriptlets, and more recently, LNK files and ISO images to bypass email security controls. Custom JavaScript backdoors (GRIFFON, JSSLoader) and PowerShell frameworks (PowerPlant) provide post-exploitation capabilities.
+**Phishing with a phone call.** The group's early success came from tailored emails backed up by calls.
 
-The group's operational model includes a structured organization with specialized roles: social engineers who craft phishing lures, operators who conduct intrusions, and monetization specialists who process stolen financial data.
+**Its own malware.** GRIFFON is a JavaScript downloader, and POWERPLANT is a PowerShell backdoor that Mandiant saw in every FIN7 intrusion it handled in 2021. In 2023, Microsoft saw the POWERTRASH script load Lizar, a tool for controlling hacked computers.
+
+**Other ways in.** The group has used stolen Remote Desktop passwords, tampered software, and SQL injection. MITRE ATT&CK also records its use of a flaw in Microsoft Exchange servers, CVE-2021-31207. Attackers also mailed infected USB devices to U.S. organizations in 2021. MITRE ATT&CK attributes that to FIN7, while Mandiant links it to the group only with low confidence.
+
+**Defense.** These steps answer the methods described above:
+
+- Download software only from the maker's own site, not from ads or update prompts on web pages.
+- Turn on tamper protection in security software, and block known vulnerable drivers.
+- Require multifactor authentication for Remote Desktop, and do not expose it to the internet.
+- Keep payment systems on a separate network.
+- Be suspicious of a caller who asks staff to open an attachment.
 
 ## Attribution
 
-Three FIN7 members (Dmytro Fedorov, Fedir Hladyr, and Andrii Kolpakov) were charged by the U.S. DOJ in 2018. Hladyr was sentenced to 10 years in prison in 2021, and Kolpakov to seven years. These prosecutions materially strengthen attribution to the criminal organization, but they do not support the stronger claim that FIN7 should be assigned to Russia specifically rather than to a broader Eastern European criminal ecosystem.
+In August 2018, the Justice Department announced charges against three Ukrainians. Two have been sentenced: Fedir Hladyr to 10 years on April 16, 2021, and Andrii Kolpakov to seven years on June 24, 2021. The third, Dmytro Fedorov, was arrested in Poland in January 2018 and was awaiting extradition when the charges were announced. The prosecutors' case page, last updated in November 2022, lists an indictment but no plea or judgment for him. He is presumed innocent. A fourth man, Denys Iarmak, was arrested in Thailand in 2019, pleaded guilty, and received five years on April 7, 2022.
+
+The Justice Department says FIN7 is also known as the Carbanak Group and the Navigator Group. MITRE ATT&CK disagrees in part. It says FIN7 may be linked to the Carbanak Group, but tracks the two separately because several groups have used the Carbanak malware.
+
+Microsoft lists Sangria Tempest as based in Ukraine. No source cited here links the group to a government.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: Spearphishing attachments (T1566.001) with malicious documents, and more recently malicious USB devices sent through the postal service.
+**Initial Access**: Phishing attachments (T1566.001), tampered software (T1195.002), and attacks on websites (T1190).
 
-**Execution**: VBA macros (T1059.005), JavaScript (T1059.007), PowerShell (T1059.001) for multi-stage payload delivery.
+**Execution**: Malicious files (T1204.002), PowerShell (T1059.001), and JavaScript (T1059.007).
 
-**Persistence**: Registry modifications (T1547.001), scheduled tasks (T1053), and backdoor installation.
+**Persistence**: Stolen accounts (T1078).
 
-**Impact**: POS malware for payment card theft (T1657), ransomware deployment (T1486), and direct financial system manipulation.
+**Lateral Movement**: OpenSSH (T1021.004).
+
+**Defense Impairment**: Tools that disable security software (T1685).
+
+**Impact**: Ransomware (T1486).
 
 ## Sources & References
 
-- [MITRE ATT&CK: FIN7](https://attack.mitre.org/groups/G0046/) -- MITRE ATT&CK
-- [US DOJ: Three FIN7 Members Charged](https://www.justice.gov/opa/pr/three-members-notorious-international-cybercrime-group-fin7-custody-role-attacking-over-100) -- US Department of Justice, 2018-08-01
-- [CISA: FIN7 Techniques](https://www.cisa.gov/news-events/alerts/2020/03/26/fin7-techniques) -- CISA, 2020-03-26
+- [U.S. Department of Justice: Member of Hacking Group Sentenced for Scheme that Compromised Tens of Millions of Debit and Credit Cards](https://www.justice.gov/opa/pr/member-hacking-group-sentenced-scheme-compromised-tens-millions-debit-and-credit-cards) — U.S. Department of Justice, 2022-04-07
+- [U.S. Department of Justice: Three Members of Notorious International Cybercrime Group “Fin7” In Custody for Role in Attacking Over 100 U.S. companies](https://www.justice.gov/opa/pr/three-members-notorious-international-cybercrime-group-fin7-custody-role-attacking-over-100) — U.S. Department of Justice, 2018-08-01
+- [U.S. Attorney's Office, Western District of Washington: United States vs. Fedir Oleksiyovych Hladyr, United States vs. Dmytro Valerievich Fedorov](https://www.justice.gov/usao-wdwa/united-states-vs-fedir-oleksiyovych-hladyr-united-states-vs-dmytro-valerievich-fedorov) — U.S. Attorney's Office, Western District of Washington, 2022-11-23
+- [MITRE ATT&CK: FIN7 (G0046)](https://attack.mitre.org/groups/G0046/) — MITRE ATT&CK, 2026-07-31
+- [The Record: Cybercrime gang sets up fake company to hire security experts to aid in ransomware attacks](https://therecord.media/cybercrime-gang-sets-up-fake-company-to-hire-security-experts-to-aid-in-ransomware-attacks/) — The Record, 2021-10-21
+- [Mandiant: FIN7 Power Hour: Adversary Archaeology and the Evolution of FIN7](https://cloud.google.com/blog/topics/threat-intelligence/evolution-of-fin7) — Mandiant, 2022-04-04
+- [The Hacker News: Notorious Cyber Gang FIN7 Returns With Cl0p Ransomware in New Wave of Attacks](https://thehackernews.com/2023/05/notorious-cyber-gang-fin7-returns-cl0p.html) — The Hacker News, 2023-05-20
+- [SentinelOne: FIN7 Reboot | Cybercrime Gang Enhances Ops with New EDR Bypasses and Automated Attacks](https://www.sentinelone.com/labs/fin7-reboot-cybercrime-gang-enhances-ops-with-new-edr-bypasses-and-automated-attacks/) — SentinelOne, 2024-07-17
+- [Recorded Future: GrayAlpha Unmasked: New FIN7-Linked Infrastructure, PowerNet Loader, and Fake Update Attacks](https://www.recordedfuture.com/research/grayalpha-uses-diverse-infection-vectors-deploy-powernet-loader-netsupport-rat) — Recorded Future, 2025-06-13
+- [CYFIRMA: Adversary Unmasked APT Quarterly Report](https://www.cyfirma.com/research/adversary-unmasked-apt-quarterly-report/) — CYFIRMA, 2026-10-08
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/defender-xdr/microsoft-threat-actor-naming) — Microsoft, 2026-11-12

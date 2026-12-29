@@ -2,9 +2,9 @@
 name: "BlackCat / ALPHV"
 aliases:
   - "ALPHV"
+  - "BlackCat"
   - "Noberus"
-  - "UNC4466"
-affiliation: "Cybercriminal (Russian-speaking)"
+affiliation: "Cybercriminal (ransomware-as-a-service)"
 motivation: "Financial"
 status: inactive
 country: "Unknown"
@@ -12,36 +12,72 @@ firstSeen: "2021"
 lastSeen: "2024"
 targetSectors:
   - "Healthcare"
-  - "Financial Services"
-  - "Technology"
-  - "Government"
+  - "Hospitality"
   - "Critical Infrastructure"
 targetGeographies:
-  - "Global"
   - "United States"
-  - "Europe"
+  - "Global"
 tools:
   - "BlackCat ransomware"
-  - "ExMatter"
+  - "Sphynx (BlackCat 2.0)"
+  - "Exmatter"
   - "Eamfo"
   - "Cobalt Strike"
-  - "Mimikatz"
-  - "Sphynx"
+  - "Brute Ratel C4"
+  - "Evilginx2"
+  - "POORTRY"
+  - "STONESTOP"
 mitreMappings:
-  - techniqueId: "T1486"
-    techniqueName: "Data Encrypted for Impact"
-    tactic: "Impact"
-    notes: "BlackCat ransomware encrypts files using AES/ChaCha20 algorithms with per-file keys."
+  - techniqueId: "T1566.004"
+    techniqueName: "Spearphishing Voice"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "probable"
+    evidence: "The joint advisory says affiliates pose as IT or helpdesk staff by phone or text message to get employee credentials."
+  - techniqueId: "T1190"
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant saw the affiliate UNC4466 exploit exposed Veritas Backup Exec servers, and Microsoft described entry through unpatched Exchange servers."
+  - techniqueId: "T1078"
+    techniqueName: "Valid Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft lists compromised credentials among the common entry points."
+  - techniqueId: "T1555"
+    techniqueName: "Credentials from Password Stores"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory lists passwords taken from the network, deleted backup servers, and domain controllers."
   - techniqueId: "T1567.002"
-    techniqueName: "Exfiltration Over Web Service: Exfiltration to Cloud Storage"
+    techniqueName: "Exfiltration to Cloud Storage"
     tactic: "Exfiltration"
-    notes: "ExMatter exfiltrates data to attacker-controlled cloud storage before encryption."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory says affiliates used Mega.nz and Dropbox to move stolen data."
   - techniqueId: "T1489"
     techniqueName: "Service Stop"
     tactic: "Impact"
-    notes: "Stops database services, backup applications, and security tools before encryption."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft describes commands that stop running services so that data can be encrypted."
+  - techniqueId: "T1490"
+    techniqueName: "Inhibit System Recovery"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft describes deletion of volume shadow copies."
+  - techniqueId: "T1486"
+    techniqueName: "Data Encrypted for Impact"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft and the joint advisory describe encryption of Windows, Linux, and VMware systems."
 attributionConfidence: A2
-attributionRationale: "FBI and CISA attributed BlackCat/ALPHV as a Russian-speaking ransomware-as-a-service operation. Law enforcement disruption in December 2023 confirmed identity of operators."
+attributionRationale: "The FBI, CISA, and HHS describe ALPHV/BlackCat as a ransomware-as-a-service operation run by administrators and carried out by affiliates. The FBI linked many of its developers and money launderers to DarkSide and BlackMatter. Three U.S. affiliates or helpers were sentenced in 2026. The sources checked do not show public charges against the group's own leaders."
 reviewStatus: "under_review"
 generatedBy: "penfold-bot"
 generatedDate: 2026-04-16
@@ -53,85 +89,205 @@ tags:
   - "healthcare"
   - "double-extortion"
 sources:
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a"
+  - url: "https://www.hhs.gov/sites/default/files/aa23-353a-stopransomware-alphv-blackcat-update.pdf"
+    publisher: "U.S. Department of Health and Human Services"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-02-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.aha.org/system/files/media/file/2023/12/joint-cybersecurity-advisory-tlp-clear-stopransomware-alphv-blackcat-12-19-2023.pdf"
     publisher: "CISA"
     publisherType: government
     reliability: R1
     publicationDate: "2023-12-19"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.justice.gov/opa/pr/justice-department-disrupts-prolific-alphvblackcat-ransomware-variant"
-    publisher: "US Department of Justice"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2023-12-19"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.ic3.gov/Media/News/2022/220420.pdf"
-    publisher: "FBI"
+  - url: "https://www.justice.gov/opa/pr/two-americans-plead-guilty-targeting-multiple-us-victims-using-alphv-blackcat-ransomware"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
-    publicationDate: "2022-04-19"
-    accessDate: "2026-04-16"
+    publicationDate: "2025-12-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/florida-ransomware-negotiator-who-extorted-and-attacked-multiple-us-victims-sentenced-prison"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-07-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hhs.gov/sites/default/files/blackcat-alphv-iocs-alert-tlpwhite.pdf"
+    publisher: "U.S. Department of Health and Human Services"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2022-04-26"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.microsoft.com/en-us/security/blog/2022/06/13/the-many-lives-of-blackcat-ransomware/"
     publisher: "Microsoft Security"
     publisherType: vendor
     reliability: R1
     publicationDate: "2022-06-13"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.security.com/threat-intelligence/noberus-blackcat-ransomware-ttps"
+    publisher: "Symantec"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2022-09-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/alphv-ransomware-backup/"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2023-10-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.techtarget.com/cybersecurity/news/366552134/Caesars-Entertainment-breached-in-social-engineering-attack"
+    publisher: "TechTarget"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2023-09-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://krebsonsecurity.com/2023/12/blackcat-ransomware-raises-ante-after-fbi-disruption/"
+    publisher: "Krebs on Security"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2023-12-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://krebsonsecurity.com/2024/03/blackcat-ransomware-group-implodes-after-apparent-22m-ransom-payment-by-change-healthcare/"
+    publisher: "Krebs on Security"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-03-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://rollcall.com/2024/05/07/change-healthcare-lacked-safeguards-even-as-it-gave-security-advice/"
+    publisher: "Roll Call"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-05-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.pymnts.com/cybersecurity/2025/us-health-dept-says-unitedhealth-hack-impacted-192-7-million-consumers-data/"
+    publisher: "PYMNTS"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-08-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://techcrunch.com/2024/03/28/state-department-10-million-change-healthcare-hackers"
+    publisher: "TechCrunch"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-03-28"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-BlackCat (also known as ALPHV and Noberus) was a ransomware-as-a-service (RaaS) operation active from November 2021 until early 2024. The group was the first major ransomware operation to use the Rust programming language, which provided cross-platform capabilities (Windows, Linux, VMware ESXi) and hindered reverse engineering. Public reporting consistently describes the operation as Russian-speaking, but the cited sources do not justify a specific country field beyond that criminal ecosystem context.
+BlackCat, also called ALPHV and Noberus, was a ransomware-as-a-service operation. Its administrators built the malware and ran the leak site, and affiliates broke into victims and shared the ransom. It first appeared in November 2021 and shut down in March 2024.
 
-The operation accumulated over 1,000 victims globally before an FBI-led disruption in December 2023. BlackCat's affiliates targeted high-value sectors including healthcare, with the February 2024 attack on Change Healthcare (UnitedHealth Group) disrupting healthcare claims processing across the United States. The group is assessed to include former members of the DarkSide/BlackMatter ransomware operations.
+By September 2023, the FBI counted more than 1,000 victims, nearly three-quarters of them in the United States. They had been asked for over $500 million and had paid nearly $300 million. The FBI disrupted the group in December 2023, but it recovered and dropped its rules against attacking hospitals. Its best-known attack, on Change Healthcare in February 2024, exposed data on about 192.7 million people.
+
+The shutdown did not end the legal cases. In 2026, three Americans who worked in cybersecurity were sent to prison for helping BlackCat attacks.
 
 ## Notable Campaigns
 
-### 2024 -- Change Healthcare Attack
+### 2023 — MGM Resorts
 
-A BlackCat affiliate compromised Change Healthcare, a subsidiary of UnitedHealth Group processing approximately 50% of U.S. medical claims. The attack caused weeks of disruption to pharmacies, hospitals, and insurance billing nationwide. UnitedHealth Group reportedly paid a $22 million ransom. The breach affected protected health information of an estimated 100 million individuals.
+MGM Resorts said a September 2023 attack cost its resorts about $100 million. BleepingComputer reported that the attacker was Scattered Spider, acting as a BlackCat affiliate, and that it got in through social engineering.
 
-### 2023 -- MGM Resorts and Caesars Entertainment
+### December 2023 — FBI Disruption
 
-BlackCat affiliates, working with the Scattered Spider group, compromised MGM Resorts International and Caesars Entertainment through social engineering of IT help desks. The MGM attack caused an estimated $100 million in losses from casino and hotel system shutdowns.
+On December 19, 2023, the U.S. Justice Department said the FBI had seized several of the group's websites and built a decryption tool. The FBI offered the tool to more than 500 victims, which the department said saved about $68 million in ransom demands. In 2026, the department put the savings at about $99 million.
 
-### 2022-2023 -- Healthcare Sector Targeting
+BlackCat briefly took back its site. It lifted its limits on hospital targets and raised the affiliates' share to 90 percent.
 
-CISA and FBI issued multiple advisories warning of BlackCat targeting the healthcare sector, with attacks on hospital systems disrupting patient care. The group's healthcare targeting drew particular law enforcement attention.
+### February 2024 — Change Healthcare
+
+Attackers used stolen credentials on a Citrix portal that had no multifactor authentication. UnitedHealth Group's chief executive told Congress that he had authorized a $22 million ransom. The company's final count, posted by the U.S. health department in 2025, was about 192.7 million people.
+
+That month the joint advisory said healthcare had been the most common victim among nearly 70 organizations leaked since mid-December 2023.
+
+### March 2024 — Exit Scam
+
+An affiliate calling itself Notchy complained that the group had kept the Change Healthcare payment. BlackCat then put up what looked like an FBI seizure notice. Researchers called the notice a copy and the closure an exit scam. The group said it had a buyer for its source code.
+
+### 2023 — U.S. Security Workers as Affiliates
+
+Ryan Goldberg and Kevin Martin, who both worked in incident response, pleaded guilty in December 2025 to an extortion conspiracy in which they used BlackCat against U.S. victims in 2023. Each was sentenced to four years in prison on April 30, 2026. Angelo Martino, a ransomware negotiator, was sentenced to 70 months on July 9, 2026. The Justice Department said Martino took part in the same attacks, and that BlackCat operators also paid Martino for confidential information about the negotiating positions of the employer's clients.
 
 ## Technical Capabilities
 
-The BlackCat ransomware binary was written in Rust, providing cross-platform compilation, memory safety, and resistance to static analysis. The ransomware supported configurable encryption modes (full, fast, auto, smart) and could target Windows, Linux, and VMware ESXi environments from a single codebase.
+**The malware.** BlackCat was written in Rust. In 2022 the FBI described the group as the first to succeed with ransomware in that language. It encrypts Windows and Linux computers and VMware virtual machines, using AES or ChaCha20. Symantec counted four encryption modes in 2022: Full, Fast, DotPattern, and SmartPattern. The Sphynx update of February 2023 gave affiliates better ways to avoid detection.
 
-**ExMatter** served as the group's primary data exfiltration tool, selectively stealing files based on extension and uploading them to attacker-controlled infrastructure before encryption. The **Sphynx** variant (version 2.0) added improved evasion capabilities and embedded tooling for lateral movement.
+**Getting in.** Methods varied by affiliate. The joint advisory describes calls and texts from people posing as IT staff, and Evilginx2 used to capture passwords, session cookies, and multifactor codes. Microsoft saw stolen credentials, remote desktop tools, and unpatched Exchange servers. Mandiant saw an affiliate it calls UNC4466 exploit exposed Veritas Backup Exec servers.
 
-BlackCat operated as a RaaS, providing affiliates with a customizable ransomware builder, negotiation panel, and data leak site. The operation took a 10-20% commission on ransom payments, with affiliates handling initial access and deployment.
+**Before encryption.** Affiliates stopped services and deleted shadow copies. They used POORTRY and STONESTOP to end security processes. **Exmatter** stole files by SFTP, WebDAV, or FTP, and **Eamfo** took credentials stored by Veeam backup software. Some affiliates moved data through Mega.nz and Dropbox.
+
+**Defense.** The joint advisory recommends phishing-resistant multifactor authentication, tight control of remote access tools, network and endpoint monitoring, and staff training on fake helpdesk calls. The FBI also advises password-protected offline backups and a review of domain controllers for unknown accounts.
 
 ## Attribution
 
-The FBI and CISA attributed BlackCat/ALPHV as a Russian-speaking cybercriminal operation in multiple advisories. In December 2023, the DOJ announced the disruption of BlackCat infrastructure, seizure of the group's Tor-based leak site, and release of decryption keys for approximately 500 victims. The group briefly attempted to resume operations before conducting an apparent exit scam in March 2024 after receiving the Change Healthcare ransom payment.
+The FBI said in 2022 that many of the group's developers and money launderers were linked to DarkSide and BlackMatter. Symantec also describes BlackCat as a successor to those families. Journalists have called the group Russia-based, and it barred attacks on countries in the Commonwealth of Independent States.
 
-Analysis by multiple security firms indicates that BlackCat's developers were previously associated with the DarkSide (Colonial Pipeline) and BlackMatter ransomware operations, based on code similarities and operational patterns.
+The December 2023 operation did not publicly identify the operators. In 2024, the U.S. State Department offered up to $10 million for information on the group's leaders and affiliates.
+
+**Correction, December 24, 2026.** An earlier version blamed this group for the 2023 Caesars Entertainment breach. Caesars blamed an unnamed intruder, and coverage at the time linked BlackCat only to MGM. The claim was removed. So was the alias UNC4466, which is Mandiant's name for one affiliate, not for the group.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: BlackCat affiliates use various access methods including valid accounts from access brokers (T1078), exploitation of public-facing applications (T1190), and social engineering of help desk personnel.
+**Initial Access**: Fake helpdesk calls (T1566.004), exposed servers (T1190), and stolen logins (T1078).
 
-**Execution**: The Rust-based ransomware is executed via command line with configuration flags. PowerShell (T1059.001) and PsExec are used for deployment across networks.
+**Credential Access**: Passwords taken from stores and backup servers (T1555).
 
-**Defense Evasion**: The ransomware deletes volume shadow copies (T1490), terminates security processes (T1562.001), and modifies boot configuration to prevent recovery.
+**Exfiltration**: Stolen files moved to cloud storage (T1567.002).
 
-**Exfiltration**: ExMatter exfiltrates selected files to cloud storage (T1567.002) before encryption begins.
-
-**Impact**: File encryption (T1486), service termination (T1489), and data leak site publication for double extortion.
+**Impact**: Services stopped (T1489), shadow copies deleted (T1490), and files encrypted (T1486).
 
 ## Sources & References
 
-- [CISA: Advisory AA23-353A - BlackCat/ALPHV](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a) -- CISA, 2023-12-19
-- [US DOJ: ALPHV/BlackCat Ransomware Disrupted](https://www.justice.gov/opa/pr/justice-department-disrupts-prolific-alphvblackcat-ransomware-variant) -- US Department of Justice, 2023-12-19
-- [FBI: BlackCat/ALPHV Flash Alert](https://www.ic3.gov/Media/News/2022/220420.pdf) -- FBI, 2022-04-19
-- [Microsoft: The Many Lives of BlackCat Ransomware](https://www.microsoft.com/en-us/security/blog/2022/06/13/the-many-lives-of-blackcat-ransomware/) -- Microsoft Security, 2022-06-13
+- [U.S. Department of Health and Human Services: #StopRansomware: ALPHV Blackcat (joint advisory AA23-353A, updated)](https://www.hhs.gov/sites/default/files/aa23-353a-stopransomware-alphv-blackcat-update.pdf) — U.S. Department of Health and Human Services, 2024-02-27
+- [CISA: #StopRansomware: ALPHV Blackcat (original advisory, copy hosted by the American Hospital Association)](https://www.aha.org/system/files/media/file/2023/12/joint-cybersecurity-advisory-tlp-clear-stopransomware-alphv-blackcat-12-19-2023.pdf) — CISA, 2023-12-19
+- [U.S. Department of Justice: Justice Department Disrupts Prolific ALPHV/Blackcat Ransomware Variant](https://www.justice.gov/opa/pr/justice-department-disrupts-prolific-alphvblackcat-ransomware-variant) — U.S. Department of Justice, 2023-12-19
+- [U.S. Department of Justice: Two Americans Plead Guilty to Targeting Multiple U.S. Victims Using ALPHV BlackCat Ransomware](https://www.justice.gov/opa/pr/two-americans-plead-guilty-targeting-multiple-us-victims-using-alphv-blackcat-ransomware) — U.S. Department of Justice, 2025-12-30
+- [U.S. Department of Justice: Two Americans Who Attacked Multiple U.S. Victims Using ALPHV BlackCat Ransomware Sentenced to Prison](https://www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced) — U.S. Department of Justice, 2026-04-30
+- [U.S. Department of Justice: Florida Ransomware Negotiator Who Extorted and Attacked Multiple U.S. Victims Sentenced to Prison](https://www.justice.gov/opa/pr/florida-ransomware-negotiator-who-extorted-and-attacked-multiple-us-victims-sentenced-prison) — U.S. Department of Justice, 2026-07-09
+- [U.S. Department of Health and Human Services: BlackCat/ALPHV Ransomware Indicators of Compromise](https://www.hhs.gov/sites/default/files/blackcat-alphv-iocs-alert-tlpwhite.pdf) — U.S. Department of Health and Human Services, 2022-04-26
+- [Microsoft Security: The many lives of BlackCat ransomware](https://www.microsoft.com/en-us/security/blog/2022/06/13/the-many-lives-of-blackcat-ransomware/) — Microsoft Security, 2022-06-13
+- [Symantec: Noberus Ransomware: Darkside and BlackMatter Successor Continues to Evolve its Tactics](https://www.security.com/threat-intelligence/noberus-blackcat-ransomware-ttps) — Symantec, 2022-09-22
+- [Mandiant: ALPHV Ransomware Affiliate Targets Vulnerable Backup Installations to Gain Initial Access](https://cloud.google.com/blog/topics/threat-intelligence/alphv-ransomware-backup/) — Mandiant, 2023-04-03
+- [BleepingComputer: MGM Resorts ransomware attack led to $100 million loss, data theft](https://bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/) — BleepingComputer, 2023-10-06
+- [TechTarget: Caesars Entertainment breached in social engineering attack](https://www.techtarget.com/cybersecurity/news/366552134/Caesars-Entertainment-breached-in-social-engineering-attack) — TechTarget, 2023-09-14
+- [Krebs on Security: BlackCat Ransomware Raises Ante After FBI Disruption](https://krebsonsecurity.com/2023/12/blackcat-ransomware-raises-ante-after-fbi-disruption/) — Krebs on Security, 2023-12-19
+- [Krebs on Security: BlackCat Ransomware Group Implodes After Apparent $22M Payment by Change Healthcare](https://krebsonsecurity.com/2024/03/blackcat-ransomware-group-implodes-after-apparent-22m-ransom-payment-by-change-healthcare/) — Krebs on Security, 2024-03-05
+- [Roll Call: Change Healthcare lacked safeguards even as it gave security advice](https://rollcall.com/2024/05/07/change-healthcare-lacked-safeguards-even-as-it-gave-security-advice/) — Roll Call, 2024-05-07
+- [PYMNTS: US Health Dept Says UnitedHealth Hack Impacted 192.7 Million Consumers' Data](https://www.pymnts.com/cybersecurity/2025/us-health-dept-says-unitedhealth-hack-impacted-192-7-million-consumers-data/) — PYMNTS, 2025-08-14
+- [TechCrunch: US offers $10M to help catch Change Healthcare hackers](https://techcrunch.com/2024/03/28/state-department-10-million-change-healthcare-hackers) — TechCrunch, 2024-03-28

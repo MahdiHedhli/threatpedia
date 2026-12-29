@@ -8,8 +8,8 @@ severity: high
 sector: "Multi-Sector"
 geography: "Global"
 
-threatActor: "Unknown"
-attributionConfidence: "A3"
+threatActor: "The Shadow Brokers"
+attributionConfidence: "A1"
 
 reviewStatus: draft_ai
 confidenceGrade: B
@@ -17,10 +17,11 @@ generatedBy: dangermouse-bot
 generatedDate: 2026-05-17
 
 cves:
+  - CVE-2016-6366
+  - CVE-2016-6367
+  - CVE-2017-0143
   - CVE-2017-0144
   - CVE-2017-0145
-  - CVE-2017-0146
-  - CVE-2017-0148
 
 relatedSlugs:
   - eternalblue-ms17-010-cve-2017-0144
@@ -39,155 +40,272 @@ tags:
   - ms17-010
 
 sources:
-  - url: "https://www.cisa.gov/news-events/alerts/2017/04/15/microsoft-addresses-shadow-brokers-exploits"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2017-04-15"
-  - url: "https://www.cisa.gov/ncas/alerts/TA17-132A"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2017-05-12"
-  - url: "https://www.microsoft.com/en-us/msrc/blog/2017/04/protecting-customers-and-evaluating-risk"
-    publisher: "Microsoft"
+  - url: "https://securelist.com/the-equation-giveaway/75812/"
+    publisher: "Kaspersky"
     publisherType: vendor
     reliability: R1
+    publicationDate: "2016-08-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blogs.cisco.com/security/shadow-brokers"
+    publisher: "Cisco"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2016-08-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2016-6366"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2016-6367"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2017-0143"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2017-0144"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-08-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2017-0145"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-08-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://adamcaudill.com/2017/04/14/shadow-brokers-equation-group/"
+    publisher: "Adam Caudill"
+    publisherType: research
+    reliability: R3
     publicationDate: "2017-04-14"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://blogs.cisco.com/security/talos/2017-04-14-shadow-brokers"
     publisher: "Cisco Talos"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2017-04-14"
-  - url: "https://arstechnica.com/information-technology/2016/08/code-dumped-online-came-from-omnipotent-nsa-tied-hacking-group/"
-    publisher: "Ars Technica"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2016-08-16"
-  - url: "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2018/03/07183248/KL_Q3_Malware_Report_ENG.pdf"
-    publisher: "Kaspersky"
+    publicationDate: "2017-04-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/msrc/blog/2017/04/protecting-customers-and-evaluating-risk"
+    publisher: "Microsoft Security Response Center"
     publisherType: vendor
-    reliability: R2
-    publicationDate: "2017-10-31"
-    accessDate: "2026-05-17"
+    reliability: R1
+    publicationDate: "2017-04-15"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems"
     publisher: "Microsoft"
     publisherType: vendor
     reliability: R1
     publicationDate: "2017-05-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2017/06/16/analysis-of-the-shadow-brokers-release-and-mitigation-with-windows-10-virtualization-based-security/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-06-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-06-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/msrc/blog/2017/06/eternal-champion-exploit-analysis"
+    publisher: "Microsoft Security Response Center"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-06-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/msrc/blog/2017/07/eternal-synergy-exploit-analysis"
+    publisher: "Microsoft Security Response Center"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-07-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.security.com/threat-intelligence/buckeye-windows-zero-day-exploit"
+    publisher: "Symantec"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-05-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.boston.com/news/politics/2019/07/06/mystery-of-nsa-leak-lingers-as-stolen-document-case-winds-up/"
+    publisher: "Associated Press via Boston.com"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2019-07-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://techcrunch.com/2026/05/26/ghost-hackers-the-cybersecurity-mystery-that-nobody-has-solved/"
+    publisher: "TechCrunch"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sentinelone.com/labs/fast16-mystery-shadowbrokers-reference-reveals-high-precision-software-sabotage-5-years-before-stuxnet/"
+    publisher: "SentinelOne"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-07-22"
+    accessDate: "2026-12-24"
+    archived: false
 
 mitreMappings:
   - techniqueId: T1210
     techniqueName: "Exploitation of Remote Services"
     tactic: "Lateral Movement"
-    attack-version: "v19.0"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "Cisco Talos and Microsoft analysis of the April 2017 Shadow Brokers release confirmed that the included tools, particularly EternalBlue (MS17-010 / CVE-2017-0144), exploit SMB services for unauthenticated remote code execution, enabling lateral movement across networks of unpatched Windows systems."
+    evidence: "Microsoft reported that WannaCrypt spread with EternalBlue in May 2017 and that Petya (NotPetya) used EternalBlue and EternalRomance in June 2017. All were in the April 2017 release."
 ---
 
 ## Summary
 
-On August 13, 2016, an actor operating under the name "Shadow Brokers" publicly released a collection of exploitation tools and implants, claiming the material had been taken from a group they called "Equation Group." Security researchers at Kaspersky and other firms assessed that code patterns and tooling characteristics in the released material matched previously documented Equation Group artifacts.
+On August 13, 2016, a group calling itself the Shadow Brokers published hacking tools it said came from the Equation Group, the name Kaspersky uses for a long-running espionage actor. It gave away one archive and put a second up for auction. More releases followed, ending in April 2017 with a set of Windows exploits that included EternalBlue.
 
-Additional releases followed through early 2017. On April 14, 2017, Shadow Brokers published a second major archive—referred to publicly as "Lost in Translation"—containing Windows-targeted exploits including EternalBlue, EternalChampion, EternalSynergy, and the DoublePulsar kernel-mode backdoor implant. Microsoft confirmed that the SMB vulnerabilities targeted by EternalBlue and related tools in the April dump had been addressed by security update MS17-010, issued on March 14, 2017. CISA issued advisory TA17-132A on May 12, 2017, reiterating patch guidance and the risk posed to unpatched systems.
+Kaspersky compared the first archive with known Equation Group malware and concluded with high confidence that the two are related. Cisco confirmed that several of the leaked exploits affected its firewalls.
 
-The publicly released exploit code subsequently contributed to downstream campaigns, most directly the WannaCry ransomware outbreak in May 2017 and the NotPetya destructive event in June 2017.
+Microsoft had fixed the Windows flaws behind most of the April 2017 exploits before they were published, but many systems were unpatched. The WannaCry ransomware used EternalBlue four weeks later, and NotPetya used EternalBlue and EternalRomance in June 2017. Who the Shadow Brokers are has never been established publicly.
+
+*Corrected 2026-12-24: EternalSynergy was listed here under CVE-2017-0148. Microsoft ties it to CVE-2017-0143. All of these flaws are fixed by the same update, MS17-010, so earlier patching advice stands.*
 
 ## Technical Analysis
 
-The August 2016 initial release contained exploitation frameworks and implants. Ars Technica reported that independent security researchers analyzed the dumped code and identified overlaps with tooling previously attributed to Equation Group, including shared code characteristics and operational patterns consistent with prior Kaspersky research on that actor.
+### August 2016: firewall tools
 
-The April 14, 2017 "Lost in Translation" release contained a set of Windows-focused exploits analyzed publicly within hours of release. Cisco Talos documented the following tools in that archive:
+The free archive held almost 300 MB of firewall exploits, tools and scripts. Most files were at least three years old, with the newest dated October 2013. Kaspersky found 347 RC5 and RC6 encryption routines in it. More than 300 used an unusual variant it had otherwise seen only in Equation Group malware, and it considered faking them highly unlikely.
 
-- **EternalBlue** (CVE-2017-0144): exploits a flaw in the SMBv1 protocol's transaction handling, allowing unauthenticated remote code execution on vulnerable Windows systems exposed on TCP port 445.
-- **EternalRomance** (CVE-2017-0145): targets an SMBv1 transaction-processing vulnerability that can enable remote code execution on unpatched Windows systems.
-- **EternalChampion** (CVE-2017-0146): targets a race condition in SMBv1 transaction processing.
-- **EternalSynergy** (CVE-2017-0148): exploits an SMBv1 write-what-where condition.
-- **DoublePulsar**: a kernel-mode backdoor implant delivered as a second-stage payload after successful SMB exploitation; provides a persistent listening channel for follow-on activity.
+Cisco identified these items as affecting its products:
 
-Microsoft's MSRC confirmed that these vulnerabilities were covered by MS17-010, released March 14, 2017—approximately one month before the Shadow Brokers dump made exploit code publicly available. CISA's April 15, 2017 alert directed organizations to the Microsoft advisory and available mitigations.
+- **EXTRABACON (CVE-2016-6366):** a buffer overflow in SNMP handling on Cisco ASA, PIX and Firewall Services Module devices. Cisco called it a newly found defect. An attacker needs the SNMP community string and access from a permitted host.
+- **EPICBANANA (CVE-2016-6367):** a command-line flaw that needs an authenticated session. Cisco said it had already been fixed in ASA 8.4(3).
+- **JETPLOW:** a persistent implant associated with EPICBANANA.
+- **BENIGNCERTAIN:** affects PIX versions 6.x and earlier. Cisco said PIX 7.0 and later and ASA are not affected.
 
-Kaspersky's threat intelligence reporting documented the code-level similarities between released material and Equation Group tooling from prior campaigns.
+### April 2017: Windows tools
+
+The last major release contained FuzzBunch, an exploitation framework, and exploits for Windows. Microsoft matched the working ones to existing fixes:
+
+| Exploit | Fix | Notes |
+|---|---|---|
+| EternalBlue | MS17-010 | CVE-2017-0144, in the SMBv1 server |
+| EternalRomance | MS17-010 | CVE-2017-0145 |
+| EternalSynergy | MS17-010 | CVE-2017-0143 |
+| EternalChampion | MS17-010 | A race condition in SMBv1 transaction handling |
+| EmeraldThread | MS10-061 | |
+| EsikmoRoll | MS14-068 | |
+| EducatedScholar | MS09-050 | |
+| EclipsedWing | MS08-067 | |
+| ErraticGopher | Addressed before Windows Vista | CVE-2017-8461 |
+
+Three more, EnglishmanDentist, EsteemAudit and ExplodingCan, did not work on Windows versions that Microsoft still supported at the time.
+
+The leaked tools also included DoublePulsar, a backdoor that runs in the Windows kernel. A separate archive held operator notes on systems connected to the SWIFT banking network.
 
 ## Attack Chain
 
-### Stage 1: Acquisition (date unknown)
+This was a leak, not a single intrusion. How the Shadow Brokers obtained the files is not known.
 
-Shadow Brokers claimed to have obtained an archive of exploitation tools. No public source has confirmed the mechanism, date, or origin of that acquisition.
+### Stage 1: First release and auction
 
-### Stage 2: Initial public release (2016-08-13)
+In August 2016 the group published a free sample and offered an encrypted archive for 1 million Bitcoin.
 
-Shadow Brokers posted a partial tool archive via online forums, accompanied by claims of Equation Group origin. The release included functional exploit code and documentation fragments assessed by researchers as consistent with Equation Group tooling.
+### Stage 2: Smaller releases and sales offers
 
-### Stage 3: Researcher analysis (August–September 2016)
+A second sample appeared in October 2016, and another set of files in January 2017.
 
-Security firms analyzed the released material. Ars Technica reported researcher findings of code overlaps with Equation Group artifacts. Kaspersky documented these characteristics in subsequent threat intelligence output.
+### Stage 3: Full publication
 
-### Stage 4: Continued staged releases (late 2016–early 2017)
+On April 8, 2017, the group published the password to the auctioned archive, which held Linux and Unix tools. On April 14 it released the Windows tools under the title "Lost in Translation."
 
-Shadow Brokers made additional releases over subsequent months, expanding the publicly available toolset.
+### Stage 4: Reuse by others
 
-### Stage 5: MS17-010 patch (2017-03-14)
-
-Microsoft issued security update MS17-010, addressing the SMBv1 vulnerabilities that EternalBlue and related tools exploit. Systems that applied this update before the April 14 release were protected.
-
-### Stage 6: "Lost in Translation" release (2017-04-14)
-
-Shadow Brokers published a second major archive containing EternalBlue, DoublePulsar, and related Windows exploits. The archive reached a broad audience and was analyzed publicly within hours.
-
-### Stage 7: Vendor and government triage (2017-04-14 to 2017-04-15)
-
-Cisco Talos published analysis of the April release on April 14. Microsoft MSRC published guidance confirming existing patch coverage and urging organizations to apply MS17-010. CISA issued an alert on April 15 directing attention to the release and available mitigations.
-
-### Stage 8: Downstream exploitation (May–June 2017)
-
-EternalBlue was incorporated into attack tooling used in the WannaCry ransomware campaign beginning May 12, 2017, and in the NotPetya destructive event in June 2017. Microsoft and CISA both documented EternalBlue's role in WannaCry propagation.
+WannaCry and NotPetya used the published exploits to move between unpatched Windows systems.
 
 ## Impact Assessment
 
-The public release of functional SMB exploit code lowered the barrier for actors seeking to target unpatched Windows systems at scale. Microsoft's MSRC guidance confirmed that systems running SMBv1 without the MS17-010 patch remained vulnerable after the April 2017 dump. CISA's TA17-132A advisory described the risk to critical infrastructure and enterprise environments from unpatched SMB port exposure.
+The April 2017 release gave any attacker working code for remotely exploitable Windows flaws. Microsoft had issued MS17-010 on March 14, a month earlier, so the damage fell on systems that had not been updated.
 
-The time window between the April 14, 2017 release and the May 12 WannaCry outbreak was approximately four weeks. Organizations that had not applied MS17-010 by that date were exposed to exploitation via publicly available EternalBlue code.
+CISA later added the main flaws to its Known Exploited Vulnerabilities catalog: CVE-2017-0143 on November 3, 2021, CVE-2017-0144 and CVE-2017-0145 on February 10, 2022, and the two Cisco flaws on May 24, 2022.
 
-CISA's TA17-132A advisory, published coincident with the WannaCry campaign launch, documented the downstream impact on organizations running unpatched systems across multiple sectors and geographies. Microsoft's analysis of WannaCry confirmed that the ransomware used EternalBlue to propagate laterally without requiring user interaction on vulnerable hosts.
+The leak was not the first time these tools were used outside their original owner. Symantec found that Buckeye, a group also known as APT3, used a variant of DoublePulsar from March 2016, at least a year before the April 2017 release. It was delivered with an exploit for CVE-2017-0143, which had no patch until March 2017. How the group got the tools is unknown.
+
+The files still yield findings. In April 2026, SentinelOne tied a name in a leaked driver list, fast16, to sabotage software from 2005 that alters calculations made by engineering programs.
 
 ## Attribution
 
-The identity of the actor or group responsible for the Shadow Brokers releases has not been publicly confirmed by any government or authoritative source cited in open reporting. The leaker's mechanism for acquiring the tools, and whether any third party directed or facilitated the releases, remains unverified.
+**The leaked tools.** Kaspersky linked them to the Equation Group on the basis of shared code. The Associated Press described them as U.S. National Security Agency tools. None of the sources cited here contains an official U.S. confirmation of ownership.
 
-Researchers at Kaspersky and other security firms assessed, based on code characteristics, tooling patterns, and infrastructure overlaps, that the released material was linked to the threat actor tracked as Equation Group. This is a vendor-level research assessment; no government source reviewed makes a formal attribution statement linking the released tools to a specific operational owner or confirming NSA custody.
-
-Cisco Talos confirmed the technical capabilities of the released tools without making an attribution claim regarding their origin or the identity of Shadow Brokers.
+**The Shadow Brokers.** The group published the files under its own name and claimed the release. Who is behind that name is a separate, open question. The Associated Press reported in July 2019 that U.S. authorities had never publicly linked anyone to the group, and had not said whether they suspected insiders, Russian intelligence or someone else. TechCrunch wrote in May 2026 that the identity was still unknown and that nobody had been charged over the leak. It described a Russian government operation as the most widely credited theory, which remains unproven.
 
 ## Timeline
 
 | Date | Event |
-|------|-------|
-| 2016-08-13 | Shadow Brokers publishes initial tool archive publicly, claiming Equation Group origin |
-| 2016-08 | Independent researchers analyze dump; Ars Technica reports code overlaps with Equation Group tooling |
-| 2016–2017 | Shadow Brokers makes additional staged releases of tools and documentation |
-| 2017-03-14 | Microsoft issues MS17-010 security update covering EternalBlue and related SMB vulnerabilities |
-| 2017-04-14 | Shadow Brokers releases "Lost in Translation" archive containing EternalBlue, DoublePulsar, and related tools |
-| 2017-04-14 | Cisco Talos publishes analysis of the April release; Microsoft MSRC confirms patch coverage |
-| 2017-04-15 | CISA issues alert on Microsoft's response to the Shadow Brokers exploit release |
-| 2017-05-12 | CISA issues TA17-132A advisory; WannaCry ransomware campaign begins exploiting EternalBlue |
+|---|---|
+| 2016-08-13 | The Shadow Brokers publish the first archive and announce an auction |
+| 2016-08-16 | Kaspersky links the archive to Equation Group malware |
+| 2016-08-17 | Cisco publishes its analysis of EXTRABACON and EPICBANANA |
+| 2016-10 | A second sample is released |
+| 2017-01 | More files are released |
+| 2017-03-14 | Microsoft issues MS17-010 |
+| 2017-04-08 | The auction archive's password is published |
+| 2017-04-14 | The Windows tools are released |
+| 2017-04-15 | Microsoft and Cisco Talos publish guidance |
+| 2017-05-12 | WannaCry spreads with EternalBlue |
+| 2017-06-27 | NotPetya spreads with EternalBlue and EternalRomance |
+| 2019-05-06 | Symantec reports that Buckeye used Equation Group tools before the leak |
+| 2026-04-23 | SentinelOne publishes its fast16 research |
 
 ## Remediation & Mitigation
 
-Microsoft and CISA guidance at the time of the April 2017 release identified the following mitigations:
-
-- **Apply MS17-010:** Microsoft released the security update on March 14, 2017, covering EternalBlue (CVE-2017-0144) and related SMB vulnerabilities. CISA's April 2017 alert and TA17-132A both identified this as the primary remediation step for exposed systems.
-- **Disable SMBv1:** Microsoft MSRC recommended disabling the SMBv1 protocol as a defense-in-depth measure, since EternalBlue and related tools target SMBv1-specific behavior that is absent in SMBv2 and SMBv3.
-- **Block SMB at network boundaries:** CISA advised blocking inbound SMB traffic (TCP port 445 and related NetBIOS ports) at perimeter firewalls to limit exposure of internal systems to external exploitation.
-- **Segment internal networks:** Limiting lateral SMB connectivity between network segments reduces the propagation potential of tools designed for host-to-host lateral movement.
-- **Monitor for DoublePulsar indicators:** CISA and Cisco Talos documented network and behavioral indicators associated with the DoublePulsar backdoor implant for detection and response purposes.
+- **Install MS17-010** on any Windows system that still lacks it, and retire versions that no longer get updates.
+- **Turn off SMBv1.** Microsoft recommended this for systems awaiting the patch and wherever it is not needed.
+- **Block inbound SMB (TCP port 445)** at the network edge.
+- **Update Cisco ASA software** and replace PIX and Firewall Services Module devices. Limit SNMP to trusted management hosts, and do not use default or shared community strings.
+- **Check exposed or long-unpatched hosts for compromise.** Patching does not remove a backdoor that is already installed.
 
 ## Sources & References
 
-- [CISA: Microsoft Addresses Shadow Brokers Exploits](https://www.cisa.gov/news-events/alerts/2017/04/15/microsoft-addresses-shadow-brokers-exploits) — CISA, 2017-04-15
-- [CISA: Alert TA17-132A — Indicators Associated with WannaCry Ransomware](https://www.cisa.gov/ncas/alerts/TA17-132A) — CISA, 2017-05-12
-- [Microsoft: Protecting Customers and Evaluating Risk](https://www.microsoft.com/en-us/msrc/blog/2017/04/protecting-customers-and-evaluating-risk) — Microsoft, 2017-04-14
-- [Cisco Talos: Shadow Brokers April 2017 Release Analysis](https://blogs.cisco.com/security/talos/2017-04-14-shadow-brokers) — Cisco Talos, 2017-04-14
-- [Ars Technica: Code Dumped Online Came From Omnipotent NSA-Tied Hacking Group](https://arstechnica.com/information-technology/2016/08/code-dumped-online-came-from-omnipotent-nsa-tied-hacking-group/) — Ars Technica, 2016-08-16
-- [Kaspersky: Q3 2017 Malware Report](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2018/03/07183248/KL_Q3_Malware_Report_ENG.pdf) — Kaspersky, 2017-10-31
-- [Microsoft: WannaCrypt Ransomware Worm Targets Out-of-Date Systems](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems) — Microsoft, 2017-05-12
+- [Kaspersky: The Equation giveaway](https://securelist.com/the-equation-giveaway/75812/) — Kaspersky, 2016-08-16
+- [Cisco: The Shadow Brokers EPICBANANA and EXTRABACON Exploits](https://blogs.cisco.com/security/shadow-brokers) — Cisco, 2016-08-17
+- [National Vulnerability Database: CVE-2016-6366 Detail](https://nvd.nist.gov/vuln/detail/CVE-2016-6366) — National Vulnerability Database, 2026-06-17
+- [National Vulnerability Database: CVE-2016-6367 Detail](https://nvd.nist.gov/vuln/detail/CVE-2016-6367) — National Vulnerability Database, 2026-06-17
+- [National Vulnerability Database: CVE-2017-0143 Detail](https://nvd.nist.gov/vuln/detail/CVE-2017-0143) — National Vulnerability Database, 2026-06-17
+- [National Vulnerability Database: CVE-2017-0144 Detail](https://nvd.nist.gov/vuln/detail/CVE-2017-0144) — National Vulnerability Database, 2026-08-14
+- [National Vulnerability Database: CVE-2017-0145 Detail](https://nvd.nist.gov/vuln/detail/CVE-2017-0145) — National Vulnerability Database, 2026-08-14
+- [Adam Caudill: Shadow Brokers, Equation Group, Oh My…](https://adamcaudill.com/2017/04/14/shadow-brokers-equation-group/) — Adam Caudill, 2017-04-14
+- [Cisco Talos: Cisco Coverage for Shadow Brokers 2017-04-14 Information Release](https://blogs.cisco.com/security/talos/2017-04-14-shadow-brokers) — Cisco Talos, 2017-04-15
+- [Microsoft Security Response Center: Protecting customers and evaluating risk](https://www.microsoft.com/en-us/msrc/blog/2017/04/protecting-customers-and-evaluating-risk) — Microsoft Security Response Center, 2017-04-15
+- [Microsoft: WannaCrypt ransomware worm targets out-of-date systems](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems) — Microsoft, 2017-05-12
+- [Microsoft: Analysis of the Shadow Brokers release and mitigation with Windows 10 virtualization-based security](https://www.microsoft.com/en-us/security/blog/2017/06/16/analysis-of-the-shadow-brokers-release-and-mitigation-with-windows-10-virtualization-based-security/) — Microsoft, 2017-06-16
+- [Microsoft: New ransomware, old techniques: Petya adds worm capabilities](https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/) — Microsoft, 2017-06-27
+- [Microsoft Security Response Center: Eternal Champion Exploit Analysis](https://www.microsoft.com/en-us/msrc/blog/2017/06/eternal-champion-exploit-analysis) — Microsoft Security Response Center, 2017-06-29
+- [Microsoft Security Response Center: Eternal Synergy Exploit Analysis](https://www.microsoft.com/en-us/msrc/blog/2017/07/eternal-synergy-exploit-analysis) — Microsoft Security Response Center, 2017-07-13
+- [Symantec: Buckeye: Espionage Outfit Used Equation Group Tools Prior to Shadow Brokers Leak](https://www.security.com/threat-intelligence/buckeye-windows-zero-day-exploit) — Symantec, 2019-05-06
+- [Associated Press via Boston.com: Mystery of NSA leak lingers as stolen document case winds up](https://www.boston.com/news/politics/2019/07/06/mystery-of-nsa-leak-lingers-as-stolen-document-case-winds-up/) — Associated Press via Boston.com, 2019-07-06
+- [TechCrunch: Ghost hackers: the cybersecurity mystery that nobody has solved](https://techcrunch.com/2026/05/26/ghost-hackers-the-cybersecurity-mystery-that-nobody-has-solved/) — TechCrunch, 2026-05-26
+- [SentinelOne: fast16: Mystery Shadow Brokers Reference Reveals High-Precision Software Sabotage 5 Years Before Stuxnet](https://www.sentinelone.com/labs/fast16-mystery-shadowbrokers-reference-reveals-high-precision-software-sabotage-5-years-before-stuxnet/) — SentinelOne, 2026-07-22

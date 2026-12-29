@@ -5,7 +5,7 @@
   "priority": "P0",
   "status": "pending",
   "created": "2026-07-07T19:46:42.156Z",
-  "updated": "2026-07-10T01:06:03.081Z",
+  "updated": "2026-12-23T23:12:38.000Z",
   "source": "auto_discovery",
   "submitted_by": "pipeline-discovery",
   "locked_by": null,
@@ -54,7 +54,7 @@
   ],
   "output": {
     "file_pattern": "site/src/content/zero-days/joomlack-page-builder-cve-2026-56290.md",
-    "branch": "pipeline/TASK-2026-0394",
+    "branch": "cl/project-thread-r5fonx",
     "pr": true
   },
   "discovery": {
@@ -93,6 +93,14 @@
       "to": "pending",
       "agent": "dispatcher",
       "note": "Dispatch skipped because open PR #1423 already covers this task."
+    },
+    {
+      "timestamp": "2026-12-23T23:12:38.000Z",
+      "action": "refreshed",
+      "from": "pending",
+      "to": "pending",
+      "agent": "kernel-k",
+      "note": "Draft from pipeline/TASK-2026-0394 re-verified to 2026-12-23 and moved to a batch branch."
     }
   ]
 }

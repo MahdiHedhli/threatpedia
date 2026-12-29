@@ -13,7 +13,8 @@ confidenceGrade: A
 generatedBy: kernel-k
 generatedDate: 2026-04-29
 cves: []
-relatedSlugs: []
+relatedSlugs:
+  - iloveyou-worm-outbreak-2000
 tags:
   - melissa-virus
   - macro-malware
@@ -24,140 +25,163 @@ tags:
   - fbi
   - cybercrime
 sources:
+  - url: https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-99-146/html/GAOREPORTS-T-AIMD-99-146.htm
+    publisher: U.S. Government Accountability Office
+    publisherType: government
+    reliability: R1
+    publicationDate: "1999-04-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/archive/criminal/cybercrime/press-releases/2002/melissaSent.htm
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2002-05-01"
+    accessDate: "2026-12-24"
+    archived: false
   - url: https://www.fbi.gov/history/famous-cases/melissa-virus
     publisher: FBI
     publisherType: government
     reliability: R1
-    publicationDate: "2002-05-01"
-    accessDate: "2026-04-29"
-    archived: false
-  - url: https://www.justice.gov/archive/ag/annualreports/ar99/fullrep.htm
-    publisher: U.S. Department of Justice
-    publisherType: government
-    reliability: R1
-    publicationDate: "2000-03-31"
-    accessDate: "2026-04-29"
+    publicationDate: "2019-07-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://csrc.nist.gov/csrc/media/publications/shared/documents/itl-bulletin/itlbul2000-06.pdf
     publisher: NIST
     publisherType: government
     reliability: R1
     publicationDate: "2000-06-01"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.cbsnews.com/news/melissa-creator-gets-2nd-jail-term
+    publisher: CBS News
+    publisherType: media
+    reliability: R2
+    publicationDate: "2002-05-01"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1566.001
     techniqueName: "Spearphishing Attachment"
     tactic: Initial Access
-    notes: Melissa spread through deceptive email messages carrying infected Microsoft Word attachments; recipients were induced to open the attachment by social-engineering text.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "GAO describes infected Word documents sent as attachments from victims' own Outlook accounts."
+    notes: The mailing was automatic and indiscriminate, sent to the first 50 entries of each address book.
   - techniqueId: T1204.002
     techniqueName: "Malicious File"
     tactic: Execution
-    notes: Infection required a user to open the malicious Word document, after which the embedded macro executed and automated further email distribution.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "GAO states that a user who heeded Word's macro warning could stop the virus from running."
+    notes: Infection required a user to open the Word document and let its macro run.
   - techniqueId: T1499
     techniqueName: Endpoint Denial of Service
     tactic: Impact
-    notes: The outbreak overwhelmed email servers at hundreds of corporations and government agencies, forcing some systems offline and disrupting approximately one million email accounts.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The FBI reports overloaded email servers at more than 300 corporations and government agencies."
+    notes: The overload was a side effect of the mailing volume.
 ---
 
 ## Summary
 
-The Melissa Macro Virus outbreak began spreading on March 26, 1999 after an infected Microsoft Word document was posted to an Internet newsgroup and then propagated through Microsoft Outlook address books. The malware combined a Word macro, deceptive email text, and automated mailing to the first 50 entries in a victim's Outlook address book.
+Melissa was a Microsoft Word macro virus that spread by email from March 26, 1999. Opening an infected document and letting its macro run caused Microsoft Outlook to mail the document to the first 50 entries in each of the user's address books.
 
-The outbreak did not primarily destroy files or steal money. Its impact came from scale. The FBI reports that email servers at more than 300 corporations and government agencies worldwide were overloaded, some systems had to be shut down, approximately one million email accounts were disrupted, and cleanup and repair costs were estimated at about $80 million.
+The CERT Coordination Center reported that by Monday, March 29, Melissa had reached more than 100,000 computers at more than 300 organizations. The FBI says about one million email accounts were disrupted. Melissa carried no destructive payload; the harm came from overloaded mail servers and the chance that private documents would be mailed out.
 
-The FBI traced the activity to David Lee Smith, who was arrested on April 1, 1999 and pleaded guilty later that year. The case became a baseline example of email-borne macro malware, social engineering, and the operational risk created when common office software and email clients are widely deployed across organizations.
+David L. Smith was arrested in New Jersey on April 1, 1999, and pleaded guilty in state and federal court on December 9, 1999. In May 2002 he was sentenced to 20 months in federal prison. In his plea agreement he acknowledged that the virus caused more than $80 million in damage.
 
 ## Technical Analysis
 
-Melissa was a Microsoft Word macro virus. According to the FBI, Smith used a hijacked America Online account to post an infected document to the `alt.sex` newsgroup. The post promised passwords for adult-content websites, inducing users to download and open the document.
+The U.S. General Accounting Office (GAO, since renamed the Government Accountability Office) described Melissa to Congress on April 15, 1999. When an infected document was opened and its macro was allowed to run, the virus:
 
-When opened in Microsoft Word, the document's macro code used Microsoft Outlook to send infected messages to the first 50 contacts in the victim's address book. NIST described Melissa as a Word macro virus that propagated through email attachments and mailed itself to Outlook address-book entries after a user opened the attachment.
+- checked whether Word 97 or Word 2000 was installed;
+- turned off some Word features, which made it harder to notice;
+- used Outlook to send the infected document to up to 50 addresses from each address book; and
+- changed Word so that other documents the user opened and closed became infected too.
 
-The social-engineering layer increased propagation. The FBI reports that infected messages used deceptive attachment names and text such as "Here is the document you requested ... don't show anyone else ;-)." Recipients who trusted the apparent sender were more likely to open the document, triggering another round of automated mailing.
+If one of the 50 entries was a mailing list, everyone on the list got a copy. Word 98 for Macintosh could be infected, but there the virus did not mail itself.
 
-The technical impact was a mail-volume and resource-exhaustion problem. As infected hosts sent copies to many contacts, email servers received surges of messages carrying the attachment. NIST described the primary impact as email servers worldwide being overwhelmed with virus copies. The FBI reported that some affected organizations shut down email servers entirely to contain the overload.
+GAO pointed out a second risk. Because Melissa infected documents already on the computer, it could mail a confidential file to outsiders without the user knowing.
+
+Word could warn users before running a macro, and those who heeded the warning were not infected. NIST counted at least 40 variants.
 
 ## Attack Chain
 
-### Stage 1: Newsgroup Seeding
+### Stage 1: Release
 
-Smith used a hijacked AOL account to post an infected Microsoft Word document to an Internet newsgroup. The lure promised access to passwords for fee-based adult-content websites.
+The FBI says Smith used a hijacked America Online account to post an infected document to the newsgroup `alt.sex`. The document was offered as a list of passwords for adult websites.
 
-### Stage 2: User Execution
+### Stage 2: Execution
 
-Users who downloaded and opened the Word document executed the embedded macro. The available sources describe user action as the trigger for infection.
+Users opened the document in Word and let its macro run.
 
-### Stage 3: Outlook Address Book Propagation
+### Stage 3: Spread
 
-After execution, Melissa used Microsoft Outlook to send infected messages to the first 50 addresses in the victim's address book. Each recipient then became a potential propagation point if they opened the attachment.
+Outlook mailed the document to the first 50 entries in each address book. The messages appeared to come from someone the recipient knew.
 
-### Stage 4: Mail Server Overload
+### Stage 4: Overload
 
-The high volume of automatically generated mail overwhelmed email infrastructure. More than 300 corporations and government agencies had overloaded mail servers, and some systems were shut down to restore control.
-
-### Stage 5: Containment and Cleanup
-
-Cybersecurity teams contained the spread within days, but organizations needed additional time to remove infections and restore normal service. NIST later identified Melissa as part of the renewed worm wave that followed the Morris Worm era.
+Mail volume rose sharply. CERT/CC told GAO of one site that received 32,000 messages carrying Melissa within 45 minutes.
 
 ## Impact Assessment
 
-The FBI reported worldwide impact across more than 300 corporations and government agencies. Approximately one million email accounts were disrupted, and some Internet traffic slowed in affected locations. The FBI estimated cleanup and repair costs at about $80 million.
+The FBI reports overloaded email servers at more than 300 corporations and government agencies worldwide. GAO said the Department of Energy found the virus at several sites, but that no complete list of affected federal agencies existed. According to GAO, Melissa was not reported to have permanently damaged systems or compromised sensitive government data, and there was no quantitative data on lost productivity.
 
-The Department of Justice described the National Infrastructure Protection Center's response as a fast warning and coordination effort. Within hours of learning about Melissa, NIPC coordinated with Department of Defense cyber response components and the CERT Coordination Center at Carnegie Mellon University to distribute warnings intended to reduce damage.
+The often-quoted damage figure of $80 million comes from the criminal case. The Department of Justice says that Smith acknowledged in his federal plea agreement that the virus caused more than $80 million in damage. The FBI repeats the number as an estimate for cleanup and repair.
 
-NIST treated Melissa as a milestone in the return of worms. Its June 2000 bulletin stated that Melissa marked the first time in ten years that the Internet had experienced a worm, and it placed Melissa alongside Explorer.zip and ILOVEYOU as examples of email-attachment malware that could spread worldwide within hours.
-
-The incident also exposed the systemic risk of software homogeneity. NIST noted that Melissa and ILOVEYOU used Microsoft Outlook address-book functionality as a propagation path. That common platform made email automation efficient for defenders and users, but it also gave the malware a large, consistent propagation surface.
+NIST wrote in June 2000 that Melissa was the first widespread Internet worm in ten years, since the Morris worm of 1988, and grouped it with Explorer.zip and ILOVEYOU as threats that relied on people opening attachments.
 
 ## Attribution
 
-The FBI investigation identified David Lee Smith as the author and operator of the Melissa release. The FBI credits information from AOL, cooperation with New Jersey law enforcement, and analysis of electronic evidence with tracing the virus to Smith.
+Authorities arrested Smith on April 1, 1999, at his brother's house in Eatontown, New Jersey. The FBI credits a tip from an AOL representative for helping to trace him.
 
-Smith was arrested in northeastern New Jersey on April 1, 1999. The Department of Justice reported that he pleaded guilty in December 1999 to affecting one million computer systems. The FBI later reported that he was sentenced in May 2002 to 20 months in federal prison, fined $5,000, and agreed to cooperate with federal and state authorities.
+On December 9, 1999, Smith pleaded guilty to two charges:
 
-The public record supports individual criminal attribution rather than state or organized-crime attribution. The available sources do not describe Melissa as an espionage, extortion, or data-theft operation.
+- **Federal:** one count of knowingly spreading a computer virus with intent to cause damage. On May 1, 2002, U.S. District Judge Joseph A. Greenaway Jr. sentenced him to 20 months in prison, three years of supervised release, 100 hours of community service, and a $5,000 fine. The guideline range was 46 to 57 months; the judge went below it because Smith had cooperated in other investigations.
+- **State:** one count of second-degree computer-related theft. Superior Court Judge Lawrence M. Lawson imposed a term in New Jersey that ended when the federal one did, and a $2,500 fine.
 
 ## Timeline
 
-### 1999-03 — Infected Document Posted
+### 1999-03-26 — First Confirmed Reports
 
-Smith used a hijacked AOL account to post a Microsoft Word document carrying Melissa to the `alt.sex` newsgroup.
+Reports of the virus came in from many organizations as it spread by email.
 
-### 1999-03-26 — Outbreak Begins
+### 1999-03-29 — More Than 100,000 Computers Affected
 
-Melissa began propagating across the Internet through infected Word attachments and Outlook address-book mailing.
-
-### 1999-03-26 — Federal and CERT Warnings
-
-The Department of Justice reported that NIPC coordinated with Department of Defense cyber response components and the CERT Coordination Center within hours of learning about Melissa to distribute warning messages.
+CERT/CC counted more than 100,000 computers at more than 300 organizations.
 
 ### 1999-04-01 — Smith Arrested
 
-Authorities arrested David Lee Smith in northeastern New Jersey.
+David L. Smith was arrested in Eatontown, New Jersey.
 
-### 1999-12 — Guilty Plea
+### 1999-04-15 — GAO Testifies to Congress
 
-Smith pleaded guilty. DOJ's FY 1999 accountability report described the plea as covering effects on one million computer systems.
+GAO described the virus and said the government had no reporting process that would show its full effects.
 
-### 2000-06 — NIST Retrospective
+### 1999-12-09 — Guilty Pleas
 
-NIST's ITL Bulletin placed Melissa in a timeline of major 1999 and 2000 hacking events and identified it as a milestone in the emergence of email worms.
+Smith pleaded guilty in state and federal court.
 
-### 2002-05 — Sentencing
+### 2002-05-01 — Federal Sentence
 
-Smith was sentenced to 20 months in federal prison and fined $5,000.
+Smith was sentenced to 20 months in federal prison. A state sentence to be served at the same time followed that week.
 
 ## Remediation & Mitigation
 
-Initial remediation centered on containment: disabling or throttling overloaded mail systems, removing infected documents and macros, distributing warnings, and updating antivirus signatures. The FBI and DOJ both emphasized warning and coordination activity as part of the federal response.
+The FBI says some organizations shut down their email servers during the outbreak. By June 2000, Microsoft had released an Outlook patch to stop worms from mailing themselves to address book contacts, according to NIST.
 
-The durable mitigation lesson was that email clients and office macros needed stronger default controls. NIST noted that Microsoft released an Outlook patch to prevent worms from sending copies of themselves to addresses contained in a user's Outlook address book.
+The general measures that apply to macro malware today are:
 
-Modern controls for Melissa-like behavior include blocking or sandboxing macro-enabled attachments, disabling unsigned Office macros, restricting programmatic address-book access, scanning outbound mail spikes, and training users to treat unsolicited attachments as hostile even when they appear to come from known contacts.
+- Block macros in Office files that come from the Internet, and allow only signed macros where they are needed.
+- Filter or detonate Office attachments at the mail gateway.
+- Alert on accounts that suddenly send large volumes of similar messages.
 
 ## Sources & References
 
-- [FBI: Melissa Virus](https://www.fbi.gov/history/famous-cases/melissa-virus) — FBI, 2002-05-01
-- [U.S. Department of Justice: Fiscal Year 1999 Annual Accountability Report](https://www.justice.gov/archive/ag/annualreports/ar99/fullrep.htm) — U.S. Department of Justice, 2000-03-31
-- [NIST: ITL Bulletin, June 2000, Mitigating Emerging Hacker Threats](https://csrc.nist.gov/csrc/media/publications/shared/documents/itl-bulletin/itlbul2000-06.pdf) — NIST, 2000-06-01
+- [U.S. Government Accountability Office: Information Security: The Melissa Computer Virus Demonstrates Urgent Need for Stronger Protection Over Systems and Sensitive Data](https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-99-146/html/GAOREPORTS-T-AIMD-99-146.htm) — U.S. Government Accountability Office, 1999-04-15
+- [U.S. Department of Justice: Creator of Melissa Computer Virus Sentenced to 20 Months in Federal Prison](https://www.justice.gov/archive/criminal/cybercrime/press-releases/2002/melissaSent.htm) — U.S. Department of Justice, 2002-05-01
+- [FBI: Melissa Virus](https://www.fbi.gov/history/famous-cases/melissa-virus) — FBI, 2019-07-17
+- [NIST: Mitigating Emerging Hacker Threats](https://csrc.nist.gov/csrc/media/publications/shared/documents/itl-bulletin/itlbul2000-06.pdf) — NIST, 2000-06-01
+- [CBS News: 'Melissa' Creator Gets 2nd Jail Term](https://www.cbsnews.com/news/melissa-creator-gets-2nd-jail-term) — CBS News, 2002-05-01

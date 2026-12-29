@@ -1,14 +1,14 @@
 ---
 campaignId: "TP-CAMP-2026-0006"
 title: "Russian Intelligence Services Signal and WhatsApp Account Compromise Campaign"
-startDate: 2026-01-01
+startDate: 2026-02-06
 ongoing: true
 attackType: "Social Engineering / Account Hijacking"
 severity: high
 sector: "Government / Defense / Media"
 geography: "Global"
-threatActor: "Russian Intelligence Services"
-attributionConfidence: A3
+threatActor: "Russian Intelligence Services (UNC5792, UNC4221)"
+attributionConfidence: A1
 reviewStatus: "draft_ai"
 confidenceGrade: B
 generatedBy: "dangermouse-bot"
@@ -28,143 +28,195 @@ tags:
   - "government-officials"
   - "qr-code"
   - "phishing"
+  - "unc5792"
+  - "unc4221"
 sources:
-  - url: "https://english.aivd.nl/latest/news/2026/03/09/russia-targets-signal-and-whatsapp-accounts-in-cyber-campaign"
-    publisher: "AIVD"
+  - url: "https://www.ic3.gov/PSA/2026/PSA260626"
+    publisher: "FBI"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-03-09"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-06-26"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.ic3.gov/PSA/2026/PSA260320"
     publisher: "FBI"
     publisherType: government
     reliability: R1
     publicationDate: "2026-03-20"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-003/"
+  - url: "https://english.aivd.nl/latest/news/2026/03/09/russia-targets-signal-and-whatsapp-accounts-in-cyber-campaign"
+    publisher: "AIVD"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-03-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-003"
     publisher: "CERT-FR"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-03-20"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-06-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/10million-reward-us-russian-hackers-unc4221-unc5792"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/germany-suspects-russia-is-behind-signal-phishing-that-targeted-top-officials/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2026/02/german-agencies-warn-of-signal-phishing.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.helpnetsecurity.com/2026/05/13/signal-phishing-social-engineering-protections/"
+    publisher: "Help Net Security"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cyberscoop.com/finland-supo-warns-russian-intelligence-signal-account-hijacking/"
+    publisher: "CyberScoop"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-12-17"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: "T1566.003"
+    techniqueName: "Spearphishing via Service"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Dutch, US and French agencies describe messages inside Signal and similar apps from accounts posing as official support or as a contact of the target."
   - techniqueId: "T1598"
     techniqueName: "Phishing for Information"
     tactic: "Reconnaissance"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "Actors impersonated Signal and WhatsApp customer support — using account names such as Signal Security Support Chatbot — to contact targets through the same messaging platforms and request verification codes or account PINs. AIVD/MIVD advisory and FBI/CISA PSA PSA260320 both document this technique."
-  - techniqueId: "T1566.002"
-    techniqueName: "Spearphishing Link"
-    tactic: "Initial Access"
+    evidence: "The FBI and CISA say the messages ask for verification codes, account PINs and, since June 2026 reporting, Backup Recovery Keys."
+  - techniqueId: "T1098.005"
+    techniqueName: "Device Registration"
+    tactic: "Persistence"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "Attackers distributed malicious links via messaging apps that, when activated by targets, triggered the Signal or WhatsApp linked-devices registration flow, silently connecting attacker-controlled devices to victim accounts. AIVD/MIVD and CERT-FR advisories document this method as distinct from the verification-code approach."
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
-    tactic: "Defense Evasion"
-    attack-version: "v19"
-    confidence: confirmed
-    evidence: "Attackers used verification codes or PINs obtained through social engineering to register their own devices as legitimate linked devices on victim accounts, gaining authenticated persistent access that appeared to originate from a legitimate device registration."
-  - techniqueId: "T1534"
-    techniqueName: "Internal Spearphishing"
-    tactic: "Lateral Movement"
-    attack-version: "v19"
-    confidence: probable
-    evidence: "FBI/CISA PSA PSA260320 notes that after gaining account access, actors can send messages as the victim and conduct additional phishing from a trusted identity, enabling lateral movement to the victim's established contacts."
+    evidence: "The FBI and CISA say malicious links and QR codes attach an attacker's device to the victim's account through the linked devices feature."
 ---
 
 ## Executive Summary
 
-Russian intelligence services conducted a campaign beginning in early 2026 to compromise Signal and WhatsApp accounts belonging to government officials, military personnel, civil servants, and journalists across Europe and globally. The campaign targeted individual user accounts rather than the messaging platforms themselves, leaving the applications' end-to-end encryption intact.
+Russian intelligence services have been taking over Signal and WhatsApp accounts belonging to officials, military personnel, politicians and journalists by tricking them, not by breaking the apps' encryption. The Dutch intelligence services attributed the campaign to Russian state hackers on March 9, 2026. The FBI and CISA followed on March 20, saying thousands of accounts had been accessed worldwide.
 
-On March 9, 2026, the Dutch General Intelligence and Security Service (AIVD) and Military Intelligence and Security Service (MIVD) issued a joint advisory warning that Russian state-backed actors were approaching high-value targets through the same messaging applications they sought to compromise, posing as official support staff to extract account credentials. Dutch government employees were confirmed among those whose accounts had been accessed before the advisory was issued.
+On June 26 the FBI and CISA named two groups, UNC5792 and UNC4221, and warned of a newer trick: asking Signal users for the recovery key to their message backups. The United States then offered up to $10 million for information on the groups' members.
 
-On March 20, 2026, the Federal Bureau of Investigation (FBI) and the Cybersecurity and Infrastructure Security Agency (CISA) issued Public Service Announcement PSA260320 linking the campaign to Russian intelligence services and describing the same tactics as part of a global operation. The French national cybersecurity agency CERT-FR issued alert CERTFR-2026-ALE-003 on the same date, documenting the threat to French government personnel and other high-value targets. The FBI and CISA assessed that thousands of individual accounts had been compromised worldwide.
+The activity continues. On December 17, 2026, Finland's security service, SUPO, said Russian intelligence had tried to hijack the Signal accounts of Finnish users, including government employees. Searches on December 24, 2026 found no charges against named individuals.
 
-The campaign does not exploit technical vulnerabilities in Signal or WhatsApp. Both applications use the Signal Protocol for end-to-end encryption, which the actors did not break. Compromise is achieved through social engineering and abuse of legitimate account management features.
+*Corrected 2026-12-24: This page previously said France's CERT-FR attributed the campaign to Russia. Its alert names no country. The page also said no specific groups had been named, which has been out of date since June.*
 
 ## Technical Analysis
 
-The campaign exploits two documented methods, both of which depend on user action rather than any unpatched vulnerability.
+No software flaw is involved. There are three methods, all using normal features of the apps.
 
-The first method targets the account registration mechanism. Signal and WhatsApp use one-time verification codes delivered by SMS to confirm phone number ownership during account setup and account transfers. Actors initiate the registration process using a target's phone number, causing the application to send a legitimate SMS verification code to that number. The actors then contact the target through Signal or WhatsApp, posing as official support staff using account names designed to appear authoritative, and instruct the target to share the code to resolve a claimed account security issue. If the target provides the code, the attacker can complete registration on an attacker-controlled device, migrating the account or establishing secondary access.
+**Asking for codes.** A message appears to come from "Signal Support" or a "Signal Security ChatBot" and warns of a problem. It asks for the verification code or PIN. With those, the attackers register the account on their own device, and the owner is locked out. The Dutch services saw this method most often. German agencies said the PIN alone does not reveal past conversations.
 
-The second method abuses the linked-devices feature present in both Signal and WhatsApp. This feature allows users to connect secondary devices — such as a desktop client — to their primary mobile account, enabling message synchronization. The linking process involves either scanning a QR code or activating a dedicated link. Actors distributed malicious QR codes and links to targets; when activated, these triggered the linked-devices registration flow, adding an attacker-controlled device to the victim's account without user notification. The victim's account remains accessible on their own device, and there may be no obvious indication of the additional linked device unless the user actively reviews their device list.
+**Linking a device.** The target is sent a QR code or link, for example an invitation to a group chat. Opening it adds the attackers' device to the account. The owner keeps access and may notice nothing. In Signal, German agencies said this exposes messages from the last 45 days.
 
-Once access is established through either method, actors can read existing message history, receive ongoing messages in real time, access contact lists, and send messages appearing to originate from the victim's account. The AIVD advisory confirmed that Dutch government employees had accounts accessed using these methods prior to the March 9 advisory. The FBI assessed this as a global operation targeting thousands of accounts.
+**Taking the backup key.** Victims are told to back up their messages and then hand over the Backup Recovery Key. With it, attackers can read older messages. The FBI warns that the key still works even if the victim creates a new account.
 
-Attribution across advisories is consistent: the FBI, CISA, AIVD, MIVD, and CERT-FR all attribute the campaign to Russian intelligence services. No specific Russian intelligence agency or named threat group is identified in the primary advisory sources.
+**Targets.** The FBI and CISA list current and former US and foreign officials, military personnel, political figures, journalists and key officials in Ukraine. The Dutch services confirmed that Dutch government employees were among the victims. In Germany, Der Spiegel, citing government sources, reported about 300 compromised accounts in political circles. The names of victims have not been officially confirmed.
+
+**Attribution.** The US reward offer associates UNC5792 with the Border Guards of the Federal Security Service (FSB) and UNC4221 with Russian military intelligence, according to The Record. The FBI and CISA notice speaks of FSB officers embedded with the Border Guards and of others working for "the Russian military services." Germany's agencies said a state was probably behind the messages they saw. As of April 28 the German government suspected Russia but had not formally blamed it.
 
 ## Attack Chain
 
-### Stage 1: Target Identification
+### Stage 1: Contact
 
-Actors identify high-value targets including government officials, civil servants, military personnel, and journalists with access to sensitive communications. Targets are selected based on their intelligence value to Russian state objectives.
+A message arrives in the app, by text or through another service. It poses as support or as someone the target knows. CERT-FR says some come from accounts already taken over.
 
-### Stage 2: Initial Contact via Messaging Application
+### Stage 2: Deception
 
-Actors contact targets directly through Signal or WhatsApp, using account names or display names designed to impersonate official support functions — for example, names such as Signal Security Support Chatbot or similar. This establishes a communication channel within the same application the actor intends to compromise.
+The target is asked for a code, PIN or recovery key, or to open a link or scan a QR code.
 
-### Stage 3: Credential or Access Extraction
+### Stage 3: Access
 
-Method A — Verification code extraction: The actor initiates the account registration flow for the target's phone number, triggering an SMS verification code to be sent to the target. The actor then instructs the target to share this code, citing a fabricated account security scenario. Sharing the code grants the actor the ability to register the account on an attacker-controlled device.
+The attackers register the account themselves, attach a device to it, or download its backup.
 
-Method B — Linked device activation: The actor distributes a malicious QR code or a prepared link to the target through the messaging application or by other means. When the target scans the QR code or activates the link, the application's linked-devices registration flow is triggered, adding the actor's device as a linked device to the target's account without requiring a verification code.
+### Stage 4: Collection
 
-### Stage 4: Persistent Account Access
-
-The attacker's device is registered as a legitimate linked device or account registration, providing ongoing access to messages, contact lists, and account functions. In the linked-device case, the target's account continues to operate on their own device, and the additional linked device may not be noticed without deliberate review.
-
-### Stage 5: Exploitation and Lateral Movement
-
-With access established, actors read existing message history and receive new messages in real time. They can send messages as the victim, providing a basis for further social engineering against the victim's established contacts using a trusted identity.
+They read incoming messages and group chats, and older messages where the method allows it.
 
 ## MITRE ATT&CK Mapping
 
-T1598 - Phishing for Information: Actors impersonated Signal and WhatsApp support accounts to contact targets and extract SMS verification codes and account PINs through social engineering. The FBI/CISA PSA PSA260320 and AIVD/MIVD advisory document this as a confirmed technique in the campaign.
-
-T1566.002 - Spearphishing Link: Actors distributed malicious links and QR codes that activated the Signal or WhatsApp linked-devices registration flow when engaged by a target, adding an attacker-controlled device to the victim's account without user notification. This method does not require the target to share any credential and leaves few visible indicators. Documented in the AIVD/MIVD and CERT-FR advisories.
-
-T1078 - Valid Accounts: Actors used verification codes obtained through social engineering to register attacker-controlled devices through the applications' normal account management mechanisms. The resulting access is authenticated and appears as a legitimate device registration, without triggering anomaly alerts that would typically accompany unauthorized access patterns.
-
-T1534 - Internal Spearphishing: After gaining access to a target's account, actors can send messages from the compromised account to the target's established contacts. The FBI/CISA PSA PSA260320 assesses that actors used this capability to conduct additional phishing using the trusted identity of the compromised account holder.
+- **T1566.003, Spearphishing via Service:** Messages sent inside chat apps by fake support accounts.
+- **T1598, Phishing for Information:** Requests for codes, PINs and recovery keys.
+- **T1098.005, Device Registration:** Attackers' devices linked to victims' accounts.
 
 ## Timeline
 
-### 2026-03-09 — AIVD and MIVD Issue Joint Advisory
+### 2026-02-06 — German warning
 
-The Netherlands' General Intelligence and Security Service (AIVD) and Military Intelligence and Security Service (MIVD) publish a joint advisory warning that Russian state-backed actors are conducting a campaign to compromise Signal and WhatsApp accounts belonging to government officials, military personnel, civil servants, and journalists. The advisory confirms that Dutch government employee accounts have already been accessed. AIVD Director-General Simone Smit states that the applications themselves have not been compromised; individual accounts are the target.
+Germany's domestic intelligence service (BfV) and cybersecurity office (BSI) warn of Signal phishing against politicians, military personnel, diplomats and journalists. This is the earliest official warning found. When the campaign began is not public.
 
-### 2026-03-20 — FBI, CISA, and CERT-FR Issue Coordinated Advisories
+### 2026-03-09 — Dutch attribution
 
-The FBI and CISA publish Public Service Announcement PSA260320 attributing the campaign to Russian intelligence services and describing it as a global operation that has resulted in unauthorized access to thousands of accounts. The PSA documents both attack methods — verification code extraction and linked device abuse — and provides defensive guidance for messaging application users. CERT-FR publishes alert CERTFR-2026-ALE-003 on the same date, documenting the same campaign techniques and advising French government personnel and other high-value targets.
+The Netherlands' intelligence services, AIVD and MIVD, blame Russian state hackers and confirm Dutch victims.
+
+### 2026-03-20 — US and French alerts
+
+The FBI and CISA attribute the campaign to Russian intelligence. CERT-FR publishes its own alert without naming a country. It lists the alert as closed on April 20 and last updated it on June 18.
+
+### 2026-05-13 — Signal adds warnings
+
+Signal introduces notices that profile names are not verified and that it never asks for codes, PINs or recovery keys.
+
+### 2026-06-26 — Backup keys and named groups
+
+The FBI and CISA update their warning and name UNC5792 and UNC4221.
+
+### 2026-06-29 — Reward
+
+The State Department's $10 million reward offer is reported.
+
+### 2026-12-17 — Finnish warning
+
+SUPO reports several phishing campaigns and says intelligence gathering through messaging apps increased in 2026. Targets include officials in foreign and security policy and executives at defense companies. The methods are requests for the recovery key by fake Signal support, and QR code links that add a device.
 
 ## Remediation & Mitigation
 
-Government advisories from AIVD/MIVD, FBI/CISA, and CERT-FR recommend the following controls.
+**Never share** a verification code, PIN or Backup Recovery Key in a chat. Signal does not ask for them there. Do not scan QR codes or open "verify" or "restore" links sent in messages.
 
-Do not share SMS verification codes received from messaging applications. Signal and WhatsApp use these codes solely to verify phone number ownership during account setup or account transfers. Neither application sends support staff to request codes through in-app messages. Any in-app message requesting a verification code should be treated as a social engineering attempt.
+**Check linked devices** in the app's settings and remove any you do not recognize.
 
-Do not share application PINs or registration lock codes with any party. Signal's Registration Lock and WhatsApp's two-step verification PINs protect against unauthorized account registration. Enable these features if not already active and store the PIN in a password manager rather than using an easily guessable value.
+**Watch group chats.** The Dutch services say a member who appears twice can be a sign of a hijacked account. Confirm with that person by phone or email, and if they cannot confirm both entries, ask the administrator to remove both. The real owner can then rejoin.
 
-Treat unsolicited messages from accounts claiming to represent Signal, WhatsApp, or their support functions as suspicious by default. Official support for these applications does not operate through in-app messages requesting credentials. If an account security issue is believed to be genuine, navigate to official application settings or the official website through independent means.
+**Set a PIN** and turn on disappearing messages where record-keeping rules allow.
 
-Regularly audit linked devices within Signal and WhatsApp settings and revoke any unrecognized devices immediately. Both applications provide a device list accessible through account settings. Reviewing this list is the primary method of detecting unauthorized linked device additions.
+**If a recovery key was shared,** create a new one in Settings. This protects future backups but does not help with a copy already downloaded, so treat those messages as read.
 
-Do not scan QR codes or activate links received through messaging applications from unknown or unexpected sources. Both attack methods rely on user action to trigger the linked-devices registration or credential extraction flow.
+**If an account was taken over,** warn contacts through another channel, register again, remove unknown devices, and report it to your security team. In the United States, report to the FBI at ic3.gov.
 
-Enable registration lock in Signal and two-step verification in WhatsApp using a strong PIN stored in a password manager. These controls require the PIN before an account can be registered on a new device, blocking the verification-code attack method even if a code is intercepted.
-
-Enable disappearing messages on sensitive conversations to reduce the volume of content available if account access is obtained at a later point.
-
-If compromise is suspected, immediately review and revoke all linked devices, re-register the account from the primary device to invalidate other registrations, change any account PINs, and warn established contacts that recent messages from the account should be treated with caution.
+The Dutch services advise against using Signal or WhatsApp for classified, confidential or sensitive information.
 
 ## Sources & References
 
-- [AIVD: Russia Targets Signal and WhatsApp Accounts in Cyber Campaign](https://english.aivd.nl/latest/news/2026/03/09/russia-targets-signal-and-whatsapp-accounts-in-cyber-campaign) — AIVD, 2026-03-09
-- [FBI: PSA260320 — Russian Intelligence Services Targeting Commercial Messaging Applications](https://www.ic3.gov/PSA/2026/PSA260320) — FBI, 2026-03-20
-- [CERT-FR: Note d'alerte CERTFR-2026-ALE-003 — Ciblage des messageries instantanées](https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-003/) — CERT-FR, 2026-03-20
+- [FBI: Russian Intelligence Services Continue to Target Commercial Messaging Applications](https://www.ic3.gov/PSA/2026/PSA260626) — FBI, 2026-06-26
+- [FBI: Russian Intelligence Services Target Commercial Messaging Application Accounts](https://www.ic3.gov/PSA/2026/PSA260320) — FBI, 2026-03-20
+- [AIVD: Russia targets Signal and WhatsApp accounts in cyber campaign](https://english.aivd.nl/latest/news/2026/03/09/russia-targets-signal-and-whatsapp-accounts-in-cyber-campaign) — AIVD, 2026-03-09
+- [CERT-FR: Note d'alerte – Ciblage des messageries instantanées](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-003) — CERT-FR, 2026-06-18
+- [The Record: US posts $10 million reward over Russian cyber campaign targeting Signal, WhatsApp](https://therecord.media/10million-reward-us-russian-hackers-unc4221-unc5792) — The Record, 2026-06-29
+- [SecurityWeek: Germany Suspects Russia Is Behind Signal Phishing That Targeted Top Officials](https://www.securityweek.com/germany-suspects-russia-is-behind-signal-phishing-that-targeted-top-officials/) — SecurityWeek, 2026-04-28
+- [The Hacker News: German Agencies Warn of Signal Phishing Targeting Politicians, Military, Journalists](https://thehackernews.com/2026/02/german-agencies-warn-of-signal-phishing.html) — The Hacker News, 2026-02-07
+- [Help Net Security: Signal responds to phishing attacks with new in-app security warnings](https://www.helpnetsecurity.com/2026/05/13/signal-phishing-social-engineering-protections/) — Help Net Security, 2026-05-13
+- [CyberScoop: Finland sounds alarm over Russian spies targeting Signal users](https://cyberscoop.com/finland-supo-warns-russian-intelligence-signal-account-hijacking/) — CyberScoop, 2026-12-17

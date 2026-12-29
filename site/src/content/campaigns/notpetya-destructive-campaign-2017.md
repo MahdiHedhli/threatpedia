@@ -2,11 +2,11 @@
 campaignId: "TP-CAMP-2017-0002"
 title: "NotPetya Destructive Campaign: Sandworm Global Wiper Operation (2017)"
 startDate: 2017-06-27
-endDate: 2017-06-28
+endDate: 2017-06-27
 ongoing: false
 attackType: "Destructive Wiper / Supply Chain Compromise"
 severity: critical
-sector: "Multi-sector — Finance, Shipping, Pharmaceutical, Energy, Government"
+sector: "Multi-sector — Finance, Energy, Government, Healthcare, Shipping, Pharmaceutical"
 geography: "Global — primary targeting Ukraine; secondary collateral impact worldwide"
 threatActor: "Sandworm"
 attributionConfidence: A1
@@ -36,143 +36,283 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2020-10-19"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.ncsc.gov.uk/news/russian-military-almost-certainly-responsible-destructive-2017-cyber-attack"
-    publisher: "UK NCSC"
+  - url: "https://www.justice.gov/archives/opa/press-release/file/1328521/dl"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2020-10-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks"
+    publisher: "UK Foreign and Commonwealth Office"
     publisherType: government
     reliability: R1
     publicationDate: "2018-02-15"
-    accessDate: "2026-05-06"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware"
-    publisher: "CISA"
+  - url: "https://www.presidency.ucsb.edu/documents/statement-the-press-secretary-the-notpetya-cyber-attack"
+    publisher: "The American Presidency Project"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2018-02-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eeas.europa.eu/delegations/china/eu-imposes-first-ever-sanctions-against-cyber-attacks_en"
+    publisher: "European External Action Service"
     publisherType: government
     reliability: R1
-    publicationDate: "2017-07-01"
-    accessDate: "2026-05-06"
+    publicationDate: "2020-07-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.theregister.com/2020/07/31/eu_sanctions_hackers"
+    publisher: "The Register"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2020-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations"
+    publisher: "UK Government"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-07-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.talosintelligence.com/the-medoc-connection/"
+    publisher: "Cisco Talos"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-07-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/blog/en/business-topics/prevention-and-awareness/analysis-of-telebots-cunning-backdoor/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-07-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/"
+    publisher: "Microsoft Security Blog"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-06-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-03-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/expetrpetyanotpetya-is-a-wiper-not-ransomware/78902/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-06-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.malwarebytes.com/blog/news/2017/06/eternalpetya-lost-salsa20-key"
+    publisher: "Malwarebytes"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-06-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/software/S0368/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2025-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.rferl.org/a/28597973.html"
+    publisher: "Radio Free Europe/Radio Liberty"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2017-07-05"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1195.002"
     techniqueName: "Compromise Software Supply Chain"
     tactic: "Initial Access"
-    notes: "Sandworm compromised the M.E.Doc software update infrastructure to distribute the NotPetya wiper to organizations that had installed the legitimate Ukrainian accounting software."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Cisco Talos and the U.S. indictment describe malicious code placed in M.E.Doc software updates."
   - techniqueId: "T1003.001"
     techniqueName: "LSASS Memory"
     tactic: "Credential Access"
-    notes: "NotPetya included a modified Mimikatz component to extract credentials from LSASS memory, enabling lateral movement to hosts that had applied the MS17-010 patch and were not vulnerable to EternalBlue."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE says NotPetya contains a modified version of Mimikatz to collect credentials for moving between systems."
   - techniqueId: "T1210"
     techniqueName: "Exploitation of Remote Services"
     tactic: "Lateral Movement"
-    notes: "NotPetya used the EternalBlue (CVE-2017-0144) and EternalRomance (CVE-2017-0145) exploits to spread laterally across internal networks by targeting unpatched SMBv1 on reachable hosts."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and MITRE report that NotPetya used the EternalBlue and EternalRomance exploits for SMBv1."
   - techniqueId: "T1047"
     techniqueName: "Windows Management Instrumentation"
-    tactic: "Lateral Movement"
-    notes: "NotPetya used WMIC with harvested credentials to remotely execute the wiper payload on reachable hosts that were not vulnerable to EternalBlue, leveraging WMI as a lateral movement mechanism."
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and MITRE report that NotPetya used WMIC to run itself on other computers."
   - techniqueId: "T1021.002"
     techniqueName: "SMB/Windows Admin Shares"
     tactic: "Lateral Movement"
-    notes: "NotPetya used PsExec with harvested credentials to copy and execute its payload via Windows administrative shares (ADMIN$, C$), enabling propagation to patched hosts immune to the SMB exploit vector."
-  - techniqueId: "T1485"
-    techniqueName: "Data Destruction"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE says NotPetya used PsExec, which works through the ADMIN$ share, to run commands on remote systems."
+  - techniqueId: "T1486"
+    techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "NotPetya overwrote the Master Boot Record and encrypted the Master File Table with a key that was discarded, making recovery cryptographically impossible regardless of ransom payment. The ransom demand UI was a decoy; the operation was destructive by design."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and MITRE report that NotPetya encrypted user files."
+  - techniqueId: "T1561.002"
+    techniqueName: "Disk Structure Wipe"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: probable
+    evidence: "CrowdStrike and Malwarebytes describe the start of the disk being overwritten and the file table encrypted with a key that is then erased."
 ---
 
 ## Executive Summary
 
-NotPetya was a destructive wiper campaign deployed on 2017-06-27 by Sandworm, a threat actor assessed by the U.S. Department of Justice and multiple allied governments to be GRU Unit 74455, operating on behalf of the Russian Federation. The operation used a compromised software update channel for M.E.Doc, a Ukrainian accounting application, as the initial distribution vector. After gaining access through the M.E.Doc update, the malware spread laterally using the EternalBlue and EternalRomance SMBv1 exploits and a credential harvesting component, enabling propagation to organizations that had applied the MS17-010 patch.
+NotPetya was a destructive attack on Ukraine that spread around the world on June 27, 2017. It looked like ransomware, but victims could not get their data back by paying. U.S. prosecutors say the ransom demand was a ruse.
 
-The operation caused disruption across multiple sectors globally. Confirmed disclosed financial impacts include figures from Maersk, Merck, FedEx's TNT Express subsidiary, and Mondelez International. Although NotPetya presented a ransom demand interface, cryptographic analysis confirmed the encryption was irreversible by design, establishing the operation as a destructive wiper rather than a ransomware campaign.
+The attackers prepared for more than two months. They got into the systems behind M.E.Doc, a Ukrainian tax and accounting program, and put a backdoor in three of its updates from April to June 2017. They then used that access to deliver NotPetya. Once inside a network, the malware spread by itself with stolen passwords and two leaked Windows exploits, and it reached companies far outside Ukraine.
 
-The UK NCSC attributed the attack to the Russian military in February 2018 in a coordinated statement with allied governments. The U.S. Department of Justice unsealed charges in October 2020 against six named GRU Unit 74455 officers for their roles in NotPetya and related destructive operations. This campaign is operationally and attributionally distinct from the WannaCry ransomware campaign that occurred approximately six weeks earlier: NotPetya is attributed to Sandworm (GRU Unit 74455), used a software supply chain delivery mechanism, and was designed for destruction; WannaCry is attributed to Lazarus Group (assessed as operating on behalf of the Democratic People's Republic of Korea) and used an autonomous worm propagation mechanism without a supply chain component.
+In February 2018 the United Kingdom and the United States blamed the Russian military. In October 2020 the United States announced charges against six officers of Unit 74455 of the GRU, Russia's military intelligence service. Security companies know the unit as [Sandworm](/threat-actors/sandworm/).
+
+This page covers how the operation was prepared and who was behind it. The [NotPetya attack page](/incidents/notpetya-wiper-attack-2017/) has the losses, victims, and recovery advice.
 
 ## Technical Analysis
 
-NotPetya's delivery chain began with a compromise of the update infrastructure for M.E.Doc, an accounting software product used by Ukrainian organizations for tax compliance. The attacker obtained access to the M.E.Doc update distribution server and modified the update process to deliver a trojanized DLL alongside legitimate software updates. Organizations running M.E.Doc received the malicious component through the normal software update channel, bypassing perimeter controls because the delivery was through a trusted software vendor.
+**The backdoor.** ESET found it in a M.E.Doc library named `ZvitPublishedObjects.dll`. It collected each organization's EDRPOU number, the identifier for Ukrainian legal entities, so the attackers could tell which company they had reached. It also took proxy and email settings, including user names and passwords.
 
-Upon execution, the malicious DLL dropped and ran the NotPetya worm, which used three parallel lateral movement mechanisms. The first used EternalBlue (CVE-2017-0144) and EternalRomance (CVE-2017-0145) to exploit unpatched SMBv1 on reachable hosts, achieving unauthenticated remote code execution. The second used a Mimikatz-derived component to extract credentials from LSASS memory, enabling propagation via Windows Management Instrumentation and PsExec to hosts that had applied the MS17-010 patch and were not vulnerable to the SMB exploits. The third used WMIC for remote execution against hosts reachable through administrative shares.
+The backdoor had no control server of its own. It hid its traffic in M.E.Doc's normal requests to the vendor's update server. Cisco Talos found that the attackers had stolen an administrator's credentials, gained root access to that server, and changed its settings to pass the traffic to a server elsewhere.
 
-The destructive payload targeted the Master Boot Record and the Master File Table. The MBR was overwritten with a custom bootloader that displayed a ransom demand on the next system start. The MFT was encrypted with a 128-bit AES key that was generated per-machine and immediately discarded, rendering file recovery cryptographically impossible. The ransom demand displayed a Bitcoin wallet address; no functional decryption capability existed regardless of payment.
+**The malware.** NotPetya spread inside networks in two ways:
 
-The multi-vector lateral movement design meant that both unpatched and patched network segments were reachable: organizations that had applied MS17-010 remained vulnerable to the credential-based propagation component. Ukrainian organizations with M.E.Doc installations served as the initial entry points; lateral movement from those entry points propagated the malware to the international networks of multinational corporations with Ukrainian subsidiaries or business connections.
+- **Exploits.** It used [EternalBlue](/zero-days/eternalblue-ms17-010-cve-2017-0144/) (CVE-2017-0144) and EternalRomance (CVE-2017-0145) against SMBv1, the old version of Windows file sharing. Microsoft had fixed both flaws in March 2017.
+- **Stolen credentials.** It collected passwords with a tool that shares code with Mimikatz, then ran itself on other computers with PsExec or WMIC. This worked on patched computers too.
+
+**The damage.** NotPetya encrypted files and overwrote the start of the disk. After a restart, it encrypted the Master File Table, the index Windows uses to find files. Malwarebytes found that the key for that table was erased afterward. The ID shown to victims was random and had no connection to the key. Kaspersky found the same flaw and concluded that the goal was destruction, not money.
+
+**Compared with WannaCry.** [WannaCry](/campaigns/wannacry-ransomware-campaign-2017/) spread worldwide six weeks earlier with the same EternalBlue exploit. It was a separate operation, attributed to North Korea.
 
 ## Attack Chain
 
-### Stage 1: Supply Chain Compromise of M.E.Doc Update Infrastructure
+### Stage 1: Compromise M.E.Doc
 
-Sandworm obtained access to the M.E.Doc update distribution server and modified the update delivery process to include a malicious DLL alongside legitimate software updates. Organizations running M.E.Doc received the trojanized component through the normal software update channel.
+The indictment says the attackers had access to the M.E.Doc software code and studied both the program and the EDRPOU system from April 2017.
 
-### Stage 2: Initial Execution and Credential Harvesting
+### Stage 2: Distribute the Backdoor
 
-On execution, the malicious DLL dropped and ran the NotPetya worm. The malware enumerated the local network and harvested credentials from LSASS memory using a Mimikatz-derived component, identifying targets for credential-based lateral movement in addition to SMB exploit targets.
+Three M.E.Doc updates carried it. Updates released between them did not, according to ESET.
 
-### Stage 3: Lateral Movement via SMB Exploitation and Credential Reuse
+### Stage 3: Deliver NotPetya
 
-NotPetya propagated using three parallel mechanisms: EternalBlue and EternalRomance SMBv1 exploits for unpatched hosts; credential-based propagation via WMIC and PsExec to patched hosts; and token impersonation using harvested credentials. This combination allowed the malware to traverse both unpatched and patched network segments.
+On June 27, the attackers used the compromised update system to run NotPetya on computers with M.E.Doc installed. Microsoft saw the M.E.Doc updater start the malware at about 10:30 GMT.
 
-### Stage 4: Destructive Payload Execution
+### Stage 4: Spread
 
-Upon reaching a host with administrative access, NotPetya scheduled a system reboot and executed the destructive payload prior to the reboot. The payload overwrote the MBR with a custom bootloader and encrypted the MFT with a per-machine AES key that was immediately discarded.
+NotPetya scanned the local network and moved to other computers with the two exploits and stolen credentials.
 
-### Stage 5: Reboot and Ransom Demand Display
+### Stage 5: Destroy and Restart
 
-On reboot, the custom MBR bootloader displayed a screen resembling a ransom demand, requesting approximately $300 in Bitcoin. The displayed wallet address was non-operational and no decryption key existed; recovery was not possible regardless of payment.
+It encrypted files, changed the boot record, and scheduled a restart 10 to 60 minutes later. The screen then demanded $300 in Bitcoin.
 
 ## MITRE ATT&CK Mapping
 
-T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain: Sandworm compromised the M.E.Doc update infrastructure to distribute the NotPetya wiper to organizations that had installed the legitimate Ukrainian accounting software and received the trojanized update.
+T1195.002 - Compromise Software Supply Chain: Malicious code was placed in M.E.Doc updates.
 
-T1003.001 - OS Credential Dumping: LSASS Memory: NotPetya included a Mimikatz-derived component that extracted credentials from LSASS memory. Harvested credentials were used for lateral movement to hosts not vulnerable to EternalBlue, enabling propagation across patched network segments.
+T1003.001 - LSASS Memory: A modified version of Mimikatz collected credentials.
 
-T1210 - Exploitation of Remote Services: NotPetya used EternalBlue (CVE-2017-0144) and EternalRomance (CVE-2017-0145) to exploit unpatched SMBv1 on reachable hosts, achieving unauthenticated remote code execution for lateral propagation.
+T1210 - Exploitation of Remote Services: EternalBlue and EternalRomance attacked unpatched computers.
 
-T1047 - Windows Management Instrumentation: NotPetya used WMIC with harvested credentials to remotely execute the wiper payload on reachable hosts that were not vulnerable to EternalBlue, leveraging WMI as a lateral movement mechanism.
+T1047 - Windows Management Instrumentation: WMIC ran the malware on other computers.
 
-T1021.002 - Remote Services: SMB/Windows Admin Shares: NotPetya used PsExec with harvested credentials to copy and execute its payload via Windows administrative shares (ADMIN$, C$), enabling propagation to patched hosts immune to the SMB exploit vector.
+T1021.002 - SMB/Windows Admin Shares: PsExec ran the malware through administrative shares.
 
-T1485 - Data Destruction: NotPetya overwrote the Master Boot Record and encrypted the Master File Table using a discarded key, rendering affected systems unrecoverable. The ransom demand interface was non-functional; the operation was destructive by design.
+T1486 - Data Encrypted for Impact: User files were encrypted.
+
+T1561.002 - Disk Structure Wipe: The start of the disk was overwritten, and the file table was encrypted with a key that was erased.
 
 ## Timeline
 
-### 2017-04-14 — EternalBlue and EternalRomance Published
+The start and end dates on this page cover June 27, 2017, the day NotPetya was released. Preparation began in April, and recovery took victims weeks or longer.
 
-A group publicly released a collection of exploits including EternalBlue and EternalRomance, making the SMB exploitation tools publicly available. These tools were subsequently incorporated into NotPetya's lateral movement component.
+### 2017-04-14 — First Backdoored Update
 
-### 2017-06-27 — NotPetya Deployment via M.E.Doc Update
+M.E.Doc versions 10.01.175 to 10.01.176 carry the backdoor.
 
-The compromised M.E.Doc update was distributed, triggering the initial wave of infections across Ukrainian organizations. Within hours, the malware propagated to multinational corporations through lateral movement from Ukrainian entry points. CISA published an alert on indicators associated with the attack on 2017-07-01.
+### 2017-05-15 — Second Backdoored Update
 
-### 2017-06-28 — Primary Spread Subsides
+Versions 10.01.180 to 10.01.181 carry it as well.
 
-Primary propagation activity declined. Security researchers confirmed the malware's MBR and MFT overwrite operations were designed without a viable recovery path, classifying the malware as a wiper.
+### 2017-06-22 — Third Backdoored Update
 
-### 2017-07-04 — M.E.Doc Servers Seized by Ukrainian Cyber Police
+ESET and Cisco Talos date versions 10.01.188 to 10.01.189 to June 22. The indictment says the attackers modified the file on June 21.
 
-Ukrainian authorities seized M.E.Doc's servers as part of a criminal investigation and confirmed the update infrastructure had been compromised to distribute the malware.
+### 2017-06-27 — NotPetya Released
 
-### 2018-02-15 — UK NCSC and Allied Governments Attribute NotPetya to Russian Military
+Server logs reviewed by Cisco Talos show malicious activity from 09:11 to 12:31 UTC. The attackers' relay server was wiped that evening.
 
-The UK NCSC issued a public attribution statement assessing with high confidence that the Russian military was responsible for the NotPetya attack. The statement was coordinated with the United States, Australia, Canada, and the European Union.
+### 2017-07-04 — Servers Seized
 
-### 2020-10-19 — DOJ Indicts Six GRU Unit 74455 Officers
+Ukrainian police seize servers belonging to Intellect Service, the developer of M.E.Doc.
 
-The U.S. Department of Justice unsealed a grand jury indictment charging six named GRU Unit 74455 officers — Yuriy Sergeyevich Andrienko, Sergey Vladimirovich Detistov, Pavel Valeryevich Frolov, Anatoliy Sergeyevich Kovalev, Artem Valeryevich Ochichenko, and Petr Nikolayevich Pliskin — for their roles in NotPetya and related destructive operations.
+### 2018-02-15 — Russia Blamed
+
+The UK says the Russian military was "almost certainly responsible." The White House says the Russian military launched the attack as part of the Kremlin's effort to destabilize Ukraine.
+
+### 2020-07-30 — EU Sanctions
+
+The EU sanctions six people and three entities over several cyberattacks, including NotPetya. The Register reports that they include the GRU's Main Center for Special Technologies. The UK gives that as another name for Unit 74455.
+
+### 2020-10-19 — U.S. Charges Announced
+
+The U.S. Department of Justice announces an indictment returned four days earlier. All six defendants face the same seven counts, which also cover other attacks. The department describes NotPetya work by four of them: Yuriy Andrienko, Sergey Detistov, Pavel Frolov, and Petr Pliskin, who are accused of developing parts of the malware. For Anatoliy Kovalev and Artem Ochichenko it lists other activity. The defendants are presumed innocent unless proven guilty.
+
+### 2026-07-13 — UK Profile Updated
+
+The UK's updated profile of GRU cyber units still attributes NotPetya to Unit 74455, which is under UK sanctions.
 
 ## Remediation & Mitigation
 
-Applying Microsoft Security Bulletin MS17-010 eliminates the EternalBlue and EternalRomance SMBv1 exploitation vectors used for lateral movement. Organizations should also disable SMBv1 on all systems where it is not operationally required.
+- **Install MS17-010** or a later update, and turn off SMBv1. This stops the two exploits but not the spread through stolen credentials.
+- **Block incoming SMB traffic** on TCP port 445 at the network edge, as Microsoft advises, and limit it between internal computers.
+- **Change exposed passwords.** ESET advised all M.E.Doc users to change passwords for proxies and email accounts.
 
-Implementing supply chain security controls reduces exposure to software update compromise: validating the integrity and authenticity of software updates before deployment, monitoring for anomalous behavior in update processes, and maintaining the ability to isolate or roll back updates can limit the scope of damage of supply chain attacks.
+As general practice:
 
-Credential hygiene measures reduce the effectiveness of the credential-based lateral movement component: disabling WDigest authentication prevents plaintext credential storage in LSASS memory; deploying Local Administrator Password Solution (LAPS) ensures unique local administrator passwords per host; and restricting WMIC and PsExec execution via endpoint controls limits the remote execution techniques used by NotPetya.
+- Use a different local administrator password on each computer, and limit accounts that can administer many systems.
+- Treat software updates from suppliers as a possible way in. Restrict what update programs can reach, and watch for unusual activity from them.
+- Separate offices and subsidiaries on the network so that one infection does not reach them all.
+- Keep offline backups, including directory servers, and practice a full rebuild.
 
-Network segmentation limits the propagation of worm-style lateral movement. Firewall rules blocking inbound SMB from untrusted network zones and between endpoint segments reduce the reach of EternalBlue-based propagation. Isolating operational technology and critical infrastructure networks from corporate IT networks limits cross-environment propagation.
-
-Maintaining offline, immutable backups with tested restoration procedures enables recovery from destructive operations. NotPetya's MBR and MFT overwrite made encrypted files unrecoverable; organizations without offline backups faced system rebuilds.
+Correction, 2026-12-24: until this date the page said that the M.E.Doc update that carried the malware was distributed on June 27, 2017. The backdoor had been in updates since April 14, so checks limited to June 27 would miss it. The page also said that all six defendants were charged for roles in NotPetya. The charges are shared, but the Justice Department describes NotPetya work by only four.
 
 ## Sources & References
 
-- [U.S. Department of Justice: Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware](https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and) — U.S. Department of Justice, 2020-10-19
-- [UK NCSC: Russian Military Almost Certainly Responsible for Destructive 2017 Cyber Attack](https://www.ncsc.gov.uk/news/russian-military-almost-certainly-responsible-destructive-2017-cyber-attack) — UK NCSC, 2018-02-15
-- [CISA: Petya Ransomware Alert](https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware) — CISA, 2017-07-01
+- [U.S. Department of Justice: Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware and Other Disruptive Actions in Cyberspace](https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and) — U.S. Department of Justice, 2020-10-19
+- [U.S. Department of Justice: United States v. Andrienko et al., Indictment](https://www.justice.gov/archives/opa/press-release/file/1328521/dl) — U.S. Department of Justice, 2020-10-15
+- [UK Foreign and Commonwealth Office: Foreign Office Minister condemns Russia for NotPetya attacks](https://gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks) — UK Foreign and Commonwealth Office, 2018-02-15
+- [The American Presidency Project: Statement by the Press Secretary on the "NotPetya" Cyber-Attack](https://www.presidency.ucsb.edu/documents/statement-the-press-secretary-the-notpetya-cyber-attack) — The American Presidency Project, 2018-02-15
+- [European External Action Service: EU imposes the first ever sanctions against cyber-attacks](https://www.eeas.europa.eu/delegations/china/eu-imposes-first-ever-sanctions-against-cyber-attacks_en) — European External Action Service, 2020-07-30
+- [The Register: EU tries to get serious on cybercrime with first sanctions against Wannacry, NotPetya, CloudHopper crews](https://www.theregister.com/2020/07/31/eu_sanctions_hackers) — The Register, 2020-07-31
+- [UK Government: Profile: GRU cyber and hybrid threat operations](https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations) — UK Government, 2026-07-13
+- [Cisco Talos: The MeDoc Connection](https://blog.talosintelligence.com/the-medoc-connection/) — Cisco Talos, 2017-07-05
+- [ESET: Analysis of TeleBots' cunning backdoor](https://www.eset.com/blog/en/business-topics/prevention-and-awareness/analysis-of-telebots-cunning-backdoor/) — ESET, 2017-07-04
+- [Microsoft Security Blog: New ransomware, old techniques: Petya adds worm capabilities](https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/) — Microsoft Security Blog, 2017-06-27
+- [Microsoft: Microsoft Security Bulletin MS17-010 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010) — Microsoft, 2017-03-14
+- [Kaspersky: ExPetr/Petya/NotPetya is a Wiper, Not Ransomware](https://securelist.com/expetrpetyanotpetya-is-a-wiper-not-ransomware/78902/) — Kaspersky, 2017-06-28
+- [Malwarebytes: EternalPetya and the lost Salsa20 key](https://www.malwarebytes.com/blog/news/2017/06/eternalpetya-lost-salsa20-key) — Malwarebytes, 2017-06-29
+- [MITRE ATT&CK: NotPetya, Software S0368](https://attack.mitre.org/software/S0368/) — MITRE ATT&CK, 2025-04-16
+- [Radio Free Europe/Radio Liberty: Ukrainian Police Raid Software Firm Linked To Cyberattack](https://www.rferl.org/a/28597973.html) — Radio Free Europe/Radio Liberty, 2017-07-05

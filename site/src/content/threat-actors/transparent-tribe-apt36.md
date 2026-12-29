@@ -1,15 +1,18 @@
 ---
 name: "Transparent Tribe / APT36"
 aliases:
+  - "Transparent Tribe"
   - "APT36"
   - "COPPER FIELDSTONE"
   - "Mythic Leopard"
   - "ProjectM"
+  - "Viridian Vortex"
 affiliation: "Pakistan (suspected)"
 motivation: "Espionage"
 status: active
 country: "Pakistan"
 firstSeen: "2013"
+lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Defense"
@@ -19,57 +22,77 @@ targetSectors:
 targetGeographies:
   - "India"
   - "Afghanistan"
-  - "South Asia"
 tools:
   - "Crimson"
   - "ObliqueRAT"
+  - "Peppy"
+  - "ElizaRAT"
+  - "ApoloStealer"
+  - "CapraSpy"
+  - "LazaSpy"
+  - "RUSTYSHADE"
+  - "RUSTYMOVE"
+  - "PSNATCH"
+  - "BASHNATCH"
   - "DarkComet"
   - "njRAT"
 mitreMappings:
-  - techniqueId: "T1059.005"
-    techniqueName: "Visual Basic"
-    tactic: "Execution"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe using Visual Basic as an execution technique, consistent with macro-enabled lure document delivery observed across the group's spearphishing operations."
-  - techniqueId: "T1189"
-    techniqueName: "Drive-by Compromise"
-    tactic: "Initial Access"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe using drive-by compromise as an initial access technique, supported by the group's documented staging of drive-by target infrastructure (T1608.004)."
-  - techniqueId: "T1204.002"
-    techniqueName: "Malicious File"
-    tactic: "Execution"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe using malicious files as an execution technique. Cisco Talos documented malicious file delivery in the 2022 education campaign and in the group's operations targeting Indian government officials using new bespoke malware."
-  - techniqueId: "T1566.001"
-    techniqueName: "Spearphishing Attachment"
-    tactic: "Initial Access"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe using spearphishing attachments as a primary initial access technique. Cisco Talos documented the group delivering malicious documents to students and educational institution targets in the 2022 Indian subcontinent campaign."
-  - techniqueId: "T1566.002"
-    techniqueName: "Spearphishing Link"
-    tactic: "Initial Access"
-    attackVersion: "v19"
-    confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe using spearphishing links as an initial access technique. MITRE campaign C0011 maps malicious link delivery to the education campaign documented by Cisco Talos."
   - techniqueId: "T1583.001"
     techniqueName: "Domains"
     tactic: "Resource Development"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe registering domains to support attack infrastructure. Cisco Talos documented the group registering domains designed to appear relevant to student targets in the 2022 education-sector campaign, mapped to MITRE campaign C0011."
+    evidence: "MITRE ATT&CK and Cisco Talos describe registered domains that imitate government, defense, and student sites."
   - techniqueId: "T1608.001"
     techniqueName: "Upload Malware"
     tactic: "Resource Development"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "MITRE ATT&CK documents Transparent Tribe uploading malware to attacker-controlled staging infrastructure. MITRE campaign C0011 maps Crimson RAT installation to upload malware activity in the education-targeting campaign reported by Cisco Talos in 2022."
-attributionConfidence: A4
-attributionRationale: "MITRE ATT&CK (G0134) assesses Transparent Tribe as a suspected Pakistan-based threat group active since at least 2013. The Pakistan-linked assessment remains unconfirmed in the cited sources and rests on vendor and research reporting about targeting and tradecraft. No cited government source confirms state sponsorship."
+    evidence: "Zscaler described scripts and payloads hosted on domains that imitate Indian news outlets."
+  - techniqueId: "T1566.001"
+    techniqueName: "Spearphishing Attachment"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Cisco Talos described malicious documents emailed to students in India."
+  - techniqueId: "T1566.002"
+    techniqueName: "Spearphishing Link"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Seqrite described PDF files with links to fake login pages in 2025."
+  - techniqueId: "T1189"
+    techniqueName: "Drive-by Compromise"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records websites with malicious links and frames used to infect visitors."
+  - techniqueId: "T1204.002"
+    techniqueName: "Malicious File"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Cisco Talos described fake installers for an Indian government sign-in application."
+  - techniqueId: "T1059.005"
+    techniqueName: "Visual Basic"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Cisco Talos described document macros that unpacked and ran Crimson."
+  - techniqueId: "T1059.001"
+    techniqueName: "PowerShell"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Zscaler described PSNATCH, a PowerShell script that steals files."
+  - techniqueId: "T1102"
+    techniqueName: "Web Service"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Zscaler described private GitHub repositories used to pass commands and receive stolen files."
+attributionConfidence: A2
+attributionRationale: "Several vendors independently link the group to Pakistan, including Cisco Talos, Seqrite, Zscaler, and Microsoft. MITRE ATT&CK calls it a suspected Pakistan-based group. The sources used here do not include a government statement naming a Pakistani agency."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
@@ -85,97 +108,153 @@ tags:
   - "government"
   - "education"
 sources:
-  - url: "https://attack.mitre.org/campaigns/C0011/"
+  - url: "https://attack.mitre.org/groups/G0134/"
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2025-04-16"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.zscaler.com/blogs/security-research/operation-rapidrust-apt36-deploys-rustyshade-rustymove-psnatch-and"
+    publisher: "Zscaler ThreatLabz"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-09-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.acronis.com/en/tru/posts/patchcord-new-malware-cluster-targets-afghan-telecom-and-south-asian-critical-infrastructure/"
+    publisher: "Acronis"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-08-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.seqrite.com/blog/advisory-pahalgam-attack-themed-decoys-used-by-apt36-to-target-the-indian-government/"
+    publisher: "Seqrite"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-04-30"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.thaicert.or.th/en/2024/11/06/apt36-enhances-tools-for-attacking-indian-government-agencies/"
     publisher: "ThaiCERT"
     publisherType: government
     reliability: R1
     publicationDate: "2024-11-06"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://attack.mitre.org/groups/G0134/"
-    publisher: "MITRE ATT&CK"
-    publisherType: research
-    reliability: R1
-    publicationDate: "2024-04-10"
-    accessDate: "2026-05-13"
+  - url: "https://www.securityweek.com/meta-disrupted-two-cyberespionage-operations-south-asia/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-08-08"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://blog.talosintelligence.com/transparent-tribe-targets-education/"
     publisher: "Cisco Talos"
     publisherType: vendor
     reliability: R1
     publicationDate: "2022-07-13"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://blog.talosintelligence.com/transparent-tribe-new-campaign/"
     publisher: "Cisco Talos"
     publisherType: vendor
     reliability: R1
     publicationDate: "2022-03-29"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.talosintelligence.com/sidecopy/"
+    publisher: "Cisco Talos"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2021-07-07"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Transparent Tribe, also tracked as APT36, is a suspected Pakistan-based cyber-espionage group that MITRE ATT&CK (G0134) places as active since at least 2013. The group primarily targets diplomatic, defense, and research organizations in India and Afghanistan, with documented expansion into educational targets in the Indian subcontinent. MITRE ATT&CK also tracks the group under the aliases COPPER FIELDSTONE, Mythic Leopard, and ProjectM.
+Transparent Tribe, also called APT36, is an espionage group that several security companies link to Pakistan. It has been active since at least 2013. Its main targets are government, military, diplomatic, and research organizations in India and Afghanistan. Since late 2021 it has also gone after Indian students.
 
-The group's tradecraft centers on spearphishing operations delivering malicious documents and links to establish footholds on Windows systems. Crimson RAT is the most prominently documented implant associated with Transparent Tribe activity. Cisco Talos has reported multiple campaigns attributing new malware development and shifting target sets to the group, including a 2022 campaign that deviated from the group's typical government and military focus to target students and educational institutions.
+The group usually relies on convincing lures, not on advanced exploits: fake government websites, documents about current events, and fake installers. Its best-known malware is a remote access tool called Crimson.
+
+It is active. Zscaler described an operation against Indian and Afghan government and defense organizations in August and September 2026, with four new tools.
 
 ## Notable Campaigns
 
-### 2022 — Education Sector Targeting in the Indian Subcontinent
+### 2021-2022 — Indian Government Officials
 
-Cisco Talos researchers Asheer Malhotra and Nick Biasini published findings in July 2022 documenting a Transparent Tribe campaign directed at educational institutions and students in the Indian subcontinent. The campaign represented a notable departure from the adversary's typical focus on government and defense entities. Attackers used malicious documents and registered domains designed to appear relevant to student audiences, ultimately delivering Crimson RAT to compromised hosts. MITRE campaign C0011 maps this activity to registered domains, malicious links, malicious file delivery, upload malware staging, and Crimson installation.
+Cisco Talos described a campaign, active since at least June 2021, against Indian government and military personnel. The group cloned a website for defense officers and offered fake installers for Kavach, a sign-in application that Indian officials must use. Victims received Crimson, a new Python-based installer program, or a small custom implant.
 
-### Ongoing — Indian Government Officials Targeting
+### December 2021-July 2022 — Students in India
 
-Cisco Talos has reported a Transparent Tribe campaign deploying new bespoke Windows malware against Indian government officials, demonstrating continued investment in custom tooling beyond the group's established Crimson RAT implant. This campaign is consistent with the group's long-standing focus on Indian government and defense entities documented by MITRE ATT&CK. ThaiCERT separately summarized 2024 reporting that APT36 continued targeting Indian government agencies, military units, and diplomatic missions with updated malware tooling and removable-media collection capability.
+Talos also saw the group turn to university and college students. Emailed documents carried macros that unpacked and ran Crimson.
+
+### 2022 — Android Spyware on Meta's Platforms
+
+Meta acted against the group in 2022. SecurityWeek reported targets in Afghanistan, India, Pakistan, Saudi Arabia, and the United Arab Emirates, among them government officials, soldiers, students, and rights advocates. The malware included LazaSpy and altered copies of WhatsApp, WeChat, and YouTube.
+
+### 2023-2024 — ElizaRAT
+
+ThaiCERT summarized Check Point research on newer versions of a Windows tool called ElizaRAT. It used Google Drive and Slack to receive commands. Add-ons stole files and collected data from USB drives.
+
+### April 2025 — Pahalgam Attack Lures
+
+Within days of the April 22 attack in Pahalgam, Kashmir, the group used documents about it to approach Indian government and defense personnel. Seqrite found PDF files that led to a fake login page for the Jammu and Kashmir Police, lookalike domains for the Indian Air Force, and a PowerPoint add-in that installed Crimson. Seqrite attributed the activity to APT36 with high confidence.
+
+### August-September 2026 — Operation RapidRust
+
+Zscaler observed new tools used against government and defense organizations in India and Afghanistan, mostly between August 20 and September 1, 2026. The operators sent commands only on weekdays, between 4:00 a.m. and 11:00 a.m. UTC. How victims were first reached is not described.
+
+### Possible Link — PATCHCORD
+
+In August 2026 Acronis reported attacks on Afghan telecommunications companies and on government, defense, and energy organizations in South Asia. It assesses with moderate confidence that this activity overlaps with APT36, but says a closely related group could be responsible.
 
 ## Technical Capabilities
 
-Transparent Tribe conducts intrusion operations primarily through spearphishing, using macro-enabled Office documents and malicious links as delivery mechanisms. The group registers attacker-controlled domains to host lure pages and stage payloads, and has demonstrated the ability to tailor lure content to target audiences, including using student-relevant themes when targeting educational institutions.
+**Crimson** is a Windows remote access tool. MITRE ATT&CK records keylogging, screen capture, and changes to the Windows registry. The version Seqrite analyzed accepted 22 commands.
 
-**Crimson** is the most frequently documented remote access tool associated with Transparent Tribe. It provides standard RAT capabilities and is delivered via spearphishing attachments and malicious links. MITRE ATT&CK and MITRE campaign C0011 both reference Crimson installations as an outcome of the group's delivery chain.
+**The 2026 tools.** RUSTYSHADE is a Windows backdoor that receives its commands through private GitHub repositories. It can take screenshots and webcam pictures. PSNATCH and BASHNATCH steal files from Windows and Linux computers and also send them to GitHub. RUSTYMOVE copies files to USB drives. Zscaler thinks it is still being developed.
 
-**ObliqueRAT** is an additional Windows implant documented by MITRE in association with Transparent Tribe operations. The group also uses commodity tools including **DarkComet** and **njRAT**, indicating a mixed toolkit of custom and off-the-shelf malware.
+**Other tools.** MITRE ATT&CK lists ObliqueRAT and Peppy, along with two widely available tools, DarkComet and njRAT.
 
-Cisco Talos reporting on a subsequent Indian government officials campaign documents the group deploying new bespoke malware, indicating ongoing tooling development alongside continued use of established implants. Visual Basic execution via macro-enabled documents is a documented delivery technique, and the group uses drive-by compromise as an alternative initial access vector alongside phishing operations.
+**Defense.** The reported methods suggest some general steps: block macros in files from the internet, install government applications only from official sites, check addresses closely when a message refers to breaking news, limit USB drives, and review unexpected traffic to GitHub, Google Drive, or Slack from office computers.
 
 ## Attribution
 
-MITRE ATT&CK classifies Transparent Tribe as group G0134 and describes it as a suspected Pakistan-based threat group. Targeting has focused on diplomatic, defense, and research organizations in India and Afghanistan. The cited sources support a suspected Pakistan-based assessment but do not establish formal Pakistani state sponsorship. The group has been observed operating since at least 2013.
+Talos calls the group a suspected Pakistan-linked actor. It assessed with high confidence that a hosting provider in Lahore was used to run part of the group's infrastructure. Seqrite and Zscaler also link the group to Pakistan. SecurityWeek wrote in 2022 that it is believed to have ties to the Pakistani government. No source used here names a specific agency.
 
-The suspected Pakistan-based assessment is based on targeting alignment and technical indicators across vendor reporting rather than a formal government attribution. MITRE's use of "suspected" reflects the absence of definitive confirming evidence such as a government indictment or official advisory explicitly linking the group to the Pakistani state. No such formal government attribution is present in the sources used for this profile.
+MITRE ATT&CK lists COPPER FIELDSTONE (Secureworks), Mythic Leopard (CrowdStrike), and ProjectM (Unit 42) as names for the group. Microsoft's name, Viridian Vortex, is broader: it also takes in SideCopy. Cisco Talos wrote about SideCopy in 2021 as an actor of its own, with targeting and themes very similar to Transparent Tribe's.
 
-Alias diversity across tracking designations (APT36, Transparent Tribe, COPPER FIELDSTONE, Mythic Leopard, ProjectM) reflects independent vendor discovery of overlapping intrusion activity sets. Different organizations may scope this cluster differently; claims specific to one vendor's reporting should not be generalized across all aliases unless the source explicitly supports the connection.
+**Correction, December 24, 2026.** Earlier versions of this page gave the wrong titles for two Cisco Talos reports and included nothing after 2024. Both are fixed.
 
 ## MITRE ATT&CK Profile
 
-T1059.005 - Visual Basic: MITRE ATT&CK documents Visual Basic as an execution technique for Transparent Tribe, consistent with macro-enabled document lures delivering implants including Crimson RAT.
+**Resource Development**: Lookalike domains (T1583.001) used to host malware (T1608.001).
 
-T1189 - Drive-by Compromise: MITRE ATT&CK documents Transparent Tribe using drive-by compromise as an initial access technique, supported by the group's documented infrastructure preparation activity including drive-by target staging (T1608.004).
+**Initial Access**: Phishing attachments (T1566.001), phishing links (T1566.002), and infected websites (T1189).
 
-T1204.002 - Malicious File: MITRE ATT&CK documents Transparent Tribe using malicious files for execution. Cisco Talos documented malicious file delivery in the 2022 education campaign and in subsequent operations targeting Indian government officials with new bespoke malware.
+**Execution**: Malicious files (T1204.002), document macros (T1059.005), and PowerShell (T1059.001).
 
-T1566.001 - Spearphishing Attachment: Spearphishing via malicious document attachments is the group's primary documented initial access vector. MITRE ATT&CK and Cisco Talos both document malicious document delivery as a core Transparent Tribe technique across government, defense, and education targeting.
-
-T1566.002 - Spearphishing Link: MITRE ATT&CK documents Transparent Tribe using spearphishing links as an initial access technique alongside attachment-based delivery. MITRE campaign C0011 maps malicious link delivery to the education campaign documented by Cisco Talos.
-
-T1583.001 - Domains: Transparent Tribe registers attacker-controlled domains to support phishing infrastructure and payload staging. Cisco Talos documented domain registration with student-relevant naming conventions for the 2022 education-sector campaign, mapped to MITRE campaign C0011.
-
-T1608.001 - Upload Malware: MITRE ATT&CK documents Transparent Tribe uploading malware to attacker-controlled infrastructure to prepare delivery chains. MITRE campaign C0011 maps this technique to Crimson RAT staging in the education campaign reported by Cisco Talos.
+**Command and Control**: Public web services such as GitHub (T1102).
 
 ## Sources & References
 
-- [MITRE ATT&CK: Transparent Tribe Campaign (C0011)](https://attack.mitre.org/campaigns/C0011/) — MITRE ATT&CK, 2025-04-16
+- [MITRE ATT&CK: Transparent Tribe](https://attack.mitre.org/groups/G0134/) — MITRE ATT&CK, 2026-07-31
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
+- [Zscaler ThreatLabz: Operation RapidRust: APT36 Deploys RUSTYSHADE, RUSTYMOVE, PSNATCH, and BASHNATCH](https://www.zscaler.com/blogs/security-research/operation-rapidrust-apt36-deploys-rustyshade-rustymove-psnatch-and) — Zscaler ThreatLabz, 2026-09-16
+- [Acronis: PATCHCORD: New malware cluster targets Afghan telecom and South Asian critical infrastructure](https://www.acronis.com/en/tru/posts/patchcord-new-malware-cluster-targets-afghan-telecom-and-south-asian-critical-infrastructure/) — Acronis, 2026-08-13
+- [Seqrite: Advisory: Pahalgam Attack themed decoys used by APT36 to target the Indian Government](https://www.seqrite.com/blog/advisory-pahalgam-attack-themed-decoys-used-by-apt36-to-target-the-indian-government/) — Seqrite, 2025-04-30
 - [ThaiCERT: APT36 Enhances Tools for Attacking Indian Government Agencies](https://www.thaicert.or.th/en/2024/11/06/apt36-enhances-tools-for-attacking-indian-government-agencies/) — ThaiCERT, 2024-11-06
-- [MITRE ATT&CK: Transparent Tribe (G0134)](https://attack.mitre.org/groups/G0134/) — MITRE ATT&CK, 2024-04-10
-- [Cisco Talos: Transparent Tribe Targets Education Sector Amid Continued Threat Actor Evolution](https://blog.talosintelligence.com/transparent-tribe-targets-education/) — Cisco Talos, 2022-07-13
-- [Cisco Talos: Transparent Tribe New Campaign Using New Bespoke Malware](https://blog.talosintelligence.com/transparent-tribe-new-campaign/) — Cisco Talos, 2022-03-29
+- [SecurityWeek: Meta Disrupted Two Cyberespionage Operations in South Asia](https://www.securityweek.com/meta-disrupted-two-cyberespionage-operations-south-asia/) — SecurityWeek, 2022-08-08
+- [Cisco Talos: Transparent Tribe begins targeting education sector in latest campaign](https://blog.talosintelligence.com/transparent-tribe-targets-education/) — Cisco Talos, 2022-07-13
+- [Cisco Talos: Transparent Tribe campaign uses new bespoke malware to target Indian government officials](https://blog.talosintelligence.com/transparent-tribe-new-campaign/) — Cisco Talos, 2022-03-29
+- [Cisco Talos: InSideCopy: How this APT continues to evolve its arsenal](https://blog.talosintelligence.com/sidecopy/) — Cisco Talos, 2021-07-07

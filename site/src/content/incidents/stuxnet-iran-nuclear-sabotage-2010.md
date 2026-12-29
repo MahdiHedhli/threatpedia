@@ -7,7 +7,7 @@ severity: critical
 sector: Energy & Utilities
 geography: Iran
 threatActor: Unknown (suspected U.S.-Israeli operation)
-attributionConfidence: A2
+attributionConfidence: A4
 reviewStatus: "under_review"
 confidenceGrade: A
 generatedBy: dangermouse-bot
@@ -15,9 +15,11 @@ generatedDate: 2026-04-16
 cves:
   - CVE-2010-2568
   - CVE-2010-2729
+  - CVE-2010-2743
   - CVE-2010-3338
-  - CVE-2010-3888
-relatedSlugs: []
+relatedSlugs:
+  - stuxnet-lnk-shortcut-cve-2010-2568
+  - equation-group
 tags:
   - sabotage
   - ics
@@ -30,150 +32,275 @@ tags:
   - olympic-games
   - stuxnet
 sources:
-  - url: https://www.cisa.gov/news-events/ics-alerts/ics-alert-10-238-01b
-    publisher: CISA
-    publisherType: government
-    reliability: R1
-    publicationDate: "2010-10-14"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.langner.com/wp-content/uploads/2017/03/to-kill-a-centrifuge.pdf
-    publisher: Langner Communications
-    publisherType: research
-    reliability: R1
-    publicationDate: "2013-11-01"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/w32_stuxnet_dossier.pdf
-    publisher: Symantec
+  - url: "https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf"
+    publisher: "Symantec"
     publisherType: vendor
     reliability: R1
     publicationDate: "2011-02-01"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.nytimes.com/2012/06/01/world/middleeast/obama-ordered-wave-of-cyberattacks-against-iran.html
-    publisher: The New York Times
+  - url: "https://nsarchive.gwu.edu/sites/default/files/documents/2700175/Document-88.pdf"
+    publisher: "Symantec"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2013-02-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://icscsi.org/library/Documents/Cyber_Events/Langner%20-%20To%20Kill%20a%20Centrifuge.pdf"
+    publisher: "The Langner Group"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2013-11-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.isis-online.org/uploads/isis-reports/documents/stuxnet_FEP_22Dec2010.pdf"
+    publisher: "Institute for Science and International Security"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2010-12-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/a-fanny-equation-i-am-your-father-stuxnet/68787"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2015-02-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://eugene.kaspersky.com/2011/11/02/the-man-who-found-stuxnet-sergey-ulasen-in-the-spotlight/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2011-11-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/patch-tuesday-march-2015-stuxnet-lnk-0day-fixed/69189/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2015-03-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2010-2743"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2010-3338"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.controleng.com/siemens-update-on-stuxnet-virus-simatic-wincc-scada-systems"
+    publisher: "Control Engineering"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2010-09-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://csmonitor.com/USA/2010/1130/Stuxnet-Ahmadinejad-admits-cyberweapon-hit-Iran-nuclear-program"
+    publisher: "The Christian Science Monitor"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2010-11-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.computerworld.com/article/2727284/report--obama-ordered-stuxnet-attacks-on-iran.html"
+    publisher: "Computerworld"
     publisherType: media
     reliability: R2
     publicationDate: "2012-06-01"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.nbcnews.com/news/amp/wbna47647550"
+    publisher: "NBC News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2012-06-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/dutch-engineer-used-water-pump-to-get-billion-dollar-stuxnet-malware-into-iranian-nuclear-facility-report/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-01-10"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1091
-    techniqueName: Replication Through Removable Media
+    techniqueName: "Replication Through Removable Media"
     tactic: Initial Access
-    notes: Stuxnet propagated via infected USB drives to cross the air gap between internet-connected networks and the isolated Natanz enrichment facility network.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Symantec describes Stuxnet variants that spread on USB drives through crafted shortcut files."
   - techniqueId: T1203
-    techniqueName: Exploitation for Client Execution
+    techniqueName: "Exploitation for Client Execution"
     tactic: Execution
-    notes: Stuxnet used four zero-day exploits including the Windows Shell LNK vulnerability (CVE-2010-2568) to execute on target systems automatically when a USB drive was browsed.
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Symantec says the shortcut flaw, CVE-2010-2568, let Stuxnet run when a folder on the drive was viewed."
+  - techniqueId: T1210
+    techniqueName: "Exploitation of Remote Services"
+    tactic: Lateral Movement
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Symantec says Stuxnet spread between computers through the Print Spooler flaw fixed by MS10-061 and the Server service flaw fixed by MS08-067."
+  - techniqueId: T1068
+    techniqueName: "Exploitation for Privilege Escalation"
+    tactic: Privilege Escalation
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Symantec lists two previously unknown Windows flaws that Stuxnet used to gain higher privileges."
 ---
 
 ## Summary
 
-Stuxnet was a purpose-built computer worm discovered in June 2010 that targeted Siemens Step 7 industrial control software used in programmable logic controllers (PLCs) managing centrifuge operations at Iran's Natanz uranium enrichment facility. The worm represented the first publicly documented case of a cyberweapon designed to cause physical destruction of industrial equipment.
+Stuxnet was a computer worm built to sabotage uranium enrichment at Natanz in Iran. It spread through Windows computers, but its damaging code acted only on certain Siemens industrial controllers. There it interfered with the machines that ran the centrifuges and hid what it was doing. The antivirus company VirusBlokAda reported it on June 17, 2010.
 
-The malware was designed with precision targeting: while it propagated broadly through Windows systems via multiple zero-day exploits and removable media, its destructive payload activated only when specific Siemens S7-315 and S7-417 PLC configurations matching the Natanz centrifuge cascade architecture were detected. When conditions matched, Stuxnet manipulated the variable-frequency drives controlling centrifuge rotor speeds, alternately accelerating and decelerating the rotors outside their normal operating parameters, causing mechanical stress and physical damage.
+Iran replaced about 1,000 centrifuges at Natanz in late 2009 or early 2010. The Institute for Science and International Security called Stuxnet a reasonable explanation but could not confirm it. In November 2010 Iran's president said that attackers had caused problems for a "limited number" of centrifuges, without naming Stuxnet.
 
-The International Atomic Energy Agency (IAEA) reported that Iran decommissioned approximately 1,000 IR-1 centrifuges at Natanz between late 2009 and early 2010, consistent with the timeline of Stuxnet's destructive operations. While no government officially claimed responsibility, reporting by The New York Times and other outlets attributed the operation — codenamed "Olympic Games" — to a joint effort by the United States and Israel.
+The New York Times reported in 2012 that the United States and Israel were behind the worm, in an operation code-named Olympic Games. The report relied on anonymous sources.
 
 ## Technical Analysis
 
-Stuxnet was approximately 500 kilobytes in size and exhibited a level of engineering complexity not previously observed in malware at the time of its discovery. The worm used four previously unknown zero-day vulnerabilities in Microsoft Windows for propagation: CVE-2010-2568 (Windows Shell LNK vulnerability), CVE-2010-2729 (Windows Print Spooler vulnerability), CVE-2010-3338 (Windows Task Scheduler vulnerability), and CVE-2010-3888 (Windows kernel vulnerability). The use of four zero-days in a single malware sample was considered exceptional.
+There were two main generations, with different targets inside the plant.
 
-The worm was digitally signed with stolen certificates from Realtek Semiconductor and JMicron Technology, both Taiwanese hardware manufacturers. These valid digital signatures allowed the malware's drivers to load without triggering Windows security warnings.
+**Stuxnet 0.5.** This is the oldest version known. It spread only by infecting project files for Siemens Step 7, the software used to program the controllers. It targeted S7-417 controllers and closed valves so that pressure would build up in the centrifuges. It recorded 21 seconds of normal readings and replayed them, so operators saw nothing wrong.
 
-Stuxnet's propagation mechanisms included USB removable media (via the LNK vulnerability), network shares, the Windows Print Spooler, and Siemens Step 7 project files. The USB propagation mechanism was designed to cross the air gap between internet-connected networks and the isolated industrial control network at Natanz.
+**Stuxnet 1.x.** These versions, seen from June 2009, spread more aggressively and attacked rotor speed instead. They looked for S7-315-2 controllers connected to frequency converter drives from two makers. According to Symantec, they set the drives to 1,410 Hz, then 2 Hz, then 1,064 Hz. The last figure is close to the centrifuges' normal speed. They also hid the changed controller code from engineers who looked at it. Industrial security specialist Ralph Langner found that this attack, unlike the earlier one, did not replay recorded readings.
 
-The destructive payload targeted two specific Siemens PLC configurations. The first payload targeted the S7-315 controller managing groups of 164 centrifuges (a cascade), manipulating the frequency converter drives that controlled rotor speeds. The worm periodically changed the rotor frequency from the normal 1,064 Hz to 1,410 Hz and then to 2 Hz, causing the centrifuges to alternately spin too fast and too slowly. The second payload targeted S7-417 controllers managing centrifuge cascade valves.
+**Windows flaws.** Symantec counted four that were unpatched when Stuxnet used them:
 
-During the attack, Stuxnet recorded legitimate process data from the PLCs and replayed it to the operator monitoring systems, a man-in-the-middle technique that concealed the physical effects of the sabotage from facility operators. This made diagnosis of the centrifuge failures difficult, as monitoring systems displayed normal operations while the centrifuges were being physically damaged.
+| Flaw | Use |
+|---|---|
+| CVE-2010-2568, Windows shortcut files | Spreading by USB drive |
+| CVE-2010-2729, Print Spooler | Spreading across a network |
+| CVE-2010-2743, keyboard layout loading | Higher privileges |
+| CVE-2010-3338, Task Scheduler | Higher privileges |
+
+It also used an older flaw, fixed by MS08-067. The [shortcut flaw page](/zero-days/stuxnet-lnk-shortcut-cve-2010-2568/) has patch details and indicators of compromise.
+
+**Stolen certificates.** Its drivers were signed with certificates belonging to Realtek and JMicron. Both were revoked in July 2010.
 
 ## Attack Chain
 
-### Stage 1: Initial Infection via USB
+These stages describe Stuxnet 1.x.
 
-Stuxnet was introduced to networks associated with Iranian nuclear infrastructure through infected USB drives. The worm exploited the Windows Shell LNK vulnerability (CVE-2010-2568) to execute automatically when a user browsed a USB drive's contents in Windows Explorer.
+### Stage 1: Reach Outside Organizations
 
-### Stage 2: Network Propagation
+Symantec traced about 12,000 infections to five organizations with a presence in Iran, attacked in waves from June 2009 to May 2010. Langner argued that contractors who worked at Natanz were the likely way in, because their laptops and USB drives entered the site.
 
-Once on a connected network, Stuxnet propagated via network shares, the Windows Print Spooler vulnerability, and by infecting Siemens Step 7 project files stored on shared drives. Each propagation method expanded the worm's reach within the target environment.
+### Stage 2: Spread
 
-### Stage 3: Target Identification
+The worm moved by USB drive, across networks, and in Step 7 project files, so it did not need an internet connection.
 
-On each infected system, Stuxnet checked for the presence of Siemens Step 7 software and specific PLC configurations matching the Natanz centrifuge cascade architecture. If the target configuration was not found, the worm propagated but did not activate its destructive payload.
+### Stage 3: Find the Target
 
-### Stage 4: PLC Reprogramming
+It checked each controller's type and the equipment connected to it. If they did not match, it left the controller alone.
 
-Upon identifying the target PLC configuration, Stuxnet injected malicious code into the PLC program, replacing legitimate control logic with instructions to manipulate centrifuge rotor speeds. The worm simultaneously recorded and replayed legitimate sensor data to operator workstations.
+### Stage 4: Change the Controller Code
 
-### Stage 5: Physical Destruction
+It replaced a Step 7 library with its own version, added code to the controller, and concealed it.
 
-The manipulated rotor speeds caused mechanical resonance and stress in the IR-1 centrifuges, leading to bearing failures, rotor cracks, and centrifuge destruction. The attacks occurred in periodic cycles, making the failures appear as quality control issues rather than sabotage.
+### Stage 5: Disrupt the Centrifuges
+
+Speed changes ran at long intervals. Langner put them at about once a month and argued that the aim was to wear centrifuges out over time, not to destroy them all at once.
 
 ## Impact Assessment
 
-The IAEA reported that Iran removed and replaced approximately 1,000 IR-1 centrifuges at Natanz between late 2009 and early 2010. Iran's enrichment capacity was temporarily reduced, though the precise extent of the setback to Iran's nuclear program remains debated. Estimates range from a few months to two years of delay.
+**At Natanz.** An International Atomic Energy Agency (IAEA) report of February 18, 2010 showed 11 of 18 cascades in one module disconnected. The institute dated the trouble to between November 2009 and late January 2010. It also discussed other causes, such as manufacturing faults. Langner estimated in 2013 that Stuxnet delayed Iran's program by about two years.
 
-Beyond the physical damage to centrifuges, Stuxnet's discovery had lasting effects on the global cybersecurity landscape. It demonstrated that cyber operations could cause physical destruction of industrial equipment, crossing a threshold that had been theoretical. The incident prompted governments worldwide to reassess the security of their critical infrastructure industrial control systems.
-
-The worm's uncontrolled propagation beyond the intended target — Stuxnet eventually infected an estimated 100,000 computers in over 100 countries — raised questions about the collateral effects of offensive cyber weapons and the risks of uncontrolled malware proliferation.
+**Elsewhere.** Symantec counted about 100,000 infected computers by September 29, 2010, in more than 155 countries. About 60% were in Iran. Siemens said that month that Stuxnet had been found at 15 industrial plants, about a third of them in Germany.
 
 ## Attribution
 
-No government has officially claimed responsibility for Stuxnet. In June 2012, The New York Times reported that the worm was part of a joint U.S.-Israeli covert operation codenamed "Olympic Games," initiated under the George W. Bush administration and continued under the Obama administration. The reporting was based on interviews with current and former U.S., European, and Israeli officials.
+None of the sources reviewed shows a government claiming responsibility.
 
-Technical analysis by Symantec, Kaspersky Lab, and independent researchers identified strong circumstantial connections to state-level capabilities. The use of four zero-day exploits, stolen digital certificates, deep knowledge of Siemens S7 PLC programming, and detailed understanding of the Natanz centrifuge cascade architecture indicated a development effort requiring resources and intelligence collection capabilities consistent with nation-state programs.
-
-Kaspersky Lab's analysis identified code similarities between Stuxnet and the Equation Group malware toolkit, which was subsequently linked to the U.S. National Security Agency's Tailored Access Operations unit following the Shadow Brokers leaks in 2016-2017.
-
-The attribution remains probable based on investigative journalism and vendor technical analysis, in the absence of official government confirmation.
+- **Press reporting.** The New York Times reported on June 1, 2012 that the operation began under President George W. Bush and was accelerated under President Barack Obama. It said Israel took part. Computerworld and NBC News summarized the report, which relied on anonymous sources.
+- **Technical evidence.** Symantec found possible clues in the code but warned against drawing conclusions about who wrote it. Langner said the work required a nation-state's resources.
+- **Links to the [Equation Group](/threat-actors/equation-group/).** Kaspersky found that Fanny, a worm from that group, used two of the same exploits before Stuxnet did. It did not say that the same people were behind both.
+- **Dutch reporting.** In January 2024 the newspaper de Volkskrant reported that a Dutch engineer recruited by the Netherlands' intelligence service had helped bring the malware into Natanz, possibly on a water pump. Langner disputed that a pump could carry it.
 
 ## Timeline
 
-### 2005-01-01 — Development Begins
+### 2005-11 — Earliest Sign of Activity
 
-Analyses of early Stuxnet variants suggest development began as early as 2005, with the first known variant (Stuxnet 0.5) compiled in 2007.
+The control server domains for Stuxnet 0.5 are registered.
 
-### 2007-11-01 — Stuxnet 0.5 Deployed
+### 2007-11-15 — First Known Sample
 
-The earliest known Stuxnet variant was deployed, targeting the S7-417 valve controllers at Natanz. This version used different propagation methods and a different attack strategy than the later variants.
+A copy of version 0.5 is submitted to a public malware scanning service.
 
-### 2009-06-01 — Stuxnet 1.0 Deployed
+### 2009-06 — Version 1.x Appears
 
-The major revision of Stuxnet was deployed, adding the four Windows zero-day exploits and the S7-315 centrifuge rotor speed manipulation payload. This version exhibited more aggressive propagation behavior.
+The first known sample does not yet use the shortcut flaw.
 
-### 2010-01-01 — Centrifuge Failures Peak
+### 2010-03 — Shortcut Exploit Added
 
-Iran experienced a peak in centrifuge failures at Natanz, decommissioning approximately 1,000 IR-1 units. IAEA inspectors observed the decommissioned centrifuges during verification visits.
+A new version spreads through USB drives when a user views the folder.
 
-### 2010-06-17 — Stuxnet Discovered
+### 2010-06-17 — Reported by VirusBlokAda
 
-Belarusian antivirus company VirusBlokAda identified the malware on Iranian systems after a customer reported repeated rebooting issues. The discovery marked the beginning of public analysis.
+Analyst Sergey Ulasen had been investigating crashes and reboots on a customer's computers in Iran.
 
-### 2010-07-16 — Microsoft Patches LNK Vulnerability
+### 2010-08-02 — Shortcut Flaw Fixed
 
-Microsoft released an emergency patch for CVE-2010-2568, the Windows Shell LNK vulnerability used by Stuxnet for USB-based propagation.
+Microsoft releases MS10-046. Fixes for the other flaws follow.
 
-### 2010-09-30 — Symantec W32.Stuxnet Dossier Published
+### 2010-09-30 — Symantec Publishes Its Analysis
 
-Symantec published its comprehensive technical analysis of Stuxnet, detailing the worm's architecture, propagation mechanisms, and PLC payload.
+The company releases a comprehensive analysis of the worm.
 
-### 2012-06-01 — NYT Reports Olympic Games
+### 2010-11-29 — Iran Acknowledges Centrifuge Problems
 
-The New York Times published a detailed account attributing Stuxnet to a joint U.S.-Israeli operation codenamed Olympic Games.
+President Mahmoud Ahmadinejad says that attackers affected some centrifuges.
+
+### 2012-06-01 — New York Times Report
+
+The newspaper describes a joint U.S. and Israeli operation.
+
+### 2012-06-24 — Built-In End Date
+
+The configuration in Stuxnet 1.x tells it to exit instead of infecting a computer from this day on.
+
+### 2013-02-26 — Version 0.5 Described
+
+Symantec publishes its findings on the older version.
 
 ## Remediation & Mitigation
 
-Following Stuxnet's discovery, Siemens released security updates for the Step 7 software and hardened PLC configurations. Microsoft patched the four zero-day vulnerabilities used by the worm. Organizations operating industrial control systems (ICS) were advised to implement USB device restrictions, network segmentation between IT and OT environments, and application whitelisting on engineering workstations.
+For any old Windows or Siemens system that may still be affected:
 
-The incident catalyzed the development of ICS-specific cybersecurity standards and guidelines. NIST published Special Publication 800-82 (Guide to Industrial Control Systems Security), and ICS-CERT (now CISA) expanded its advisories and vulnerability coordination for industrial control system products. The Stuxnet incident drove investment in ICS security monitoring tools, anomaly detection for industrial protocols, and PLC integrity verification mechanisms.
+1. Install Microsoft's fixes, including the March 2015 update. Kaspersky reported that MS10-046 had not closed every path to the shortcut flaw.
+2. Check engineering computers with current antivirus software. In 2010 Siemens offered a tool to find and remove the worm.
+3. If its code is found in a controller, restore the plant control system to its original state, as Siemens advised.
 
-Organizations operating critical infrastructure should implement defense-in-depth strategies for ICS environments, including: strict removable media policies, network segmentation between corporate IT and OT networks, monitoring of PLC program integrity, application whitelisting on SCADA and engineering workstations, and regular security assessments of industrial control system configurations. The Stuxnet case demonstrated that air-gapped networks provide insufficient protection when removable media is used for data transfer.
+As general practice for industrial sites:
+
+- Control USB drives and contractors' laptops, and scan them before use. A network with no internet connection can still be infected.
+- Compare controller code with a trusted copy, using a computer that is not part of the plant network.
+- Do not rely only on operator screens. Keep an independent way to measure critical values such as speed and pressure.
+- Separate engineering computers from office networks and allow only approved programs on them.
+
+Correction, 2026-12-24: until this date the page said that Microsoft fixed the shortcut flaw on July 16, 2010. That was the date of its first advisory, and the fix came on August 2. The page also listed CVE-2010-3888, a record with no technical detail that may duplicate others, in place of CVE-2010-2743.
 
 ## Sources & References
 
-- [CISA: ICS-ALERT-10-238-01B — Stuxnet Malware Mitigation](https://www.cisa.gov/news-events/ics-alerts/ics-alert-10-238-01b) — CISA, 2010-10-14
-- [Langner Communications: To Kill a Centrifuge — Technical Analysis of Stuxnet](https://www.langner.com/wp-content/uploads/2017/03/to-kill-a-centrifuge.pdf) — Langner Communications, 2013-11-01
-- [Symantec: W32.Stuxnet Dossier](https://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/w32_stuxnet_dossier.pdf) — Symantec, 2011-02-01
-- [The New York Times: Obama Ordered Wave of Cyberattacks Against Iran](https://www.nytimes.com/2012/06/01/world/middleeast/obama-ordered-wave-of-cyberattacks-against-iran.html) — The New York Times, 2012-06-01
+- [Symantec: W32.Stuxnet Dossier, Version 1.4](https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf) — Symantec, 2011-02-01
+- [Symantec: Stuxnet 0.5: The Missing Link](https://nsarchive.gwu.edu/sites/default/files/documents/2700175/Document-88.pdf) — Symantec, 2013-02-26
+- [The Langner Group: To Kill a Centrifuge: A Technical Analysis of What Stuxnet's Creators Tried to Achieve](https://icscsi.org/library/Documents/Cyber_Events/Langner%20-%20To%20Kill%20a%20Centrifuge.pdf) — The Langner Group, 2013-11-01
+- [Institute for Science and International Security: Did Stuxnet Take Out 1,000 Centrifuges at the Natanz Enrichment Plant?](https://www.isis-online.org/uploads/isis-reports/documents/stuxnet_FEP_22Dec2010.pdf) — Institute for Science and International Security, 2010-12-22
+- [Kaspersky: A Fanny Equation: 'I am your father, Stuxnet'](https://securelist.com/a-fanny-equation-i-am-your-father-stuxnet/68787) — Kaspersky, 2015-02-17
+- [Kaspersky: The Man Who Found Stuxnet – Sergey Ulasen in the Spotlight](https://eugene.kaspersky.com/2011/11/02/the-man-who-found-stuxnet-sergey-ulasen-in-the-spotlight/) — Kaspersky, 2011-11-02
+- [Kaspersky: Patch Tuesday March 2015 – Stuxnet LNK 0day Fixed](https://securelist.com/patch-tuesday-march-2015-stuxnet-lnk-0day-fixed/69189/) — Kaspersky, 2015-03-11
+- [National Vulnerability Database: CVE-2010-2743](https://nvd.nist.gov/vuln/detail/CVE-2010-2743) — National Vulnerability Database, 2026-06-16
+- [National Vulnerability Database: CVE-2010-3338](https://nvd.nist.gov/vuln/detail/CVE-2010-3338) — National Vulnerability Database, 2026-06-16
+- [Control Engineering: Siemens: Update on Stuxnet virus, Simatic WinCC SCADA systems](https://www.controleng.com/siemens-update-on-stuxnet-virus-simatic-wincc-scada-systems) — Control Engineering, 2010-09-22
+- [The Christian Science Monitor: Stuxnet: Ahmadinejad admits cyberweapon hit Iran nuclear program](https://csmonitor.com/USA/2010/1130/Stuxnet-Ahmadinejad-admits-cyberweapon-hit-Iran-nuclear-program) — The Christian Science Monitor, 2010-11-30
+- [Computerworld: Report: Obama ordered Stuxnet attacks on Iran](https://www.computerworld.com/article/2727284/report--obama-ordered-stuxnet-attacks-on-iran.html) — Computerworld, 2012-06-01
+- [NBC News: Obama, Bush Behind Stuxnet Worm, Report Says](https://www.nbcnews.com/news/amp/wbna47647550) — NBC News, 2012-06-01
+- [SecurityWeek: Dutch Engineer Used Water Pump to Get Billion-Dollar Stuxnet Malware Into Iranian Nuclear Facility: Report](https://www.securityweek.com/dutch-engineer-used-water-pump-to-get-billion-dollar-stuxnet-malware-into-iranian-nuclear-facility-report/) — SecurityWeek, 2024-01-10

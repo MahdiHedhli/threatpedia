@@ -5,7 +5,7 @@
   "priority": "P1",
   "status": "pending",
   "created": "2026-06-25T19:50:13.481Z",
-  "updated": "2026-06-25T20:31:39.535Z",
+  "updated": "2026-12-23T23:12:37.000Z",
   "source": "auto_discovery",
   "submitted_by": "pipeline-discovery",
   "locked_by": null,
@@ -55,7 +55,7 @@
   ],
   "output": {
     "file_pattern": "site/src/content/zero-days/ptc-windchill-and-flexplm-cve-2026-12569.md",
-    "branch": "pipeline/TASK-2026-0388",
+    "branch": "cl/project-thread-r5fonx",
     "pr": true
   },
   "discovery": {
@@ -81,6 +81,14 @@
       "to": "pending",
       "agent": "dispatcher",
       "note": "Dispatched as Issue #1321"
+    },
+    {
+      "timestamp": "2026-12-23T23:12:37.000Z",
+      "action": "refreshed",
+      "from": "pending",
+      "to": "pending",
+      "agent": "kernel-k",
+      "note": "Draft from pipeline/TASK-2026-0388 re-verified to 2026-12-23 and moved to a batch branch."
     }
   ]
 }

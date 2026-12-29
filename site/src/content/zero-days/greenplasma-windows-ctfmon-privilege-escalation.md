@@ -1,16 +1,18 @@
 ---
-title: GreenPlasma — Windows CTFMON Arbitrary Section Creation Privilege Escalation
+title: GreenPlasma — Windows CTFMON Privilege Escalation (CVE-2026-45586)
 exploitId: TP-EXP-2026-0284
-cve: Pending
+cve: CVE-2026-45586
 type: Local Privilege Escalation
-platform: Microsoft Windows 11 and Windows Server 2022/2026, per public researcher claims
+platform: Microsoft Windows 10, Windows 11 and Windows Server 2012 through 2025, before the June 2026 updates
 severity: high
-status: unknown
-isZeroDay: true
+status: patched
+isZeroDay: false
 cisaKev: false
 disclosedDate: 2026-05-12
+patchDate: 2026-06-09
 daysInTheWild: null
-researcher: Nightmare Eclipse (Nightmare-Eclipse)
+researcher: Nightmare Eclipse (public disclosure); Microsoft credits an anonymous researcher
+confirmedBy: Microsoft
 reviewStatus: draft_ai
 generatedBy: dangermouse-bot
 generatedDate: 2026-05-14
@@ -18,48 +20,83 @@ relatedIncidents: []
 relatedActors: []
 tags:
   - "greenplasma"
+  - "cve-2026-45586"
   - "windows-lpe"
   - "ctfmon"
   - "arbitrary-section-creation"
   - "privilege-escalation"
-  - "zero-day"
   - "public-poc"
-  - "pending-cve"
+  - "patched"
 sources:
-  - url: "https://nvd.nist.gov/vuln/search/results?form_type=Basic&query=GreenPlasma&results_type=overview&search_type=all"
+  - url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45586"
+    publisher: "Microsoft Security Response Center"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-06-09"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-45586"
     publisher: "National Vulnerability Database"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-05-14"
-    accessDate: "2026-05-14"
+    publicationDate: "2026-07-23"
+    accessDate: "2026-12-23"
     archived: false
-  - url: "https://github.com/Nightmare-Eclipse/GreenPlasma"
-    publisher: "Nightmare-Eclipse"
-    publisherType: community
+  - url: "https://www.levelblue.com/blogs/spiderlabs-blog/yellowkey-and-greenplasma-two-new-windows-zero-days-unveiled"
+    publisher: "LevelBlue SpiderLabs"
+    publisherType: research
     reliability: R2
-    publicationDate: "2026-05-12"
-    accessDate: "2026-05-14"
-    archived: false
-  - url: "https://news.risky.biz/risky-bulletin-rubygems-disables-sign-ups-after-attack-on-staff/"
-    publisher: "Risky Bulletin"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-05-13"
-    accessDate: "2026-05-14"
-    archived: false
-  - url: "https://www.securityweek.com/researcher-drops-yellowkey-greenplasma-windows-zero-days/"
-    publisher: "SecurityWeek"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-05-14"
-    accessDate: "2026-05-14"
+    publicationDate: "2026-05-19"
+    accessDate: "2026-12-23"
     archived: false
   - url: "https://www.cybersecurity-help.cz/vdb/SB2026051378"
     publisher: "Cybersecurity Help"
     publisherType: research
     reliability: R2
     publicationDate: "2026-05-13"
-    accessDate: "2026-05-14"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://zerodayinitiative.com/blog/2026/6/9/the-june-2026-security-update-review"
+    publisher: "Zero Day Initiative"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2026-06-09"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/security/windows-bitlocker-zero-day-gives-access-to-protected-drives-poc-released/"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-13"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/microsoft/microsoft-june-2026-patch-tuesday-fixes-6-zero-days-200-flaws/"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-09"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://bleepingcomputer.com/news/microsoft/microsoft-patches-yellowkey-greenplasma-miniplasma-zero-days"
+    publisher: "BleepingComputer"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-10"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://www.securityweek.com/researcher-drops-yellowkey-greenplasma-windows-zero-days/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-14"
+    accessDate: "2026-12-23"
+    archived: false
+  - url: "https://news.risky.biz/risky-bulletin-rubygems-disables-sign-ups-after-attack-on-staff/"
+    publisher: "Risky Bulletin"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-13"
+    accessDate: "2026-12-23"
     archived: false
 mitreMappings:
   - techniqueId: "T1068"
@@ -67,78 +104,106 @@ mitreMappings:
     tactic: "Privilege Escalation"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "GreenPlasma is a publicly disclosed local privilege-escalation vulnerability in Windows CTFMON; the public partial proof-of-concept demonstrates elevation toward SYSTEM-level privileges via arbitrary section object creation."
+    evidence: "Microsoft states that an attacker who successfully exploits CVE-2026-45586 could gain SYSTEM privileges from a local, low-privileged position."
 atlasMappings: []
 framework-mappings: []
 ---
 
 ## Severity Assessment
 
-- Exploitability: 7/10
-- Impact: 8/10
-- Weaponization Risk: 6/10
-- Patch Urgency: 8/10
-- Detection Coverage: 4.5/10
+- Exploitability: 6/10 — A local, low-privileged account is enough, but the public code stops short of a SYSTEM shell.
+- Impact: 8/10 — Successful exploitation gives SYSTEM privileges.
+- Weaponization Risk: 6/10 — Microsoft rates exploitation as more likely. No confirmed use in attacks was found.
+- Patch Urgency: 7/10 — Fixes have been available since 2026-06-09 for client and server releases.
+- Detection Coverage: 4/10 — Published guidance is behavioral, with few specific artifacts.
 
 ## Summary
 
-GreenPlasma is the public name given to a Windows CTFMON elevation-of-privilege vulnerability publicly disclosed on 2026-05-12 by the researcher known as Nightmare Eclipse. The disclosure occurred on the same day Microsoft released its May 2026 Patch Tuesday updates; the cited sources did not identify a vendor fix for GreenPlasma. A second vulnerability, YellowKey — described as a separate BitLocker bypass — was released alongside it.
+GreenPlasma is a local privilege escalation flaw in the Windows Collaborative Translation Framework, the text-input component that runs as CTFMON. It is tracked as CVE-2026-45586. A researcher using the name Nightmare Eclipse published it with partial proof-of-concept code on 2026-05-12, on the day of Microsoft's May security updates. Microsoft fixed it on 2026-06-09.
 
-The public record characterizes GreenPlasma as an arbitrary section creation vulnerability in the Windows CTFMON subsystem that can allow a local unprivileged user to create arbitrary memory section objects in directory objects that are writable by SYSTEM, enabling escalation to SYSTEM-level privileges. The researcher published a partial proof-of-concept; code required to achieve a functional SYSTEM shell was stated to have been deliberately stripped before release.
+A user who already has a low-privileged account on a machine could use the flaw to gain SYSTEM privileges. Microsoft scores it 7.8 (high) under CVSS 3.1, rates it Important, and classifies it as improper link resolution before file access (CWE-59).
 
-As of 2026-05-14, no CVE identifier had been assigned and no NVD record existed for GreenPlasma. The cited sources did not identify a Microsoft Security Response Center advisory or patch, and no in-the-wild exploitation had been reported.
+Microsoft's advisory does not use the name GreenPlasma. BleepingComputer identifies CVE-2026-45586 as the fix for GreenPlasma, and the component in the advisory's title, CTFMON, matches the one the researcher named. The Zero Day Initiative instead suggested that one of two BitLocker fixes released the same day appeared to address GreenPlasma, which does not fit the CTFMON description.
+
+The affected range is wider than first reported. An early Cybersecurity Help bulletin listed Windows 11 and Windows Server 2022 and later; the NVD record also includes Windows 10 and older server releases:
+
+| Product | Fixed build |
+|---|---|
+| Windows 10 1607 / Windows Server 2016 | 10.0.14393.9234 |
+| Windows 10 1809 / Windows Server 2019 | 10.0.17763.8880 |
+| Windows 10 21H2 | 10.0.19044.7417 |
+| Windows 10 22H2 | 10.0.19045.7417 |
+| Windows 11 23H2 | 10.0.22631.7219 |
+| Windows 11 24H2 | 10.0.26100.8655 |
+| Windows 11 25H2 | 10.0.26200.8655 |
+| Windows 11 26H1 | 10.0.28000.2269 |
+| Windows Server 2012 | 6.2.9200.26132 |
+| Windows Server 2012 R2 | 6.3.9600.23228 |
+| Windows Server 2022 | 10.0.20348.5256 |
+| Windows Server 2025 | 10.0.26100.32995 |
+
+GreenPlasma is often called a zero-day because details were public for four weeks before a fix existed. No reviewed source shows it being exploited in that period, so it is not classified here as an exploited zero-day.
+
+No confirmed use in attacks was found in the sources reviewed through 2026-12-23. Microsoft marks the flaw as publicly disclosed but not exploited. CISA's assessment in the NVD record, dated 2026-06-08, lists exploitation as "none", and the record carries no Known Exploited Vulnerabilities (KEV) entry. BleepingComputer reports attacks using BlueHammer and RedSun, two other flaws released by the same researcher, but not GreenPlasma.
 
 ## Exploit Chain
 
-The public information about the exploit chain comes from the researcher's own repository README and third-party reporting, not from a vendor advisory. This section reflects only what is publicly stated.
+### Stage 1: Local Foothold
 
-### Stage 1: Arbitrary Section Object Creation
+The attacker must already be able to run code on the machine as a standard user. The flaw does not provide remote access.
 
-CTFMON is a Windows component associated with input method management. According to the public GreenPlasma repository, the vulnerability involves creating an arbitrary memory section object in any directory object that SYSTEM can write to. The researcher's partial proof-of-concept demonstrates this object creation step.
+### Stage 2: Section Object Creation Through CTFMON
 
-### Stage 2: Privilege Escalation to SYSTEM
+According to the researcher's description, reported by BleepingComputer, an unprivileged user can create memory-section objects in locations that only SYSTEM should be able to write to. CTFMON runs as SYSTEM in interactive user sessions, and LevelBlue describes the technique as an abuse of that trust, not memory corruption.
 
-The code required to progress from that primitive to a functional SYSTEM shell was explicitly removed before public release. Cybersecurity Help bulletin SB2026051378 characterizes the access vector as local, with code execution at SYSTEM privileges as the highest-confidence impact. This aligns with the researcher's description of an elevation-of-privilege path for local unprivileged users.
+### Stage 3: Elevation to SYSTEM
 
-Affected platforms per the researcher are Windows 11 and Windows Server 2022 and 2026. The researcher listed Windows 10 status as uncertain as of initial disclosure.
+Microsoft confirms that successful exploitation can yield SYSTEM privileges. The researcher removed the code for this last step before publishing. LevelBlue judged that a researcher with moderate knowledge of Windows internals could still weaponize the flaw. Microsoft's scoring lists exploit code maturity as unproven.
 
 ## Detection Guidance
 
-1. Monitor the Microsoft Security Response Center for advisories and apply the official patch for GreenPlasma as soon as it is released. As of 2026-05-14, no fix is available.
-2. Restrict local user access to sensitive systems, particularly where SYSTEM-writable directory objects may be accessible to low-privileged accounts.
-3. Hunt for anomalous section object creation activity associated with CTFMON processes, particularly on Windows 11 and Windows Server 2022/2026 hosts.
-4. Monitor for unexpected SYSTEM-level process spawning preceded by low-privilege local process activity on affected platforms.
-5. Treat the public repository at Nightmare-Eclipse/GreenPlasma as a reference for the partial proof-of-concept signatures; security teams ingesting threat feeds should watch for indicators derived from that codebase.
-6. Given the absence of an official CVE, rely on behavioral and heuristic detection rather than CVE-tagged signature rules until an identifier is assigned.
+- **Verify the fix.** Compare installed builds with the table above and include Windows 10 and older server releases, which some early coverage left out.
+- **Watch CTFMON behavior.** LevelBlue recommends looking for unexpected child processes of `ctfmon.exe`, unusual interaction with memory sections, and CTFMON crashes.
+- **Check the binary.** LevelBlue also suggests recording a baseline hash for `C:\Windows\System32\ctfmon.exe` and alerting on changes. Legitimate Windows updates may alter that hash.
+- **Limit local code execution.** As a general measure against this researcher's tools, LevelBlue recommends attack surface reduction rules that block programs from running in user-writable folders.
+- **Investigate the initial access.** Because the flaw needs an existing foothold, a suspected case should prompt a review of how the attacker got onto the machine.
+
+The June updates also fixed MiniPlasma, a separate privilege escalation flaw from the same researcher tracked as CVE-2020-17103, according to BleepingComputer.
 
 ## Indicators of Compromise
 
-No file hashes, registry keys, or network indicators derived from in-the-wild exploitation have been publicly reported as of 2026-05-14. The most actionable indicators at this stage are behavioral:
+No indicators from confirmed attacks have been published in the sources reviewed. LevelBlue lists the following for the public proof of concept:
 
-- Anomalous creation of memory section objects in SYSTEM-writable Windows object directories by low-privileged processes.
-- Unexpected privilege transitions to SYSTEM on Windows 11 or Windows Server 2022/2026 endpoints where no administrative action was expected.
-- Process activity associated with CTFMON that precedes SYSTEM-level execution.
-
-Defenders should monitor the public GreenPlasma repository for any updates to the proof-of-concept that could produce more specific static indicators.
+- Original file name `GreenPlasma.exe`. This is easily changed, so its absence means little.
+- Section objects created in a namespace that standard users should not be able to reach.
 
 ## Disclosure Timeline
 
-### 2026-05-12 — Public disclosure by Nightmare Eclipse
+### 2026-05-12 — Public release
 
-The researcher publicly released the GreenPlasma partial proof-of-concept repository alongside YellowKey, a separate BitLocker bypass vulnerability. The release occurred on the same day as Microsoft's May 2026 Patch Tuesday update cycle. The researcher stated that code required for a functional SYSTEM shell had been stripped before publication.
+Nightmare Eclipse released GreenPlasma and a separate BitLocker bypass, YellowKey, minutes after Microsoft's May security updates, according to Risky Bulletin.
 
-### 2026-05-13 — Third-party reporting
+### 2026-05-13 — Early advisories
 
-Risky Bulletin and Cybersecurity Help covered the dual disclosure. Risky Bulletin noted that the researcher dropped both zero-days minutes after Patch Tuesday, describing GreenPlasma as a privilege escalation bug and YellowKey as a BitLocker bypass. Cybersecurity Help bulletin SB2026051378 recorded the vulnerability with a local access vector and no patch available.
+Cybersecurity Help published a bulletin that listed no CVE and no patch. BleepingComputer reported that the released code was incomplete.
 
-### 2026-05-14 — Continued coverage; no vendor response reported
+### 2026-05-15 — Microsoft statement reported
 
-SecurityWeek reported on the disclosures, describing GreenPlasma as enabling elevation to SYSTEM. The article noted that SecurityWeek had emailed Microsoft for a statement; no Microsoft response was reported in that article as of publication. No MSRC advisory, CVE assignment, or NVD record was identified at this date.
+SecurityWeek updated its coverage with a statement from Microsoft that it was investigating the reported flaws.
+
+### 2026-06-09 — CVE assigned and updates released
+
+Microsoft published CVE-2026-45586 and released fixes with its June 2026 updates.
 
 ## Sources & References
 
-- [National Vulnerability Database: GreenPlasma search — no CVE record identified as of 2026-05-14](https://nvd.nist.gov/vuln/search/results?form_type=Basic&query=GreenPlasma&results_type=overview&search_type=all) — National Vulnerability Database, 2026-05-14
-- [Nightmare-Eclipse: GreenPlasma public repository](https://github.com/Nightmare-Eclipse/GreenPlasma) — Nightmare-Eclipse, 2026-05-12
-- [Risky Bulletin: RubyGems disables sign-ups after attack on staff](https://news.risky.biz/risky-bulletin-rubygems-disables-sign-ups-after-attack-on-staff/) — Risky Bulletin, 2026-05-13
-- [SecurityWeek: Researcher drops YellowKey, GreenPlasma Windows zero-days](https://www.securityweek.com/researcher-drops-yellowkey-greenplasma-windows-zero-days/) — SecurityWeek, 2026-05-14
+- [Microsoft Security Response Center: CVE-2026-45586 Windows Collaborative Translation Framework (CTFMON) Elevation of Privilege Vulnerability](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45586) — Microsoft Security Response Center, 2026-06-09
+- [National Vulnerability Database: CVE-2026-45586](https://nvd.nist.gov/vuln/detail/CVE-2026-45586) — National Vulnerability Database, 2026-07-23
+- [LevelBlue SpiderLabs: YellowKey and GreenPlasma: Two New Windows Zero-Days Unveiled](https://www.levelblue.com/blogs/spiderlabs-blog/yellowkey-and-greenplasma-two-new-windows-zero-days-unveiled) — LevelBlue SpiderLabs, 2026-05-19
 - [Cybersecurity Help: SB2026051378](https://www.cybersecurity-help.cz/vdb/SB2026051378) — Cybersecurity Help, 2026-05-13
+- [Zero Day Initiative: The June 2026 Security Update Review](https://zerodayinitiative.com/blog/2026/6/9/the-june-2026-security-update-review) — Zero Day Initiative, 2026-06-09
+- [BleepingComputer: Windows BitLocker zero-day gives access to protected drives, PoC released](https://www.bleepingcomputer.com/news/security/windows-bitlocker-zero-day-gives-access-to-protected-drives-poc-released/) — BleepingComputer, 2026-05-13
+- [BleepingComputer: Microsoft June 2026 Patch Tuesday fixes 6 zero-days, 200 flaws](https://www.bleepingcomputer.com/news/microsoft/microsoft-june-2026-patch-tuesday-fixes-6-zero-days-200-flaws/) — BleepingComputer, 2026-06-09
+- [BleepingComputer: Microsoft patches YellowKey, GreenPlasma, MiniPlasma zero-days](https://bleepingcomputer.com/news/microsoft/microsoft-patches-yellowkey-greenplasma-miniplasma-zero-days) — BleepingComputer, 2026-06-10
+- [SecurityWeek: Researcher drops YellowKey, GreenPlasma Windows zero-days](https://www.securityweek.com/researcher-drops-yellowkey-greenplasma-windows-zero-days/) — SecurityWeek, 2026-05-14
+- [Risky Bulletin: RubyGems disables sign-ups after attack on staff](https://news.risky.biz/risky-bulletin-rubygems-disables-sign-ups-after-attack-on-staff/) — Risky Bulletin, 2026-05-13

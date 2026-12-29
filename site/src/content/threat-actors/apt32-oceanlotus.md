@@ -5,61 +5,99 @@ aliases:
   - "SeaLotus"
   - "APT-C-00"
   - "Canvas Cyclone"
+  - "BISMUTH"
   - "Ocean Buffalo"
-  - "Cobalt Kitty"
-affiliation: "Vietnam (assessed state-sponsored)"
+affiliation: "Vietnam (assessed state-aligned)"
 motivation: "Espionage"
 status: active
 country: "Vietnam"
 firstSeen: "2014"
+lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Media"
   - "Civil Society"
   - "Manufacturing"
+  - "Consumer Products"
+  - "Hospitality"
   - "Technology"
+  - "Financial"
+  - "Construction"
 targetGeographies:
   - "Vietnam"
-  - "Southeast Asia"
-  - "United States"
+  - "China"
   - "Philippines"
   - "Cambodia"
   - "Laos"
+  - "Southeast Asia"
 tools:
-  - "KERRDOWN"
+  - "SPECTRALVIPER"
+  - "KerrDown"
   - "METALJACK"
+  - "Denis"
+  - "Goopy"
   - "PHOREAL"
   - "SOUNDBITE"
-  - "Denis backdoor"
+  - "WINDSHIELD"
+  - "KOMPROGO"
   - "Cobalt Strike"
 mitreMappings:
+  - techniqueId: "T1195.002"
+    techniqueName: "Compromise Software Supply Chain"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "ESET described malicious updates sent from the compromised update server of a Vietnamese stock-trading tool."
   - techniqueId: "T1566.001"
     techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "APT32 consistently delivers macro-laden Office documents and self-extracting archives via spearphishing emails targeting Vietnamese-language recipients."
+    evidence: "MITRE ATT&CK records emails with programs disguised as documents or spreadsheets."
   - techniqueId: "T1189"
     techniqueName: "Drive-by Compromise"
     tactic: "Initial Access"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "The group operates strategic web compromises and watering hole attacks against Vietnamese news sites and community portals to deliver payloads."
+    evidence: "Meta described websites that the group compromised or created to track visitors and deliver malware."
+  - techniqueId: "T1585.001"
+    techniqueName: "Social Media Accounts"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Meta described fake profiles posing as activists and businesses."
   - techniqueId: "T1059.005"
     techniqueName: "Visual Basic"
     tactic: "Execution"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "APT32 embeds malicious VBA macros in lure documents that download and execute secondary-stage payloads including KERRDOWN and Cobalt Strike beacons."
+    evidence: "Unit 42 described document macros that installed the KerrDown downloader."
   - techniqueId: "T1053.005"
     techniqueName: "Scheduled Task"
     tactic: "Persistence"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "Scheduled tasks maintain persistence of backdoors including PHOREAL and Denis across reboots on compromised hosts."
+    evidence: "Mandiant described scheduled tasks that relaunched backdoors every 30 or 50 minutes."
+  - techniqueId: "T1055"
+    techniqueName: "Process Injection"
+    tactic: "Privilege Escalation"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "ESET described SPECTRALVIPER's loader injecting the backdoor into another process."
   - techniqueId: "T1071.001"
     techniqueName: "Web Protocols"
     tactic: "Command and Control"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: "APT32 backdoors communicate over HTTP and HTTPS to attacker-controlled infrastructure, blending with legitimate web traffic to evade detection."
-attributionConfidence: A3
-attributionRationale: "Multiple independent security firms including Mandiant (Google Threat Intelligence), ESET, and Cybereason have assessed APT32 as a Vietnam-linked, state-sponsored group based on targeting consistent with Vietnamese government intelligence priorities, infrastructure overlap, and Vietnamese-language artifacts in tooling. No formal government indictment or Western government cybersecurity advisory specifically naming APT32 has been issued as of this writing."
+    evidence: "ESET described SPECTRALVIPER contacting its servers over HTTPS."
+  - techniqueId: "T1071.004"
+    techniqueName: "DNS"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Reports on the 2017 corporate intrusion described the Denis backdoor hiding its traffic in DNS requests."
+attributionConfidence: A2
+attributionRationale: "Mandiant assesses that APT32 is aligned with Vietnamese government interests, and ESET describes the group as allegedly aligned with them. Meta linked APT32 activity in 2020 to an IT company in Vietnam. These are assessments by companies; the sources used here include no government attribution."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
@@ -70,94 +108,179 @@ tags:
   - "apt32"
   - "oceanlotus"
   - "southeast-asia"
+  - "supply-chain"
 sources:
   - url: "https://attack.mitre.org/groups/G0050/"
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2025-10-17"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://cloud.google.com/blog/topics/threat-intelligence/cyber-espionage-apt32/"
-    publisher: "Google Cloud (Mandiant)"
+  - url: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2017-05-14"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.welivesecurity.com/2018/03/13/oceanlotus-ships-new-backdoor/"
+  - url: "https://www.eset.com/blog/en/research/oceanlotus-external-espionage-domestic-targeting/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-06-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/oceanlotus-suspected-pypi-zichatbot-campaign/119603/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-05-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.secrss.com/articles/85828"
+    publisher: "Secrss"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-12-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.huntress.com/blog/advanced-persistent-threat-targeting-vietnamese-human-rights-defenders"
+    publisher: "Huntress"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-08-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://about.fb.com/news/2020/12/taking-action-against-hackers-in-bangladesh-and-vietnam/"
+    publisher: "Meta"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2020-12-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/apt32-targeting-chinese-government-in-covid-19-related-espionage"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2020-04-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://unit42.paloaltonetworks.com/tracking-oceanlotus-new-downloader-kerrdown/"
+    publisher: "Palo Alto Networks Unit 42"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-02-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/blog/en/research/oceanlotus-ships-new-backdoor/"
     publisher: "ESET"
     publisherType: vendor
     reliability: R1
     publicationDate: "2018-03-13"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cybereason.com/blog/operation-cobalt-kitty-apt"
-    publisher: "Cybereason"
-    publisherType: vendor
+  - url: "https://www.securityweek.com/how-apt32-hacked-global-asian-firm-persistence"
+    publisher: "SecurityWeek"
+    publisherType: media
     reliability: R2
-    publicationDate: "2017-08-03"
-    accessDate: "2026-05-13"
+    publicationDate: "2017-05-24"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.state.gov/reports/2022-country-reports-on-human-rights-practices/vietnam/"
-    publisher: "US Department of State"
-    publisherType: government
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/cyber-espionage-apt32/"
+    publisher: "Mandiant"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2023-03-20"
-    accessDate: "2026-05-13"
+    publicationDate: "2017-05-14"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT32, widely tracked as OceanLotus, is a Vietnam-linked cyber-espionage group assessed by multiple independent security organizations as operating in support of Vietnamese state intelligence interests. Active since at least 2014, the group conducts targeted intrusion campaigns against government agencies, media organizations, civil society groups, and foreign businesses operating in Vietnam and across Southeast Asia.
+APT32, better known as OceanLotus, is an espionage group that security companies link to Vietnam. MITRE ATT&CK dates its activity to at least 2014. It has targeted foreign companies doing business in Vietnam, governments in the region, journalists, and Vietnamese dissidents at home and abroad.
 
-APT32 is notable for an aggressive targeting posture that includes Vietnamese domestic dissidents, foreign journalists covering Vietnamese affairs, and multinational corporations with commercial interests in the region. The US Department of State has documented Vietnamese government harassment and targeting of journalists, activists, and civil society members consistent with the observed APT32 victim profile. The group's toolset combines commodity frameworks such as Cobalt Strike with custom-developed malware including KERRDOWN, METALJACK, and PHOREAL. Strategic web compromise and spearphishing remain the group's primary initial access vectors.
+The group remains active, and its focus has moved closer to home. In June 2026 ESET reported that OceanLotus had tampered with updates for software used by Vietnamese stock investors, in an operation that ran from about October 2025 to March 2026. ESET says the group has been more selective about targets abroad since it was exposed in 2020. The Chinese security company QiAnXin still reported attacks on government networks in China through 2025.
 
 ## Notable Campaigns
 
+### 2014-2017 — Foreign Companies in Vietnam
+
+Mandiant described attacks on manufacturing, consumer products, and hospitality companies with interests in Vietnam, along with foreign governments, journalists, and dissidents.
+
 ### 2017 — Operation Cobalt Kitty
 
-Cybereason documented a sustained APT32 intrusion into a global corporation with operations in Asia, designated Operation Cobalt Kitty. The attackers maintained persistence for approximately six months, deploying custom backdoors including Denis and PHOREAL alongside Cobalt Strike. The operation demonstrated the group's capability to operate undetected within enterprise environments for extended periods while conducting sustained data collection.
+Cybereason investigated a break-in at a large global company operating in Asia and attributed it to OceanLotus. SecurityWeek reported that the intruders had been inside for more than a year. They used the Denis backdoor, Cobalt Strike, and a hidden macro in Outlook. Cobalt Kitty is the name of this operation, not another name for the group.
 
-### 2018–2019 — Civil Society and Media Targeting
+### January-April 2020 — Chinese Government and COVID-19
 
-ESET documented OceanLotus malware delivery against Vietnamese-language targets, including macOS and Windows payloads distributed through phishing-style lures and disguised archives. Mandiant, ESET, and MITRE ATT&CK reporting describes APT32 targeting that includes media and civil society organizations.
+Mandiant reported that the group sent phishing emails to China's Ministry of Emergency Management and the government of Wuhan. It believed the aim was to collect information on COVID-19.
+
+### December 2020 — Meta Names a Company
+
+Meta removed accounts used by the group and linked its activity to CyberOne Group, an IT company in Vietnam. Targets included Vietnamese human rights activists, the governments of Laos and Cambodia, nongovernmental organizations, news agencies, and businesses.
+
+### 2022-2025 — Chinese Government Networks
+
+QiAnXin reported in December 2025 that OceanLotus had been targeting Chinese government networks and domestically built computer platforms since 2022. It described phishing files aimed at Linux systems and a malicious update script pushed out through an internal security server.
+
+### Reported August 2024 — Human Rights Defender
+
+Huntress described an intrusion at a nonprofit that supports Vietnamese human rights. It is suspected to have lasted at least four years. Huntress noted overlaps with APT32's methods but did not claim a confirmed match.
+
+### October 2025-March 2026 — FireAnt Updates
+
+ESET found that attackers had compromised the update server for FireAnt MetaKit, a data component used by Vietnamese stock investors. Malicious updates delivered a backdoor called SPECTRALVIPER, but only to a small subset of users. ESET saw no malicious updates after March 9, 2026. It also described a separate intrusion, starting in 2024, at a Vietnamese infrastructure and transport construction company.
+
+### Suspected — Python Packages, July 2025
+
+In May 2026 Kaspersky described three packages on PyPI, the public Python library, that delivered malware called ZiChatBot to Windows and Linux computers. It suspects OceanLotus because the installer resembles an earlier one used by the group. ESET said it could not verify the link.
 
 ## Technical Capabilities
 
-APT32 operates a multi-stage infection chain that typically begins with a spearphishing attachment — a macro-laden Office document or a self-extracting archive using double-extension filename deception. Execution of the initial stage downloads a secondary loader such as KERRDOWN, which decrypts and loads a final-stage backdoor in memory.
+**SPECTRALVIPER** is the group's latest known backdoor. It contacts its servers over HTTPS, can load other code into running programs, and can pass commands between infected computers. A legitimate signed program is used to load it.
 
-**KERRDOWN** is a custom downloader that retrieves and executes payloads from attacker-controlled servers. **METALJACK** is a .NET loader that uses shellcode injection to execute in memory. **PHOREAL** (also known as Rizzo) is a backdoor communicating over named pipes that supports file operations, shell execution, and screen capture. **Denis** is a memory-only backdoor that stores components in the Windows registry to evade file-based detection.
+**KerrDown** is a downloader that has been in use since at least early 2018. Unit 42 saw it arrive in documents with macros and in archives with Vietnamese file names. It ran Cobalt Strike in memory.
 
-The group extensively uses Cobalt Strike for post-exploitation, including lateral movement, credential access, and C2 communications. APT32 also deploys web shells on externally facing servers to establish alternative persistence channels.
+**Earlier tools.** Mandiant named WINDSHIELD, KOMPROGO, SOUNDBITE, and PHOREAL as the group's signature malware in 2017. METALJACK appeared in the 2020 emails to Chinese targets. MITRE ATT&CK also lists a macOS backdoor.
 
-On macOS, the group delivers backdoors disguised as documents or applications via zip archives. ESET documented macOS-specific payloads with capabilities mirroring the Windows toolset, indicating deliberate cross-platform development investment.
+**Social engineering.** Meta described fake profiles of activists and businesses, some with romantic lures, and Android apps on Google Play that asked for broad permissions. The group also compromised or built websites that delivered different malware to Windows and Mac visitors.
+
+**Defense.** The reported methods suggest some general steps: verify software updates and watch what update programs launch, block macros in files from the internet, review scheduled tasks that imitate Adobe, Microsoft, or Windows Defender updates, and check new Python packages before installing them. Activists and journalists should be wary of new contacts who send apps or files.
 
 ## Attribution
 
-Attribution of APT32 to Vietnam is based on convergent indicators across multiple independent investigations. The group's targeting pattern — Vietnamese dissidents, foreign journalists covering Vietnamese affairs, companies with commercial interests in Vietnam, and neighboring governments including Cambodia and Laos — aligns with collection priorities consistent with Vietnamese state intelligence organs.
+Mandiant assessed in 2017 that APT32 is aligned with Vietnamese government interests. ESET is more cautious and calls the group allegedly aligned with those interests. Unit 42 found that KerrDown samples were built on weekdays from about 9 a.m. to 6 p.m. in the UTC+7 time zone, which includes Vietnam. Meta's 2020 statement ties the activity to CyberOne Group, also known as CyberOne Security and Hành Tinh Company Limited. Meta's announcement does not say that the company acted for the government.
 
-Infrastructure and tooling overlap across campaigns tracked by Mandiant, ESET, and Cybereason corroborates a single threat actor rather than disparate groups. Vietnamese-language artifacts appear in malware samples, and operational scheduling patterns are consistent with Indochina Standard Time (UTC+7). The US Department of State's 2022 Country Reports on Human Rights Practices documents Vietnamese government harassment and surveillance of journalists, bloggers, and activists, consistent with the targeting profile of APT32 activity described by security researchers.
+Microsoft equates its name Canvas Cyclone with BISMUTH, Ocean Buffalo, OceanLotus, and APT32. MITRE ATT&CK adds SeaLotus and APT-C-00.
 
-No Western government has issued a formal public cybersecurity attribution or indictment specifically naming APT32. The assessment rests on private-sector convergence and targeting alignment rather than formal government confirmation.
+**Correction, December 24, 2026.** Earlier versions of this page listed Cobalt Kitty as a name for the group, said PHOREAL was used in that operation, and said that it lasted six months. Tool descriptions that could not be confirmed were removed, as was a U.S. State Department human rights report cited as support for attribution, which could not be opened.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: APT32 uses spearphishing attachments (T1566.001) as the primary vector, with Vietnamese-language Office lures containing malicious macros. The group also conducts strategic web compromise and watering hole attacks (T1189) against high-value target communities.
+**Resource Development**: Fake social media profiles (T1585.001).
 
-**Execution**: Malicious VBA macros (T1059.005) execute downloader stages from within Office documents. Windows Script Host and PowerShell appear in later infection stages.
+**Initial Access**: Tampered software updates (T1195.002), phishing attachments (T1566.001), and compromised websites (T1189).
 
-**Persistence**: Scheduled tasks (T1053.005), registry run keys (T1547.001), and web shells (T1505.003) maintain access across sessions and reboots.
+**Execution**: Document macros (T1059.005).
 
-**Defense Evasion**: APT32 uses process injection (T1055) and reflective DLL loading to execute payloads in memory, avoiding file-based detection. The Denis backdoor stores components in the registry rather than on disk.
+**Persistence**: Scheduled tasks (T1053.005).
 
-**Command and Control**: Backdoors communicate over HTTP/HTTPS (T1071.001) to attacker-controlled domains. The group rotates infrastructure frequently to reduce takedown impact.
+**Privilege Escalation**: Code injected into other processes (T1055).
+
+**Command and Control**: HTTPS (T1071.001) and DNS (T1071.004).
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT32 (G0050)](https://attack.mitre.org/groups/G0050/) — MITRE ATT&CK, 2025-10-17
-- [Google Cloud (Mandiant): APT32 and the Threat to Global Enterprises](https://cloud.google.com/blog/topics/threat-intelligence/cyber-espionage-apt32/) — Google Cloud (Mandiant), 2017-05-14
-- [ESET: OceanLotus Ships New Backdoor](https://www.welivesecurity.com/2018/03/13/oceanlotus-ships-new-backdoor/) — ESET, 2018-03-13
-- [Cybereason: Operation Cobalt Kitty APT Lifecycle](https://www.cybereason.com/blog/operation-cobalt-kitty-apt) — Cybereason, 2017-08-03
-- [US Department of State: 2022 Country Reports on Human Rights Practices — Vietnam](https://www.state.gov/reports/2022-country-reports-on-human-rights-practices/vietnam/) — US Department of State, 2023-03-20
+- [MITRE ATT&CK: APT32](https://attack.mitre.org/groups/G0050/) — MITRE ATT&CK, 2026-07-31
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
+- [ESET: OceanLotus: From external espionage to domestic targeting](https://www.eset.com/blog/en/research/oceanlotus-external-espionage-domestic-targeting/) — ESET, 2026-06-11
+- [Kaspersky: OceanLotus suspected of using PyPI to deliver ZiChatBot malware](https://securelist.com/oceanlotus-suspected-pypi-zichatbot-campaign/119603/) — Kaspersky, 2026-05-06
+- [Secrss: Operation Tornado (QiAnXin report, in Chinese)](https://www.secrss.com/articles/85828) — Secrss, 2025-12-08
+- [Huntress: Advanced Persistent Threat Targeting Vietnamese Human Rights Defenders](https://www.huntress.com/blog/advanced-persistent-threat-targeting-vietnamese-human-rights-defenders) — Huntress, 2024-08-28
+- [Meta: Taking Action Against Hackers in Bangladesh and Vietnam](https://about.fb.com/news/2020/12/taking-action-against-hackers-in-bangladesh-and-vietnam/) — Meta, 2020-12-10
+- [Mandiant: Vietnamese Threat Actors APT32 Targeting Wuhan Government and Chinese Ministry of Emergency Management in Latest Example of COVID-19 Related Espionage](https://cloud.google.com/blog/topics/threat-intelligence/apt32-targeting-chinese-government-in-covid-19-related-espionage) — Mandiant, 2020-04-22
+- [Palo Alto Networks Unit 42: Tracking OceanLotus' new Downloader, KerrDown](https://unit42.paloaltonetworks.com/tracking-oceanlotus-new-downloader-kerrdown/) — Palo Alto Networks Unit 42, 2019-02-01
+- [ESET: OceanLotus ships new backdoor using old tricks](https://www.eset.com/blog/en/research/oceanlotus-ships-new-backdoor/) — ESET, 2018-03-13
+- [SecurityWeek: How APT32 Hacked a Global Asian Firm With Persistence](https://www.securityweek.com/how-apt32-hacked-global-asian-firm-persistence) — SecurityWeek, 2017-05-24
+- [Mandiant: Cyber Espionage is Alive and Well: APT32 and the Threat to Global Corporations](https://cloud.google.com/blog/topics/threat-intelligence/cyber-espionage-apt32/) — Mandiant, 2017-05-14

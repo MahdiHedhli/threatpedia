@@ -4,9 +4,10 @@ aliases:
   - "UNC6671"
   - "BlackFile"
   - "Cordial Spider"
-  - "CORDIAL SPIDER"
-  - "O-UNC-045"
   - "CL-CRI-1116"
+  - "O-UNC-045"
+  - "Redact"
+  - "Helix"
 affiliation: "Cybercriminal"
 motivation: "Financial / Data Extortion"
 status: active
@@ -14,66 +15,84 @@ country: "Unknown"
 firstSeen: "2025"
 lastSeen: "2026"
 targetSectors:
+  - "Financial Services"
+  - "Legal"
   - "Retail"
   - "Hospitality"
   - "Technology"
-  - "Financial Services"
-  - "SaaS-dependent enterprises"
+  - "Transportation"
+  - "Manufacturing"
+  - "Real Estate"
+  - "Healthcare"
+  - "Insurance"
 targetGeographies:
   - "North America"
   - "Australia"
   - "United Kingdom"
 tools:
-  - "BlackFile data leak site"
-  - "Voice phishing"
-  - "SSO phishing pages"
-  - "Microsoft Graph API"
-  - "Python scripts"
+  - "Adversary-in-the-middle phishing pages"
+  - "python-requests scripts"
   - "PowerShell scripts"
-  - "python-requests"
+  - "Microsoft Graph API (abused)"
   - "Tox"
   - "Session"
-  - "Residential proxies"
-  - "Antidetect browsers"
 mitreMappings:
   - techniqueId: "T1583.001"
     techniqueName: "Domains"
     tactic: "Resource Development"
     attack-version: "v19"
-    confidence: confirmed
-    evidence: "Google GTIG and RH-ISAC/Unit 42 reporting describe UNC6671 and CL-CRI-1116 use of SSO-themed phishing domains and subdomains, including passkey and enrollment themes, to support credential-harvesting operations."
+    confidence: "confirmed"
+    evidence: "Google describes look-alike sign-in domains with passkey and enrollment themes."
   - techniqueId: "T1566.004"
     techniqueName: "Spearphishing Voice"
     tactic: "Initial Access"
     attack-version: "v19"
-    confidence: confirmed
-    evidence: "Google GTIG and RH-ISAC/Unit 42 reporting describe voice phishing calls in which operators impersonate internal IT or help desk personnel and direct employees to credential-harvesting pages."
+    confidence: "confirmed"
+    evidence: "Google describes phone calls to employees by callers who pose as IT or help desk staff."
+  - techniqueId: "T1557"
+    techniqueName: "Adversary-in-the-Middle"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Google describes phishing pages that relay passwords and multifactor codes to the real sign-in page as the victim types."
   - techniqueId: "T1078.004"
     techniqueName: "Cloud Accounts"
     tactic: "Initial Access"
     attack-version: "v19"
-    confidence: confirmed
-    evidence: "Google GTIG reporting states that UNC6671 uses compromised SSO accounts to access Microsoft 365, Okta, SharePoint, OneDrive, Salesforce, Zendesk, and related SaaS environments."
+    confidence: "confirmed"
+    evidence: "Google describes stolen single sign-on accounts used to reach Microsoft 365, Okta, Zendesk, and Salesforce."
+  - techniqueId: "T1098.005"
+    techniqueName: "Device Registration"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Google says the group registers its own multifactor device on the victim's account."
+  - techniqueId: "T1213.002"
+    techniqueName: "Sharepoint"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Google describes searches of SharePoint for terms such as \"confidential\" and \"SSN.\""
   - techniqueId: "T1119"
     techniqueName: "Automated Collection"
     tactic: "Collection"
     attack-version: "v19"
-    confidence: confirmed
-    evidence: "Google GTIG observed Python and PowerShell scripts used to harvest high-value data from SharePoint and OneDrive repositories after authentication."
-  - techniqueId: "T1020"
-    techniqueName: "Automated Exfiltration"
-    tactic: "Exfiltration"
+    confidence: "confirmed"
+    evidence: "Google describes Python and PowerShell scripts that download files in bulk, in one case more than a million."
+  - techniqueId: "T1070.008"
+    techniqueName: "Clear Mailbox Data"
+    tactic: "Stealth"
     attack-version: "v19"
-    confidence: probable
-    evidence: "Google GTIG reporting describes high-speed scripted exfiltration from Microsoft 365 repositories, including cases involving very large numbers of file access and download events."
-  - techniqueId: "T1059.001"
-    techniqueName: "PowerShell"
-    tactic: "Execution"
+    confidence: "confirmed"
+    evidence: "Google says the group deletes password reset confirmations and security alerts from hacked mailboxes."
+  - techniqueId: "T1657"
+    techniqueName: "Financial Theft"
+    tactic: "Impact"
     attack-version: "v19"
-    confidence: confirmed
-    evidence: "Google GTIG reporting identifies WindowsPowerShell user-agent strings and PowerShell-based direct HTTP requests during UNC6671 data theft operations."
-attributionConfidence: "A3"
-attributionRationale: "Google GTIG, RH-ISAC/Unit 42, and CrowdStrike describe overlapping public tracking names for a financially motivated data-extortion cluster. Public sources support the cluster identity and cybercriminal motivation, but not individual operators or a state sponsor."
+    confidence: "confirmed"
+    evidence: "Google traced payments worth about $10.69 million to 18 BlackFile Bitcoin wallets."
+attributionConfidence: A2
+attributionRationale: "Google tracks the group as UNC6671 and links it to the BlackFile, Redact, Pink, Helix, and Falcon brands. CrowdStrike lists UNC6671, BlackFile, Helix, CL-CRI-1116, and O-UNC-045 as names for its Cordial Spider. No government has named the people behind it in the sources cited."
 reviewStatus: "draft_ai"
 generatedBy: "kernel-k"
 generatedDate: 2026-05-18
@@ -81,6 +100,8 @@ tags:
   - "unc6671"
   - "blackfile"
   - "cordial-spider"
+  - "redact"
+  - "falcon"
   - "data-extortion"
   - "vishing"
   - "sso-phishing"
@@ -88,95 +109,129 @@ tags:
   - "microsoft-365"
   - "okta"
 sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments"
+    publisher: "Google Cloud"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-08-06"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://cloud.google.com/blog/topics/threat-intelligence/blackfile-vishing-extortion-operation"
     publisher: "Google Cloud"
-    publisherType: "vendor"
-    reliability: "R1"
+    publisherType: vendor
+    reliability: R1
     publicationDate: "2026-05-15"
-    accessDate: "2026-05-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://rhisac.org/threat-intelligence/extortion-in-the-enterprise-defending-against-blackfile-attacks/"
     publisher: "RH-ISAC"
-    publisherType: "research"
-    reliability: "R2"
+    publisherType: research
+    reliability: R1
     publicationDate: "2026-04-23"
-    accessDate: "2026-05-18"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.crowdstrike.com/en-us/adversaries/cordial-spider/"
     publisher: "CrowdStrike"
-    publisherType: "vendor"
-    reliability: "R2"
-    publicationDate: "2026-05-18"
-    accessDate: "2026-05-18"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-09"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/news/phishing-resistant-mfa-key-peace-mind"
-    publisher: "CISA"
-    publisherType: "government"
-    reliability: "R1"
-    publicationDate: "2023-04-12"
-    accessDate: "2026-05-18"
+  - url: "https://cyberscoop.com/crowdstrike-cordial-spider-snarky-spider-extortion-attacks/"
+    publisher: "CyberScoop"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.nacionale.com/en/articles/is-falcon-behind-csg-cyberattack-who-is-falcon-extortion-group-leak-site"
+    publisher: "Nacionale"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-12-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.guidepointsecurity.com/blog/characterizing-infrastructure-behavior-falcon-branded-extortion/"
+    publisher: "GuidePoint Security"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-08-18"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-UNC6671 / BlackFile is a financially motivated data-extortion cluster tracked in public reporting by Google Threat Intelligence Group, RH-ISAC with Unit 42, and CrowdStrike. Google tracks the activity as UNC6671 and describes BlackFile as the brand used by the operators during extortion. CrowdStrike tracks the overlapping entity as Cordial Spider and lists UNC6671, BlackFile, O-UNC-045, and CL-CRI-1116 as community identifiers.
+UNC6671 is Google's name for a group that phones employees, tricks them into signing in on a fake page, and then steals their company's cloud data for ransom. It became known in early 2026 under the brand BlackFile. CrowdStrike calls it Cordial Spider and says it has been active since at least October 2025.
 
-The activity centers on voice phishing, single sign-on phishing, and misuse of cloud and SaaS access rather than custom malware. Public reporting describes operators impersonating corporate IT or help desk staff, guiding employees to SSO-themed phishing pages, capturing credentials and MFA responses in real time, and then using compromised accounts to access Microsoft 365, Okta, SharePoint, OneDrive, Salesforce, Zendesk, and related enterprise services.
+The group uses little or no malware. It takes over single sign-on accounts and copies files from Microsoft 365, Salesforce, and similar services. It then demands payment to keep the data private.
 
-Google reported that UNC6671 emerged in early 2026 and had targeted dozens of organizations across North America, Australia, and the United Kingdom. CrowdStrike states that Cordial Spider has performed data theft and extortion since at least October 2025. RH-ISAC and Unit 42 report activity involving data theft and extortion across various industries, with retail and hospitality specifically targeted from February 2026.
+BlackFile announced its shutdown in May 2026, but the attacks did not stop. In August 2026, Google said the same people were probably behind four newer brands, Redact, Pink, Helix, and Falcon, and were still breaking into companies.
 
 ## Notable Campaigns
 
-### 2025-2026 — SaaS-Focused Data Extortion
+### January-April 2026 — BlackFile
 
-CrowdStrike describes Cordial Spider as a financially motivated eCrime adversary conducting data theft and extortion since at least October 2025. The profile identifies the group with community identifiers that include UNC6671, BlackFile, O-UNC-045, and CL-CRI-1116, and states that the adversary uses vishing calls to direct victims to SSO-themed phishing pages.
+Google says the group first sent ransom notes without a brand and adopted the BlackFile name by February 2026. Its leak site opened on February 6. RH-ISAC, an information-sharing group for retail and hospitality, and Unit 42 said those two industries had been targeted since February. Google counted dozens of targets in North America, Australia, and the United Kingdom.
 
-### January-April 2026 — CL-CRI-1116 Retail and Hospitality Activity
+### April-July 2026 — Larger Companies
 
-RH-ISAC and Unit 42 report that CL-CRI-1116 activity first emerged in January 2026 and began actively targeting retail and hospitality organizations in February 2026. That reporting attributes a portion of financially motivated data-theft and extortion incidents to CL-CRI-1116 with moderate confidence and describes overlap with public reporting on BlackFile, UNC6671, and Cordial Spider.
+Google says the group moved to large companies in manufacturing, real estate, healthcare, and insurance in April and May. Technology, transportation, and hospitality companies followed in June. In July, the focus was on private equity firms, law firms, and rating agencies.
 
-### May 2026 — Google GTIG BlackFile Assessment
+### May-August 2026 — New Brands
 
-Google GTIG reported in May 2026 that UNC6671 operates under the BlackFile brand and targets Microsoft 365 and Okta infrastructure through vishing and adversary-in-the-middle credential theft. Google assessed UNC6671 as independent from ShinyHunters despite at least one instance in which the operators co-opted the ShinyHunters brand for credibility during extortion.
-
-Google also reported that the BlackFile data leak site went offline in late April 2026, briefly returned on May 11, 2026 with a message that the operators were shutting down under that name, and was inaccessible at the time of Google's publication. Google framed that shutdown as a possible transition phase rather than proof that the operators had ceased activity.
+The BlackFile site went offline in late April. It returned briefly on May 11 to say that BlackFile was closing "under this name." On June 27, a new site called Redact said it was the successor and claimed that a former partner had hijacked BlackFile. Google traced about $10.69 million paid to 18 BlackFile Bitcoin wallets between January 7 and May 12. Payments continued after the shutdown notice.
 
 ## Technical Capabilities
 
-The public source set describes a human-led, identity-focused intrusion model. Operators place voice calls to targeted employees, commonly using an IT deployment, help desk, MFA enrollment, or passkey migration pretext. During the call, the victim is directed to an SSO-themed phishing page that mirrors the organization's login flow. Google describes this as a live adversary-in-the-middle process in which the actor captures credentials, submits them to the legitimate provider, intercepts or elicits MFA approval, and then registers an attacker-controlled MFA device when possible.
+**The call.** Callers pose as the company's IT staff, often ringing an employee's personal phone. They say the employee must switch to passkeys or update multifactor authentication. The caller then sends the employee to a look-alike sign-in page.
 
-Post-authentication activity focuses on SaaS and cloud data. Google reports access to Microsoft 365 and Okta environments, with follow-on access to SharePoint, OneDrive, Salesforce, Zendesk, and other connected applications. RH-ISAC and Unit 42 report living-off-the-land activity through APIs and legitimate internal resources rather than custom malware.
+**The sign-in.** The fake page passes the password and code to the real service as the victim types them. The attackers then add their own multifactor device to the account, so they can come back.
 
-Google reports scripted exfiltration through Python and PowerShell, including use of Microsoft Graph, python-requests, direct HTTP GET requests to document resource URLs, and reuse of valid session cookies. Google observed user-agent mismatches, such as python-requests or WindowsPowerShell activity paired with client application identifiers that appeared to represent normal Microsoft Office use. RH-ISAC published indicators including the python-requests/2.28.1 user-agent and infrastructure associated with observed activity.
+**The theft.** Scripts written in Python and PowerShell copy files from SharePoint and OneDrive. In one case they took more than a million. Because the scripts reuse a browser session, Microsoft 365 often logs the activity as "FileAccessed" rather than "FileDownloaded." The attackers also delete security alerts from the victim's mailbox.
 
-Extortion activity includes initial unbranded ransom communications, follow-on communications under the BlackFile name, and use of Tox or Session identifiers for negotiations. Google reported that the group generally sought multimillion-dollar demands but could pivot to lower six-figure demands during negotiation, and described pressure tactics that included spam campaigns, threatening voicemails to executives, and swatting threats in severe cases.
+**The demand.** Google says first demands usually ranged from $1 million to more than $3 million, and that the group often accepted 50 to 75 percent less. Where it could track a final payment, the average was about $750,000. The group has also sent threatening voicemails to executives and made false emergency calls that send police to employees, known as swatting.
+
+**Defense.** Google recommends these steps:
+
+- Use phishing-resistant sign-in, such as security keys or passkeys, for every single sign-on account.
+- Allow sign-in only from company-managed devices and trusted networks.
+- Alert when a new multifactor device is added after failed or abandoned prompts.
+- Treat "FileAccessed" events from scripting tools as seriously as downloads.
+- Alert on sign-ins from commercial VPNs or home internet proxies that do not fit the employee.
+
+Staff should also know that IT will not call their personal phone about sign-in changes, and should have a number to call back.
 
 ## Attribution
 
-The cited sources support attribution to a financially motivated cybercriminal cluster. Google GTIG uses the tracking name UNC6671 and assesses that the group operates under the BlackFile brand. CrowdStrike tracks an overlapping entity as Cordial Spider. RH-ISAC and Unit 42 use CL-CRI-1116 for activity that overlaps with public reporting on BlackFile, UNC6671, and Cordial Spider.
+No source cited here names the people behind the group or their country. CrowdStrike lists UNC6671, BlackFile, Helix, CL-CRI-1116, and O-UNC-045 as other names for Cordial Spider. Unit 42 says its CL-CRI-1116 overlaps with these. It assesses with moderate confidence that the attackers are likely linked to The Com, a loose network of cybercriminals. CrowdStrike also calls the group affiliated with The Com.
 
-Public reporting does not identify named operators, a confirmed state sponsor, or a fixed country of origin. RH-ISAC and Unit 42 assess with moderate confidence that the attackers behind CL-CRI-1116 are likely associated with The Com, but that relationship should be treated as a vendor assessment rather than a government-confirmed attribution.
+Google believes one coordinated group most likely runs all five brands. It adds that a split among partners, or shared phishing tools, could also explain the links. GuidePoint Security says Falcon's activity fits UNC6671. The people behind Falcon deny being connected to any brand except Redact, according to the news site Nacionale.
 
-The public source set also distinguishes UNC6671 from ShinyHunters. Google states that UNC6671 has co-opted the ShinyHunters brand in at least one extortion interaction, but assesses the operations as independent based on separate communication channels, domain registration patterns, and the BlackFile data leak site.
+The group has used the name of [ShinyHunters](/threat-actors/shinyhunters/) in at least one threat. Google assesses that the two are independent. They use separate chat accounts, register domains differently, and run separate leak sites.
 
 ## MITRE ATT&CK Profile
 
-T1583.001 - Acquire Infrastructure: Domains: Google and RH-ISAC/Unit 42 reporting describe phishing domains and subdomains used for SSO-themed credential harvesting, including passkey and enrollment naming themes.
+**Resource Development**: Look-alike sign-in domains (T1583.001).
 
-T1566.004 - Phishing: Spearphishing Voice: The activity relies on voice calls in which operators impersonate internal IT or help desk personnel and guide victims through credential and MFA capture.
+**Initial Access**: Phone calls (T1566.004) and stolen cloud accounts (T1078.004).
 
-T1078.004 - Valid Accounts: Cloud Accounts: Compromised SSO accounts are used to access Microsoft 365, Okta, SharePoint, OneDrive, Salesforce, Zendesk, and related enterprise SaaS resources.
+**Credential Access**: Fake pages that relay the sign-in as it happens (T1557).
 
-T1119 - Automated Collection: Google observed scripts used to collect high-value data from SharePoint and OneDrive, including targeted searching for terms associated with sensitive corporate data.
+**Persistence**: The attackers' own multifactor device (T1098.005).
 
-T1020 - Automated Exfiltration: Google reporting describes scripted, high-volume exfiltration and rapid file access or download sequences from Microsoft 365 repositories.
+**Collection**: SharePoint searches (T1213.002) and scripted bulk copying (T1119).
 
-T1059.001 - Command and Scripting Interpreter: PowerShell: Google observed WindowsPowerShell user-agent strings and PowerShell-based direct HTTP requests during data theft operations.
+**Stealth**: Deleted security emails (T1070.008).
+
+**Impact**: Ransom payments (T1657).
 
 ## Sources & References
 
+- [Google Cloud: UNC6671 Rebrands: Multi-Brand Vishing Extortion Targets Financial Services and Enterprise Cloud Environments](https://cloud.google.com/blog/topics/threat-intelligence/unc6671-targets-financial-services-and-enterprise-cloud-environments) — Google Cloud, 2026-08-06
 - [Google Cloud: Welcome to BlackFile: Inside a Vishing Extortion Operation](https://cloud.google.com/blog/topics/threat-intelligence/blackfile-vishing-extortion-operation) — Google Cloud, 2026-05-15
 - [RH-ISAC: Extortion in the Enterprise: Defending Against BlackFile Attacks](https://rhisac.org/threat-intelligence/extortion-in-the-enterprise-defending-against-blackfile-attacks/) — RH-ISAC, 2026-04-23
-- [CrowdStrike: Cordial Spider Adversary Profile](https://www.crowdstrike.com/en-us/adversaries/cordial-spider/) — CrowdStrike, 2026-05-18
-- [CISA: Phishing Resistant MFA is Key to Peace of Mind](https://www.cisa.gov/news-events/news/phishing-resistant-mfa-key-peace-mind) — CISA, 2023-04-12
+- [CrowdStrike: Cordial Spider](https://www.crowdstrike.com/en-us/adversaries/cordial-spider/) — CrowdStrike, 2026-12-09
+- [CyberScoop: Two new extortion crews are speedrunning the Scattered Spider playbook](https://cyberscoop.com/crowdstrike-cordial-spider-snarky-spider-extortion-attacks/) — CyberScoop, 2026-04-30
+- [Nacionale: Is Falcon behind the CSG cyberattack? What we know about the group that listed CSG](https://www.nacionale.com/en/articles/is-falcon-behind-csg-cyberattack-who-is-falcon-extortion-group-leak-site) — Nacionale, 2026-12-21
+- [GuidePoint Security: Bird Watching: Characterizing the Infrastructure and Behavior of Falcon-branded Extortion Operations](https://www.guidepointsecurity.com/blog/characterizing-infrastructure-behavior-falcon-branded-extortion/) — GuidePoint Security, 2026-08-18

@@ -2,59 +2,119 @@
 name: "APT28"
 aliases:
   - "Fancy Bear"
+  - "Forest Blizzard"
   - "STRONTIUM"
+  - "BlueDelta"
   - "Sofacy"
   - "Pawn Storm"
-  - "Forest Blizzard"
   - "Sednit"
+  - "Swallowtail"
   - "IRON TWILIGHT"
   - "Group 74"
+  - "FROZENLAKE"
 affiliation: "Russia (GRU Unit 26165)"
 motivation: "Espionage"
 status: active
 country: "Russia"
-firstSeen: "2007"
-lastSeen: "2025"
+firstSeen: "2004"
+lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Military"
   - "Defense"
-  - "Media"
+  - "Transportation and Logistics"
+  - "Technology"
+  - "Political Organizations"
   - "Energy"
-  - "Think Tanks"
 targetGeographies:
-  - "Global"
-  - "NATO"
-  - "Europe"
-  - "United States"
   - "Ukraine"
+  - "Europe"
+  - "NATO Member States"
+  - "United States"
 tools:
-  - "X-Agent"
-  - "X-Tunnel"
-  - "Zebrocy"
+  - "CHOPSTICK (X-Agent)"
   - "Drovorub"
+  - "LoJax"
   - "Jaguar Tooth"
-  - "CredoMap"
-  - "Computrace"
+  - "HEADLACE"
+  - "HOOKEDGE"
+  - "LAMEHUG"
+  - "COVENANT"
 mitreMappings:
   - techniqueId: "T1566.001"
-    techniqueName: "Phishing: Spearphishing Attachment"
+    techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    notes: "APT28 uses spearphishing emails with malicious attachments as a primary initial access vector."
-  - techniqueId: "T1071.001"
-    techniqueName: "Application Layer Protocol: Web Protocols"
-    tactic: "Command and Control"
-    notes: "Uses HTTP/S for C2 communications across malware families including X-Agent."
-  - techniqueId: "T1588.006"
-    techniqueName: "Obtain Capabilities: Vulnerabilities"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Symantec describes macro-enabled Word documents opened from Outlook at a shipbuilder in July 2026, and MITRE ATT&CK records Office and RAR attachments."
+  - techniqueId: "T1110.003"
+    techniqueName: "Password Spraying"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The May 2025 joint advisory lists password spraying, and MITRE ATT&CK records it."
+  - techniqueId: "T1187"
+    techniqueName: "Forced Authentication"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says crafted Outlook messages made Windows send Net-NTLMv2 hashes to a server the attackers controlled (CVE-2023-23397)."
+  - techniqueId: "T1557"
+    techniqueName: "Adversary-in-the-Middle"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The Justice Department says fake DNS answers let the attackers sit between victims and services such as Outlook Web Access."
+  - techniqueId: "T1584.008"
+    techniqueName: "Network Devices"
     tactic: "Resource Development"
-    notes: "Known for acquiring and exploiting zero-day vulnerabilities such as CVE-2023-23397."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The Justice Department says the group compromised thousands of TP-Link routers."
+  - techniqueId: "T1669"
+    techniqueName: "Wi-Fi Networks"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records first access through open and company Wi-Fi networks."
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Persistence"
-    notes: "Harvests credentials via phishing and credential-stuffing to maintain persistent access."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records use of stolen accounts and default device passwords."
+  - techniqueId: "T1505.003"
+    techniqueName: "Web Shell"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records a modified reGeorg web shell on Outlook Web Access servers."
+  - techniqueId: "T1014"
+    techniqueName: "Rootkit"
+    tactic: "Stealth"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records LoJax, a rootkit that lives in UEFI firmware."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records email collected from Exchange servers."
+  - techniqueId: "T1572"
+    techniqueName: "Protocol Tunneling"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Symantec describes an SSH tunnel from a victim machine to the attackers' server."
+  - techniqueId: "T1071.001"
+    techniqueName: "Web Protocols"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records HTTP and HTTPS control traffic in tools such as CHOPSTICK."
 attributionConfidence: A1
-attributionRationale: "Attributed to GRU Unit 26165 by the U.S. Department of Justice (2018 indictment of 12 officers), corroborated by Five Eyes intelligence agencies and multiple private-sector firms."
+attributionRationale: "In April 2026 the U.S. Justice Department identified GRU Military Unit 26165 with the names APT28, Sofacy Group, Forest Blizzard, Pawn Storm, Fancy Bear, and Sednit. Agencies from the United States and partner countries made the same link in May 2025, and the European Union did so when it sanctioned the unit in October 2020."
 reviewStatus: "under_review"
 generatedBy: "penfold-bot"
 generatedDate: 2026-04-16
@@ -68,89 +128,175 @@ tags:
 sources:
   - url: "https://attack.mitre.org/groups/G0007/"
     publisher: "MITRE ATT&CK"
-    publicationDate: "2025-10-17"
     publisherType: research
     reliability: R1
-    accessDate: "2026-04-16"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.justice.gov/opa/pr/us-charges-russian-gru-officers-international-hacking-and-related-influence-and"
-    publisher: "US Department of Justice"
+  - url: "https://attack.mitre.org/software/S0023/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2024-11-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/justice-department-conducts-court-authorized-disruption-dns-hijacking-network-controlled"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
-    publicationDate: "2018-10-04"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-04-07"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-108a"
-    publisher: "CISA"
+  - url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4193749/nsa-and-others-publish-advisory-warning-of-russian-state-sponsored-cyber-campai/"
+    publisher: "National Security Agency"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2025-05-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://ic3.gov/CSA/2023/230418.pdf"
+    publisher: "UK NCSC"
     publisherType: government
     reliability: R1
     publicationDate: "2023-04-18"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.mandiant.com/resources/apt28-a-window-into-russias-cyber-espionage-operations"
-    publisher: "Mandiant"
+  - url: "https://eur-lex.europa.eu/eli/dec/2020/1537/oj/eng/pdf"
+    publisher: "Council of the European Union"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2020-10-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580"
+    publisher: "German Federal Foreign Office"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2020-05-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/us-charges-russian-gru-officers-international-hacking-and-related-influence-and"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2018-10-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2018-07-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.security.com/threat-intelligence/swallowtail-russia-nato-targets"
+    publisher: "Symantec"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2014-10-27"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-10-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://microsoft.com/en-us/security/blog/2023/03/24/guidance-for-investigating-attacks-using-cve-2023-23397/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-03-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2026/02/apt28-uses-microsoft-office-cve-2026.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2026/10/russian-apt28-breaches-nato-naval.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-10-20"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT28, also tracked as Fancy Bear and Forest Blizzard, is a Russian state-sponsored cyber-espionage group attributed to the **Main Intelligence Directorate (GRU) Unit 26165** of the Russian General Staff. Active since at least 2007, the group conducts strategic intelligence collection operations in support of Russian government interests. APT28 targets government, military, defense, energy, and media organizations worldwide, with a particular focus on NATO member states, the United States, and Ukraine.
+APT28 is a Russian military hacking group, also known as Fancy Bear, Forest Blizzard, and BlueDelta. The United States and its partners identify it as Unit 26165 of the GRU, Russia's military intelligence agency. The unit's formal name is the 85th Main Special Service Center. MITRE ATT&CK dates its activity to at least 2004.
 
-The group combines technical sophistication with information warfare capabilities. APT28 has been responsible for some of the most consequential cyber operations of the past decade, including the 2016 breach of the U.S. Democratic National Committee and sustained campaigns against European political institutions. The group demonstrates advanced capabilities in zero-day exploitation, custom malware development, and credential harvesting at scale.
+The group mostly spies on governments, militaries, and defense companies. It has also stolen and published private material, most famously from the U.S. Democratic Party in 2016.
+
+It remains active. In April 2026, the U.S. Justice Department broke up part of a network of hijacked home and small-office routers that the unit used to steal passwords and email. In October 2026, Symantec reported intrusions at defense companies in two NATO countries, with activity seen as late as September 24.
 
 ## Notable Campaigns
 
-### 2016 -- United States Democratic National Committee (DNC)
+### 2015: German Parliament
 
-APT28 was one of two GRU-linked groups (alongside APT29) that compromised the DNC networks during 2015-2016. The group exfiltrated internal emails and documents, which were subsequently leaked via the "Guccifer 2.0" persona and the DCLeaks platform. A July 2018 U.S. federal indictment named 12 GRU officers and provided technical details of the operation, including the group's use of X-Agent malware and custom data exfiltration tools.
+In April and May 2015, attackers broke into the network of the German parliament, the Bundestag. The European Union says the attack disrupted the network for several days, that a large amount of data was stolen, and that it affected the email accounts of several members and of Chancellor Angela Merkel. A German judge issued an arrest warrant for Dmitriy Badin on April 29, 2020. In October 2020, the EU sanctioned Badin, the head of the GRU, and the unit itself.
 
-### 2015 -- German Bundestag Breach
+### 2016: U.S. Democratic Party
 
-APT28 compromised the German federal parliament (Bundestag) network, exfiltrating at least 16 gigabytes of data including emails from members of parliament. The breach was one of the most significant cyberattacks against European parliamentary infrastructure and led to a German federal arrest warrant for a GRU officer in 2020.
+Attackers broke into the Democratic National Committee and the Democratic Congressional Campaign Committee. Stolen emails and documents appeared on a website called DCLeaks and through an invented persona, Guccifer 2.0. See [the 2016 breach](/incidents/dnc-election-hack-and-leak-2016/).
 
-### 2023 -- Cisco Router Exploitation (Jaguar Tooth)
+### 2014-2018: Sports Bodies, Westinghouse, and the OPCW
 
-In a joint advisory (AA23-108A), CISA and international partners disclosed APT28's deployment of "Jaguar Tooth" malware targeting Cisco IOS routers. The campaign exploited CVE-2017-6742, an SNMP vulnerability, to establish persistent access to network infrastructure and exfiltrate routing configurations and network traffic.
+A U.S. indictment of October 2018 describes attacks on the World Anti-Doping Agency, the U.S. Anti-Doping Agency, and the nuclear company Westinghouse. It also describes an April 2018 trip to The Hague to attack the network of the chemical weapons watchdog, the OPCW. Dutch intelligence stopped that operation.
 
-### 2017-2018 -- Anti-Doping Agency Targeting
+### 2021: Cisco Routers
 
-APT28 targeted the World Anti-Doping Agency (WADA) and related sports organizations following Russia's state-sponsored doping scandal. The group exfiltrated and selectively leaked athlete medical records in an effort to discredit the anti-doping process.
+The group used an old Cisco flaw, CVE-2017-6742, to reach routers in Europe, at U.S. government institutions, and at about 250 victims in Ukraine. On some it installed malware called Jaguar Tooth, which collected device details and allowed access without a password.
+
+### 2022-2025: Outlook Flaw and Supply Lines to Ukraine
+
+Microsoft found signs that the Outlook flaw CVE-2023-23397 was used as early as April 2022. It later named Forest Blizzard as a user of the flaw. A crafted message was enough to leak a password hash, with no click needed.
+
+In May 2025, agencies from several countries said the unit had been targeting logistics and technology companies since at least February 2022. Companies that support Ukraine were a particular focus. The unit also went after internet-connected cameras in Ukraine and nearby countries, probably to watch shipments.
+
+### 2024-2026: Router Hijacking
+
+The Justice Department says that since at least 2024 the unit broke into thousands of TP-Link routers and changed their settings so that the GRU answered their DNS lookups. For chosen targets, it returned false addresses for services such as Outlook Web Access and captured passwords, login tokens, and email. On April 7, 2026, the department announced that the FBI had removed the GRU settings from U.S. routers under a court order. See [the router campaign](/campaigns/frostarmada-soho-dns-hijacking-2026/).
+
+### 2026: Office Flaw and Defense Companies
+
+In late January 2026, three days after Microsoft disclosed the Office flaw CVE-2026-21509, Zscaler saw the group use it against targets in Ukraine, Slovakia, and Romania.
+
+In July 2026, according to Symantec, a booby-trapped Word document gave the group access to a naval shipbuilder in a NATO country. A police agency and a maker of military aircraft engines were also targeted. Symantec linked the attacks to HOOKEDGE, a backdoor that Recorded Future had described in August. It is not known whether data was taken.
 
 ## Technical Capabilities
 
-APT28 maintains a diverse and evolving toolkit of custom malware. Their primary backdoors include **X-Agent** (also known as CHOPSTICK), which provides cross-platform command-and-control, file exfiltration, and keystroke logging capabilities across Windows, Linux, macOS, iOS, and Android. **X-Tunnel** provides encrypted network tunneling for data exfiltration.
-
-The group develops purpose-built tools for specific operational requirements. **Zebrocy** serves as a high-volume reconnaissance tool deployed through spearphishing campaigns, available in Delphi, AutoIt, C++, C#, and Go variants. **Drovorub**, disclosed by NSA/FBI in 2020, is a Linux rootkit providing persistent access to compromised systems. **CredoMap** is a browser credential-harvesting tool used in campaigns targeting Ukrainian organizations.
-
-APT28 possesses advanced zero-day exploitation capabilities. The group has leveraged vulnerabilities in Microsoft Outlook (CVE-2023-23397), Adobe Flash, Microsoft Office, and network infrastructure products before patches were available. Their C2 infrastructure relies on compromised servers, fast-flux DNS, and legitimate cloud services to evade detection.
+- **Passwords first.** The group sends phishing email, guesses common passwords across many accounts, and steals password hashes. It then logs in with real accounts.
+- **Other people's equipment.** It works through hijacked home and office routers. MITRE ATT&CK also records break-ins through nearby Wi-Fi networks.
+- **Its own malware.** CHOPSTICK, also called X-Agent, records keystrokes and takes screenshots on Windows and Linux. Other tools include Drovorub, LoJax, and HEADLACE.
+- **Ordinary tools.** In 2026 it ran commands through a hidden Edge browser window, passed them through the public service webhook.site, and opened a tunnel into the network with standard SSH software.
 
 ## Attribution
 
-Attribution of APT28 to the Russian GRU is supported by government indictments and multi-agency intelligence assessments. In July 2018, a U.S. federal grand jury indicted 12 Russian military intelligence officers of GRU Unit 26165, providing detailed evidence of the group's infrastructure, operational security measures, and coordination. A separate October 2018 indictment named seven GRU officers for operations targeting anti-doping agencies and the Organisation for the Prohibition of Chemical Weapons (OPCW).
+The attribution to GRU Unit 26165 is official. The U.S. Justice Department, U.S. and allied security agencies, and the European Union all equate the unit with APT28.
 
-Five Eyes intelligence agencies have issued multiple joint advisories attributing APT28 activity to the GRU. Technical indicators including malware code similarities, infrastructure reuse, and operational patterns have been independently corroborated by Mandiant, CrowdStrike, ESET, and Microsoft. The strategic alignment of APT28 targets with Russian foreign policy objectives provides further contextual support for the attribution.
+Two U.S. indictments name members of the unit. The first, of July 13, 2018, charged 12 GRU officers from Units 26165 and 74455 over the 2016 election hacking. The second, of October 4, 2018, charged seven GRU officers over the attacks on sports bodies, Westinghouse, and the OPCW. Three of them, Ivan Yermakov, Artem Malyshev, and Dmitriy Badin, are named in both. The charges are allegations, and all of the defendants are presumed innocent unless proven guilty.
+
+Unit 74455 is a different part of the GRU, tracked as [Sandworm](/threat-actors/sandworm/). [APT29](/threat-actors/apt29/) belongs to another agency, the SVR.
 
 ## MITRE ATT&CK Profile
 
-APT28 employs a broad range of techniques across the ATT&CK framework.
+- **Getting in:** phishing attachments (T1566.001), Wi-Fi networks (T1669), password spraying (T1110.003), and forced logins that leak hashes (T1187).
+- **Infrastructure:** hijacked routers (T1584.008) used to intercept traffic (T1557).
+- **Staying in:** stolen accounts (T1078), web shells (T1505.003), and a firmware rootkit (T1014).
+- **Collection and control:** mail taken from Exchange servers (T1114.002), web traffic for control (T1071.001), and SSH tunnels (T1572).
 
-**Initial Access**: The group relies on spearphishing with malicious attachments (T1566.001) and exploitation of public-facing applications (T1190), including VPN appliances and web-facing email servers. They have also used valid accounts obtained through credential harvesting (T1078).
-
-**Execution and Persistence**: APT28 uses command and scripting interpreters (T1059), scheduled tasks (T1053), and registry run keys (T1547.001) for execution and persistence. On Linux systems, Drovorub uses kernel modules for rootkit-level persistence.
-
-**Defense Evasion**: The group employs indicator removal (T1070), timestomping, process injection, and delayed activation periods to evade host-based defenses.
-
-**Command and Control**: HTTP/S-based C2 (T1071.001) is the primary channel, with communications designed to mimic legitimate web traffic. The group also uses DNS tunneling (T1071.004) and encrypted channels through custom protocols.
-
-**Exfiltration**: Data is staged in compressed archives and exfiltrated over the C2 channel (T1041) or through alternative protocols including email (T1048).
+The Justice Department advises router owners to replace devices that no longer get updates, install the latest firmware, check that the DNS servers in the settings are legitimate, and keep remote management off the internet.
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT28 Group Profile](https://attack.mitre.org/groups/G0007/) -- MITRE ATT&CK
-- [US DOJ: Charges Against Russian GRU Officers](https://www.justice.gov/opa/pr/us-charges-russian-gru-officers-international-hacking-and-related-influence-and) -- US Department of Justice, 2018-10-04
-- [CISA: Advisory AA23-108A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-108a) -- CISA, 2023-04-18
-- [Mandiant: APT28 - A Window into Russia's Cyber Espionage Operations](https://www.mandiant.com/resources/apt28-a-window-into-russias-cyber-espionage-operations) -- Mandiant, 2014-10-27
+- [MITRE ATT&CK: APT28 (G0007)](https://attack.mitre.org/groups/G0007/) — MITRE ATT&CK, 2026-07-31
+- [MITRE ATT&CK: CHOPSTICK (S0023)](https://attack.mitre.org/software/S0023/) — MITRE ATT&CK, 2024-11-17
+- [U.S. Department of Justice: Justice Department Conducts Court-Authorized Disruption of DNS Hijacking Network Controlled by a Russian Military Intelligence Unit](https://www.justice.gov/opa/pr/justice-department-conducts-court-authorized-disruption-dns-hijacking-network-controlled) — U.S. Department of Justice, 2026-04-07
+- [National Security Agency: NSA and Others Publish Advisory Warning of Russian State-sponsored Cyber Campaign Targeting Western Logistics and Technology Entities](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4193749/nsa-and-others-publish-advisory-warning-of-russian-state-sponsored-cyber-campai/) — National Security Agency, 2025-05-21
+- [UK NCSC: APT28 Exploits Known Vulnerability to Carry Out Reconnaissance and Deploy Malware on Cisco Routers](https://ic3.gov/CSA/2023/230418.pdf) — UK NCSC, 2023-04-18
+- [Council of the European Union: Council Decision (CFSP) 2020/1537](https://eur-lex.europa.eu/eli/dec/2020/1537/oj/eng/pdf) — Council of the European Union, 2020-10-22
+- [German Federal Foreign Office: Federal Foreign Office on the Hacker Attack on the German Bundestag](https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580) — German Federal Foreign Office, 2020-05-28
+- [U.S. Department of Justice: U.S. Charges Russian GRU Officers with International Hacking and Related Influence and Disinformation Operations](https://www.justice.gov/opa/pr/us-charges-russian-gru-officers-international-hacking-and-related-influence-and) — U.S. Department of Justice, 2018-10-04
+- [U.S. Department of Justice: Grand Jury Indicts 12 Russian Intelligence Officers for Hacking Offenses Related to the 2016 Election](https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election) — U.S. Department of Justice, 2018-07-13
+- [Symantec: Swallowtail: Russian Espionage Group Targets Defense Firms in Two NATO Countries](https://www.security.com/threat-intelligence/swallowtail-russia-nato-targets) — Symantec, 2026-10-20
+- [Microsoft: Guidance for Investigating Attacks Using CVE-2023-23397](https://microsoft.com/en-us/security/blog/2023/03/24/guidance-for-investigating-attacks-using-cve-2023-23397/) — Microsoft, 2023-03-24
+- [The Hacker News: APT28 Uses Microsoft Office CVE-2026-21509 in Espionage-Focused Malware Attacks](https://thehackernews.com/2026/02/apt28-uses-microsoft-office-cve-2026.html) — The Hacker News, 2026-02-03
+- [The Hacker News: Russian APT28 Breaches NATO Naval Shipbuilder in NATO Country, Deploys New Reflective Loader](https://thehackernews.com/2026/10/russian-apt28-breaches-nato-naval.html) — The Hacker News, 2026-10-20

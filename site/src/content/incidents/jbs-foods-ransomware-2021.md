@@ -14,7 +14,9 @@ generatedBy: dangermouse-bot
 generatedDate: 2026-04-16
 cves: []
 relatedSlugs:
+  - "revil-sodinokibi"
   - "kaseya-vsa-supply-chain-attack-2021"
+  - "colonial-pipeline-darkside-ransomware-2021"
 tags:
   - ransomware
   - revil
@@ -24,150 +26,171 @@ tags:
   - russia
   - meat-processing
 sources:
-  - url: "https://www.fbi.gov/news/press-releases/fbi-statement-on-jbs-cyberattack"
-    publisher: "FBI"
+  - url: "https://docs.house.gov/meetings/GO/GO00/20211116/114235/HHRG-117-GO00-20211116-SD005.pdf"
+    publisher: "U.S. House Committee on Oversight and Reform"
     publisherType: government
     reliability: R1
-    publicationDate: "2021-06-02"
-    accessDate: "2026-04-16"
+    publicationDate: "2021-11-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.whitehouse.gov/briefing-room/statements-releases/2021/06/02/statement-by-nsc-spokesperson-emily-horne-on-the-jbs-cybersecurity-attack/"
-    publisher: "The White House"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2021-06-02"
-    accessDate: "2026-04-16"
+  - url: "https://securityscorecard.com/blog/jbs-ransomware-attack-started-in-march/"
+    publisher: "SecurityScorecard"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2021-06-08"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.reuters.com/technology/jbs-paid-11-mln-response-ransomware-attack-2021-06-09/"
+  - url: "https://therecord.media/fbi-jbs-ransomware-attack-was-carried-out-by-revil/"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-06-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.cbsnews.com/news/jbs-ransom-11-million"
+    publisher: "CBS News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-06-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.grainews.ca/daily/jbs-says-all-facilities-operating-after-weekend-cyberattack"
     publisher: "Reuters"
     publisherType: media
     reliability: R2
-    publicationDate: "2021-06-09"
-    accessDate: "2026-04-16"
+    publicationDate: "2021-06-04"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-287a"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2021-10-14"
-    accessDate: "2026-04-16"
+  - url: "https://www.thepoultrysite.com/news/2021/06/us-says-ransomware-attack-on-jbs-likely-came-from-russia"
+    publisher: "The Poultry Site"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-06-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2026/04/bka-identifies-revil-leaders-behind-130.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/revil-cybercrime-gang-members-released-russia"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-06-24"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1486
-    techniqueName: "Data Encrypted for Impact"
-    tactic: "Impact"
-    notes: "REvil ransomware encrypted critical systems across JBS meat processing operations worldwide."
-  - techniqueId: T1490
-    techniqueName: "Inhibit System Recovery"
-    tactic: "Impact"
-    notes: "REvil typically deletes volume shadow copies to prevent local recovery of encrypted files."
   - techniqueId: T1078
     techniqueName: "Valid Accounts"
     tactic: "Initial Access"
-    notes: "The FBI assessed that the attackers gained access through compromised credentials."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "A U.S. House committee memo says the attackers got in through an old network administrator account protected only by a weak password."
+  - techniqueId: T1486
+    techniqueName: "Data Encrypted for Impact"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The FBI attributed the attack to the REvil ransomware group, which left ransom notes on JBS systems and offered a decryption tool."
 ---
 
-## Executive Summary
+## Summary
 
-On May 30, 2021, JBS S.A., the world's largest meat processing company, discovered that its IT systems in North America and Australia had been compromised by ransomware. The attack, attributed by the FBI to the REvil (also known as Sodinokibi) ransomware-as-a-service operation based in Russia, forced the temporary shutdown of meat processing plants across the United States, Canada, and Australia.
+On May 30, 2021, the meat company JBS found that ransomware had hit servers supporting its operations in North America and Australia. Plants in the United States, Canada, and Australia stopped work. By June 3, it said every site was running again.
 
-JBS operates facilities that process approximately one-fifth of the U.S. beef supply and a substantial portion of pork and poultry production. The shutdown of operations affected the meat supply chain across North America and Australia, prompting concerns about food supply disruptions and price increases.
+The FBI attributed the attack to REvil, also known as Sodinokibi. On June 9, JBS disclosed that it had paid $11 million in bitcoin, although most of its plants were already working when it paid.
 
-On June 9, 2021, JBS confirmed that it had paid an $11 million ransom in Bitcoin to the attackers. The company stated that the payment was made to mitigate the risk of data exfiltration and to ensure no data was leaked. JBS had restored the majority of its operations from backups by the time the ransom was paid, but made the payment as a precautionary measure. The attack occurred just weeks after the Colonial Pipeline ransomware incident, elevating concerns about ransomware threats to critical infrastructure.
+JBS's U.S. plants process nearly a quarter of the country's beef, according to Reuters. A U.S. House committee later found that the attackers had entered through an old administrator account with a weak password.
 
 ## Technical Analysis
 
-The REvil ransomware operation functioned as a ransomware-as-a-service (RaaS) model, in which core developers maintained the ransomware code and infrastructure while affiliates conducted the actual intrusion operations. The affiliate responsible for the JBS attack gained initial access to the company's network through compromised credentials, according to the FBI's assessment.
+Little has been published about the malware used at JBS. What is known about the intrusion comes mainly from the committee's November 2021 memo. The attackers used an old network administrator account that had never been switched off.
 
-REvil ransomware employs a hybrid encryption approach. The malware generates a unique AES session key for each file, encrypts the file contents with AES, then encrypts the AES key with an RSA public key embedded in the malware. This approach ensures that decryption requires the attacker's private RSA key. The ransomware is typically configured to avoid encrypting system files and executables, ensuring that the encrypted system remains bootable and the victim can read the ransom note.
+JBS said the attackers did not reach its encrypted backup servers. That helped it restore systems quickly.
 
-Prior to deploying the ransomware payload, the attackers likely conducted network reconnaissance, privilege escalation, and lateral movement to identify and access critical systems across JBS's operational infrastructure. REvil affiliates commonly disable endpoint security tools and delete volume shadow copies before executing encryption to maximize impact and prevent local recovery.
-
-The attack affected JBS's IT infrastructure supporting meat processing operations in the United States, Canada, and Australia. The company's Brazilian operations were not affected. JBS took systems offline as a containment measure and engaged incident response firms and law enforcement.
+SecurityScorecard, which studied internet traffic from outside the company, saw signs of the operation from February 2021. It reported that more than 45 GB moved from JBS's Australian network to the file-sharing site Mega between March and late May, and it found leaked logins of Australian employees. It said the exact way in was unknown. This was an outside estimate. The sources reviewed contain no confirmation from JBS that data was taken.
 
 ## Attack Chain
 
-### Stage 1: Initial Access
+### Stage 1: Access
 
-The attackers gained access to JBS's network using compromised credentials. The specific mechanism for obtaining these credentials has not been publicly disclosed.
+The attackers signed in with the old administrator account.
 
-### Stage 2: Reconnaissance and Lateral Movement
+### Stage 2: Encryption and Ransom Note
 
-The attackers mapped JBS's network infrastructure, identified critical servers supporting meat processing operations, and escalated privileges to gain domain administrator access.
+Ransom notes appeared on JBS systems on May 30 and 31. The attackers wrote that they had the company's data and would publish it if JBS did not answer within three days.
 
-### Stage 3: Security Tool Disablement
+### Stage 3: Negotiation
 
-Prior to ransomware deployment, the attackers disabled endpoint detection tools and deleted backup mechanisms including volume shadow copies to prevent recovery.
+REvil first asked for $22.5 million and said the price would double after a deadline. The two sides agreed on $11 million.
 
-### Stage 4: Ransomware Deployment
+### Stage 4: After Payment
 
-REvil ransomware was deployed across JBS's IT infrastructure in the United States, Canada, and Australia, encrypting servers and workstations supporting meat processing operations.
-
-### Stage 5: Ransom Demand and Negotiation
-
-The attackers demanded a ransom payment in cryptocurrency. JBS engaged in negotiations and ultimately paid $11 million in Bitcoin.
+The attackers had promised proof that they had deleted the stolen data. The committee found that they never provided it.
 
 ## Impact Assessment
 
-The attack forced the temporary suspension of meat processing operations at JBS facilities across the United States, Canada, and Australia. In the United States, JBS operates facilities that account for approximately 20% of the nation's beef processing capacity, along with substantial pork and poultry processing.
+JBS's Australian operations shut down on May 31. Union officials said cattle slaughter stopped at all of the company's U.S. plants on June 1. A beef plant in Brooks, Alberta, canceled shifts. Operations in Brazil were not affected, according to the company.
 
-The disruption lasted approximately four days before the majority of operations were restored from backups. During this period, the USDA and White House monitored the situation for potential food supply impacts. Wholesale meat prices experienced temporary increases due to reduced processing capacity.
+JBS said its U.S. business and its poultry company, Pilgrim's Pride, lost less than one day's worth of food production.
 
-JBS reported paying an $11 million ransom in Bitcoin to the REvil operators. The company stated that the majority of its operations were already restored from backups at the time of payment, and the ransom was paid primarily to prevent potential data leakage and to protect customers.
+JBS USA's chief executive, Andre Nogueira, said the company paid to prevent any risk to its customers. JBS told the committee that it wanted to avoid unforeseen problems and make sure no data was taken.
 
-The attack, coming weeks after the Colonial Pipeline incident, prompted the Biden administration to elevate ransomware to a national security priority. President Biden raised the issue of ransomware attacks originating from Russian territory during a summit with Russian President Vladimir Putin in June 2021.
+## Attribution
 
-## Historical Context
+On June 2, 2021, the FBI said it had attributed the attack to REvil and Sodinokibi and was working to bring those responsible to justice. A day earlier, the White House said JBS had told it that the attack came from a criminal organization probably based in Russia. It added that it was in contact with the Russian government.
 
-The FBI attributed the JBS attack to the REvil (Sodinokibi) ransomware operation in a statement published on June 2, 2021. REvil was a Russian-speaking ransomware-as-a-service group that had been active since April 2019 and was responsible for numerous high-profile ransomware attacks.
-
-The White House confirmed the attribution and stated that the ransomware attack was conducted by a criminal organization likely based in Russia. The National Security Council engaged directly with the Russian government to convey that responsible states do not harbor ransomware criminals.
-
-In January 2022, Russia's Federal Security Service (FSB) announced the arrest of 14 individuals associated with the REvil ransomware operation, following a request from U.S. law enforcement. The arrests included the seizure of funds, cryptocurrency, and computer equipment. This represented an unusual instance of Russian law enforcement action against ransomware operators.
+The sources reviewed do not show that anyone has been charged specifically over the JBS attack. In early 2022, Russia detained 14 people it linked to REvil. In June 2025, a Russian court sentenced four of them to five years over payment card fraud and released them because of time already served. In April 2026, German police named two Russian nationals they suspect of leading REvil and developing its malware. That case concerns 130 attacks in Germany.
 
 ## Timeline
 
 ### 2021-05-30 — Attack Discovered
 
-JBS discovered that its IT systems in North America and Australia had been compromised by ransomware. The company began shutting down affected systems as a containment measure.
+JBS finds the attack on the Sunday of the U.S. Memorial Day weekend.
 
-### 2021-05-31 — Plant Shutdowns
+### 2021-06-01 — U.S. Slaughter Halted
 
-JBS suspended operations at its U.S. beef processing plants and Australian meat operations. The USDA began monitoring the situation.
+Union officials say cattle slaughter has stopped at all JBS plants in the United States. The White House speaks publicly about the attack.
 
-### 2021-06-01 — White House Engagement
+### 2021-06-02 — FBI Attribution
 
-The White House announced that the National Security Council was engaging with the Russian government regarding the attack. The FBI confirmed it was investigating the incident.
+The FBI names REvil.
 
-### 2021-06-02 — FBI Attribution to REvil
+### 2021-06-03 — Operations Restored
 
-The FBI publicly attributed the attack to the REvil ransomware organization and stated it was working to bring the threat actors to justice.
+JBS says all of its sites worldwide are fully operational.
 
-### 2021-06-03 — Operations Resume
+### 2021-06-09 — Ransom Disclosed
 
-JBS announced that the vast majority of its beef, pork, poultry, and prepared food plants were operational, with production restored from backups.
+JBS says it paid $11 million.
 
-### 2021-06-09 — Ransom Payment Disclosed
+### 2021-11-16 — Committee Memo
 
-JBS confirmed paying $11 million in Bitcoin to the attackers, stating the decision was made to mitigate potential risks including data exfiltration.
-
-### 2022-01-14 — REvil Arrests in Russia
-
-Russia's FSB announced the arrest of 14 individuals associated with REvil following a request from U.S. authorities.
+The House Committee on Oversight and Reform publishes its findings.
 
 ## Remediation & Mitigation
 
-The JBS attack reinforced the need for robust backup and recovery capabilities in critical infrastructure environments. JBS was able to restore the majority of operations from backups within days, limiting the operational disruption despite paying the ransom.
+The case points to these steps:
 
-Organizations in the food and agriculture sector should implement comprehensive backup strategies with offline or immutable copies, deploy endpoint detection and response tools across both IT and operational environments, enforce multi-factor authentication on all remote access and privileged accounts, and segment networks between IT systems and operational technology environments.
+- Find and disable accounts that are no longer used, starting with administrator accounts.
+- Require strong passwords and multifactor authentication for all remote and administrator access.
+- Keep encrypted backups that cannot be reached from the main network, and test restoring them.
+- Watch for large, unusual transfers of data out of the network.
+- Decide in advance whom to contact at law enforcement. The committee found that JBS's first email to the FBI went to the wrong person, which delayed a useful reply by several hours.
+- Do not count on payment to get stolen data deleted.
 
-CISA advisory AA21-287A, which specifically addresses BlackMatter and REvil ransomware variants, provides detailed mitigation guidance for organizations facing ransomware threats, including network segmentation, vulnerability management, and incident response planning.
-
-The incident also highlighted the importance of credential security. Organizations should implement credential monitoring services that detect when employee credentials appear in underground markets or breach databases.
+On December 24, 2026, this page removed statements about how the attackers moved through JBS's network, disabled its security tools, and deleted backups, because no source checked supports them. It also corrected how the attackers got in.
 
 ## Sources & References
 
-- [FBI: Statement on JBS Cyberattack](https://www.fbi.gov/news/press-releases/fbi-statement-on-jbs-cyberattack) — FBI, 2021-06-02
-- [White House: Statement on JBS Cybersecurity Attack](https://www.whitehouse.gov/briefing-room/statements-releases/2021/06/02/statement-by-nsc-spokesperson-emily-horne-on-the-jbs-cybersecurity-attack/) — The White House, 2021-06-02
-- [Reuters: JBS Paid $11 Million in Response to Ransomware Attack](https://www.reuters.com/technology/jbs-paid-11-mln-response-ransomware-attack-2021-06-09/) — Reuters, 2021-06-09
-- [CISA: BlackMatter Ransomware Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-287a) — CISA, 2021-10-14
+- [U.S. House Committee on Oversight and Reform: Supplemental Memo on Committee's Investigation into Ransomware](https://docs.house.gov/meetings/GO/GO00/20211116/114235/HHRG-117-GO00-20211116-SD005.pdf) — U.S. House Committee on Oversight and Reform, 2021-11-16
+- [SecurityScorecard: JBS Ransomware Attack Started in March](https://securityscorecard.com/blog/jbs-ransomware-attack-started-in-march/) — SecurityScorecard, 2021-06-08
+- [The Record: FBI: JBS ransomware attack was carried out by REvil](https://therecord.media/fbi-jbs-ransomware-attack-was-carried-out-by-revil/) — The Record, 2021-06-02
+- [CBS News: JBS paid $11 million ransom after cyberattack](https://www.cbsnews.com/news/jbs-ransom-11-million) — CBS News, 2021-06-10
+- [Reuters: JBS says all facilities operating after weekend cyberattack](https://www.grainews.ca/daily/jbs-says-all-facilities-operating-after-weekend-cyberattack) — Reuters, 2021-06-04
+- [The Poultry Site: US says ransomware attack on JBS likely came from Russia](https://www.thepoultrysite.com/news/2021/06/us-says-ransomware-attack-on-jbs-likely-came-from-russia) — The Poultry Site, 2021-06-02
+- [The Hacker News: BKA Identifies REvil Leaders Behind 130 German Ransomware Attacks](https://thehackernews.com/2026/04/bka-identifies-revil-leaders-behind-130.html) — The Hacker News, 2026-04-06
+- [The Record: Russia releases REvil members after convictions for payment card fraud](https://therecord.media/revil-cybercrime-gang-members-released-russia) — The Record, 2025-06-24

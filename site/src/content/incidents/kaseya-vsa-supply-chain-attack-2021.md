@@ -7,16 +7,16 @@ severity: critical
 sector: Technology
 geography: Global
 threatActor: REvil (Sodinokibi)
-attributionConfidence: A2
+attributionConfidence: A1
 reviewStatus: under_review
 confidenceGrade: B
 generatedBy: dangermouse-bot
 generatedDate: 2026-04-16
 cves:
   - CVE-2021-30116
-  - CVE-2021-30119
-  - CVE-2021-30120
-relatedSlugs: []
+relatedSlugs:
+  - revil-sodinokibi
+  - jbs-foods-ransomware-2021
 tags:
   - supply-chain
   - ransomware
@@ -27,166 +27,214 @@ tags:
   - zero-day
   - cve-2021-30116
 sources:
-  - url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-188a
-    publisher: CISA
-    publisherType: government
-    reliability: R1
-    publicationDate: "2021-07-04"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://nvd.nist.gov/vuln/detail/CVE-2021-30116
-    publisher: NIST NVD
-    publisherType: government
-    reliability: R1
-    publicationDate: "2021-07-09"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.huntress.com/blog/rapid-response-kaseya-vsa-mass-msp-ransomware-incident
-    publisher: Huntress
-    publisherType: vendor
-    reliability: R2
-    publicationDate: "2021-07-02"
-    accessDate: "2026-04-16"
-    archived: false
   - url: https://helpdesk.kaseya.com/hc/en-gb/articles/4403440684689-Important-Notice-July-2nd-2021
     publisher: Kaseya
     publisherType: vendor
     reliability: R1
     publicationDate: "2021-07-02"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.fbi.gov/news/press-releases/fbi-statement-on-kaseya
-    publisher: FBI
+  - url: https://www.huntress.com/blog/rapid-response-kaseya-vsa-mass-msp-ransomware-incident
+    publisher: Huntress
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2021-07-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://csirt.divd.nl/2021/07/07/Kaseya-Limited-Disclosure/
+    publisher: Dutch Institute for Vulnerability Disclosure
+    publisherType: research
+    reliability: R1
+    publicationDate: "2021-07-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://csirt.divd.nl/2022/04/04/Kaseya-VSA-Full-Disclosure/
+    publisher: Dutch Institute for Vulnerability Disclosure
+    publisherType: research
+    reliability: R1
+    publicationDate: "2022-04-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://nvd.nist.gov/vuln/detail/CVE-2021-30116
+    publisher: National Vulnerability Database
     publisherType: government
     reliability: R1
-    publicationDate: "2021-07-04"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-08-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://nvd.nist.gov/vuln/detail/CVE-2021-30119
+    publisher: National Vulnerability Database
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-08-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://nvd.nist.gov/vuln/detail/CVE-2021-30120
+    publisher: National Vulnerability Database
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-08-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-11-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/archives/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-05-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://oversightdemocrats.house.gov/sites/evo-subsites/democrats-oversight.house.gov/files/2021-09-29.CBM%20Comer%20to%20Wray-FBI%20re%20Ransomware.pdf
+    publisher: U.S. House Committee on Oversight and Reform
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-09-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.cbsnews.com/news/ransomware-hackers-70-million-revil
+    publisher: CBS News
+    publisherType: media
+    reliability: R2
+    publicationDate: "2021-07-06"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1195.002
-    techniqueName: "Supply Chain Compromise: Compromise Software Supply Chain"
+  - techniqueId: T1190
+    techniqueName: Exploit Public-Facing Application
     tactic: Initial Access
-    notes: REvil exploited Kaseya VSA zero-days to push ransomware through MSP management infrastructure
-  - techniqueId: T1486
-    techniqueName: "Data Encrypted for Impact"
-    tactic: Impact
-    notes: REvil ransomware encrypted files on downstream customer systems
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Huntress describes attackers exploiting internet-facing VSA servers through an authentication bypass, a file upload, and SQL injection."
+  - techniqueId: T1199
+    techniqueName: Trusted Relationship
+    tactic: Initial Access
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The ransomware reached businesses through the VSA servers of the service providers that managed their computers."
   - techniqueId: T1059.001
-    techniqueName: "Command and Scripting Interpreter: PowerShell"
+    techniqueName: PowerShell
     tactic: Execution
-    notes: PowerShell used to disable Windows Defender before deploying ransomware payload
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Huntress published the PowerShell command that turned off Microsoft Defender protections."
+  - techniqueId: T1486
+    techniqueName: Data Encrypted for Impact
+    tactic: Impact
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The attack encrypted files on computers managed through VSA."
 ---
 
-## Executive Summary
+## Summary
 
-On 2 July 2021, the REvil (Sodinokibi) ransomware group executed a supply chain attack against Kaseya VSA, a remote monitoring and management (RMM) platform used by managed service providers (MSPs) worldwide. By exploiting a chain of zero-day vulnerabilities in the Kaseya VSA on-premises server, the attackers bypassed authentication and injected a malicious update that deployed REvil ransomware to the endpoints managed by each compromised MSP.
+On July 2, 2021, criminals used flaws in Kaseya VSA to spread REvil ransomware, also called Sodinokibi. VSA is software that IT service providers use to manage their customers' computers. The attackers broke into providers' VSA servers and sent the ransomware out as a fake update.
 
-The attack affected approximately 60 MSPs and between 800 and 1,500 of their downstream customers. REvil initially demanded $70 million for a universal decryptor, later reducing the demand to $50 million. The attack was timed to coincide with the U.S. Independence Day holiday weekend, when IT staffing levels are typically reduced.
+Kaseya said fewer than 60 of its customers were compromised, all of them running VSA on their own servers. Through them, it estimated, fewer than 1,500 other businesses were hit. In Sweden, the grocery chain Coop closed most of its 800 stores because its cash register supplier was affected.
 
-Kaseya immediately shut down its VSA SaaS service and advised all on-premises VSA customers to power off their servers. The company worked with CISA, the FBI, and third-party security firms to investigate the incident and develop patches. On 22 July 2021, Kaseya obtained a universal decryptor through undisclosed means and began distributing it to affected customers.
+REvil asked for $70 million to unlock every victim. Kaseya got a working decryption tool on July 21 and said it had not paid a ransom. A Ukrainian man charged over the attack was sentenced to 13 years and seven months in a U.S. prison in 2024.
 
 ## Technical Analysis
 
-The attack exploited three zero-day vulnerabilities in Kaseya VSA on-premises servers: CVE-2021-30116 (authentication bypass via credential leak in API endpoint), CVE-2021-30119 (cross-site scripting in the web interface), and CVE-2021-30120 (two-factor authentication bypass).
+Huntress found that the attackers used three weaknesses in sequence on each VSA server. An authentication bypass gave them a session. A flaw let them upload files. SQL injection then ran their code.
 
-The Dutch Institute for Vulnerability Disclosure (DIVD) had discovered several of these vulnerabilities and reported them to Kaseya before the attack. Kaseya was in the process of developing patches when REvil independently discovered and weaponized the vulnerabilities.
+The Dutch Institute for Vulnerability Disclosure (DIVD) had found seven flaws in VSA in early April 2021 and reported them to Kaseya on April 6. Kaseya had fixed some of them and was working on the rest when the attack came. DIVD said on July 7 that the attackers had used two flaws, one of which it had already reported.
 
-The attack chain began with an unauthenticated request to the Kaseya VSA API that leaked administrative credentials. Using these credentials, the attackers uploaded a malicious agent update package to the VSA server. The VSA platform's agent update mechanism — designed to push legitimate management software to endpoints — was used to distribute the REvil ransomware payload.
+The U.S. National Vulnerability Database lists CVE-2021-30116 as exploited in July 2021. The flaw exposed a login for the VSA agent on a public download page. The database rates it 9.8 out of 10. CISA added it to its catalog of exploited vulnerabilities on November 3, 2021.
 
-On managed endpoints, the malicious update triggered a PowerShell command that disabled Windows Defender's real-time monitoring and then dropped the REvil ransomware DLL. The DLL was side-loaded using a legitimate copy of an older Microsoft Defender binary (MsMpEng.exe), a technique that exploited the trust relationship between the endpoint and the management platform.
-
-The ransomware encrypted files using Salsa20 for bulk data encryption and RSA-2048 for key wrapping. Each infected machine generated a unique encryption key, and the ransom note demanded payment in Monero cryptocurrency.
+Two more of the reported flaws are less clear. CVE-2021-30119 is a cross-site scripting flaw, and CVE-2021-30120 lets someone skip two-factor authentication. CISA data in their records marks both as actively exploited, but neither is in CISA's catalog, and the Huntress and DIVD reports do not say they were used in this attack.
 
 ## Attack Chain
 
-### Stage 1: VSA Server Authentication Bypass
+### Stage 1: VSA Servers
 
-REvil exploited CVE-2021-30116 to bypass authentication on internet-facing Kaseya VSA on-premises servers. The vulnerability exposed administrative credentials through an API endpoint, granting the attackers full access to the VSA management console.
+The attackers exploited VSA servers that were reachable from the internet and uploaded an encoded copy of the ransomware, `agent.crt`.
 
-### Stage 2: Malicious Agent Update Injection
+### Stage 2: Fake Update
 
-Using administrative access, the attackers uploaded a weaponized agent update package to the VSA server. The package contained the REvil ransomware payload, a legitimate Microsoft Defender binary for DLL side-loading, and a PowerShell script to disable endpoint security controls.
+The servers sent out a task called "Kaseya VSA Agent Hot-fix" to the computers they managed.
 
-### Stage 3: Distribution via MSP Infrastructure
+### Stage 3: Defenses Turned Off
 
-The VSA server's built-in agent management functionality pushed the malicious update to all endpoints managed by the compromised MSP. Each MSP's downstream customers received the payload through their trusted management channel.
+On each computer, a PowerShell command switched off Microsoft Defender's real-time protection and other features. Windows' own `certutil` tool then decoded the file into `agent.exe`.
 
-### Stage 4: Endpoint Security Bypass
+### Stage 4: Encryption
 
-On each endpoint, a PowerShell command disabled Windows Defender's real-time monitoring. The legitimate MsMpEng.exe binary was used to side-load the REvil DLL, exploiting DLL search order hijacking to execute the ransomware in the context of a trusted process.
-
-### Stage 5: File Encryption and Ransom Demand
-
-The REvil payload encrypted files on local and network-accessible drives using Salsa20/RSA-2048 encryption. Ransom notes demanded payment in Monero, with amounts varying per victim. The group demanded $70 million for a universal decryptor.
+The program placed an old, genuine Microsoft Defender file, `MsMpEng.exe`, next to a malicious `mpsvc.dll`. The genuine file loaded the malicious one, which encrypted the computer. The attackers timed this to happen everywhere at 16:30 UTC.
 
 ## Impact Assessment
 
-The Kaseya VSA attack affected approximately 60 MSPs and between 800 and 1,500 downstream organizations across at least 17 countries. The attack represented one of the largest single ransomware events by victim count.
+CBS News reported victims in at least 17 countries. The attack came at the start of the July 4 holiday weekend, when many U.S. offices had few staff. Ransom demands ranged from $45,000 for most victims to $5 million for larger ones.
 
-Coop Sweden, a grocery chain with 800 stores, was forced to close most locations for nearly a week after its payment systems were encrypted through its MSP. Schools in New Zealand, accounting firms in the United States, and IT service providers across Europe were among the affected organizations.
+Kaseya shut down its cloud service as a precaution but found no sign that cloud customers were compromised. The service was fully restored on July 12.
 
-REvil's initial $70 million universal decryptor demand was the largest known ransomware demand at the time. Individual ransom demands ranged from $45,000 to $5 million based on the perceived size of each victim organization.
+In September 2021, leaders of a U.S. House committee asked the FBI to explain reports that it had held a decryption tool for nearly three weeks while it planned to disrupt the attackers. The letter says REvil's platform then reportedly went offline.
 
-On 13 July 2021, REvil's infrastructure went offline, and its dark web sites became unreachable. On 22 July, Kaseya announced it had obtained a universal decryptor and began distributing it to affected customers through Emsisoft. The source of the decryptor was not publicly disclosed, though media reports indicated it may have been obtained through law enforcement channels.
+## Attribution
 
-In November 2021, the U.S. Department of Justice announced the arrest of Ukrainian national Yaroslav Vasinskyi and the seizure of $6.1 million in ransom proceeds from Russian national Yevgeniy Polyanin, both alleged REvil affiliates connected to the Kaseya attack.
+Huntress said on the day of the attack that it strongly believed a REvil affiliate was responsible.
 
-## Historical Context
+On November 8, 2021, the U.S. Justice Department announced charges against Yaroslav Vasinskyi, a Ukrainian arrested in Poland on October 8, over the Kaseya attack. Vasinskyi later pleaded guilty to an 11-count indictment and was sentenced on May 1, 2024, with an order to pay more than $16 million. The department said Vasinskyi took part in more than 2,500 REvil attacks.
 
-The REvil (Sodinokibi) ransomware-as-a-service operation claimed responsibility for the Kaseya attack on its dark web blog on 4 July 2021. REvil operated as a Russian-language ransomware affiliate program, providing ransomware tools and infrastructure to affiliates who conducted attacks and shared ransom proceeds with the REvil operators.
-
-The FBI attributed the attack to REvil in a joint advisory with CISA published on 4 July 2021. In November 2021, Europol and the FBI arrested Yaroslav Vasinskyi, a Ukrainian national, at the Polish border in connection with the Kaseya attack. Vasinskyi was extradited to the United States and charged under the Computer Fraud and Abuse Act.
-
-U.S. President Biden raised the Kaseya attack in a phone call with Russian President Putin on 9 July 2021, warning that the U.S. would take action against ransomware groups operating from Russian territory. REvil's infrastructure went offline shortly thereafter on 13 July, though the extent of Russian government involvement in the takedown remains unclear.
+The same 2021 announcement covered the seizure of $6.1 million linked to Yevgeniy Polyanin, a Russian. Polyanin is charged over other REvil attacks, including attacks in Texas in 2019, and not over Kaseya. Polyanin is presumed innocent unless proven guilty.
 
 ## Timeline
 
-### 2021-07-02 — REvil Attacks Kaseya VSA
+### 2021-04-06 — Flaws Reported
 
-REvil exploited zero-day vulnerabilities in Kaseya VSA on-premises servers, distributing ransomware to downstream MSP customers. The attack was timed for the U.S. Independence Day weekend.
+DIVD reports its findings to Kaseya.
 
-### 2021-07-02 — Kaseya Shuts Down VSA
+### 2021-07-02 — Attack
 
-Kaseya shut down its VSA SaaS platform and advised on-premises customers to immediately power off their VSA servers.
+Ransomware spreads through VSA servers. Kaseya tells customers to turn off their servers.
 
-### 2021-07-04 — CISA and FBI Issue Joint Advisory
+### 2021-07-11 — Patch Released
 
-CISA published advisory AA21-188A with indicators of compromise and mitigation guidance for affected organizations.
+Kaseya releases VSA 9.5.7a. Huntress confirms that it blocks the attack.
 
-### 2021-07-04 — REvil Demands $70 Million
+### 2021-07-21 — Decryption Tool
 
-REvil posted on its dark web blog claiming responsibility and demanding $70 million in Bitcoin for a universal decryptor.
+Kaseya obtains the tool from a third party and announces it the next day.
 
-### 2021-07-09 — Kaseya Releases Patches
+### 2021-11-08 — Charges Announced
 
-Kaseya released VSA version 9.5.7a, patching the three zero-day vulnerabilities exploited in the attack.
+The U.S. Justice Department announces charges over the attack.
 
-### 2021-07-13 — REvil Infrastructure Goes Offline
+### 2024-05-01 — Sentence
 
-All REvil dark web sites and infrastructure went offline without public explanation.
-
-### 2021-07-22 — Universal Decryptor Obtained
-
-Kaseya announced it had obtained a universal decryptor from an undisclosed third party and began distributing it to affected customers.
-
-### 2021-11-08 — DOJ Announces Arrests
-
-The U.S. Department of Justice announced the arrest of Yaroslav Vasinskyi and the seizure of $6.1 million from Yevgeniy Polyanin in connection with REvil operations.
+Vasinskyi is sentenced in Texas.
 
 ## Remediation & Mitigation
 
-MSPs should ensure RMM platforms are patched to the latest available version and restrict management console access to trusted networks. Internet-facing RMM servers should be protected with network-level access controls, multi-factor authentication, and web application firewalls.
+Version 9.5.7a fixed CVE-2021-30116. It dates from July 2021, and several updates followed within weeks, so anyone running VSA should be on a current, supported version.
 
-MSPs should implement network segmentation between their management infrastructure and customer environments to limit the blast radius of a management platform compromise. Agent update mechanisms should be monitored for anomalous behavior, including unexpected update sizes, unusual deployment schedules, and modifications to security configurations.
+Lessons that apply to any remote management software:
 
-Downstream organizations using MSP services should establish contractual requirements for MSP security practices, including vulnerability management timelines, incident notification procedures, and security audit rights.
+- Do not expose the management server to the whole internet. Allow only known addresses or a VPN.
+- Require multifactor authentication for every administrator.
+- Alert when a management tool turns off security software or sends the same task to every computer.
+- Avoid broad antivirus exclusions for the tool's working folders.
+- Businesses that use a service provider should keep their own offline backups.
 
-Endpoint detection and response (EDR) solutions should monitor for indicators of RMM-based attacks, including DLL side-loading from management agent directories, PowerShell commands disabling security products, and unusual file encryption activity following management platform updates.
+Huntress published file hashes and other technical indicators in the report listed below.
+
+On December 24, 2026, this page corrected the patch date from July 9 to July 11, 2021. It also stopped stating as fact that CVE-2021-30119 and CVE-2021-30120 were used in the attack.
 
 ## Sources & References
 
-- [CISA: Advisory AA21-188A — Kaseya VSA Supply Chain Ransomware Attack](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-188a) — CISA, 2021-07-04
-- [NIST NVD: CVE-2021-30116](https://nvd.nist.gov/vuln/detail/CVE-2021-30116) — NIST NVD, 2021-07-09
-- [Huntress: Rapid Response — Kaseya VSA Mass MSP Ransomware Incident](https://www.huntress.com/blog/rapid-response-kaseya-vsa-mass-msp-ransomware-incident) — Huntress, 2021-07-02
-- [Kaseya: Important Notice — July 2nd, 2021](https://helpdesk.kaseya.com/hc/en-gb/articles/4403440684689-Important-Notice-July-2nd-2021) — Kaseya, 2021-07-02
-- [FBI: Statement on Kaseya](https://www.fbi.gov/news/press-releases/fbi-statement-on-kaseya) — FBI, 2021-07-04
+- [Kaseya: Important Notice July 2nd, 2021](https://helpdesk.kaseya.com/hc/en-gb/articles/4403440684689-Important-Notice-July-2nd-2021) — Kaseya, 2021-07-02
+- [Huntress: Rapid Response: Mass MSP Ransomware Incident](https://www.huntress.com/blog/rapid-response-kaseya-vsa-mass-msp-ransomware-incident) — Huntress, 2021-07-02
+- [Dutch Institute for Vulnerability Disclosure: Kaseya VSA Limited Disclosure](https://csirt.divd.nl/2021/07/07/Kaseya-Limited-Disclosure/) — Dutch Institute for Vulnerability Disclosure, 2021-07-07
+- [Dutch Institute for Vulnerability Disclosure: Kaseya Full Disclosure](https://csirt.divd.nl/2022/04/04/Kaseya-VSA-Full-Disclosure/) — Dutch Institute for Vulnerability Disclosure, 2022-04-04
+- [National Vulnerability Database: CVE-2021-30116](https://nvd.nist.gov/vuln/detail/CVE-2021-30116) — National Vulnerability Database, 2026-08-14
+- [National Vulnerability Database: CVE-2021-30119](https://nvd.nist.gov/vuln/detail/CVE-2021-30119) — National Vulnerability Database, 2026-08-14
+- [National Vulnerability Database: CVE-2021-30120](https://nvd.nist.gov/vuln/detail/CVE-2021-30120) — National Vulnerability Database, 2026-08-14
+- [U.S. Department of Justice: Ukrainian Arrested and Charged with Ransomware Attack on Kaseya](https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya) — U.S. Department of Justice, 2021-11-08
+- [U.S. Department of Justice: Sodinokibi/REvil Affiliate Sentenced for Role in $700M Ransomware Scheme](https://www.justice.gov/archives/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme) — U.S. Department of Justice, 2024-05-01
+- [U.S. House Committee on Oversight and Reform: Letter to FBI Director Wray on Ransomware](https://oversightdemocrats.house.gov/sites/evo-subsites/democrats-oversight.house.gov/files/2021-09-29.CBM%20Comer%20to%20Wray-FBI%20re%20Ransomware.pdf) — U.S. House Committee on Oversight and Reform, 2021-09-29
+- [CBS News: Hackers demand $70 million to end biggest ransomware attack on record](https://www.cbsnews.com/news/ransomware-hackers-70-million-revil) — CBS News, 2021-07-06

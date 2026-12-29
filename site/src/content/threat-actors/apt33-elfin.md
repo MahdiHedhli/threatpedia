@@ -5,7 +5,9 @@ aliases:
   - "Elfin"
   - "HOLMIUM"
   - "Peach Sandstorm"
-affiliation: "Iran (Islamic Revolutionary Guard Corps)"
+  - "Refined Kitten"
+  - "Curious Serpens"
+affiliation: "Iran (Islamic Revolutionary Guard Corps, per Microsoft)"
 motivation: "Espionage"
 status: active
 country: "Iran"
@@ -19,6 +21,8 @@ targetSectors:
   - "Defense"
   - "Government"
   - "Satellite and Communications"
+  - "Education"
+  - "Pharmaceutical"
 targetGeographies:
   - "United States"
   - "Saudi Arabia"
@@ -28,59 +32,65 @@ targetGeographies:
 tools:
   - "TURNEDUP"
   - "DROPSHOT"
-  - "ALFA Shell"
-  - "NANOCORE"
-  - "NETWIRE"
+  - "POWERTON"
+  - "FalseFont"
   - "Tickler"
-  - "AD Explorer"
-  - "AnyDesk"
+  - "ALFA Shell"
+  - "NanoCore"
+  - "NETWIRE"
+  - "LaZagne"
+  - "Mimikatz"
 mitreMappings:
   - techniqueId: "T1110.003"
     techniqueName: "Password Spraying"
     tactic: "Credential Access"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "Microsoft observed Peach Sandstorm conducting high-volume password spray attacks against internet-exposed services as a primary initial access technique in 2024 operations."
-    notes: "Password spraying is used at scale against thousands of organizations to identify valid credentials without triggering account lockout thresholds."
+    evidence: "Microsoft saw the group try common passwords against thousands of organizations from February 2023, and again in April and May 2024."
+  - techniqueId: "T1078.004"
+    techniqueName: "Cloud Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records compromised Office 365 accounts used by the group."
   - techniqueId: "T1566.002"
     techniqueName: "Spearphishing Link"
     tactic: "Initial Access"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "Mandiant documented APT33 spearphishing campaigns using job-themed emails containing malicious HTA links, with domain masquerading to impersonate legitimate aviation and energy sector organizations."
-    notes: "Job-themed lures were used to target employees at aviation manufacturers, energy firms, and related organizations."
+    evidence: "Mandiant described recruitment-themed emails with links to malicious HTML application files."
+  - techniqueId: "T1204.002"
+    techniqueName: "Malicious File"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Unit 42 described FalseFont as a fake job application program that the victim runs."
   - techniqueId: "T1059.001"
     techniqueName: "PowerShell"
     tactic: "Execution"
     attack-version: "v19"
-    confidence: probable
-    evidence: "MITRE ATT&CK documents APT33 use of PowerShell for payload execution and post-compromise activity across multiple intrusion clusters."
-    notes: "PowerShell is used alongside HTA execution for staging and executing additional tooling after initial access."
+    confidence: confirmed
+    evidence: "MITRE ATT&CK records PowerShell used to download files and run scripts."
   - techniqueId: "T1105"
     techniqueName: "Ingress Tool Transfer"
     tactic: "Command and Control"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "Mandiant documented staged delivery of TURNEDUP, DROPSHOT, NANOCORE, and NETWIRE after initial compromise. Microsoft documented Tickler deployment during 2024 operations."
-    notes: "APT33 consistently transfers additional tooling into compromised environments during post-exploitation phases."
+    evidence: "Mandiant described an HTML application file that downloaded a custom backdoor, and Tickler can fetch files from its server."
+  - techniqueId: "T1021.002"
+    techniqueName: "SMB/Windows Admin Shares"
+    tactic: "Lateral Movement"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft described movement over SMB after a European defense organization was compromised."
   - techniqueId: "T1071.001"
     techniqueName: "Web Protocols"
     tactic: "Command and Control"
     attack-version: "v19"
     confidence: confirmed
-    evidence: "Microsoft observed Peach Sandstorm using Azure-hosted infrastructure for HTTP/S-based command-and-control communications during 2024 Tickler operations."
-    notes: "Azure cloud infrastructure used as C2 allows traffic to blend with legitimate cloud service activity."
-  - techniqueId: "T1027.013"
-    techniqueName: "Encrypted/Encoded File"
-    tactic: "Defense Evasion"
-    attack-version: "v19"
-    confidence: probable
-    evidence: "Mandiant described use of encrypted and encoded payloads in APT33 intrusion activity, including DROPSHOT and associated delivery chains."
-    notes: "Encrypted and encoded payloads are used during delivery and execution stages to reduce detection by endpoint and network security controls."
-atlasMappings: []
-framework-mappings: []
+    evidence: "Microsoft described a Tickler sample sending network information to its server in an HTTP POST request."
 attributionConfidence: A2
-attributionRationale: "Mandiant and Microsoft both assess APT33 operates in support of the Iranian government, with Microsoft specifically assessing IRGC direction based on 2024 targeting patterns. No public government indictment has been issued as of the generatedDate."
+attributionRationale: "Mandiant assessed in 2017 that APT33 works at the behest of the Iranian government. Microsoft assesses that Peach Sandstorm, its name for the group, operates on behalf of the Islamic Revolutionary Guard Corps, based on its victims and operational focus."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
@@ -97,79 +107,125 @@ sources:
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2024-04-11"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2024/08/28/peach-sandstorm-deploys-new-custom-tickler-malware-in-long-running-intelligence-gathering-operations/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-08-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://unit42.paloaltonetworks.com/curious-serpens-falsefont-backdoor/"
+    publisher: "Palo Alto Networks Unit 42"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-03-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2023/09/14/peach-sandstorm-password-spray-campaigns-enable-intelligence-collection-at-high-value-targets/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-09-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.security.com/threat-intelligence/elfin-apt33-espionage"
+    publisher: "Symantec"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-03-27"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://cloud.google.com/blog/topics/threat-intelligence/apt33-insights-into-iranian-cyber-espionage/"
     publisher: "Mandiant"
     publisherType: vendor
     reliability: R1
     publicationDate: "2017-09-20"
-    accessDate: "2026-05-13"
-    archived: false
-  - url: "https://www.microsoft.com/en-us/security/blog/2024/08/28/peach-sandstorm-deploys-new-custom-tickler-malware-in-long-running-intelligence-gathering-operations/"
-    publisher: "Microsoft Security"
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2024-08-28"
-    accessDate: "2026-05-13"
-    archived: false
-  - url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-05-13"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT33 (also tracked as Elfin, HOLMIUM, and Peach Sandstorm) is a suspected Iranian state-linked threat actor active since at least 2013. Mandiant assessed that the group works at the behest of the Iranian government, and Microsoft assessed in 2024 that the group operates on behalf of the Islamic Revolutionary Guard Corps (IRGC). The group conducts long-running cyber espionage operations targeting the aviation, aerospace, energy, and petrochemical sectors, with observed activity against organizations in the United States, Saudi Arabia, South Korea, the United Arab Emirates, and Australia.
+APT33 is an Iranian espionage group that has been active since at least 2013. It is also called Elfin, Refined Kitten, and Peach Sandstorm. Its best-known targets are aviation, aerospace, energy, and petrochemical companies. Later reports add defense, satellite, government, education, and pharmaceutical organizations.
+
+Mandiant assessed in 2017 that the group works for the Iranian government. Microsoft goes further and says it operates on behalf of the Islamic Revolutionary Guard Corps (IRGC).
+
+The newest dated activity found in public vendor reports is from July 2024, when Microsoft was still finding the group's Tickler backdoor in victim networks. No vendor report describing a specific APT33 intrusion in 2025 or 2026 was found as of December 24, 2026. Microsoft and MITRE ATT&CK both still track the group.
 
 ## Notable Campaigns
 
-### 2013–2016 — Aviation and Energy Sector Spearphishing
+### 2016-2017 — Aviation and Petrochemical Targets
 
-Mandiant documented APT33 activity beginning in 2013, spanning campaigns against aviation and petrochemical organizations in the United States, Saudi Arabia, and South Korea. The group used spearphishing emails with job-themed lures containing malicious HTA links, and registered domains that masqueraded as legitimate aviation and energy companies. Targets included commercial aviation organizations, aviation manufacturing companies, and upstream energy and petrochemical firms with strategic relevance to Gulf state energy infrastructure.
+Mandiant said that from mid-2016 through early 2017 the group compromised a U.S. aerospace organization, targeted a Saudi conglomerate with aviation holdings, and targeted a South Korean company in oil refining and petrochemicals. Emails with recruitment themes linked to malicious HTML application (.hta) files. The group also registered domains that imitated aviation companies.
 
-### 2024 — Peach Sandstorm Intelligence-Gathering Operations with Tickler
+### 2016-2019 — Saudi Arabia and the United States
 
-Microsoft documented sustained intelligence-gathering activity by Peach Sandstorm through mid-2024 against satellite, communications equipment, oil and gas, federal and state government, education, defense, and space-related sector organizations in the United States, UAE, and Australia. The group conducted password spray attacks against internet-exposed services, used LinkedIn for target reconnaissance and social engineering under the guise of recruitment, and deployed the custom Tickler backdoor against select targets after credential access. Post-compromise activity included SMB-based lateral movement, attempted AnyDesk deployment for persistent access, malicious ZIP file delivery via Microsoft Teams, and use of AD Explorer to enumerate and snapshot Active Directory environments. Azure infrastructure was used for command-and-control.
+Symantec, which calls the group Elfin, counted at least 50 attacked organizations in Saudi Arabia, the United States, and other countries. In February 2019 the group tried to exploit a WinRAR flaw (CVE-2018-20250) against a Saudi chemical company. Symantec said it blocked the attempt.
+
+### 2023 — Password Spraying at Scale
+
+Microsoft saw the group try passwords against thousands of organizations between February and July 2023, with satellite, defense, and pharmaceutical organizations among its main interests. In a small number of cases, it took data. The group also tried to exploit flaws in Zoho ManageEngine (CVE-2022-47966) and Confluence (CVE-2022-26134).
+
+### Late 2023 — FalseFont and Fake Job Applications
+
+Unit 42 described FalseFont, a backdoor disguised as job application software for a U.S. aerospace company. Microsoft had reported its use in December 2023.
+
+### April-July 2024 — Tickler
+
+Microsoft found a new backdoor, Tickler, in attacks on satellite, communications equipment, and oil and gas organizations, and on federal and state government bodies in the United States and the United Arab Emirates. In April and May 2024 the group also sprayed passwords at defense, space, education, and government organizations in the United States and Australia.
 
 ## Technical Capabilities
 
-APT33 maintains a mix of custom malware and commodity tooling. Mandiant documented several custom tools used in earlier operations: **TURNEDUP**, a backdoor delivered through spearphishing campaigns; **DROPSHOT**, a destructive tool with linkage to the SHAPESHIFT wiper family; and **ALFA Shell**, a web shell used for persistent access to internet-facing servers. The group also used commodity remote access tools **NANOCORE** and **NETWIRE** for post-compromise access.
+**Password attacks.** The group tries a few common passwords against many accounts. Microsoft noted the "go-http-client" user agent in this traffic.
 
-In 2024, Microsoft observed deployment of **Tickler**, a custom multi-stage backdoor used in intelligence-gathering operations against high-value targets. Tickler communicates over HTTP/S using Azure-hosted C2 infrastructure. The group used **AD Explorer** to enumerate Active Directory and collect snapshots for offline analysis, and attempted to deploy **AnyDesk** as a persistent remote access mechanism. Microsoft Teams was used as a social engineering delivery channel for malicious ZIP files.
+**Social engineering.** Recruitment lures appear from 2016 onward. Microsoft also described fake LinkedIn profiles of students, developers, and recruiters, used from at least November 2021 to mid-2024.
 
-APT33's initial access tradecraft has evolved from spearphishing to include high-volume password spraying operations against internet-exposed authentication endpoints.
+**Custom malware.** TURNEDUP is a backdoor that moves files, opens a reverse shell, and takes screenshots. FalseFont runs commands, handles files, captures the screen, and steals browser credentials. Tickler lists files, runs commands, and moves files in both directions. Its servers ran in Microsoft Azure subscriptions that the attackers controlled.
+
+**Public tools.** Reports name NanoCore, NETWIRE, LaZagne, and Mimikatz. Mandiant said the group used the phishing module of the ALFA Shell kit to send hundreds of emails in 2016.
+
+**After entry.** Microsoft gave three examples from separate intrusions: movement over SMB at a European defense organization, an attempt to install AnyDesk at a pharmaceutical company, and an Active Directory snapshot taken with AD Explorer at a satellite operator in the Middle East. In the last case, a user had received a malicious ZIP file through Microsoft Teams.
+
+**Links to destructive malware.** DROPSHOT is a dropper tied to the SHAPESHIFT wiper. Mandiant said it had not seen APT33 carry out a destructive attack. Symantec likewise found no evidence that Elfin was behind the Shamoon attacks.
+
+**Defense.** Microsoft advises resetting passwords for accounts targeted by spraying, revoking their session cookies, requiring multifactor authentication, blocking legacy authentication, and protecting AD FS servers as top-tier assets.
 
 ## Attribution
 
-Mandiant assessed in 2017 that APT33 has conducted cyber espionage operations since at least 2013 and that the group works at the behest of the Iranian government, based on the alignment of targeting with Iranian national interests in aviation and energy sectors, infrastructure patterns, and tool development.
+Mandiant based its 2017 assessment on targets that match Iranian state interests and on other evidence, including a developer handle, "xman_1365_x", found in TURNEDUP samples. Open-source reports tie that handle to the Nasr Institute, which is said to be controlled by the Iranian government.
 
-Microsoft assessed in 2024 that Peach Sandstorm is an Iranian state-sponsored threat actor operating on behalf of the Islamic Revolutionary Guard Corps (IRGC), based on targeting patterns consistent with IRGC intelligence collection priorities and sustained operational activity. MITRE ATT&CK associates the group with the aliases APT33, Elfin, HOLMIUM, and Peach Sandstorm.
+Microsoft bases its IRGC assessment on the group's victims and operational focus. Its naming guide equates Peach Sandstorm with HOLMIUM, Refined Kitten, APT33, and Elfin. Unit 42 uses the name Curious Serpens for the same group.
 
-CISA's nation-state cyber actor overview provides broader government context for Iranian cyber operations, while the APT33-specific attribution in this profile remains based on vendor assessments. No public government indictment or formal designation has been identified for APT33 as of 2026-05-13.
+**Correction, December 24, 2026.** Earlier versions of this page called ALFA Shell a web shell used to keep access, called DROPSHOT a destructive tool, and presented events from several separate intrusions as one 2024 campaign. The text now follows the Mandiant and Microsoft reports.
 
 ## MITRE ATT&CK Profile
 
-APT33 employs techniques spanning multiple ATT&CK tactics across its documented operational history.
+**Initial Access**: Phishing links (T1566.002) and compromised cloud accounts (T1078.004).
 
-**Credential Access**: High-volume password spraying (T1110.003) is used as a primary initial access technique, targeting thousands of organizations' internet-exposed services to identify valid credentials without triggering account lockout controls.
+**Credential Access**: Password spraying (T1110.003).
 
-**Initial Access**: The group uses spearphishing with malicious links (T1566.002), including job-themed lures with HTA payloads and domain masquerading to target employees at aviation and energy sector organizations.
+**Execution**: Malicious files opened by the victim (T1204.002) and PowerShell (T1059.001).
 
-**Execution**: PowerShell (T1059.001) is used for payload execution and post-compromise operations alongside HTA-based delivery mechanisms.
+**Lateral Movement**: SMB (T1021.002).
 
-**Command and Control**: Custom backdoors including Tickler communicate over HTTP/S-based web protocols (T1071.001), with Azure infrastructure used as C2. Ingress tool transfer (T1105) is used to stage and deploy additional tooling after initial access.
-
-**Defense Evasion**: Encrypted and encoded payloads (T1027.013) are used during delivery and execution phases to reduce detection by endpoint and network security controls.
+**Command and Control**: HTTP (T1071.001) and tool downloads (T1105).
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT33](https://attack.mitre.org/groups/G0064/) — MITRE ATT&CK, 2024-04-11
-- [Mandiant: APT33 Insights into Iranian Cyber Espionage](https://cloud.google.com/blog/topics/threat-intelligence/apt33-insights-into-iranian-cyber-espionage/) — Mandiant, 2017-09-20
-- [Microsoft Security: Peach Sandstorm Deploys New Custom Tickler Malware in Long-Running Intelligence Gathering Operations](https://www.microsoft.com/en-us/security/blog/2024/08/28/peach-sandstorm-deploys-new-custom-tickler-malware-in-long-running-intelligence-gathering-operations/) — Microsoft Security, 2024-08-28
-- [CISA: Nation-State Cyber Actors](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors) — CISA, 2026-05-13
+- [MITRE ATT&CK: APT33](https://attack.mitre.org/groups/G0064/) — MITRE ATT&CK, 2026-07-31
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
+- [Microsoft: Peach Sandstorm deploys new custom Tickler malware in long-running intelligence gathering operations](https://www.microsoft.com/en-us/security/blog/2024/08/28/peach-sandstorm-deploys-new-custom-tickler-malware-in-long-running-intelligence-gathering-operations/) — Microsoft, 2024-08-28
+- [Palo Alto Networks Unit 42: Curious Serpens' FalseFont Backdoor: Technical Analysis, Detection and Prevention](https://unit42.paloaltonetworks.com/curious-serpens-falsefont-backdoor/) — Palo Alto Networks Unit 42, 2024-03-21
+- [Microsoft: Peach Sandstorm password spray campaigns enable intelligence collection at high-value targets](https://www.microsoft.com/en-us/security/blog/2023/09/14/peach-sandstorm-password-spray-campaigns-enable-intelligence-collection-at-high-value-targets/) — Microsoft, 2023-09-14
+- [Symantec: Elfin: Relentless Espionage Group Targets Multiple Organizations in Saudi Arabia and U.S.](https://www.security.com/threat-intelligence/elfin-apt33-espionage) — Symantec, 2019-03-27
+- [Mandiant: Insights into Iranian Cyber Espionage: APT33 Targets Aerospace and Energy Sectors and has Ties to Destructive Malware](https://cloud.google.com/blog/topics/threat-intelligence/apt33-insights-into-iranian-cyber-espionage/) — Mandiant, 2017-09-20

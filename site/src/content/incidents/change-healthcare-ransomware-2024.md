@@ -24,159 +24,256 @@ tags:
   - hipaa
   - pharmacy
 sources:
-  - url: "https://www.unitedhealthgroup.com/newsroom/2024/2024-04-22-uhg-updates-on-change-healthcare-cyberattack.html"
-    publisher: "UnitedHealth Group"
-    publisherType: vendor
+  - url: "https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf"
+    publisher: "U.S. Senate Committee on Finance"
+    publisherType: government
     reliability: R1
-    publicationDate: "2024-04-22"
+    publicationDate: "2024-05-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html"
+    publisher: "U.S. Department of Health and Human Services"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2025-08-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hhs.gov/sites/default/files/cyberattack-change-healthcare.pdf"
+    publisher: "U.S. Department of Health and Human Services"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-03-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sec.gov/Archives/edgar/data/731766/000073176624000045/unh-20240221.htm"
+    publisher: "U.S. Securities and Exchange Commission"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-02-22"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://www.unitedhealthgroup.com/newsroom/2024/2024-03-07-uhg-update-change-healthcare-cyberattack.html"
     publisher: "UnitedHealth Group"
     publisherType: vendor
     reliability: R1
     publicationDate: "2024-03-07"
-  - url: "https://www.sec.gov/Archives/edgar/data/731766/000073176624000045/unh-20240221.htm"
-    publisher: "U.S. Securities and Exchange Commission"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.unitedhealthgroup.com/newsroom/2024/2024-04-22-uhg-updates-on-change-healthcare-cyberattack.html"
+    publisher: "UnitedHealth Group"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-04-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.businesswire.com/news/home/20250116305758/en/UnitedHealth-Group-Reports-2024-Results/"
+    publisher: "UnitedHealth Group"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-01-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.mnd.uscourts.gov/sites/mnd/files/20251219_24md3108-Ord-MTD.pdf"
+    publisher: "U.S. District Court, District of Minnesota"
     publisherType: government
     reliability: R1
-    publicationDate: "2024-02-21"
-  - url: "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-bulletin/index.html"
+    publicationDate: "2025-12-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.mnd.uscourts.gov/sites/mnd/files/2026_0529-CHI_MDL_3108_613.pdf"
+    publisher: "U.S. District Court, District of Minnesota"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-05-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://ago.nebraska.gov/sites/default/files/doc/News%20Release%2011-13-25.pdf"
+    publisher: "Nebraska Attorney General"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2025-11-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hhs.gov/sites/default/files/aa23-353a-stopransomware-alphv-blackcat-update.pdf"
     publisher: "U.S. Department of Health and Human Services"
     publisherType: government
     reliability: R1
-    publicationDate: "2024-04-19"
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2023-12-19"
-  - url: "https://www.sec.gov/Archives/edgar/data/731766/000073176625000063/unh-20241231.htm"
-    publisher: "U.S. Securities and Exchange Commission"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2025-02-27"
+    publicationDate: "2024-02-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.aha.org/2024-03-15-aha-survey-change-healthcare-cyberattack-significantly-disrupts-patient-care-hospitals-finances"
+    publisher: "American Hospital Association"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2024-03-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://krebsonsecurity.com/2024/03/blackcat-ransomware-group-implodes-after-apparent-22m-ransom-payment-by-change-healthcare/"
+    publisher: "Krebs on Security"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-03-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://rollcall.com/2024/05/07/change-healthcare-lacked-safeguards-even-as-it-gave-security-advice/"
+    publisher: "Roll Call"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-05-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/"
+    publisher: "The HIPAA Journal"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-11-17"
+    accessDate: "2026-12-24"
+    archived: false
 mitreMappings:
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Initial Access"
-    notes: "Attacker used compromised credentials to access Change Healthcare's Citrix remote access portal, which lacked multi-factor authentication."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "UnitedHealth Group's chief executive testified that criminals used compromised credentials to enter a Change Healthcare Citrix portal."
+  - techniqueId: "T1133"
+    techniqueName: "External Remote Services"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The testimony names a Citrix remote access portal without multifactor authentication as the entry point."
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "ALPHV/BlackCat deployed ransomware across Change Healthcare systems, encrypting data and disrupting healthcare transaction processing."
-  - techniqueId: "T1041"
-    techniqueName: "Exfiltration Over C2 Channel"
-    tactic: "Exfiltration"
-    notes: "Approximately 6 TB of data containing protected health information was exfiltrated prior to ransomware deployment."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The testimony says ransomware deployed on February 21, 2024 encrypted Change Healthcare's systems."
+  - techniqueId: "T1657"
+    techniqueName: "Financial Theft"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "UnitedHealth Group's chief executive said he authorized a $22 million ransom payment."
 ---
 
 ## Summary
 
-On February 21, 2024, Change Healthcare — a subsidiary of UnitedHealth Group (UHG) and one of the largest healthcare technology companies in the United States — experienced a ransomware attack attributed to the ALPHV/BlackCat ransomware group. Change Healthcare processes approximately 15 billion healthcare transactions annually, representing roughly one-third of all U.S. patient records. The attack caused disruption across the U.S. healthcare system, affecting pharmacies, hospitals, insurers, and provider billing operations for weeks.
+On February 21, 2024, ransomware encrypted the systems of Change Healthcare, a UnitedHealth Group company that runs a large U.S. clearinghouse for medical claims and payments. Pharmacies, hospitals, and medical practices lost claims, payment, and prescription services, some of them for weeks.
 
-UnitedHealth Group disclosed the incident to the U.S. Securities and Exchange Commission on February 21, 2024. In subsequent public updates and Congressional testimony, UHG confirmed that threat actors accessed Change Healthcare's systems through a compromised Citrix remote access portal that lacked multi-factor authentication. Approximately 6 TB of data was exfiltrated before ransomware was deployed. UHG's 2024 annual report confirmed the total number of individuals impacted was approximately 190 million, making this the largest healthcare data breach notification event in U.S. history.
+The attackers had entered nine days earlier with stolen credentials, through a Citrix portal that had no multifactor authentication. They copied data before encrypting systems. UnitedHealth Group's chief executive, Andrew Witty, told Congress that the attackers called themselves ALPHV or BlackCat, and that he had authorized a $22 million ransom.
 
-The ALPHV/BlackCat ransomware group claimed responsibility for the attack, which aligns with CISA and HHS advisories documenting the group's pattern of targeting the healthcare sector. UHG provided over $6 billion in accelerated payments and interest-free loans to affected healthcare providers to offset cash flow disruption during the outage period.
+The company's final count, given to the U.S. Department of Health and Human Services (HHS) on July 31, 2025, is about 192.7 million people. Earlier figures of 100 million and 190 million are out of date.
 
 ## Technical Analysis
 
-The attacker gained initial access through Change Healthcare's Citrix remote access infrastructure using compromised employee credentials. UHG CEO Andrew Witty testified before Congress that the Citrix portal used to gain initial entry was not protected by multi-factor authentication (MFA). This control gap allowed the attacker to authenticate as a legitimate user and establish a foothold within Change Healthcare's environment.
+Witty's written testimony is the main public account of the intrusion. It says criminals used compromised credentials on February 12, 2024 to reach a Change Healthcare Citrix portal used for remote access. The portal did not have multifactor authentication, which Witty said was a company-wide requirement. A federal court order that summarizes the patients' complaint says the credentials belonged to a low-level employee and had appeared in a group chat that sold stolen logins.
 
-Following initial access, the attacker conducted reconnaissance and lateral movement over an undisclosed period before deploying ransomware. ALPHV/BlackCat is a ransomware-as-a-service (RaaS) operation whose affiliates use a Rust-based ransomware payload capable of targeting Windows, Linux, and VMware ESXi systems. The group employs double-extortion tactics, exfiltrating data prior to encryption to create additional leverage for ransom demands.
+Once inside, the attackers moved between systems and took data. The testimony does not name the tools they used, the systems they reached, or how the credentials were stolen.
 
-Approximately 6 TB of data was exfiltrated from Change Healthcare systems. The data contained protected health information (PHI), personally identifiable information (PII), and financial records belonging to patients, providers, and insurers. Following data exfiltration, ransomware was deployed to encrypt systems supporting Change Healthcare's transaction processing infrastructure, causing the loss of connectivity between Change Healthcare and approximately 67,000 pharmacies, hospitals, and other provider systems.
-
-The CISA advisory AA23-353A, published in December 2023 before this incident, documented ALPHV/BlackCat's pattern of targeting healthcare sector organizations and the technical indicators associated with the group's tooling.
+The amount of data taken is less certain. An affiliate of the ransomware group claimed four terabytes, while The HIPAA Journal cites a court filing that puts it at six. UnitedHealth Group's statements listed below give no volume.
 
 ## Attack Chain
 
-### Stage 1: Credential Compromise
+### Stage 1: Entry With Stolen Credentials
 
-The attacker obtained valid credentials for a Change Healthcare employee account. The specific credential compromise method has not been publicly confirmed; however, the credentials were used to authenticate to Change Healthcare's Citrix remote access portal, which processed remote workforce connections.
+On February 12, 2024, the attackers logged in to the Citrix portal with compromised credentials.
 
-### Stage 2: Initial Access via Citrix Portal
+### Stage 2: Lateral Movement and Data Theft
 
-Using the compromised credentials, the attacker authenticated to Change Healthcare's Citrix environment. The portal lacked multi-factor authentication, enabling the attacker to gain access without a second verification factor. This provided an authenticated session within the Change Healthcare network perimeter.
+They moved through the network and copied files. UnitedHealth Group later confirmed that the files held protected health information and personally identifiable information.
 
-### Stage 3: Reconnaissance and Lateral Movement
+### Stage 3: Encryption
 
-After establishing the initial foothold, the attacker conducted internal reconnaissance to identify high-value systems, data repositories, and the transaction processing infrastructure. The attacker moved laterally through the environment, escalating access to systems containing protected health information and financial data.
+On the morning of February 21, the attackers deployed ransomware. The company cut Change Healthcare's connections to other systems to contain it.
 
-### Stage 4: Data Exfiltration
+### Stage 4: Extortion
 
-Prior to ransomware deployment, the attacker exfiltrated approximately 6 TB of data. Exfiltrated records included protected health information, claims data, patient and provider personal information, and financial records. This exfiltration established the basis for the group's double-extortion demands.
-
-### Stage 5: Ransomware Deployment
-
-The attacker deployed ALPHV/BlackCat ransomware across Change Healthcare's environment, encrypting systems that supported healthcare transaction processing, claims adjudication, pharmacy connectivity, and prior authorization workflows. The encryption caused an outage affecting interconnected healthcare organizations across the United States.
+The company paid. A cryptocurrency address tied to BlackCat received about $22 million on March 1. An affiliate then complained that the group had kept the money, and said the affiliate still held the data. The HIPAA Journal reported that a second group, RansomHub, later demanded another payment.
 
 ## Impact Assessment
 
-The operational impact of the attack extended across the U.S. healthcare sector for weeks following February 21, 2024. Approximately 67,000 pharmacies reported disruptions to prescription processing and insurance verification. Hospitals and provider practices lost access to electronic claims submission, prior authorization, and eligibility verification systems. Revenue cycle operations for healthcare providers were disrupted, leading to cash flow shortfalls.
+**People affected.** Change Healthcare first reported a placeholder of 500 people to HHS on July 19, 2024. It raised the figure to about 100 million in October 2024, 190 million in January 2025, and 192.7 million in July 2025. In April 2024, the company said it had seen no sign that doctors' charts or full medical histories were taken.
 
-UnitedHealth Group reported providing over $6 billion in accelerated payments and no-interest loans to affected healthcare providers to address the financial disruption caused by the outage. The company also disclosed costs exceeding $870 million attributed to the cyberattack as of mid-2024 SEC filings, with full recovery costs expected to exceed $1 billion.
+**Care and cash flow.** Nearly 1,000 hospitals answered an American Hospital Association survey in March 2024. Of these, 74 percent reported a direct effect on patient care and 94 percent a financial effect. UnitedHealth Group said 99 percent of pharmacies could process claims again by March 7. Payment processing had reached about 86 percent of its earlier level by April 22.
 
-UHG's 2024 annual report confirmed the total number of individuals impacted was approximately 190 million, the largest HIPAA breach notification event in U.S. history. The affected data included: names, addresses, dates of birth, phone numbers, Social Security numbers, driver's license and state ID numbers, passport numbers, health insurance member IDs, medical record numbers, diagnoses, medication information, and financial and banking information for a subset of individuals.
-
-The HHS Office for Civil Rights opened an investigation into UHG's HIPAA compliance and issued specific guidance clarifying that Change Healthcare — as a business associate — bore primary responsibility for breach notification to affected covered entities and, in some cases, directly to affected individuals.
+**Cost.** UnitedHealth Group had advanced more than $6.5 billion to care providers by April 26, 2024. It put the full-year 2024 cost of the attack at $3.09 billion: $2.22 billion in direct response costs and $867 million in business disruption.
 
 ## Attribution
 
-ALPHV/BlackCat, a ransomware-as-a-service operation, claimed responsibility for the attack on its data leak site. The group stated it had exfiltrated 6 TB of data including PHI and financial records. CISA advisory AA23-353A, published in December 2023, documented ALPHV/BlackCat's targeting of healthcare sector organizations and the technical indicators associated with the group.
+Witty testified that the attacker was a cybercriminal calling itself ALPHV or BlackCat. The group ran ransomware as a service, meaning affiliates carried out attacks and shared the ransom. An affiliate using the name Notchy claimed this one.
 
-UHG CEO Andrew Witty confirmed before Congress in May 2024 that the ransomware group responsible was identified as ALPHV/BlackCat. UHG did not publicly dispute the group's claim of responsibility. The attribution is consistent with law enforcement assessments of ALPHV/BlackCat's operations during this period, though no government attribution statement specific to the Change Healthcare incident has been independently published by CISA or the FBI.
+The company's first regulatory filing had pointed elsewhere. It described a suspected actor associated with a nation-state. The later testimony named the criminal group instead.
+
+Soon after the payment, BlackCat's site showed an FBI seizure notice. Researchers said it was copied from an earlier one, and described the closure as an exit scam.
 
 ## Timeline
 
-### 2024-02-21 — Ransomware Deployment and Initial Disclosure
+### 2024-02-12 — Initial Access
 
-Change Healthcare systems are encrypted following attacker access. UHG files an 8-K with the SEC disclosing a cybersecurity incident. Change Healthcare begins disconnecting systems to contain the spread.
+Attackers use stolen credentials on the Citrix portal.
 
-### 2024-02-21 — Healthcare Sector Disruption Begins
+### 2024-02-21 — Ransomware Deployed
 
-Approximately 67,000 pharmacies and thousands of provider organizations begin reporting loss of connectivity to Change Healthcare's transaction processing services, affecting prescription fulfillment, claims, and eligibility verification.
+Systems are encrypted and Change Healthcare is disconnected. UnitedHealth Group's Form 8-K on the incident is signed the next day.
 
-### 2024-03-07 — UHG March Update
+### 2024-03-01 — Payment Seen
 
-UHG publishes an update confirming ongoing remediation, the restoration of some pharmacy systems, and the initiation of financial assistance programs for affected providers totaling $3.3 billion in accelerated payments at that time.
+About $22 million reaches a cryptocurrency address tied to BlackCat.
 
-### 2024-04-19 — HHS OCR Guidance Published
+### 2024-03-13 — Federal Investigation Opened
 
-The U.S. Department of Health and Human Services Office for Civil Rights publishes a bulletin clarifying HIPAA breach notification obligations for covered entities and business associates affected by the Change Healthcare incident.
+The HHS Office for Civil Rights says it is investigating whether protected health information was breached and whether Change Healthcare and UnitedHealth Group followed the HIPAA rules.
 
-### 2024-04-22 — UHG April Update
+### 2024-04-22 — Data Theft Confirmed
 
-UHG publishes an April update confirming that protected health information was compromised and that the company was working to notify affected individuals and entities. The company states that the Citrix portal lacked MFA and that an attacker used compromised credentials for initial access.
+UnitedHealth Group says stolen files contain health and personal information. It offers two years of credit monitoring.
 
-### 2024-05-01 — Congressional Testimony
+### 2024-05-01 — Testimony to Congress
 
-UHG CEO Andrew Witty testifies before the U.S. Senate Finance Committee and House Energy and Commerce Committee, confirming that the Citrix portal used for initial access lacked multi-factor authentication and that the company paid a ransom demand.
+Witty describes the entry point and the decision to pay.
 
-### 2025-02-27 — Impacted Population Confirmed
+### 2025-07-31 — Final Count
 
-UHG's 2024 annual report, filed with the SEC, confirms the total number of individuals impacted by the Change Healthcare cyberattack was approximately 190 million, the largest HIPAA breach notification event in U.S. history.
+Change Healthcare tells HHS that about 192.7 million people were affected.
+
+### 2025-11-13 — Nebraska Case Proceeds
+
+Nebraska's attorney general announces that a state judge has refused to dismiss the state's lawsuit. The court said nearly 900,000 Nebraskans were exposed.
+
+### 2025-12-19 — Federal Class Actions Proceed in Part
+
+A federal judge in Minnesota dismisses some patient claims and lets others, including negligence, go forward. By May 29, 2026, the combined proceeding covered 133 cases and was in discovery.
+
+As of December 24, 2026, searches found no announced outcome of the HHS investigation.
 
 ## Remediation & Mitigation
 
-UHG disconnected Change Healthcare systems following detection to contain the ransomware deployment. Restoration of pharmacy connectivity and claims processing was conducted over a period of weeks, with some services restored in phases beginning in early March 2024. Full system restoration across all Change Healthcare services extended through late spring 2024.
+UnitedHealth Group said it replaced thousands of laptops, changed credentials, and rebuilt Change Healthcare's data center network and core services. Mandiant and Palo Alto Networks assisted.
 
-The core control failure identified in public disclosures was the absence of multi-factor authentication on the Citrix remote access portal. Healthcare organizations should enforce MFA on all remote access infrastructure, including VPN and virtual desktop environments. The CISA advisory AA23-353A provides specific ALPHV/BlackCat indicators of compromise and recommended mitigations that apply to healthcare sector organizations.
+The federal advisory on BlackCat, updated in the week after this attack, recommends:
 
-HHS OCR and CISA have each recommended the following controls to reduce exposure to similar attacks:
+- phishing-resistant multifactor authentication, such as FIDO/WebAuthn
+- an allowlist that controls which remote access programs can run
+- network monitoring that logs traffic and can show lateral movement
 
-- Enforce MFA on all remote access systems and administrative consoles.
-- Implement network segmentation to limit lateral movement between clinical, administrative, and financial systems.
-- Apply the principle of least privilege to service accounts and administrator credentials.
-- Maintain offline and tested backups of critical data and systems.
-- Conduct regular vulnerability assessments of internet-facing systems and remote access infrastructure.
-- Establish and test incident response and business continuity plans that account for third-party healthcare IT dependencies.
+Healthcare organizations that depend on one clearinghouse should also plan for its loss. In the hospital survey, 67 percent found it difficult or very difficult to switch.
 
-Organizations that rely on healthcare clearinghouses or transaction processors should assess their vendor concentration risk and establish contingency procedures that do not depend on single points of failure in their revenue cycle operations.
+**Correction, December 24, 2026.** An earlier version gave 190 million people as the final count, stated six terabytes as confirmed, and said 67,000 pharmacies were cut off. The count was updated. The other two statements were changed or removed because no source checked supports them as confirmed facts.
 
 ## Sources & References
 
-- [UnitedHealth Group: UHG Update on Change Healthcare Cyberattack — April 2024](https://www.unitedhealthgroup.com/newsroom/2024/2024-04-22-uhg-updates-on-change-healthcare-cyberattack.html) — UnitedHealth Group, 2024-04-22
-- [UnitedHealth Group: UHG Update on Change Healthcare Cyberattack — March 2024](https://www.unitedhealthgroup.com/newsroom/2024/2024-03-07-uhg-update-change-healthcare-cyberattack.html) — UnitedHealth Group, 2024-03-07
-- [U.S. Securities and Exchange Commission: UNH Form 8-K — February 21, 2024](https://www.sec.gov/Archives/edgar/data/731766/000073176624000045/unh-20240221.htm) — U.S. Securities and Exchange Commission, 2024-02-21
-- [U.S. Department of Health and Human Services: Change Healthcare Cybersecurity Incident Bulletin](https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-bulletin/index.html) — U.S. Department of Health and Human Services, 2024-04-19
-- [CISA: #StopRansomware: ALPHV Blackcat — Advisory AA23-353A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a) — CISA, 2023-12-19
-- [U.S. Securities and Exchange Commission: UnitedHealth Group Annual Report 2024 (Form 10-K)](https://www.sec.gov/Archives/edgar/data/731766/000073176625000063/unh-20241231.htm) — U.S. Securities and Exchange Commission, 2025-02-27
+- [U.S. Senate Committee on Finance: Testimony of Andrew Witty, Chief Executive Officer, UnitedHealth Group](https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf) — U.S. Senate Committee on Finance, 2024-05-01
+- [U.S. Department of Health and Human Services: Change Healthcare Cybersecurity Incident Frequently Asked Questions](https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html) — U.S. Department of Health and Human Services, 2025-08-13
+- [U.S. Department of Health and Human Services: Letter on the Cyberattack on Change Healthcare](https://www.hhs.gov/sites/default/files/cyberattack-change-healthcare.pdf) — U.S. Department of Health and Human Services, 2024-03-13
+- [U.S. Securities and Exchange Commission: UnitedHealth Group Form 8-K](https://www.sec.gov/Archives/edgar/data/731766/000073176624000045/unh-20240221.htm) — U.S. Securities and Exchange Commission, 2024-02-22
+- [UnitedHealth Group: UnitedHealth Group Update on Change Healthcare Cyberattack](https://www.unitedhealthgroup.com/newsroom/2024/2024-03-07-uhg-update-change-healthcare-cyberattack.html) — UnitedHealth Group, 2024-03-07
+- [UnitedHealth Group: UnitedHealth Group Updates on Change Healthcare Cyberattack](https://www.unitedhealthgroup.com/newsroom/2024/2024-04-22-uhg-updates-on-change-healthcare-cyberattack.html) — UnitedHealth Group, 2024-04-22
+- [UnitedHealth Group: UnitedHealth Group Reports 2024 Results](https://www.businesswire.com/news/home/20250116305758/en/UnitedHealth-Group-Reports-2024-Results/) — UnitedHealth Group, 2025-01-16
+- [U.S. District Court, District of Minnesota: Order on Motion to Dismiss, In re Change Healthcare, MDL 3108](https://www.mnd.uscourts.gov/sites/mnd/files/20251219_24md3108-Ord-MTD.pdf) — U.S. District Court, District of Minnesota, 2025-12-19
+- [U.S. District Court, District of Minnesota: Letter on Coordination of Discovery, MDL 3108](https://www.mnd.uscourts.gov/sites/mnd/files/2026_0529-CHI_MDL_3108_613.pdf) — U.S. District Court, District of Minnesota, 2026-05-29
+- [Nebraska Attorney General: Court Allows Attorney General Hilgers' Case Against Change Healthcare to Proceed](https://ago.nebraska.gov/sites/default/files/doc/News%20Release%2011-13-25.pdf) — Nebraska Attorney General, 2025-11-13
+- [U.S. Department of Health and Human Services: #StopRansomware: ALPHV Blackcat (joint advisory AA23-353A, updated)](https://www.hhs.gov/sites/default/files/aa23-353a-stopransomware-alphv-blackcat-update.pdf) — U.S. Department of Health and Human Services, 2024-02-27
+- [American Hospital Association: AHA Survey: Change Healthcare Cyberattack Significantly Disrupts Patient Care, Hospitals' Finances](https://www.aha.org/2024-03-15-aha-survey-change-healthcare-cyberattack-significantly-disrupts-patient-care-hospitals-finances) — American Hospital Association, 2024-03-15
+- [Krebs on Security: BlackCat Ransomware Group Implodes After Apparent $22M Payment by Change Healthcare](https://krebsonsecurity.com/2024/03/blackcat-ransomware-group-implodes-after-apparent-22m-ransom-payment-by-change-healthcare/) — Krebs on Security, 2024-03-05
+- [Roll Call: Change Healthcare lacked safeguards even as it gave security advice](https://rollcall.com/2024/05/07/change-healthcare-lacked-safeguards-even-as-it-gave-security-advice/) — Roll Call, 2024-05-07
+- [The HIPAA Journal: Change Healthcare Responding to Cyberattack](https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/) — The HIPAA Journal, 2025-11-17

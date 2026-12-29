@@ -32,21 +32,42 @@ sources:
     publisherType: government
     reliability: R1
     publicationDate: "2026-06-03"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://about.fb.com/news/2026/06/leading-tech-companies-law-enforcement-disrupt-criminal-scam-networks-in-southeast-asia/"
     publisher: "Meta"
     publisherType: vendor
     reliability: R1
     publicationDate: "2026-06-03"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.securityweek.com/over-1-4-million-accounts-disrupted-in-cybercrime-crackdown/"
     publisher: "SecurityWeek"
     publisherType: media
     reliability: R2
     publicationDate: "2026-06-04"
-    accessDate: "2026-06-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cyberscoop.com/west-african-scammers-international-scam-crackdown-joint-disruption-week/"
+    publisher: "CyberScoop"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-10-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/usao-dc/pr/us-attorney-pirro-announces-contribution-largest-enforcement-surge-against-cyber-enabled"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-11-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center/"
+    publisher: "Meta"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-16"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1585.001"
@@ -54,100 +75,113 @@ mitreMappings:
     tactic: "Resource Development"
     attack-version: "v19"
     confidence: "confirmed"
-    evidence: "DOJ and Meta reported disruption of Facebook, Instagram, email, and other accounts used by scam networks."
+    evidence: "The Justice Department reported disrupting more than 1.4 million social media and email accounts used by scam networks, and Meta reported disabling accounts, pages and groups on Facebook and Instagram."
   - techniqueId: "T1583.004"
     techniqueName: "Server"
     tactic: "Resource Development"
     attack-version: "v19"
     confidence: "probable"
-    evidence: "DOJ and SecurityWeek reported decommissioning of servers, hosting infrastructure, and network connections linked to scam networks."
+    evidence: "The Justice Department reported that servers, colocation environments and hosting infrastructure linked to Southeast Asian scam networks were decommissioned."
 ---
 
 ## Summary
 
-On May 18, 2026, the U.S. Department of Justice's Scam Center Strike Force convened Disruption Week, a public-private action aimed at cyber-enabled and cryptocurrency fraud networks operating from Southeast Asia. The event brought federal investigators, foreign law enforcement partners, and technology companies together to exchange information about scam infrastructure used to target people in the United States and elsewhere.
+From May 18 to 21, 2026, the U.S. Justice Department's Scam Center Strike Force brought investigators, foreign police and technology companies together in Washington, D.C., for "Disruption Week," an operation against scam centers in Southeast Asia. The results were published on June 3.
 
-The disruption produced account, infrastructure, and financial actions across multiple platforms. DOJ reported more than 1.4 million social media and email accounts disrupted, over $3.8 million in cryptocurrency frozen, server and hosting infrastructure removed, and seven arrests in Thailand. Meta reported related industry results that included 1.4 million Facebook and Instagram accounts, pages, and groups disabled, about 20,000 Microsoft accounts suspended, thousands of Starlink kits terminated, more than $3 million in cryptocurrency assets frozen by Coinbase, and 63 arrests by law enforcement.
+The Justice Department reported more than 1.4 million social media and email accounts disrupted, more than $3.8 million in cryptocurrency voluntarily frozen by companies, scam-linked servers taken out of service and seven arrests in Thailand. Meta's account of the same operation gives 63 arrests, a figure SecurityWeek also reported. None of these sources explains the difference.
 
-The public sources describe the criminal operators as transnational organized crime networks tied to scam centers in Southeast Asia. No single named threat actor was confirmed across the available reporting, so attribution remains Unknown.
+Similar joint weeks followed: one against West African scam centers, with results announced in October 2026, and one against centers in Myanmar in December 2026.
 
 ## Technical Analysis
 
-The operation targeted the infrastructure and online resources that support large-scale romance scams, cryptocurrency investment fraud, and related social engineering activity. DOJ described scam centers that use online accounts, internet access, hosting, and fraudulent investment platforms to contact victims, move stolen funds, and maintain access to U.S.-facing services.
+The operation went after the services that scam centers depend on, not a malware family or a software flaw. The FBI, U.S. Secret Service and Homeland Security Investigations shared information about targets in Southeast Asia with the companies, which acted on their own platforms.
 
-Investigators from the FBI, U.S. Secret Service, and Homeland Security Investigations shared target information with private-sector participants during meetings held in Washington from May 18 to May 21. Companies then used that information, alongside their own telemetry, to identify account clusters, IP traffic, internet access, hosting, and financial flows associated with scam networks.
+The Justice Department named nine participating companies: Apple, Coinbase, Google, Meta, Microsoft, Silent Push, SpaceX, TRM Labs and Zenlayer. Foreign partners were the Australian Federal Police, Canadian Anti-Fraud Centre, New Zealand Police, Royal Thai Police and UK National Crime Agency.
 
-The technical disruption did not depend on a single malware family or vulnerability. It focused on removing adversary-controlled resources: social media accounts, email accounts, Microsoft accounts, Starlink connectivity, malicious IP traffic, servers, hosting environments, and cryptocurrency assets tied to fraud operations.
+### Reported results
+
+| Result | Justice Department | Meta |
+|---|---|---|
+| Accounts | More than 1.4 million social media and email accounts disrupted | More than 1.4 million Facebook and Instagram accounts, pages and groups disabled; about 20,000 Microsoft accounts suspended |
+| Cryptocurrency | More than $3.8 million frozen by companies | More than $3 million frozen by Coinbase |
+| Connectivity | Malicious IP traffic and network connections interrupted | Thousands of Starlink kits cut off |
+| Hosting | Servers, colocation and hosting decommissioned | Not stated |
+| Arrests | Seven, by Thai police | 63 |
+
+The two sets of figures describe one operation and should not be added together.
 
 ## Attack Chain
 
-### Stage 1: Scam workforce recruitment
+The stages below describe how the Justice Department says these scams work.
 
-DOJ reported that scam syndicates lure workers to Thailand with promises of technical jobs, seize identification documents, and move some workers into scam compounds in Cambodia, Laos, and Burma.
+### Stage 1: Recruitment by deception
 
-### Stage 2: Account and infrastructure preparation
+Criminal syndicates lure workers to Thailand with offers of well-paid technical jobs, take their identity documents and move them to compounds, where they are made to run scams under threat of violence.
 
-The operators use social media accounts, email accounts, internet access, servers, and hosting environments to support fraud activity. Meta and DOJ both reported disruption of account and infrastructure resources tied to these networks.
+### Stage 2: Contact and grooming
 
-### Stage 3: Victim contact and grooming
+Workers build a relationship with a victim online over time, a scheme often called pig butchering.
 
-The scams target victims through romance, investment, and other online fraud approaches. DOJ described cryptocurrency investment fraud in which victims are convinced to deposit funds into fraudulent platforms that appear to show returns.
+### Stage 3: Fake investment
 
-### Stage 4: Fund movement and laundering
+The victim is persuaded to deposit money into a fraudulent platform that appears to show large returns. The money goes straight to the scammers.
 
-After victims deposit funds, DOJ said the money flows to the scammers. During Disruption Week, shared information enabled private-sector participants to freeze cryptocurrency assets linked to laundering of funds stolen from victims.
+### Stage 4: Cutoff
 
-### Stage 5: Cross-sector disruption
-
-Law enforcement and companies acted against accounts, internet access, hosting, network traffic, and cryptocurrency assets. The Royal Thai Police also opened new cases and made arrests tied to scam activity.
+When the victim runs out of money or realizes what has happened, contact stops.
 
 ## Impact Assessment
 
-Disruption Week reduced access to infrastructure used by scam networks across multiple online services. DOJ reported disruptions across more than 1.4 million social media and email accounts, interruptions of malicious IP traffic and network connections, decommissioned servers and hosting infrastructure, over $3.8 million in frozen cryptocurrency, and seven arrests in Thailand.
+Reported U.S. losses to cryptocurrency investment fraud rose from $3.96 billion in 2023 to $5.8 billion in 2024 and more than $7.2 billion in 2025, according to FBI Internet Crime Complaint Center (IC3) figures cited by the Justice Department. IC3 says many victims never report, so real losses are likely higher.
 
-Meta's account of the same joint operation reported more than 1.4 million Facebook and Instagram accounts, pages, and groups disabled; about 20,000 Microsoft accounts suspended; thousands of Starlink kits terminated; more than $3 million in cryptocurrency assets frozen by Coinbase; and 63 arrests connected to scam centers.
+Against that, the $3.8 million frozen in May is small. The published results do not say how long the disruption lasted.
 
-The wider victim impact remains broader than the assets disrupted in this action. DOJ cited IC3 figures showing reported U.S. losses from cryptocurrency investment fraud rising from $3.96 billion in 2023 to $5.8 billion in 2024 and over $7.2 billion in 2025.
+### Later operations
+
+- **October 2026:** Results were announced on October 13 for a joint week hosted in London and focused on West Africa: 28 arrests, 117 trafficking victims rescued and more than 3.7 million Facebook and Instagram accounts, groups and pages removed. CyberScoop reported that raids in Ghana began in September.
+- **November 24, 2026:** The U.S. Attorney's Office in Washington said the Strike Force had traced and restrained about $1.08 billion in cryptocurrency stolen from U.S. victims.
+- **December 2 to 4, 2026:** Meta described a week in Bangkok as the fifth it had helped lead. It reported 50 arrests, more than 245,000 accounts removed, about $6.8 million in digital assets frozen, and connections cut to more than 18,000 IP addresses serving 40 scam centers.
 
 ## Attribution
 
-The available sources attribute the activity to transnational organized crime networks operating scam centers in Southeast Asia. DOJ stated that many such schemes are run from industrial-scale compounds in Cambodia, Laos, and Burma along the border with Thailand.
-
-DOJ also described Chinese organized crime groups behind portions of the scam-center threat, but the public reporting for Disruption Week did not assign the disrupted infrastructure to one named actor. The threat actor remains Unknown and attribution is limited to the source-supported regional and criminal-network description.
+The Justice Department attributes the scam centers to Chinese organized crime groups and says many operate from large compounds in Cambodia, Laos and Burma (Myanmar) along the Thai border. Its Disruption Week release does not tie the disrupted accounts or infrastructure to one named group, so the actor is listed here as unknown.
 
 ## Timeline
 
-### 2025-11-01 - Scam Center Strike Force launched
+### 2025-11 — Strike Force launched
 
-DOJ said the Scam Center Strike Force was launched in November 2025 to address cryptocurrency investment fraud, cyber-enabled fraud, human trafficking, and money laundering linked to scam centers.
+The Justice Department creates the Scam Center Strike Force.
 
-### 2026-05-18 - Disruption Week began
+### 2026-05-18 — Disruption Week begins
 
-DOJ convened government and private-sector participants for Disruption Week, with meetings held in Washington from May 18 to May 21.
+Four days of meetings start in Washington, D.C.
 
-### 2026-05-21 - Operational meetings concluded
+### 2026-06-03 — Results published
 
-The formal meeting period ended after investigators and participating companies exchanged target information for follow-on disruption.
+The Justice Department and Meta release their figures.
 
-### 2026-06-03 - DOJ and Meta published results
+### 2026-10-13 — West Africa results announced
 
-DOJ and Meta announced public results from the operation, including account removals, cryptocurrency freezes, infrastructure actions, and arrests.
+Results are announced for a joint week against West African scam centers.
 
-### 2026-06-04 - Independent cybersecurity coverage followed
+### 2026-12-16 — Myanmar results published
 
-SecurityWeek reported on the operation and summarized the account, infrastructure, cryptocurrency, and arrest outcomes.
+Meta publishes results of the December 2 to 4 week in Bangkok.
 
 ## Remediation & Mitigation
 
-- Monitor for account creation and coordinated account behavior tied to romance scams, investment fraud, and impersonation activity.
-- Share high-confidence scam-center indicators with law enforcement and trusted platform partners through controlled channels.
-- Disrupt attacker resources across the full fraud path, including accounts, hosting, internet access, payment rails, and cryptocurrency wallets.
-- Add friction to account registration, recovery, and messaging patterns associated with large-scale scam operations.
-- Preserve evidence when removing scam infrastructure so law enforcement can link online activity to real-world operators.
-- Educate users that fraudulent investment platforms can display false returns while routing deposits directly to criminals.
+The sources report enforcement results and give no technical guidance. General steps that fit this type of fraud:
+
+- Treat investment advice from someone met online as a warning sign, however long the contact has lasted.
+- Do not trust a balance shown on an unfamiliar trading site. These platforms can display false returns.
+- People in the United States can report losses to IC3, and should contact their bank or cryptocurrency exchange quickly.
+- Platforms and exchanges should preserve evidence when they remove scam accounts, and share it with law enforcement.
 
 ## Sources & References
 
 - [U.S. Department of Justice: Scam Center Strike Force Announces Results of U.S. & Private Industry "Disruption Week"](https://www.justice.gov/opa/pr/scam-center-strike-force-announces-results-us-private-industry-disruption-week) — U.S. Department of Justice, 2026-06-03
 - [Meta: Leading Tech Companies and Law Enforcement Join Forces to Disrupt Criminal Scam Networks in Southeast Asia](https://about.fb.com/news/2026/06/leading-tech-companies-law-enforcement-disrupt-criminal-scam-networks-in-southeast-asia/) — Meta, 2026-06-03
 - [SecurityWeek: Over 1.4 Million Accounts Disrupted in Cybercrime Crackdown](https://www.securityweek.com/over-1-4-million-accounts-disrupted-in-cybercrime-crackdown/) — SecurityWeek, 2026-06-04
+- [CyberScoop: West African scammers targeted in joint international government-industry operation](https://cyberscoop.com/west-african-scammers-international-scam-crackdown-joint-disruption-week/) — CyberScoop, 2026-10-13
+- [U.S. Department of Justice: U.S. Attorney Pirro Announces Contribution to Largest Enforcement Surge Against Cyber-Enabled Scams in History](https://www.justice.gov/usao-dc/pr/us-attorney-pirro-announces-contribution-largest-enforcement-surge-against-cyber-enabled) — U.S. Department of Justice, 2026-11-24
+- [Meta: Disrupting the Connectivity Behind Myanmar-Based Scam Centers](https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center/) — Meta, 2026-12-16

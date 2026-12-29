@@ -1,146 +1,286 @@
 ---
 name: "APT41"
 aliases:
-  - "Double Dragon"
-  - "Winnti"
   - "BARIUM"
+  - "Winnti"
   - "Wicked Panda"
+  - "Wicked Spider"
   - "Brass Typhoon"
-affiliation: "China (Ministry of State Security)"
+  - "HOODOO"
+  - "SPIRE CASTLE"
+affiliation: "China (state-sponsored contractors)"
 motivation: "Espionage / Financial"
 status: active
 country: "China"
 firstSeen: "2012"
-lastSeen: "2025"
+lastSeen: "2026"
 targetSectors:
+  - "Government"
   - "Technology"
+  - "Telecommunications"
   - "Healthcare"
   - "Gaming"
-  - "Telecommunications"
-  - "Government"
-  - "Financial Services"
+  - "Media"
+  - "Logistics"
+  - "Education"
 targetGeographies:
   - "Global"
   - "United States"
-  - "Europe"
   - "Asia"
+  - "Central Asia"
+  - "Southern Africa"
 tools:
-  - "ShadowPad"
-  - "Winnti"
-  - "POISONPLUG"
-  - "DEADEYE"
   - "KEYPLUG"
-  - "Cobalt Strike"
+  - "DEADEYE"
   - "DUSTPAN"
+  - "TOUGHPROGRESS"
+  - "Cobalt Strike"
+  - "BlackX"
 mitreMappings:
   - techniqueId: "T1195.002"
     techniqueName: "Compromise Software Supply Chain"
     tactic: "Initial Access"
-    notes: "APT41 has conducted multiple supply chain compromises of legitimate software vendors."
-  - techniqueId: "T1059.001"
-    techniqueName: "PowerShell"
-    tactic: "Execution"
-    notes: "Uses PowerShell scripts for payload delivery and post-compromise operations."
-  - techniqueId: "T1574.001"
-    techniqueName: "DLL"
-    tactic: "Execution"
-    attack-version: "v19.0"
-    confidence: "confirmed"
-    evidence: "DLL side-loading with signed legitimate binaries is a hallmark of APT41 operations."
-    notes: "DLL side-loading with signed legitimate binaries is a hallmark of APT41 operations."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The Justice Department and Mandiant describe malicious code added to legitimate software so that it reached the software makers' customers."
+  - techniqueId: "T1190"
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Mandiant describes attacks on U.S. state governments through flaws in USAHerds and Log4j."
+  - techniqueId: "T1566.002"
+    techniqueName: "Spearphishing Link"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Google describes spearphishing emails that linked to an archive on a hacked government website."
+  - techniqueId: "T1553.002"
+    techniqueName: "Code Signing"
+    tactic: "Defense Impairment"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Mandiant says the group steals digital certificates and uses them to sign malware."
+  - techniqueId: "T1542.003"
+    techniqueName: "Bootkit"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Mandiant describes limited use of boot record bootkits, and Kaspersky ties the BlackX UEFI bootkit to the group with medium confidence."
+  - techniqueId: "T1102"
+    techniqueName: "Web Service"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Google describes malware that takes its commands from Google Calendar events."
+  - techniqueId: "T1496.001"
+    techniqueName: "Compute Hijacking"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The Justice Department says the defendants used victims' computers to mine cryptocurrency."
+  - techniqueId: "T1486"
+    techniqueName: "Data Encrypted for Impact"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The Justice Department describes a ransomware attack on a nonprofit organization."
 attributionConfidence: A1
-attributionRationale: "Attributed to Chinese MSS-affiliated actors by a September 2020 DOJ indictment of five Chinese nationals and two Malaysian nationals."
+attributionRationale: "U.S. indictments made public in September 2020 charged five Chinese nationals, three of them linked to the company Chengdu 404, and two Malaysians. Mandiant describes the group's espionage as state-sponsored. The Justice Department did not name a sponsoring agency."
 reviewStatus: "under_review"
 generatedBy: "penfold-bot"
 generatedDate: 2026-04-16
 tags:
   - "nation-state"
   - "china"
-  - "mss"
   - "espionage"
   - "financial"
   - "apt41"
   - "supply-chain"
 sources:
-  - url: "https://attack.mitre.org/groups/G0096/"
-    publisher: "MITRE ATT&CK"
-    publicationDate: "2025-10-17"
-    publisherType: research
-    reliability: R1
-    accessDate: "2026-04-16"
-    archived: false
   - url: "https://www.justice.gov/opa/pr/seven-international-cyber-defendants-including-apt41-actors-charged-connection-computer"
     publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2020-09-16"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-258a"
-    publisher: "CISA"
-    publisherType: government
+  - url: "https://attack.mitre.org/groups/G0096/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
     reliability: R1
-    publicationDate: "2020-09-14"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.mandiant.com/resources/blog/apt41-dual-espionage-and-cyber-crime-operation"
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system"
+    publisher: "Google Threat Intelligence Group"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-07-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/en-us/unified-secops/microsoft-threat-actor-naming"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation"
     publisher: "Mandiant"
     publisherType: vendor
     reliability: R1
     publicationDate: "2019-08-07"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments/"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2022-03-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/operation-shadowhammer/89992/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-03-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://theedgemalaysia.com/node/718728"
+    publisher: "The Edge Malaysia"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-07-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics"
+    publisher: "Google Threat Intelligence Group"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-05-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.kaspersky.com/about/press-releases/kaspersky-apt41-targets-southern-african-organization-in-espionage-attack"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-07-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2025/09/chinese-ta415-uses-vs-code-remote.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2025-09-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://securelist.com/uefi-bootkit-blackx/121539/"
+    publisher: "Kaspersky"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-10-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2026/10/blackx-uefi-bootkit-bypasses-secure.html"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-10-23"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT41, also known as Double Dragon and Wicked Panda, is a Chinese state-sponsored threat actor that uniquely conducts both state-directed espionage and financially motivated cybercrime. Attributed to actors affiliated with the **Ministry of State Security (MSS)**, APT41 has been active since at least 2012 and targets organizations across the technology, healthcare, gaming, telecommunications, and government sectors worldwide.
+APT41 is a Chinese hacking group that spies for the state and also steals for profit. It is also known as Wicked Panda and Brass Typhoon. Mandiant traces its activity back to 2012.
 
-APT41 is distinguished by its dual mandate: conducting espionage operations aligned with Chinese government priorities during business hours, while pursuing financially motivated intrusions (gaming company targeting, cryptocurrency theft, ransomware deployment) outside those hours. The group has executed multiple supply chain compromises of legitimate software vendors, injecting backdoors into products used by millions of end users.
+The group is known for supply chain attacks. It breaks into software companies and adds its own code to their products, so that customers install it. It has also hacked governments, telecom and healthcare companies, universities, and video game makers.
+
+In 2020, the United States announced charges against five Chinese nationals and two Malaysians. The group has stayed active. In October 2026, Kaspersky tied it, with medium confidence, to attacks on diplomatic agencies in Central Asia earlier in the year.
 
 ## Notable Campaigns
 
-### 2017 -- CCleaner Supply Chain Compromise
+### 2014-2020 — Spying and Crime Side by Side
 
-APT41 compromised the build environment of Piriform's CCleaner utility, injecting the ShadowPad backdoor into legitimate software updates. Over 2.3 million users downloaded the trojanized version, though the group selectively targeted a smaller subset of technology and telecommunications companies for follow-on exploitation.
+Mandiant said in 2019 that the group had run espionage and financial crime at the same time since 2014. Its criminal work was aimed mostly at the video game industry. The U.S. charges cover more than 100 victims around the world, including software and telecom companies, universities, foreign governments, and democracy activists in Hong Kong. The Justice Department also describes a ransomware attack on a nonprofit and the use of victims' computers to mine cryptocurrency.
 
-### 2019-2020 -- ASUS Live Update Supply Chain Attack
+### 2018 — ASUS Live Update
 
-The group compromised ASUS's Live Update utility, distributing backdoored firmware updates to thousands of ASUS computers. The attack used stolen ASUS digital certificates to sign the malicious updates.
+Kaspersky found that attackers had altered ASUS's software update tool between June and November 2018 and signed it with ASUS certificates. More than 57,000 of Kaspersky's own users had installed it, but the attackers were after a list of about 600 specific computers. Kaspersky said that it could not attribute the attack with precision. It saw links to the group that Microsoft calls BARIUM, which is one of the names used for APT41.
 
-### 2021-2022 -- U.S. State Government Exploitation
+### 2021-2022 — U.S. State Governments
 
-APT41 exploited vulnerabilities in public-facing web applications (including Log4j and a zero-day in the USAHerds animal health application) to compromise networks of at least six U.S. state governments. The campaign demonstrated the group's rapid exploitation capabilities and interest in government data.
+Mandiant found that APT41 had broken into the networks of at least six U.S. state governments between May 2021 and February 2022. The group used a flaw in USAHerds, an animal health application, before a fix existed (CVE-2021-44207). It also began using the Log4j flaw (CVE-2021-44228) within hours of the public advisory.
+
+### 2024 — Google Calendar
+
+In October 2024, Google found a hacked government website that was being used to attack other government bodies. The final malware, TOUGHPROGRESS, received its orders through events in a Google Calendar.
+
+### 2025 — Southern Africa and U.S. Trade Policy
+
+In July 2025, Kaspersky described an attack on government IT services in a Southern African country. It attributed the attack to APT41 with high confidence.
+
+In July and August 2025, Proofpoint saw a group it calls TA415 send phishing emails to U.S. government, think tank, and academic staff who work on trade with China. The sender posed as the chair of a congressional committee on China. Proofpoint says that TA415 overlaps with APT41.
+
+### 2026 — BlackX Bootkit
+
+Kaspersky found a new bootkit, BlackX, at diplomatic agencies in Tajikistan, Uzbekistan, and Turkmenistan. A bootkit loads before Windows starts, which makes it hard to see and remove. BlackX gets past Secure Boot with an older flaw, CVE-2022-21894. Kaspersky's attribution to APT41 is of medium confidence. ESET, whose earlier research covers similar tools, said that it could not confirm or rule out a connection without comparing samples.
 
 ## Technical Capabilities
 
-APT41's technical capabilities span supply chain compromise, zero-day exploitation, custom malware development, and extensive use of dual-use tools. **ShadowPad** is a modular backdoor platform shared among multiple Chinese threat groups, providing pluggable capabilities for keylogging, screen capture, file management, and credential theft. **KEYPLUG** is a cross-platform (Windows/Linux) backdoor used in recent operations.
+**Malware.** Mandiant counted more than 46 malware families and tools in 2019. In the attacks on state governments, it saw KEYPLUG, a backdoor with versions for Windows and Linux; DEADEYE, a launcher; and DUSTPAN, which loaded Cobalt Strike.
 
-The group demonstrates advanced supply chain compromise capabilities, having successfully injected backdoors into the build processes of multiple legitimate software vendors. APT41 also conducts rapid exploitation of newly disclosed vulnerabilities, including Log4Shell (CVE-2021-44228), ProxyLogon, and zero-day vulnerabilities in niche applications.
+**Stolen certificates.** The group steals digital certificates and signs its malware with them, so that it looks legitimate.
 
-For financially motivated operations, APT41 has deployed ransomware, conducted cryptocurrency mining, and manipulated virtual gaming currencies in online games.
+**Hiding in normal services.** Besides Google Calendar, the group has used a victim's own SharePoint server to pass commands, Kaspersky says.
+
+### Defenses
+
+Installing the Windows update for CVE-2022-21894 is not enough to stop BlackX. Kaspersky says that administrators must also turn on the revocation of older Windows boot files, which is a separate step.
 
 ## Attribution
 
-In September 2020, the U.S. DOJ indicted five Chinese nationals and two Malaysian nationals associated with APT41 operations. The indictment detailed the group's dual espionage/cybercrime mandate and identified specific intrusions. Two of the Malaysian nationals were arrested; the Chinese nationals remain at large.
+The U.S. charges were made public on September 16, 2020, in three indictments:
 
-CISA advisory AA20-258A detailed APT41 exploitation of public-facing applications targeting U.S. government and private-sector networks. Mandiant's comprehensive research has tracked the group since 2012, documenting the evolution of their toolset and operations.
+- Zhang Haoran and Tan Dailin, both Chinese nationals, were charged in August 2019.
+- Jiang Lizhi, Qian Chuan, and Fu Qiang, all Chinese nationals, were charged in August 2020 over their work at a company called Chengdu 404 Network Technology.
+- Wong Ong Hua and Ling Yang Ching, both Malaysians, were charged in August 2020. They allegedly profited from hacks of video game companies through a business called Sea Gamer Mall.
+
+The Justice Department said that one defendant had boasted of ties to China's Ministry of State Security. It did not say that the ministry ran the group. The charges are allegations, and all seven are presumed innocent unless proven guilty.
+
+At the time, the five Chinese defendants were fugitives. The two Malaysians were arrested in Malaysia on September 14, 2020, and have fought extradition. In July 2024, Malaysia's Court of Appeal overturned a ruling in their favor on the extradition law. The extradition case itself was then on hold, and no later outcome was found for this profile.
+
+### Names
+
+Winnti is used in several ways. The Justice Department lists it as a name for the group, while Mandiant and MITRE ATT&CK say that APT41 only partly matches what others report as Winnti or BARIUM. Google has also called the group HOODOO and, since July 2026, SPIRE CASTLE.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: Supply chain compromise (T1195.002), exploitation of public-facing applications (T1190), and spearphishing (T1566.001) are primary vectors.
+**Initial Access**: Altered software (T1195.002), flaws in internet-facing applications (T1190), and spearphishing links (T1566.002).
 
-**Execution**: DLL side-loading (T1574.001), PowerShell (T1059.001), and custom loaders deploy backdoors while evading detection.
+**Persistence**: Bootkits, used rarely (T1542.003).
 
-**Persistence**: ShadowPad and KEYPLUG install as services (T1543.003) or scheduled tasks (T1053). Bootkit-level persistence has been observed in some operations.
+**Defense Impairment**: Malware signed with stolen certificates (T1553.002).
 
-**Defense Evasion**: Code signing with stolen certificates (T1553.002), DLL side-loading, process injection (T1055), and rootkit capabilities.
+**Command and Control**: Legitimate web services such as Google Calendar (T1102).
 
-**Impact**: Financial theft, ransomware deployment (T1486), and cryptocurrency mining (T1496) in financially motivated operations.
+**Impact**: Cryptocurrency mining on victims' computers (T1496.001) and ransomware (T1486).
+
+On December 24, 2026, a section that blamed the 2017 CCleaner attack on APT41 was removed because no source reviewed supports it. The ASUS section now reflects Kaspersky's more cautious view.
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT41](https://attack.mitre.org/groups/G0096/) — MITRE ATT&CK, 2025-10-17
-- [U.S. Department of Justice: APT41 Actors Charged](https://www.justice.gov/opa/pr/seven-international-cyber-defendants-including-apt41-actors-charged-connection-computer) — U.S. Department of Justice, 2020-09-16
-- [CISA: Advisory AA20-258A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-258a) — CISA, 2020-09-14
-- [Mandiant: APT41 Dual Espionage and Cybercrime](https://www.mandiant.com/resources/blog/apt41-dual-espionage-and-cyber-crime-operation) — Mandiant, 2019-08-07
+- [U.S. Department of Justice: Seven International Cyber Defendants, Including "Apt41" Actors, Charged In Connection With Computer Intrusion Campaigns Against More Than 100 Victims Globally](https://www.justice.gov/opa/pr/seven-international-cyber-defendants-including-apt41-actors-charged-connection-computer) — U.S. Department of Justice, 2020-09-16
+- [MITRE ATT&CK: APT41](https://attack.mitre.org/groups/G0096/) — MITRE ATT&CK, 2026-07-31
+- [Google Threat Intelligence Group: Updated Cyber Threat Actor Naming System](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system) — Google Threat Intelligence Group, 2026-07-24
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/en-us/unified-secops/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
+- [Mandiant: APT41: A Dual Espionage and Cyber Crime Operation](https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation) — Mandiant, 2019-08-07
+- [Mandiant: Does This Look Infected? A Summary of APT41 Targeting U.S. State Governments](https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments/) — Mandiant, 2022-03-08
+- [Kaspersky: Operation ShadowHammer](https://securelist.com/operation-shadowhammer/89992/) — Kaspersky, 2019-03-25
+- [The Edge Malaysia: Provisions allowing home minister to order extradition are constitutional, appellate court rules](https://theedgemalaysia.com/node/718728) — The Edge Malaysia, 2024-07-12
+- [Google Threat Intelligence Group: Mark Your Calendar: APT41 Innovative Tactics](https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics) — Google Threat Intelligence Group, 2025-05-28
+- [Kaspersky: Kaspersky: APT41 targets Southern African organization in espionage attack](https://www.kaspersky.com/about/press-releases/kaspersky-apt41-targets-southern-african-organization-in-espionage-attack) — Kaspersky, 2025-07-21
+- [The Hacker News: Chinese TA415 Uses VS Code Remote Tunnels to Spy on U.S. Economic Policy Experts](https://thehackernews.com/2025/09/chinese-ta415-uses-vs-code-remote.html) — The Hacker News, 2025-09-17
+- [Kaspersky: How APT41 revived the BlackLotus bootkit to attack diplomatic organizations in Central Asia](https://securelist.com/uefi-bootkit-blackx/121539/) — Kaspersky, 2026-10-22
+- [The Hacker News: BlackX UEFI Bootkit Bypasses Secure Boot on Patched Windows Systems Missing Revocations](https://thehackernews.com/2026/10/blackx-uefi-bootkit-bypasses-secure.html) — The Hacker News, 2026-10-23

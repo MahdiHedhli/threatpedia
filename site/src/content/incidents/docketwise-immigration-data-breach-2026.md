@@ -1,13 +1,13 @@
 ---
 eventId: "TP-2026-0047"
-title: "DocketWise Immigration Case Management Platform Breach Exposes 116K Records"
+title: "DocketWise Immigration Case Management Breach Affects 143,480 People"
 date: 2026-04-03
 attackType: "Data Breach"
 severity: high
 sector: "Legal Services"
 geography: "United States"
 threatActor: "Unknown"
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: "under_review"
 confidenceGrade: C
 generatedBy: "dangermouse-bot"
@@ -22,139 +22,189 @@ tags:
   - "legal"
   - "ssn"
   - "passport"
-  - "credential-theft"
+  - "valid-accounts"
   - "third-party"
   - "pii"
   - "medical-data"
 sources:
-  - url: "https://www.cisa.gov/topics/cybersecurity-best-practices"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-04-05"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.ic3.gov/"
-    publisher: "FBI Internet Crime Complaint Center"
+  - url: "https://oag.ca.gov/system/files/DocketWise%20-%20California%20AG%20Notice%20and%20Consumer%20Notification%20Letter_0.pdf"
+    publisher: "California Attorney General"
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-03"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.classaction.org/news/docketwise-immigration-data-breach"
-    publisher: "ClassAction.org"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-04-05"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.globenewswire.com/news-release/docketwise-data-breach"
-    publisher: "GlobeNewsWire"
-    publisherType: media
-    reliability: R2
+  - url: "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA37590.pdf"
+    publisher: "Washington State Attorney General"
+    publisherType: government
+    reliability: R1
     publicationDate: "2026-04-03"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.idx.us/"
-    publisher: "IDX (Credit Monitoring Provider)"
+  - url: "https://www.classaction.org/media/docketwise-data-breach-online-notice-2026.pdf"
+    publisher: "DocketWise"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-04-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/5d299575-817a-40f1-88bf-d7146e8e0c1d.html"
+    publisher: "Maine Attorney General"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-05-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://complexdiscovery.com/when-your-legal-tech-vendor-gets-breached-docketwise-incident-exposes-116666-immigration-records-and-a-professions-blind-spot/"
+    publisher: "ComplexDiscovery"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-04-09"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://topclassactions.com/lawsuit-settlements/lawsuit-news/docketwise-class-action-claims-utter-failure-to-protect-information-led-to-data-breach/"
+    publisher: "Top Class Actions"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/docketwise-data-breach-impacts-143000/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.prnewswire.com/news-releases/class-action-settlement-announced-for-individuals-affected-by-docketwise-data-incident-302834228.html"
+    publisher: "Kroll Settlement Administration"
     publisherType: vendor
     reliability: R2
-    publicationDate: "2026-04-03"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-07-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.docketwisesettlement.com/"
+    publisher: "Docketwise Settlement"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2026-12-24"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Initial Access"
-    notes: "Unauthorized actors used valid credentials to access DocketWise platform and clone third-party partner repositories."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "DocketWise's notices say an unauthorized actor used valid credentials to reach certain third-party partner repositories. How the credentials were obtained has not been disclosed."
   - techniqueId: "T1213"
     techniqueName: "Data from Information Repositories"
     tactic: "Collection"
-    notes: "Client data cloned from third-party partner repositories containing unstructured immigration case information."
-  - techniqueId: "T1530"
-    techniqueName: "Data from Cloud Storage Object"
-    tactic: "Collection"
-    notes: "Cloud-based repository contents containing 116,666 individual records exfiltrated."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "DocketWise's notices say the actor cloned certain third-party partner repositories, some of them part of a data migration pipeline for its application."
 ---
 
-## Executive Summary
+## Summary
 
-DocketWise, a cloud-based immigration case management platform used by thousands of U.S. immigration law firms, disclosed a data breach on April 3, 2026, affecting 116,666 individuals. Unauthorized actors used valid credentials to clone third-party partner repositories containing unstructured client data from law firm migration pipelines. The breach exposed sensitive immigration-related information including Social Security numbers, passport numbers, financial account details, medical information, and immigration case documentation.
+DocketWise, whose case management software is used by immigration law firms, began mailing breach notices on April 3, 2026. The company says someone using valid credentials cloned some of its third-party partner repositories. Some of them supported data migration for the DocketWise application, which held law firm records containing personal information.
 
-The breach was discovered in October 2025, but public disclosure and notification to state attorneys general did not commence until April 3, 2026, approximately six months later. This timeline suggests an extended investigation period including forensic analysis, scope determination, and legal review. DocketWise is offering 24-month credit monitoring through IDX to affected individuals.
+The count has grown since the first notices. An early April filing in Maine listed 116,666 people. A supplemental filing, which gives May 1, 2026 as its notification date, raised the total to 143,480. The information varies by person and can include Social Security, passport, and financial account numbers as well as medical details.
 
-The platform serves thousands of immigration law firms, making this one of the larger data breaches affecting the immigration legal services sector. The credential-based access vector suggests inadequate access controls or compromised credentials maintained by third-party integrators.
+DocketWise has not said who was responsible. A class action settlement was announced in July 2026, and its website listed a final approval hearing for October 19. No report of the outcome was found as of December 24, 2026.
 
 ## Technical Analysis
 
-Unauthorized actors used valid credentials to access DocketWise infrastructure. The specific credential types have not been disclosed but likely involved API keys, OAuth tokens, or account credentials belonging to legitimate third-party integrators with authorized access to client data repositories.
+According to DocketWise's letter to the Washington attorney general, the company determined in October 2025 that credentials to one of its third-party partner instances may have been accessed. A forensic investigation then found that valid credentials had been used to clone certain partner repositories.
 
-The attacker authenticated to the DocketWise platform using compromised credentials and accessed third-party partner repositories containing unstructured client data from law firm migration pipelines. Access was permitted because the compromised credentials belonged to an account with authorized repository access. The attacker cloned or exported repository contents containing 116,666 individual records, including PII, immigration case details, financial information, and medical data.
+DocketWise has not named the partner, the type of credentials, or the way they were obtained. Its notices do not say whether they were stolen from DocketWise, from the partner, or from someone else.
 
-Possible vectors for the initial credential compromise include compromised third-party integrator systems, phishing attacks targeting integrator employees, credential theft from dark web marketplaces, or insider threat from within a legitimate partner organization.
+The dates on record differ by what they measure. The supplemental Maine filing gives September 1, 2025 as the date the breach occurred and February 19, 2026 as the date of discovery. The company's notices say it became aware of the possible credential access in October 2025. ComplexDiscovery, citing the breach notification, describes February 19 as the date the scope was confirmed.
+
+DocketWise says it has found no sign that unauthorized activity is continuing, that immigration firms were the intended target, or that personal information was published.
 
 ## Attack Chain
 
-### Stage 1: Credential Compromise
+### Stage 1: Use of Valid Credentials
 
-Unauthorized actors obtain valid DocketWise platform credentials through compromise of a third-party integrator.
+An unauthorized actor used valid credentials to reach third-party partner repositories. The Maine filing dates the breach to September 1, 2025.
 
-### Stage 2: Authentication
+### Stage 2: Cloning of Repositories
 
-Attacker authenticates to DocketWise using compromised but legitimate integrator credentials, bypassing access controls.
-
-### Stage 3: Repository Access
-
-Attacker accesses third-party partner repositories containing unstructured client data from law firm migration pipelines.
-
-### Stage 4: Data Exfiltration
-
-Repository contents containing 116,666 individual records cloned and exfiltrated without triggering detection alerts.
+The actor cloned certain repositories, including some used in data migration for the DocketWise application. No later stage has been described publicly.
 
 ## Impact Assessment
 
-The 116,666 affected individuals had sensitive immigration-related personal information exposed. The combination of SSNs, passport numbers, and financial account details constitutes a high-value dataset for identity theft and fraud operations. Immigration case documentation exposure creates risk of targeted enforcement actions, visa denials, or travel disruptions if leveraged by bad actors.
+The supplemental Maine filing lists 143,480 people, 15 of them Maine residents. DocketWise's April 3 letter to Washington reported 689 residents of that state, on behalf of one law firm customer.
 
-Complete identity profiles (SSN combined with name, address, and financial information) enable tax fraud, financial account takeovers, and immigration loan scams. Foreign government intelligence services may target individuals with specific immigration statuses or affiliations.
+DocketWise's online notice says the affected information varies and may include:
 
-The breach affects the immigration law sector's reputation for data security. Law firms face pressure to justify cloud service security posture to clients. Class action lawsuits are likely. State attorneys general investigations are probable. Affected individuals include visa applicants, green card applicants, asylum seekers, and employment authorization applicants.
+- Name, address, and date of birth
+- Social Security, driver's license, passport, tax, and other government ID numbers
+- Financial account and payment card numbers and access information
+- Health insurance policy numbers and medical condition or treatment information
+- Usernames and access information for non-financial accounts
 
-## Historical Context
+The letters are addressed to people whose information DocketWise received through their immigration law firms. The company notified individuals on behalf of the firms that own the data. Its Washington letter says firms were given until March 5, 2026 to choose that option, and that late elections led to several rounds of notices.
 
-The threat actor identity is unknown. Public reporting does not attribute the breach to any specific named group. The credential-based access suggests either a generic cybercriminal group, a financially motivated threat actor, or an insider threat.
+## Attribution
 
-The targeting of immigration data suggests possible motivations including financial (identity theft and fraud), intelligence collection (foreign government targeting of immigration applicants), opportunistic exploitation, or insider threat from within a third-party integrator.
+No actor has been publicly identified. DocketWise's notices refer only to an unauthorized actor, and SecurityWeek's May report names no group. No reporting reviewed supports a motive.
 
 ## Timeline
 
-### 2025-10 — Breach Discovered
+### 2025-09-01 — Breach Date in Maine Filing
 
-DocketWise identifies suspicious repository access patterns or unauthorized cloning activity. Investigation launched.
+The supplemental filing gives this as the date the breach occurred.
 
-### 2025-10 to 2026-04-03 — Investigation Period
+### 2025-10 — Possible Credential Access Identified
 
-Forensic investigation to determine scope, legal review of notification obligations, and coordination with state attorneys general.
+DocketWise determines that credentials for a third-party partner instance may have been accessed, and investigates with outside experts.
 
-### 2026-04-03 — Public Disclosure
+### 2026-02-19 — Discovery Date in Maine Filing
 
-DocketWise begins notification to state attorneys general and affected individuals. Breach disclosed publicly.
+The filing lists this as the discovery date.
 
-### 2026-04-03 — Remediation Begins
+### 2026-04-03 — Notices Begin
 
-Credit monitoring offered through IDX. Individuals advised to monitor accounts for fraudulent activity.
+DocketWise starts mailing letters and notifies state attorneys general. The first Maine total is 116,666.
+
+### 2026-05-01 — Further Notices
+
+The supplemental Maine filing lists this notification date and a total of 143,480.
+
+### 2026-05-05 — Lawsuit Reported
+
+Top Class Actions reports a proposed class action, *Emerokwam v. 8am LLC*, in federal court in Texas.
+
+### 2026-07-27 — Settlement Announced
+
+The settlement administrator announces a settlement in *Emerokwam v. 8am LLC d/b/a Docketwise*, in Florida's Eleventh Judicial Circuit Court. DocketWise denies the claims and any wrongdoing.
+
+### 2026-10-19 — Final Approval Hearing Scheduled
+
+The settlement website lists the hearing for this date. No report of the outcome was found.
 
 ## Remediation & Mitigation
 
-Affected individuals should enroll in the 24-month credit monitoring through IDX, place fraud alerts with credit bureaus, consider credit freezes, monitor immigration case status for unexpected changes, and report suspicious activity to the FBI IC3.
+DocketWise says it notified the FBI, remediated the issue, added security measures, and is reviewing its policies. It offered two years of credit monitoring and identity restoration through IDX, with an enrollment deadline of July 3, 2026 in the April notices.
 
-Law firms using DocketWise should audit third-party integrations for unnecessary access permissions, implement additional encryption layers for sensitive client data, require MFA for all cloud service access, and restrict API key permissions and OAuth token scope.
+If the court approves it, the settlement provides up to $5,000 per person for documented losses and lost time, or a $50 cash payment, plus two years of credit monitoring. The claim deadline was October 15, 2026. Class members can check the settlement website for the court's decision.
 
-DocketWise should implement least-privilege access controls for third-party integrator credentials, enhance audit logging and anomaly detection for repository access, implement data exfiltration prevention controls, and conduct third-party security audits of all integrator partners. The legal industry should develop security baseline standards for SaaS platforms handling immigration data.
+Affected people should keep reviewing financial statements and credit reports, as the notice advises. As a general precaution, a credit freeze with each credit bureau is free and limits new accounts opened with a stolen Social Security number.
+
+Law firms that use or used DocketWise can identify which client matters were stored in or migrated through the platform, and review what their contracts say about breach notice. More generally, firms and vendors that move client files between systems should limit who can reach migration storage, rotate its credentials, and delete copies once a migration ends.
+
+On December 24, 2026, statements about how the credentials were stolen, inadequate access controls, and possible motives were removed from this page because no source supported them, and the number of people affected was updated.
 
 ## Sources & References
 
-- [CISA: Cybersecurity Best Practices for Legal Services](https://www.cisa.gov/topics/cybersecurity-best-practices) — CISA, 2026-04-05
-- [FBI IC3: Internet Crime Complaint Center](https://www.ic3.gov/) — FBI, 2026-04-03
-- [ClassAction.org: DocketWise Immigration Data Breach Class Action Information](https://www.classaction.org/news/docketwise-immigration-data-breach) — ClassAction.org, 2026-04-05
-- [GlobeNewsWire: DocketWise Discloses Data Breach Affecting Immigration Clients](https://www.globenewswire.com/news-release/docketwise-data-breach) — GlobeNewsWire, 2026-04-03
-- [IDX: DocketWise Breach Credit Monitoring Services](https://www.idx.us/) — IDX, 2026-04-03
+- [California Attorney General: DocketWise - California AG Notice and Consumer Notification Letter](https://oag.ca.gov/system/files/DocketWise%20-%20California%20AG%20Notice%20and%20Consumer%20Notification%20Letter_0.pdf) — California Attorney General, 2026-04-03
+- [Washington State Attorney General: DocketWise Breach Notification Letter](https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA37590.pdf) — Washington State Attorney General, 2026-04-03
+- [DocketWise: DocketWise Data Incident](https://www.classaction.org/media/docketwise-data-breach-online-notice-2026.pdf) — DocketWise, 2026-04-03
+- [Maine Attorney General: DocketWise - SUPPLEMENTAL](https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/5d299575-817a-40f1-88bf-d7146e8e0c1d.html) — Maine Attorney General, 2026-05-01
+- [ComplexDiscovery: When Your Legal Tech Vendor Gets Breached: DocketWise Incident Exposes 116,666 Immigration Records and a Profession's Blind Spot](https://complexdiscovery.com/when-your-legal-tech-vendor-gets-breached-docketwise-incident-exposes-116666-immigration-records-and-a-professions-blind-spot/) — ComplexDiscovery, 2026-04-09
+- [Top Class Actions: DocketWise class action claims 'utter failure' to protect information led to data breach](https://topclassactions.com/lawsuit-settlements/lawsuit-news/docketwise-class-action-claims-utter-failure-to-protect-information-led-to-data-breach/) — Top Class Actions, 2026-05-05
+- [SecurityWeek: DocketWise Data Breach Impacts 143,000](https://www.securityweek.com/docketwise-data-breach-impacts-143000/) — SecurityWeek, 2026-05-25
+- [Kroll Settlement Administration: Class Action Settlement Announced for Individuals Affected by Docketwise Data Incident](https://www.prnewswire.com/news-releases/class-action-settlement-announced-for-individuals-affected-by-docketwise-data-incident-302834228.html) — Kroll Settlement Administration, 2026-07-27
+- [Docketwise Settlement: Ngozi Emerokwam, et al. v. 8am LLC d/b/a Docketwise](https://www.docketwisesettlement.com/) — Docketwise Settlement, 2026-12-24

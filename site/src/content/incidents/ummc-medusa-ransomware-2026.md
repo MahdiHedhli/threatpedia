@@ -14,6 +14,7 @@ generatedBy: kernel-k
 generatedDate: 2026-04-29
 cves: []
 relatedSlugs:
+  - "medusa"
   - "passaic-county-medusa-ransomware-2026"
   - "cegedim-sante-health-breach-2026"
   - "conduent-data-breach-2026"
@@ -25,138 +26,191 @@ tags:
   - "mississippi"
   - "clinic-shutdown"
   - "epic-ehr"
-  - "manual-operations"
+  - "data-breach"
 sources:
+  - url: "https://www.umc.edu/Information-Security-Privacy/notices/Notification-of-Data-Security-Incident.html"
+    publisher: "University of Mississippi Medical Center"
+    publisherType: community
+    reliability: R1
+    publicationDate: "2026-11-02"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://umc.edu/news/VCNotes/2026/February/20.html"
     publisher: "University of Mississippi Medical Center"
     publisherType: community
     reliability: R1
     publicationDate: "2026-02-20"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://umc.edu/news/VCNotes/2026/February/27.html"
     publisher: "University of Mississippi Medical Center"
     publisherType: community
     reliability: R1
     publicationDate: "2026-02-27"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://umc.edu/news/News_Articles/2026/03/Cyberattack.html"
-    publisher: "University of Mississippi Medical Center"
-    publisherType: community
-    reliability: R1
-    publicationDate: "2026-03-02"
-    accessDate: "2026-04-29"
-    archived: false
-  - url: "https://apnews.com/article/cyberattack-university-mississippi-clinics-hospital-4b27a578a5e095c5a7d25c90768a5312"
-    publisher: "AP News"
+  - url: "https://www.hipaajournal.com/data-breaches-hca-healthcare-blossom-health/"
+    publisher: "The HIPAA Journal"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-02-20"
-    accessDate: "2026-04-29"
+    publicationDate: "2026-11-04"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://therecord.media/medusa-ransomware-mississippi-cyber"
     publisher: "The Record"
     publisherType: media
     reliability: R2
     publicationDate: "2026-03-17"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.fbi.gov/file-repository/cyber-alerts/stopransomware-medusa-ransomware-031225.pdf/view"
-    publisher: "Federal Bureau of Investigation"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2025-03-12"
-    accessDate: "2026-04-29"
+  - url: "https://www.wlbt.com/2026/05/22/ummc-may-have-violated-federal-privacy-law-after-ransomware-attack/"
+    publisher: "WLBT"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.healthcaredive.com/news/UMMC-closes-clinics-amid-ransomware-attack/883469/"
+    publisher: "Healthcare Dive"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.mississippifreepress.org/university-of-mississippi-medical-center-hit-by-ransomware-attack-closes-clinics/"
+    publisher: "Mississippi Free Press"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-19"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.microsoft.com/en-us/security/blog/2026/04/06/storm-1175-focuses-gaze-on-vulnerable-web-facing-assets-in-high-tempo-medusa-ransomware-operations/"
     publisher: "Microsoft Threat Intelligence"
     publisherType: research
     reliability: R1
     publicationDate: "2026-04-06"
-    accessDate: "2026-04-29"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "UMMC and AP described the incident as a ransomware attack that disrupted the electronic health record platform and forced manual operations."
+    notes: "UMMC confirmed a ransomware attack that left its electronic health record and phone systems out of operation. It has not described the malware."
 ---
 
 ## Summary
 
-On February 19, 2026, the University of Mississippi Medical Center (UMMC) disclosed a ransomware attack that disrupted its electronic health record platform, phone systems, and other connected operations. UMMC canceled clinic operations statewide and elective procedures while moving hospitals and emergency departments to paper-based downtime procedures.
+On February 19, 2026, the University of Mississippi Medical Center (UMMC) was hit by a ransomware attack. Its electronic health record and phone systems stopped working, and UMMC shut down its network to limit the damage. It closed clinics across Mississippi and canceled elective procedures. Hospitals and emergency departments stayed open and worked on paper. Clinics reopened on March 2.
 
-Public reporting and later UMMC updates show that the disruption lasted through the end of February. Clinics resumed normal operations on March 2, 2026, after a nine-day disruption. Hospitals and emergency departments remained open during the response, and UMMC prioritized time-sensitive care such as chemotherapy as systems were restored.
+In March, the Medusa ransomware group claimed the attack and demanded $800,000. UMMC has not confirmed who was responsible.
+
+**Patient data was involved.** UMMC says someone may have accessed or taken data from its systems between February 11 and February 19. It began mailing letters to affected people on November 2, more than eight months after the attack. The federal breach portal lists 912,898 people, according to The HIPAA Journal. UMMC says it has no evidence that the data has been misused.
 
 ## Technical Analysis
 
-UMMC's public statements identify the event as ransomware, but they do not disclose the initial access vector, the specific malware execution path, or the full scope of affected systems beyond the operational impact. Vice Chancellor LouAnn Woodward said on February 20 that the electronic health record platform and phone systems were not operational, and that the medical center took additional systems offline to test whether they were safe to use.
+UMMC has not said how the attackers got in or which malware they used. Its November notice puts the first possible access on February 11, eight days before the attack was discovered.
 
-A February 27 UMMC update said the organization had shut down its network and connected systems to contain the damage and had switched hospitals and emergency departments to downtime procedures. AP reported that the attack affected the electronic health record platform and forced staff to document care manually. Later UMMC reporting showed that clinicians rebuilt parts of care delivery with paper charts and offline coordination while recovery continued.
+UMMC's vice chancellor, LouAnn Woodward, confirmed on February 20 that it was a ransomware attack and that the health record and phone systems were down. All systems were taken offline for testing. The Mississippi Free Press reported that the attack also affected Mississippi MED-COM, the network that coordinates hospital transfers in the state. The FBI joined the response.
 
 ## Attack Chain
 
-### Stage 1: Ransomware disrupted core clinical and communications systems
+### Stage 1: Access
 
-UMMC said the incident was a ransomware attack and that the electronic health record platform and phone systems were not operational by February 20. Public reporting also described the outage as affecting many connected systems used for day-to-day care delivery.
+The attackers gained access by a route that UMMC has not disclosed. The period of possible access starts on February 11.
 
-### Stage 2: UMMC shut down connected systems and moved to downtime procedures
+### Stage 2: Possible Data Theft
 
-According to UMMC, the medical center took systems offline to test their safety and contain the damage. Hospitals and emergency departments stayed open, but care teams shifted to paper documentation, manual orders, and other downtime procedures.
+UMMC says data on the affected systems may have been accessed or acquired between February 11 and February 19.
 
-### Stage 3: Outpatient operations were curtailed while urgent care was triaged
+### Stage 3: Ransomware
 
-UMMC canceled statewide clinic operations and elective procedures at the start of the incident. Time-sensitive treatments were prioritized, and UMMC later said the Cancer Center and Research Institute restarted chemotherapy on February 23 while staff continued scheduling other urgent needs during the outage.
+The ransomware attack was discovered on February 19. UMMC shut down its network and connected systems.
 
-### Stage 4: Operations were restored before a later public claim by Medusa
+### Stage 4: Extortion
 
-UMMC said clinics resumed normal operations on March 2 after nine days of disruption. On March 17, The Record reported that Medusa had claimed responsibility for the earlier attack and had threatened to leak allegedly stolen data, but UMMC did not publicly confirm that claim.
+Woodward said in February that the attackers had contacted UMMC. In March, Medusa claimed the attack and threatened to publish stolen data by March 20 unless it was paid $800,000.
 
 ## Impact Assessment
 
-The confirmed impact was operational. AP reported that the ransomware attack forced UMMC to close roughly three dozen clinics across Mississippi and cancel elective procedures. UMMC's own statements confirm that the organization had to rely on manual care workflows, paper documentation, and improvised communications while network systems were unavailable.
+UMMC runs more than 30 clinics. Healthcare Dive reported that all of them closed except one dialysis clinic. The Record reported that the outage lasted nine days. The Mississippi Free Press reported that chemotherapy was among the services canceled. Woodward said that patients whose treatment could not wait, including people on chemotherapy, were a particular concern.
 
-The disruption also affected time-sensitive clinical services. AP and UMMC both said cancer care required special triage during the outage, and UMMC later reported that chemotherapy services restarted on February 23 before the broader return to normal clinic operations on March 2. While Medusa later claimed to have exfiltrated data, public reporting does not independently confirm the volume or type of any data stolen from UMMC. The confirmed impact remains a care-delivery disruption with unresolved questions about the scope of any data compromise.
+UMMC says the affected systems held the following kinds of information. Not every item applies to every person.
+
+- Names and dates of birth
+- Social Security, driver's license, passport, and military or other federal ID numbers
+- Diagnoses, medications, lab results, and other medical information, including record numbers
+- Health insurance details
+- Payment card and financial account numbers
+- Usernames and passwords
+- Employment information
+
+The timing of the notices has been questioned. In May, WLBT reported that UMMC had no records showing that it had told the federal government or patients within the 60 days that federal health privacy rules allow. UMMC said then that it was still analyzing what data had been accessed. It says it confirmed on October 20 that personal and health information was involved.
+
+The HIPAA Journal reported that no ransom was paid.
 
 ## Attribution
 
-UMMC publicly described the event as ransomware but did not attribute it to a specific threat actor. The Record reported that the Medusa ransomware group later claimed responsibility, demanded $800,000, and threatened to leak allegedly stolen data. UMMC did not publicly confirm the identity of the attackers or the validity of the exfiltration claims.
+Medusa claimed the attack in March 2026. UMMC called the event a ransomware attack and declined to comment on the group's demand. The sources cited here contain no official statement naming the attacker, so the link to Medusa rests on the group's own claim.
 
 ## Timeline
 
-### 2026-02-19 — UMMC begins downtime operations after the attack
+### 2026-02-11 — Start of Possible Access
 
-UMMC later identified February 19 as the day of the cyberattack. Clinics closed, hospitals and emergency departments stayed open, and staff began shifting care delivery to manual processes.
+UMMC later gives this as the earliest date on which its systems may have been accessed.
 
-### 2026-02-20 — UMMC confirms a ransomware attack
+### 2026-02-19 — Attack Discovered
 
-UMMC said it had experienced a ransomware attack, that the electronic health record and phone systems were not operational, and that statewide clinics and elective procedures had been canceled while urgent care was prioritized.
+UMMC shuts down its network, closes clinics, and cancels elective procedures.
 
-### 2026-02-27 — UMMC reports progress toward restoration
+### 2026-02-20 — Ransomware Confirmed
 
-UMMC said it had shut down network and connected systems to contain the damage, had continued hospital-based care through downtime procedures, and had started seeing urgent clinic patients with a goal of partial normal scheduling on the following Monday.
+Woodward confirms that it was a ransomware attack.
 
-### 2026-03-02 — Clinics resume normal operations
+### 2026-02-27 — Recovery Underway
 
-UMMC said clinics resumed normal operations on March 2 after nine days of disruption. The same update described ongoing manual care work during the outage and said chemotherapy had resumed on February 23.
+UMMC says clinics have begun seeing patients with urgent needs and that it hopes to return partly to normal schedules the following Monday.
 
-### 2026-03-17 — Medusa publicly claims responsibility
+### 2026-03-02 — Clinics Reopen
 
-The Record reported that Medusa claimed responsibility for the incident and threatened to leak allegedly stolen data if a ransom was not paid. UMMC declined to comment on the threat.
+UMMC reopens its clinics.
+
+### 2026-03-17 — Medusa Claim Reported
+
+The Record reports Medusa's claim, its $800,000 demand, and its March 20 deadline.
+
+### 2026-10-20 — Personal Data Confirmed
+
+UMMC determines that the affected systems contained personal or health information.
+
+### 2026-11-02 — Letters Sent
+
+UMMC begins notifying affected people. The breach is later listed on the federal portal with 912,898 people affected.
 
 ## Remediation & Mitigation
 
-UMMC's public response centered on containment and continuity of care: shutting down connected systems, keeping hospitals and emergency departments open, using downtime procedures, and prioritizing time-sensitive patients until clinics fully reopened. These steps highlight the importance of tested manual workflows and recovery plans for healthcare environments that require continuous operation.
+For patients and staff who receive a letter:
 
-For broader defense against Medusa activity, Microsoft said in April 2026 that organizations should harden web-facing systems, enforce MFA on approved remote-management tools, turn on tamper protection for security tooling, and use controls that help block credential theft and ransomware behavior. For healthcare operators, the UMMC incident also reinforces the need to rehearse downtime procedures for electronic health record outages and to maintain restoration paths that can support urgent care before full system normalization.
+- Use the free credit monitoring if UMMC offers it. It is available to people whose Social Security numbers were affected.
+- Watch bank, card, and health insurance statements for activity you do not recognize.
+- Change any password that you used with UMMC and also use elsewhere.
+
+For healthcare organizations, UMMC's experience shows the value of practicing work on paper before it is needed. Microsoft's advice on defending against Medusa ransomware, published in April 2026, does not mention UMMC. It includes these steps:
+
+- Find and protect systems that face the internet, for example behind a VPN or a web application firewall.
+- Require multi-factor authentication on approved remote management tools.
+- Turn on tamper protection so that attackers cannot disable security software.
+- Block the theft of credentials from Windows memory.
+
+Correction, 2026-12-24: this page used to say that no theft of data had been confirmed. UMMC has since said that personal and health information was involved.
 
 ## Sources & References
 
+- [University of Mississippi Medical Center: Notification of Data Security Incident](https://www.umc.edu/Information-Security-Privacy/notices/Notification-of-Data-Security-Incident.html) — University of Mississippi Medical Center, 2026-11-02
 - [University of Mississippi Medical Center: We Press On](https://umc.edu/news/VCNotes/2026/February/20.html) — University of Mississippi Medical Center, 2026-02-20
 - [University of Mississippi Medical Center: #UMMCStrong, Always](https://umc.edu/news/VCNotes/2026/February/27.html) — University of Mississippi Medical Center, 2026-02-27
-- [University of Mississippi Medical Center: This has pulled us together: UMMC prioritizes care, learning during cyberattack](https://umc.edu/news/News_Articles/2026/03/Cyberattack.html) — University of Mississippi Medical Center, 2026-03-02
-- [AP News: Mississippi hospital system closes all clinics after ransomware attack](https://apnews.com/article/cyberattack-university-mississippi-clinics-hospital-4b27a578a5e095c5a7d25c90768a5312) — AP News, 2026-02-20
+- [The HIPAA Journal: Data Breaches Announced by HCA Healthcare; Blossom Health](https://www.hipaajournal.com/data-breaches-hca-healthcare-blossom-health/) — The HIPAA Journal, 2026-11-04
 - [The Record: Medusa ransomware gang claims attacks on prominent Mississippi hospital, New Jersey county](https://therecord.media/medusa-ransomware-mississippi-cyber) — The Record, 2026-03-17
-- [Federal Bureau of Investigation: #StopRansomware: Medusa Ransomware](https://www.fbi.gov/file-repository/cyber-alerts/stopransomware-medusa-ransomware-031225.pdf/view) — Federal Bureau of Investigation, 2025-03-12
+- [WLBT: UMMC may have violated federal privacy law after ransomware attack](https://www.wlbt.com/2026/05/22/ummc-may-have-violated-federal-privacy-law-after-ransomware-attack/) — WLBT, 2026-05-22
+- [Healthcare Dive: UMMC reopens clinics following ransomware attack](https://www.healthcaredive.com/news/UMMC-closes-clinics-amid-ransomware-attack/883469/) — Healthcare Dive, 2026-02-20
+- [Mississippi Free Press: Surgeries Canceled, Clinics Closed After University of Mississippi Medical Center Hit by Ransomware Attack](https://www.mississippifreepress.org/university-of-mississippi-medical-center-hit-by-ransomware-attack-closes-clinics/) — Mississippi Free Press, 2026-02-19
 - [Microsoft Threat Intelligence: Storm-1175 focuses gaze on vulnerable web-facing assets in high-tempo Medusa ransomware operations](https://www.microsoft.com/en-us/security/blog/2026/04/06/storm-1175-focuses-gaze-on-vulnerable-web-facing-assets-in-high-tempo-medusa-ransomware-operations/) — Microsoft Threat Intelligence, 2026-04-06

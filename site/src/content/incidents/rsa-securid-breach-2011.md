@@ -6,7 +6,7 @@ attackType: Authentication Infrastructure Compromise
 severity: high
 sector: Technology & Defense
 geography: United States
-threatActor: Unknown
+threatActor: "Unnamed China-linked actor"
 attributionConfidence: A4
 reviewStatus: draft_ai
 confidenceGrade: B
@@ -32,42 +32,77 @@ sources:
     publisherType: vendor
     reliability: R1
     publicationDate: "2011-03-17"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.sec.gov/Archives/edgar/data/790070/000119312511070159/dex992.htm
     publisher: RSA
     publisherType: vendor
     reliability: R1
     publicationDate: "2011-03-17"
-    accessDate: "2026-05-17"
-    archived: false
-  - url: https://www.sec.gov/Archives/edgar/data/790070/000119312511212329/d10q.htm
-    publisher: EMC
-    publisherType: government
-    reliability: R1
-    publicationDate: "2011-08-05"
-    accessDate: "2026-05-17"
-    archived: false
-  - url: https://news.lockheedmartin.com/2011-05-28-Lockheed-Martin-Customer-Program-and-Employee-Data-Secure
-    publisher: Lockheed Martin
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2011-05-28"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
   - url: https://www.theregister.com/security/2011/04/04/rsa-explains-how-attackers-breached-its-systems/1047267
     publisher: The Register
     publisherType: media
     reliability: R2
     publicationDate: "2011-04-04"
-    accessDate: "2026-05-17"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.secureworks.com/blog/general-secureid-integrity
-    publisher: SecureWorks
+  - url: https://news.lockheedmartin.com/2011-05-28-Lockheed-Martin-Customer-Program-and-Employee-Data-Secure
+    publisher: Lockheed Martin
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2011-05-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.infoworld.com/article/2621507/after-hack--rsa-offers-to-replace-securid-tokens.html
+    publisher: InfoWorld
+    publisherType: media
+    reliability: R2
+    publicationDate: "2011-06-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://siliconangle.com/2011/07/28/emc-layout-on-compromised-rsa-amounted-to-66-million/
+    publisher: SiliconANGLE
+    publisherType: media
+    reliability: R2
+    publicationDate: "2011-07-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://breakingdefense.com/2012/03/china-attacked-internet-security-company-rsa-cyber-commander-te/
+    publisher: Breaking Defense
+    publisherType: media
+    reliability: R2
+    publicationDate: "2012-03-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.armed-services.senate.gov/download/2012/03/27/hearing-032712
+    publisher: U.S. Senate Committee on Armed Services
+    publisherType: government
+    reliability: R1
+    publicationDate: "2012-03-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://schneier.com/blog/archives/2021/05/the-story-of-the-2011-rsa-hack
+    publisher: Schneier on Security
     publisherType: research
     reliability: R2
-    publicationDate: "2011-06-16"
-    accessDate: "2026-05-17"
+    publicationDate: "2021-05-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://nvd.nist.gov/vuln/detail/CVE-2011-0609
+    publisher: National Vulnerability Database
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.adobe.com/support/security/advisories/apsa11-01.html
+    publisher: Adobe
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2011-03-14"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1566.001
@@ -75,114 +110,140 @@ mitreMappings:
     tactic: Initial Access
     attackVersion: v19.0
     confidence: confirmed
-    evidence: The Register reported that the intrusion used targeted phishing messages with an attached Excel spreadsheet titled "2011 Recruitment plan.xls".
+    evidence: The Register, reporting RSA's own account, described two phishing emails with an attached Excel file named "2011 Recruitment plan.xls".
   - techniqueId: T1203
     techniqueName: Exploitation for Client Execution
     tactic: Execution
     attackVersion: v19.0
     confidence: confirmed
-    evidence: The same reporting described the spreadsheet as carrying an Adobe Flash zero-day exploit for CVE-2011-0609.
-  - techniqueId: T1005
-    techniqueName: Data from Local System
+    evidence: The spreadsheet carried a zero-day exploit for the Adobe Flash flaw CVE-2011-0609.
+  - techniqueId: T1074
+    techniqueName: Data Staged
     tactic: Collection
     attackVersion: v19.0
     confidence: confirmed
-    evidence: RSA disclosed that the intrusion resulted in certain information being extracted from RSA systems, including information related to SecurID products.
+    evidence: RSA's account, as reported by The Register, said data was copied to internal staging servers, then compressed and encrypted.
+  - techniqueId: T1048
+    techniqueName: Exfiltration Over Alternative Protocol
+    tactic: Exfiltration
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The same account said password-protected RAR files were sent by FTP to a compromised machine at a hosting provider.
 ---
 
 ## Summary
 
-The RSA SecurID breach was a March 2011 compromise of RSA, then an EMC business unit, in which attackers extracted information related to RSA's SecurID two-factor authentication products. RSA disclosed the incident in an open letter to customers on March 17, 2011, describing the operation as an advanced persistent threat and warning that the extracted information could reduce the effectiveness of some SecurID implementations as part of a broader attack.
+In March 2011 RSA, then the security division of EMC, said that attackers had broken into its systems and taken information related to SecurID, its widely used two-factor authentication product. RSA warned that the information could weaken the protection SecurID gave to customers if combined with other attacks.
 
-RSA did not publicly identify the exact data taken in its initial disclosure. Its customer advisory said affected products were RSA SecurID implementations and urged customers to apply immediate hardening steps around credentials, directory services, help-desk processes, administrative privileges, monitoring, and systems hosting security software.
+That warning proved right. On June 6, 2011 RSA said the stolen information had been used as part of an attempted attack on Lockheed Martin, the U.S. defense contractor, and offered to replace tokens for customers who asked.
 
-The breach became historically significant because SecurID was widely used for enterprise and government remote-access authentication. EMC later reported a $66.3 million second-quarter 2011 charge tied to expanded customer remediation programs after heightened concerns around an unsuccessful cyber attack on a defense-sector customer and broader media coverage of high-profile intrusions.
+In March 2012 the head of U.S. Cyber Command cited the RSA theft while answering a Senate question about technology stolen by China. No formal U.S. attribution to a named group was found.
 
 ## Technical Analysis
 
-RSA's public disclosure established the core incident facts: RSA detected a targeted cyber attack, investigated with authorities, and determined that some information extracted from RSA systems related to SecurID two-factor authentication products. RSA said the extracted information did not by itself enable a successful direct attack against SecurID customers, but it could reduce the effectiveness of a current implementation when combined with other attack activity.
+The Register reported RSA's own description of the attack on April 4, 2011. Two phishing emails were sent over two days to two small groups of employees. The subject line was "2011 Recruitment Plan," and an Excel file of nearly the same name was attached. Some recipients took the message out of their junk mail folder.
 
-The Register later reported details from an RSA postmortem by Uri Rivner. According to that reporting, the intrusion began with targeted phishing emails sent over a two-day period to two small groups of employees. The message used the subject "2011 Recruitment Plan" and carried an Excel attachment titled "2011 Recruitment plan.xls". The spreadsheet contained an Adobe Flash zero-day exploit for CVE-2011-0609 and installed backdoor malware.
+The spreadsheet carried an exploit for an unpatched flaw in Adobe Flash, CVE-2011-0609, which installed a variant of the Poison Ivy remote access tool. The attacker then moved to accounts with more privileges, gathered data on internal staging servers, and sent it out by FTP as password-protected RAR files to a compromised machine at a hosting provider.
 
-The same reporting described the payload as a Poison Ivy variant and said the attacker used privilege-escalation steps after initial compromise to reach higher-value administrator accounts. Those details support a multi-stage intrusion pattern: social engineering, client-side exploitation, malware installation, internal access expansion, and extraction of sensitive product-related information.
+RSA's March 2011 letter did not say what had been taken, only that some of it related to SecurID. SecurID tokens produce their codes from a secret "seed" value, so the open question was whether seeds had been stolen. In 2021 the security writer Bruce Schneier, pointing to a WIRED feature on the breach, wrote that the attackers had been able to copy the seed values.
 
-The sensitive point in the public record is what the extracted SecurID-related information meant. RSA's own disclosure did not say that token seed records had been taken. SecureWorks' Counter Threat Unit later assessed that there was growing evidence consistent with SecurID seed compromise, but also noted that the claim could not be independently verified without RSA releasing the specific information that had been compromised.
+Adobe warned on March 14, 2011 that CVE-2011-0609 was being attacked through Flash files embedded in Excel attachments. It affected desktop versions of Flash Player up to 10.2.152.33, and up to 10.2.154.18 in Chrome. Adobe fixed it in 10.2.153.1, and in 10.2.154.25 for Chrome. CISA added it to its catalog of known exploited vulnerabilities on June 8, 2022. The catalog's advice is to disconnect the product if it is still in use, because it is no longer supported.
 
 ## Attack Chain
 
-### Stage 1: Targeted Phishing
+### Stage 1: Phishing
 
-Public reporting described spear-phishing messages sent to small employee groups rather than a broad spam campaign. The attachment and subject line were crafted to appear business-relevant, and one employee reportedly recovered the message from a junk-mail folder and opened the spreadsheet.
+Small groups of employees received an Excel attachment presented as a recruitment plan.
 
-### Stage 2: Client-Side Exploitation
+### Stage 2: Exploit and Backdoor
 
-The spreadsheet reportedly embedded an Adobe Flash exploit for CVE-2011-0609. That exploit path allowed code execution after the attachment was opened and provided a foothold on RSA's internal network.
+Opening the file triggered the Flash exploit and installed Poison Ivy.
 
-### Stage 3: Backdoor Installation
+### Stage 3: Higher Privileges
 
-The exploit installed backdoor malware. Reporting attributed the malware family to Poison Ivy, a remote-access tool used in targeted intrusions.
+The attacker worked up to more valuable administrator accounts.
 
-### Stage 4: Privilege Expansion
+### Stage 4: Staging and Theft
 
-After initial access, the attacker reportedly used privilege-escalation activity to move from a lower-value account toward higher-value administrator access. The available public sources do not identify all systems reached during that stage.
+Data was collected, compressed, encrypted, and sent out by FTP.
 
-### Stage 5: Extraction of SecurID-Related Information
+### Stage 5: Use Against a Customer
 
-RSA confirmed that information had been extracted from its systems and that some of it was specifically related to SecurID. The public evidence supports treating the stolen material as authentication-infrastructure sensitive data, while keeping the exact token-seed question bounded to later reporting and analysis.
+Information taken from RSA was later used in an attempted attack on Lockheed Martin.
 
 ## Impact Assessment
 
-The direct impact was a loss of confidence in the integrity of a widely deployed two-factor authentication product. RSA told customers that the stolen information could reduce the effectiveness of SecurID implementations as part of a broader attack, which meant the incident affected not only RSA but also organizations that relied on SecurID for remote access and administrative authentication.
+Every organization using SecurID had to judge how far it could still rely on the product. RSA told customers in March that the stolen information did not allow a successful direct attack. In June it said it remained highly confident in SecurID while accepting that customers' tolerance for risk might have changed.
 
-EMC's later Form 10-Q quantified part of the business impact. The company said it incurred and accrued costs for investigation, system hardening, and customer remediation in the first quarter of 2011, then recorded a $66.3 million charge in the second quarter for expanded customer remediation programs. EMC also reported an $81.3 million reserve in accrued liabilities at June 30, 2011.
+Lockheed Martin said that it detected an attack on its network on May 21, 2011 and that no customer, program, or employee personal data was compromised. Its statement did not mention RSA.
 
-The incident also had downstream operational significance. Lockheed Martin disclosed that on May 21, 2011 it detected a significant and tenacious attack on its information systems network, and said its response kept customer, program, and employee personal data secure. EMC's filing linked the expansion of RSA customer remediation to heightened customer concerns after press coverage of an unsuccessful cyber attack on a defense-sector customer.
+EMC spent $66 million in the second quarter of 2011 on dealing with the breach, including replacement tokens and transaction monitoring for corporate customers, according to press reports of its earnings call.
 
 ## Attribution
 
-RSA described the operation as an advanced persistent threat, but the available public sources do not identify a confirmed organization, government, or named threat actor responsible for the breach. The available record supports conservative unknown attribution.
+RSA called the attack an advanced persistent threat and did not name anyone in the documents cited here.
 
-The tactics reported publicly, including targeted phishing, exploitation of a Flash zero-day, backdoor deployment, and privilege expansion, are consistent with a capable targeted intrusion. That technical characterization does not establish a named actor.
+On March 27, 2012 General Keith Alexander, then head of U.S. Cyber Command and the National Security Agency, was asked in the Senate Armed Services Committee for examples of technologies that had been stolen. He said that a great deal of defense equipment was being stolen by the Chinese and gave the RSA breach as the most recent public example. He added that if this could be done to RSA, most other companies were vulnerable.
+
+Breaking Defense reported the remarks as blaming China for the RSA theft. The transcript shows the link was made by context: he did not say in one sentence that China had attacked RSA, and he named no unit or group. Schneier also describes the 2021 WIRED feature as an account of Chinese hacking.
 
 ## Timeline
 
+### 2011-03-14 — Adobe Warns of the Flash Flaw
+
+Adobe said the flaw was being used in attacks through Excel files.
+
 ### 2011-03-17 — RSA Discloses the Breach
 
-RSA published an open letter to customers and a SecurCare advisory stating that information related to SecurID had been extracted from RSA systems.
+RSA published a letter to customers and a list of recommended actions.
 
-### 2011-04-04 — Intrusion Path Publicly Reported
+### 2011-04-04 — Method Reported
 
-The Register reported details from RSA's public discussion of the attack chain, including spear-phishing emails, a weaponized Excel spreadsheet, CVE-2011-0609, and Poison Ivy malware.
+The Register described the phishing emails, the Flash exploit, and the way data was removed.
 
-### 2011-05-21 — Lockheed Martin Detects an Attack
+### 2011-05-21 — Lockheed Martin Attacked
 
-Lockheed Martin said it detected a significant and tenacious attack on its information systems network and took immediate defensive action.
+The company detected an attack on its network and announced it a week later.
 
-### 2011-05-28 — Lockheed Martin Publishes Public Statement
+### 2011-06-06 — Link Confirmed
 
-Lockheed Martin stated that its systems remained secure and that no customer, program, or employee personal data had been compromised.
+RSA said information taken in March had been used in the attempted attack on Lockheed Martin, and offered replacement tokens.
 
-### 2011-06-16 — SecureWorks Reassesses SecurID Risk
+### 2011-07 — Cost Reported
 
-SecureWorks' Counter Threat Unit published analysis arguing that recent events supported a cautious reassessment of SecurID seed integrity, while noting that RSA had not publicly confirmed the exact compromised data.
+EMC put its second-quarter spending on the breach at $66 million.
 
-### 2011-08-05 — EMC Reports Remediation Costs
+### 2012-03-27 — Senate Testimony
 
-EMC's quarterly filing reported a $66.3 million special charge tied to expanded customer remediation programs and described earlier costs for investigation, system hardening, and remediation.
+General Alexander raised the RSA breach in an answer about Chinese theft of technology.
+
+### 2022-06-08 — Flash Flaw Listed
+
+CISA added CVE-2011-0609 to its catalog of known exploited vulnerabilities.
 
 ## Remediation & Mitigation
 
-RSA's customer advisory emphasized compensating controls rather than a single product patch. Recommended steps included stronger password and PIN policies, least-privilege administration, renewed phishing awareness, tighter monitoring of privilege changes, additional protection around Active Directory, hardening and monitoring of systems hosting critical security software, help-desk process review, and patching of security products and host operating systems.
+RSA's March 2011 advice to SecurID customers included strong password and PIN policies, least privilege for security administrators, closer monitoring of Active Directory and of changes to user rights, tighter control of the servers that run security software, and a review of help desk practices. In June it added token replacement.
 
-For SecurID customers, the main mitigation lesson was that two-factor authentication infrastructure depends on both token secrets and the surrounding identity environment. Organizations needed to treat directory services, remote-access gateways, help desks, administrator roles, and monitoring pipelines as part of the SecurID security boundary.
+The lasting lessons are general ones:
 
-The incident also demonstrated the need for vendor-side segmentation and rapid customer support when authentication product data is exposed. EMC's remediation program, subsequent customer concern, and token replacement discussion show that authentication vendors may need to support customer-specific risk decisions even when the public record cannot safely disclose every technical detail of the compromised material.
+- Ask authentication vendors what secrets they hold about your deployment and how those secrets would be replaced after a breach.
+- Keep systems that store such secrets away from networks where staff read email and browse the web.
+- Treat a supplier's breach as a warning of attacks on yourself, and watch for logins that use valid codes from unexpected places.
+- Remove Adobe Flash Player wherever it survives.
+
+An earlier version left out RSA's June 2011 confirmation and the 2012 testimony. Both were added on 2026-12-24.
 
 ## Sources & References
 
 - [EMC: Open Letter to RSA Customers](https://www.sec.gov/Archives/edgar/data/790070/000119312511070159/dex991.htm) — EMC, 2011-03-17
 - [RSA: Required Actions for SecurID Installations](https://www.sec.gov/Archives/edgar/data/790070/000119312511070159/dex992.htm) — RSA, 2011-03-17
-- [EMC: Quarterly Report on Form 10-Q](https://www.sec.gov/Archives/edgar/data/790070/000119312511212329/d10q.htm) — EMC, 2011-08-05
-- [Lockheed Martin: Customer, Program and Employee Data Secure](https://news.lockheedmartin.com/2011-05-28-Lockheed-Martin-Customer-Program-and-Employee-Data-Secure) — Lockheed Martin, 2011-05-28
-- [The Register: RSA Explains How Attackers Breached Its Systems](https://www.theregister.com/security/2011/04/04/rsa-explains-how-attackers-breached-its-systems/1047267) — The Register, 2011-04-04
-- [SecureWorks: Recent Events Cause Re-assessment of SecurID Integrity](https://www.secureworks.com/blog/general-secureid-integrity) — SecureWorks, 2011-06-16
+- [The Register: RSA explains how attackers breached its systems](https://www.theregister.com/security/2011/04/04/rsa-explains-how-attackers-breached-its-systems/1047267) — The Register, 2011-04-04
+- [Lockheed Martin: Lockheed Martin Customer, Program and Employee Data Secure](https://news.lockheedmartin.com/2011-05-28-Lockheed-Martin-Customer-Program-and-Employee-Data-Secure) — Lockheed Martin, 2011-05-28
+- [InfoWorld: After hack, RSA offers to replace SecurID tokens](https://www.infoworld.com/article/2621507/after-hack--rsa-offers-to-replace-securid-tokens.html) — InfoWorld, 2011-06-07
+- [SiliconANGLE: EMC Layout on Compromised RSA Amounted to $66 Million](https://siliconangle.com/2011/07/28/emc-layout-on-compromised-rsa-amounted-to-66-million/) — SiliconANGLE, 2011-07-28
+- [Breaking Defense: China Attacked Internet Security Company RSA, Cyber Commander Tells SASC](https://breakingdefense.com/2012/03/china-attacked-internet-security-company-rsa-cyber-commander-te/) — Breaking Defense, 2012-03-27
+- [U.S. Senate Committee on Armed Services: Hearing to Receive Testimony on U.S. Strategic Command and U.S. Cyber Command](https://www.armed-services.senate.gov/download/2012/03/27/hearing-032712) — U.S. Senate Committee on Armed Services, 2012-03-27
+- [Schneier on Security: The Story of the 2011 RSA Hack](https://schneier.com/blog/archives/2021/05/the-story-of-the-2011-rsa-hack) — Schneier on Security, 2021-05-27
+- [National Vulnerability Database: CVE-2011-0609 Detail](https://nvd.nist.gov/vuln/detail/CVE-2011-0609) — National Vulnerability Database, 2026-06-16
+- [Adobe: Security Advisory for Adobe Flash Player, Adobe Reader and Acrobat (APSA11-01)](https://www.adobe.com/support/security/advisories/apsa11-01.html) — Adobe, 2011-03-14

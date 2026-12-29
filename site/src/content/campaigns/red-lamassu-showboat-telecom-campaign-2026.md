@@ -2,12 +2,11 @@
 campaignId: "TP-CAMP-2026-0348"
 title: "Red Lamassu Showboat Telecom Intrusion Campaign (2022-2026)"
 startDate: 2022-06-01
-endDate: 2026-05-21
-ongoing: false
+ongoing: true
 attackType: "Malware / Cyberespionage"
 severity: high
-sector: "Telecommunications / Managed Hosting / Internet Infrastructure"
-geography: "Middle East / Central Asia / Southeast Asia / Global Telecommunications Sector"
+sector: "Telecommunications / Government"
+geography: "Central Asia / South Asia / Southeast Asia / Middle East"
 threatActor: "Red Lamassu"
 attributionConfidence: A3
 reviewStatus: "draft_ai"
@@ -24,6 +23,7 @@ cves: []
 relatedIncidents: []
 tags:
   - "red-lamassu"
+  - "calypso"
   - "showboat"
   - "jfmbackdoor"
   - "telecommunications"
@@ -36,133 +36,212 @@ sources:
     publisherType: research
     reliability: R2
     publicationDate: "2026-05-21"
-    accessDate: "2026-06-04"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.pwc.com/gx/en/issues/cybersecurity/cyber-threat-intelligence/red-lamassu-open-season.html"
     publisher: "PwC Threat Intelligence"
     publisherType: research
     reliability: R2
     publicationDate: "2026-05-21"
-    accessDate: "2026-06-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.darkreading.com/threat-intelligence/chinese-apts-linux-backdoor-telco-attacks"
+    publisher: "Dark Reading"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-21"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4467839/nsa-and-others-release-joint-guidance-addressing-multiple-china-nexus-threat-ac/"
     publisher: "National Security Agency"
     publisherType: government
     reliability: R1
     publicationDate: "2026-04-23"
-    accessDate: "2026-06-04"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: "T1583.001"
+    techniqueName: "Domains"
+    tactic: "Resource Development"
+    attack-version: "v19.0"
+    confidence: probable
+    evidence: "Lumen reported domains that imitated telecom companies, including singtelcom[.]site and kaztelecom[.]shop."
   - techniqueId: "T1059"
     techniqueName: "Command and Scripting Interpreter"
     tactic: "Execution"
     attack-version: "v19.0"
-    confidence: possible
-    evidence: "PwC reported that JFMBackdoor supports remote shell access, while Lumen described Showboat as able to spawn a remote shell."
+    confidence: probable
+    evidence: "PwC reported that JFMBackdoor gives operators a remote shell, and Lumen reported a remote shell function in Showboat."
+  - techniqueId: "T1574.001"
+    techniqueName: "DLL"
+    tactic: "Execution"
+    attack-version: "v19.0"
+    confidence: confirmed
+    evidence: "PwC described the legitimate program fltMC.exe loading a malicious FLTLIB.dll, which then loads JFMBackdoor."
   - techniqueId: "T1090"
     techniqueName: "Proxy"
     tactic: "Command and Control"
     attack-version: "v19.0"
-    confidence: probable
-    evidence: "Lumen reported SOCKS5 and portmap functions that allow operators to connect through compromised systems."
+    confidence: confirmed
+    evidence: "Lumen reported SOCKS5 and port-mapping functions in Showboat, and PwC reported TCP proxying in JFMBackdoor."
   - techniqueId: "T1105"
     techniqueName: "Ingress Tool Transfer"
     tactic: "Command and Control"
     attack-version: "v19.0"
+    confidence: confirmed
+    evidence: "Lumen reported that Showboat can upload and download files. PwC described a batch file that downloads the JFMBackdoor components."
+  - techniqueId: "T1113"
+    techniqueName: "Screen Capture"
+    tactic: "Collection"
+    attack-version: "v19.0"
     confidence: probable
-    evidence: "Lumen reported that Showboat includes functions for transferring files to and from infected Linux systems."
+    evidence: "PwC reported a screenshot function in JFMBackdoor."
 atlasMappings: []
 framework-mappings: []
 ---
 
 ## Executive Summary
 
-Red Lamassu is a China-based activity cluster that PwC Threat Intelligence tracks as targeting telecommunications and government entities in the Asia-Pacific region. In May 2026, PwC and Lumen Black Lotus Labs published paired research on related Red Lamassu activity. Lumen described Showboat, a Linux post-exploitation framework used against telecommunications organizations, while PwC described JFMBackdoor, a Windows backdoor found in an open directory associated with Red Lamassu operations.
+Red Lamassu, also known as Calypso, is a China-based hacking group that targets telecom companies and government bodies in Asia. PwC has tracked it since 2019. On May 21, 2026, PwC and Lumen's Black Lotus Labs published coordinated research on two of its tools:
 
-Lumen assessed that Showboat activity had been active since at least mid-2022 and affected telecommunications targets in multiple regions, including a Middle East telecommunications provider and infrastructure impersonating telecommunications firms in Southeast Asia. PwC tied an open directory hosted at 23.27.201[.]160 to Red Lamassu operations and described related tooling that included the Linux-oriented kworker sample that Lumen names Showboat and the Windows JFMBackdoor malware.
+- **Showboat**, which PwC calls kworker, runs on Linux. It lets attackers use an infected server to reach other systems inside a network.
+- **JFMBackdoor** runs on Windows and gives attackers remote control of a computer.
 
-The campaign is assessed as high severity because telecommunications providers are high-value targets for espionage, routing visibility, subscriber data access, and downstream supply-chain exposure. Attribution should remain bounded to the source language: PwC names Red Lamassu and describes it as China-based; Lumen describes PRC-aligned clusters and explicitly notes that shared tooling can make actor-level attribution difficult.
+Lumen says Showboat has been in use since at least mid-2022. It saw signs of infection at an internet provider in Afghanistan and at a victim in Azerbaijan, and says a telecom provider in the Middle East was affected. PwC also linked one of the group's servers to an intrusion at a telecom provider in Afghanistan.
+
+**Finding Showboat does not prove that Red Lamassu was responsible.** Lumen believes that at least one group aligned with China uses it, and probably several.
 
 ## Technical Analysis
 
-Lumen described Showboat as a modular Linux post-exploitation framework. The malware can retrieve configuration material, gather host information, transmit encrypted and encoded host data to command-and-control infrastructure, hide its process, transfer files, maintain service-based persistence, change command-and-control nodes, and provide SOCKS5 and portmap functions. Those functions are consistent with a foothold intended to let operators reach systems that are not directly exposed to the internet.
+### Showboat
 
-Lumen's network analysis began with telecom[.]webredirect[.]org resolving to 139.84.227[.]139, which exposed multiple ports and self-signed X.509 certificate metadata. Lumen used certificate fingerprints, open ports, and telemetry to identify primary and secondary activity clusters. The primary cluster included domains impersonating telecommunications organizations, including singtelcom[.]site and kaztelecom[.]shop, and Lumen reported victim telemetry involving an Afghanistan-based ISP and a second victim geolocated in Azerbaijan.
+Lumen found Showboat through a sample uploaded to VirusTotal on May 5, 2025. No antivirus engine flagged it then, and detections were back at zero when Lumen published. According to Lumen, operators can:
 
-PwC's Red Lamassu research centered on an open directory active between July and October 2025. PwC assessed the directory as almost certainly tied to Red Lamassu operations based on a TLS certificate served by infrastructure it exclusively associated with the actor. The directory contained the Showboat/kworker sample and JFMBackdoor, a Windows backdoor delivered through DLL side-loading with remote shell, file-system, network proxy, screenshot, and self-removal capabilities.
+- upload and download files
+- open a remote shell
+- hide the program from the process list, using code fetched from public sites such as Pastebin
+- keep it running as a service
+- switch to a different control server
+- use the infected server as a relay (SOCKS5 and port mapping) to reach systems that are not on the internet
 
-The National Security Agency-led April 2026 joint guidance does not name Showboat or Red Lamassu. It provides relevant defensive context for China-nexus threat activity that uses external covert networks of compromised devices to route operations and obscure attribution. That guidance is used here only for defensive context around infrastructure risk and mitigation, not as direct confirmation of Red Lamassu tooling.
+The sample connected to `telecom.webredirect[.]org`, which pointed to `139.84.227[.]139`. Lumen used shared certificate details to find more servers. Some domains imitated telecom companies, including `singtelcom[.]site` and `kaztelecom[.]shop`. That does not mean the imitated companies were breached.
+
+### JFMBackdoor
+
+PwC found JFMBackdoor on a server that the group had left open to the internet, at `23.27.201[.]160`, between July and October 2025. The same server held a Showboat sample and a Linux tool for tampering with logs. Lumen's report also links this address to `singtelcom[.]site`.
+
+JFMBackdoor is loaded through a legitimate Windows program, `fltMC.exe`, which picks up a malicious `FLTLIB.dll` placed beside it. The backdoor can run commands, change files, services, and registry entries, take screenshots, relay network traffic, and remove itself.
+
+### Attribution
+
+PwC says the open server is almost certainly Red Lamassu's, because it used a certificate that PwC has seen only on the group's servers. PwC says the group is probably based in Sichuan Province. Lumen traced one server using a Showboat certificate to an address in the area of Chengdu, the province's capital.
+
+Lumen is more cautious about who is behind each Showboat infection. It says attribution based only on tools has become increasingly difficult. Its report also mentions signs of Russian-language development and a possible link to a group called GOFFEE, but calls that evidence inconclusive.
 
 ## Attack Chain
 
-### Stage 1: Infrastructure Preparation
+### Stage 1: Initial Access Unknown
 
-Operators used command-and-control infrastructure associated with telecom-themed hostnames, self-signed certificate metadata, and domains impersonating regional telecommunications organizations. Lumen identified clusters using X.509 certificate fingerprints and observed infrastructure that may have served either upstream or testing roles.
+Lumen never saw Showboat on a live system and cannot say how it gets there.
 
-### Stage 2: Linux Foothold Establishment
+### Stage 2: Malware Installed
 
-The initial access vector for Showboat was not directly observed by Lumen. After execution, the malware retrieved configuration material, gathered host and process information, and transmitted encrypted host data to command-and-control infrastructure.
+On Linux, Showboat sends details about the computer to its control server. On Windows, a batch file downloads the parts of JFMBackdoor, and `fltMC.exe` loads them.
 
-### Stage 3: Persistence and Process Hiding
+### Stage 3: Hiding and Staying
 
-Showboat included functions that could hide the malware process and obtain service-based persistence. Lumen also described use of externally hosted code snippets as a retrieval point for process-hiding code.
+Showboat can hide its process and run as a service. JFMBackdoor can change file timestamps and uninstall itself.
 
-### Stage 4: Remote Operations and File Movement
+### Stage 4: Moving Deeper
 
-Showboat provided operator functions for file upload and download, command execution through a remote shell capability, and command-and-control node changes. PwC reported that JFMBackdoor supported remote shell access, file-system operations, network proxying, screenshot capture, and self-removal.
-
-### Stage 5: Internal Network Access Through Proxy Functions
-
-Showboat's SOCKS5 and portmap functions allowed operators to interact with systems deeper inside a network. Lumen assessed that these functions were designed to let operators reach machines that were not directly exposed to the public internet.
+Operators use the relay functions to reach internal systems through the infected computer.
 
 ## MITRE ATT&CK Mapping
 
-T1059 - Command and Scripting Interpreter: PwC reported remote shell functionality in JFMBackdoor, and Lumen described Showboat as capable of spawning a remote shell. The mapping is possible because the public reports describe shell access but do not fully document the shell implementation.
-
-T1090 - Proxy: Lumen reported SOCKS5 and portmap functions in Showboat. The reported behavior supports using compromised systems as proxy points for access to internal systems.
-
-T1105 - Ingress Tool Transfer: Lumen reported Showboat operator functions for transferring files to and from infected hosts. This behavior supports file movement after a foothold has been established.
+| Technique | Use reported by the sources |
+| --- | --- |
+| T1583.001 - Domains | Domains imitating telecom companies |
+| T1059 - Command and Scripting Interpreter | Remote shell in both tools |
+| T1574.001 - DLL | `fltMC.exe` loads a malicious `FLTLIB.dll` |
+| T1090 - Proxy | Relay functions in both tools |
+| T1105 - Ingress Tool Transfer | File transfer in Showboat, and a batch file that downloads JFMBackdoor |
+| T1113 - Screen Capture | Screenshot function in JFMBackdoor |
 
 ## Timeline
 
-### 2022-06-01 — Showboat Activity Window Begins
+### 2022-06 — Approximate Start
 
-Lumen assessed that the Showboat campaign had been active since at least mid-2022. The exact start date was not publicly fixed, so this record uses June 2022 as an approximate campaign start based on the source language.
+Lumen says Showboat activity goes back to at least mid-2022. No exact date has been published.
 
-### 2025-05-05 — Showboat Sample Submitted to VirusTotal
+### 2025-05-05 — Sample Uploaded
 
-Lumen reported that the Showboat sample was submitted to VirusTotal on 2025-05-05 and had no detections at the time of submission.
+A Showboat sample is uploaded to VirusTotal.
 
-### 2025-07-01 — Red Lamassu Open Directory Active
+### 2025-07 — Open Server Active
 
-PwC observed an open directory hosted at 23.27.201[.]160 active between July and October 2025. PwC associated the directory with Red Lamassu operations and found both the kworker/Showboat sample and JFMBackdoor-related files.
+PwC sees the group's open server in use from July to October 2025.
 
-### 2025-12-01 — Victim Telemetry From Afghanistan-Based ISP
+### 2025-11-27 — Possible Activity in the United States
 
-Lumen reported observing connections from an Outlook server belonging to an Afghanistan-based ISP to Showboat-associated command-and-control infrastructure from 2025-12-01 through 2026-02-03.
+Lumen sees possible infections in the United States linked to a separate set of servers. One lasted about a day in November. Another ran from December 29, 2025, to January 12, 2026.
 
-### 2026-04-23 — Joint Guidance on China-Nexus Covert Networks
+### 2025-12-01 — Afghan Internet Provider
 
-The National Security Agency, NCSC, ASD ACSC, and partner agencies released guidance on China-nexus covert networks of compromised devices. The guidance provides relevant mitigation context for defenders facing China-nexus infrastructure routing and attribution challenges.
+A mail server at an internet provider in Afghanistan begins contacting a Showboat control server at `194.135.25[.]132`. The contact continues until February 3, 2026.
 
-### 2026-05-21 — Lumen and PwC Publish Coordinated Research
+### 2026-05-21 — Research Published
 
-Lumen published Showboat research, and PwC published Red Lamassu research focused on JFMBackdoor and the related open directory. The paired reports provide the primary public basis for this campaign summary.
+Lumen and PwC publish their reports. PwC had seen some of the related servers online as recently as May 12.
 
 ## Remediation & Mitigation
 
-Telecommunications providers and managed infrastructure operators should hunt for the Showboat indicators published by Lumen and the Red Lamassu indicators published by PwC. Investigations should prioritize Linux servers, externally reachable management services, mail infrastructure, and systems that can act as pivots into provider networks.
+### Indicators From PwC and Lumen
 
-Network defenders should review certificate fingerprints, telecom-themed domains, SOCKS5 exposure, unusual outbound traffic from server infrastructure, and command-and-control patterns associated with the published indicators. Proxy and portmap behavior should be treated as a sign that an operator may be attempting to reach internal systems from a compromised host.
+SHA-256 hashes from the open server, published by PwC:
 
-Organizations should collect host artifacts from suspected Linux and Windows systems, including process listings, persistence mechanisms, service definitions, suspicious DLL side-loading paths, and command history where available. Where a Showboat or JFMBackdoor infection is suspected, defenders should assume that adjacent systems reachable from the compromised host may have been accessed.
+- `a05fbe8734a5a5a994a44dee9d21134ad7108d24ab0749499fe24fc4b36c4cbc` - `systemd-ac-update` (Showboat)
+- `ac50887e2c513b50b2170d77441b9f7e8afcc774df6b54fdd8aac863095239f4` - `clear` (Linux log tampering tool)
+- `047307aca3a94a6fc46c4af25580945defb15574fb236d13d2bb48037cc42208` - `FLTLIB.dll`
+- `a23d126f0446755859e4d81c0c9b50b65e0062c3de2a014c543f6b263321ad78` - `1.bat`
+- `ea57b5768c84164fcdb25bb8338d660c5586e17e37cee924c4e5a745510925f3` - `scr.mui`
+- `b77a233735ff237ab964d2bdb3f6d261a90efb2f86dcde458c419cee528686a9` - `flt.bin`
+- `176aec5d33c459a42e7e4e984a718c52e11213ef9a6aa961b483a836fc22b507` - JFMBackdoor, as loaded in memory
 
-The National Security Agency-led joint guidance on China-nexus covert networks recommends reducing exposure of routers, firewalls, network-attached storage, and internet-of-things devices that can be co-opted into external proxy networks. Apply firmware updates, disable unnecessary internet-facing services, rotate administrative credentials, and monitor for devices that unexpectedly relay traffic.
+Showboat servers and domains, published by Lumen:
 
-Because the public reporting describes espionage-oriented access rather than financially motivated disruption, remediation should include credential rotation, review of privileged accounts, network segmentation checks, and logging review across authentication, remote access, DNS, and proxy infrastructure. Organizations should preserve forensic evidence before rebuilding systems.
+- `139.84.227[.]139`
+- `194.135.25[.]132`
+- `telecom.webredirect[.]org`
+- `singtelcom[.]site`
+- `kaztelecom[.]shop`
+
+Showboat domain, published by PwC:
+
+- `newsprojects[.]online`
+
+JFMBackdoor domains, published by PwC:
+
+- `namefuture[.]site`
+- `xcent[.]online`
+- `cumm[.]info`
+
+Some of these date from 2025, and addresses can be reassigned. Check the dates in the two reports before blocking them.
+
+### What to Look For
+
+- Linux servers that relay traffic to internal systems without a business reason. Lumen advises watching for this kind of traffic between servers.
+- New or unfamiliar services on Linux servers, especially with names that resemble system components.
+- `fltMC.exe` running from a temporary folder on Windows, or a `FLTLIB.dll` outside the Windows system folders.
+
+Lumen notes that Linux servers and routers often lack security monitoring software. If either tool is found, check every system that the infected computer could reach.
+
+An April 2026 announcement by the National Security Agency and partner agencies covers a related problem: groups linked to China that hide behind networks of hacked routers and other devices. It does not mention Showboat or Red Lamassu.
+
+Correction, 2026-12-24: this page used to credit the National Security Agency's announcement with specific advice on routers and firmware that the announcement does not contain. That text has been removed. The page also marked the campaign as ended, which neither report says.
 
 ## Sources & References
 
 - [Lumen Black Lotus Labs: Introducing Showboat: A new malware family taunts defenses and targets international telecom firms](https://www.lumen.com/blog/en-us/introducing-showboat-a-new-malware-family-taunts-defenses-and-targets-international-telecom-firms) — Lumen Black Lotus Labs, 2026-05-21
-- [PwC Threat Intelligence: Inside Red Lamassu's JFMBackdoor](https://www.pwc.com/gx/en/issues/cybersecurity/cyber-threat-intelligence/red-lamassu-open-season.html) — PwC Threat Intelligence, 2026-05-21
+- [PwC Threat Intelligence: Open Directory, Open Season: Inside Red Lamassu's JFMBackdoor](https://www.pwc.com/gx/en/issues/cybersecurity/cyber-threat-intelligence/red-lamassu-open-season.html) — PwC Threat Intelligence, 2026-05-21
+- [Dark Reading: Chinese APTs Share Linux Backdoor in Central Asia Telco Attacks](https://www.darkreading.com/threat-intelligence/chinese-apts-linux-backdoor-telco-attacks) — Dark Reading, 2026-05-21
 - [National Security Agency: NSA and Others Release Joint Guidance Addressing Multiple China-Nexus Threat Actors Using External Covert Networks to Facilitate Cyber Activity at Scale](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4467839/nsa-and-others-release-joint-guidance-addressing-multiple-china-nexus-threat-ac/) — National Security Agency, 2026-04-23

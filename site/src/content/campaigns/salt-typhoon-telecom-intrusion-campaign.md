@@ -1,158 +1,238 @@
 ---
 campaignId: "TP-CAMP-2024-0001"
 title: "Salt Typhoon U.S. Telecommunications Intrusion Campaign"
-startDate: 2024-01-01
+startDate: 2021-01-01
 ongoing: true
 attackType: "Espionage / Communications Interception"
 severity: critical
 sector: "Telecommunications"
 geography: "United States"
 threatActor: "Salt Typhoon"
-attributionConfidence: A2
+attributionConfidence: A1
 reviewStatus: "draft_ai"
 confidenceGrade: B
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-07
-cves: []
+cves:
+  - "CVE-2018-0171"
 relatedIncidents: []
 tags:
   - "salt-typhoon"
   - "china"
   - "prc"
   - "telecom"
-  - "lawful-intercept"
   - "espionage"
-  - "calea"
   - "state-sponsored"
+  - "cisco"
 sources:
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-335a"
+  - url: "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/3c1b400"
     publisher: "CISA"
     publisherType: government
     reliability: R1
-    publicationDate: "2024-11-30"
-    accessDate: "2026-05-07"
+    publicationDate: "2024-11-13"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.fbi.gov/news/press-releases/fbi-and-cisa-release-joint-statement-on-peoples-republic-of-china-targeting-of-commercial-telecommunications-infrastructure"
+  - url: "https://www.ic3.gov/CSA/2024/241203.pdf"
     publisher: "FBI"
     publisherType: government
     reliability: R1
-    publicationDate: "2024-10-25"
-    accessDate: "2026-05-07"
+    publicationDate: "2024-12-03"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/sites/default/files/2024-12/guidance-on-mobile-communications-best-practices.pdf"
-    publisher: "CISA"
+  - url: "https://www.ic3.gov/CSA/2025/250827.pdf"
+    publisher: "FBI"
     publisherType: government
     reliability: R1
-    publicationDate: "2024-12-18"
-    accessDate: "2026-05-07"
+    publicationDate: "2025-08-27"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.microsoft.com/en-us/security/blog/2024/10/09/salt-typhoon-targets-telecommunications-companies-worldwide"
-    publisher: "Microsoft Security"
-    publisherType: vendor
+  - url: "https://home.treasury.gov/news/press-releases/jy2792"
+    publisher: "U.S. Department of the Treasury"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2025-01-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.commerce.senate.gov/2026/2/cantwell-demands-at-t-verizon-ceos-come-clean-on-salt-typhoon-hacks-ongoing-network-security-risks"
+    publisher: "U.S. Senate Commerce Committee"
+    publisherType: government
     reliability: R2
-    publicationDate: "2024-10-09"
-    accessDate: "2026-05-07"
+    publicationDate: "2026-02-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cyberscoop.com/cantwell-claims-telecoms-blocked-release-of-salt-typhoon-report/"
+    publisher: "CyberScoop"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-03"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.talosintelligence.com/salt-typhoon-analysis/"
+    publisher: "Cisco Talos"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-02-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.pbs.org/newshour/world/chinese-hacking-campaign-hit-a-9th-u-s-telecom-firm-white-house-says"
+    publisher: "PBS News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-12-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.voanews.com/a/chinese-hackers-access-us-telecommunications-system-/7839636.html"
+    publisher: "Voice of America"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-10-25"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: "T1078"
+    techniqueName: "Valid Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Cisco Talos found that the intruders got into Cisco devices with legitimate stolen logins in every incident it investigated but one."
   - techniqueId: "T1190"
     techniqueName: "Exploit Public-Facing Application"
     tactic: "Initial Access"
-    notes: "Salt Typhoon exploited vulnerabilities in telecommunications network edge devices and routers to gain initial footholds in targeted provider environments, as documented in advisory AA24-335a."
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
-    tactic: "Persistence"
-    notes: "The actors used compromised credentials to maintain persistent access across targeted telecommunications provider networks over an extended period."
-  - techniqueId: "T1557"
-    techniqueName: "Adversary-in-the-Middle"
+    attack-version: "v19"
+    confidence: "probable"
+    evidence: "Talos judged that CVE-2018-0171 in Cisco Smart Install was likely abused in one case. The August 2025 joint advisory lists more known flaws for the wider, overlapping activity."
+  - techniqueId: "T1040"
+    techniqueName: "Network Sniffing"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Talos and the joint advisory describe the capture of login traffic, including TACACS+ and RADIUS, on network devices."
+  - techniqueId: "T1602.002"
+    techniqueName: "Network Device Configuration Dump"
     tactic: "Collection"
-    notes: "Salt Typhoon accessed lawful intercept systems and telecommunications backbone infrastructure, enabling interception of call metadata for multiple customer bases and communications content for a targeted subset of individuals."
-  - techniqueId: "T1071"
-    techniqueName: "Application Layer Protocol"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Talos describes device configurations being copied, often over TFTP or FTP, for the passwords and network details in them."
+  - techniqueId: "T1572"
+    techniqueName: "Protocol Tunneling"
     tactic: "Command and Control"
-    notes: "Command and control activity used standard application layer protocols to blend with normal network communications within targeted provider environments."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The joint advisory describes GRE and IPsec tunnels set up on compromised devices."
 ---
 
 ## Executive Summary
 
-Salt Typhoon, a People's Republic of China (PRC) state-sponsored threat actor, conducted an intrusion campaign against U.S. telecommunications providers in 2024. The FBI and CISA confirmed that actors compromised the networks of multiple U.S. telecommunications companies and gained access to lawful intercept systems used for court-authorized surveillance operations. The actors also collected call detail records for multiple customers and, for a smaller targeted group, obtained communications content.
+[Salt Typhoon](/threat-actors/salt-typhoon/), a Chinese state-backed espionage group, broke into several U.S. telephone and internet companies. The FBI and CISA described the results in November 2024. The intruders stole customer call records, reached the private communications of a small number of people, mostly in government or politics, and copied some information about court-ordered law enforcement requests.
 
-The FBI and CISA issued joint statements in October and November 2024 attributing the activity to PRC-affiliated actors. CISA published advisory AA24-335a in November 2024, documenting intrusion methods and providing hardening guidance for telecommunications network defenders. CISA subsequently released additional mobile communications security guidance in December 2024, aimed at reducing exposure for government personnel and other high-risk individuals.
+The White House counted nine affected U.S. telecommunications companies by December 27, 2024. In January 2025 the U.S. Treasury sanctioned a Chinese company, Sichuan Juxinhe Network Technology, for direct involvement.
 
-Microsoft Security published independent research in October 2024 linking the activity to a threat cluster it tracks as Salt Typhoon, confirming targeting of telecommunications companies across multiple countries.
+Whether every intruder is gone is still disputed. AT&T and Verizon say their networks are secure. In February 2026, Senator Maria Cantwell said the companies had refused to give Congress the outside security assessments that could show it.
 
 ## Technical Analysis
 
-The actors gained access to telecommunications provider networks by exploiting vulnerabilities in network edge devices and telecommunications infrastructure components. Once inside provider environments, they maintained persistent access using valid credentials and moved through internal networks to reach communications-handling systems, including lawful intercept infrastructure implemented under the Communications Assistance for Law Enforcement Act (CALEA).
+**Getting in.** Most of the public technical detail comes from Cisco Talos, which studied the intrusions. In all but one case, the intruders logged in to Cisco devices with legitimate stolen credentials. How they first got those credentials is not known. In the remaining case, Talos judged that an old flaw in Cisco Smart Install, CVE-2018-0171, was likely abused. It found no new Cisco vulnerability.
 
-Access to CALEA-compliant systems gave the actors visibility into the metadata surrounding court-authorized surveillance orders, including details about targeted subjects, law enforcement agency contacts, and intercept activation records. In addition to lawful intercept system access, the actors collected call detail records across multiple customer populations and obtained the content of calls and text messages for a smaller, targeted subset of individuals.
+U.S. and allied agencies reached a similar view. Their December 2024 guidance said the activity they had identified matched existing weaknesses in victims' equipment and that nothing novel had been seen. The August 2025 joint advisory, which covers wider activity that partly overlaps with Salt Typhoon, says no zero-day exploitation had been observed at that time.
 
-Advisory AA24-335a noted that the actors maintained access within provider networks for an extended period before detection. The advisory also noted that activity affected telecommunications providers outside the United States, consistent with Microsoft's reporting of global targeting.
+**Moving around.** The intruders copied device configurations, which often held weakly protected passwords. They also captured SNMP, TACACS+, and RADIUS traffic to collect more logins. Talos also saw them use a compromised device at one telecommunications company to target a device at another.
+
+**Staying.** In one case, access lasted more than three years. The joint advisory describes changed access control lists, new local accounts, remote access services on unusual ports, and commands run inside the Guest Shell container on Cisco devices.
+
+**JumbledPath.** Talos found a custom tool, written in Go, that captures packets on a remote Cisco device through a chain of jump hosts and tries to clear logs along the way.
 
 ## Attack Chain
 
-### Stage 1: Initial Compromise
+### Stage 1: Access to Network Devices
 
-Salt Typhoon exploited publicly known and, in some cases, zero-day vulnerabilities in network edge devices and telecommunications equipment exposed to the internet to establish initial footholds in targeted provider environments.
+The intruders used stolen logins, and in one case probably a known Cisco flaw, to enter network devices.
 
-### Stage 2: Credential Collection and Persistence
+### Stage 2: More Credentials
 
-After establishing a foothold, the actors harvested credentials from compromised systems and used those credentials to move through the network and maintain persistent access without relying solely on exploitation-based entry.
+They took passwords from device configurations and from captured login traffic.
 
-### Stage 3: Lateral Movement to Core Systems
+### Stage 3: Movement Between Networks
 
-The actors moved through provider networks to reach core telecommunications infrastructure, including systems used to manage subscriber data, call routing, and communications intercepts.
+They moved from device to device, and from one company's network toward another's.
 
-### Stage 4: Lawful Intercept Access
+### Stage 4: Collection
 
-The campaign included access to CALEA-compliant lawful intercept systems. These systems process court-authorized surveillance orders and contain records that reveal which subjects are under active law enforcement surveillance.
-
-### Stage 5: Data Collection
-
-The actors collected call detail records across multiple customer bases and obtained communications content — calls and text messages — for a smaller set of targeted individuals. The advisory confirmed that the collection targeted individuals associated with government and political activities.
+They took call records from several companies and reached the communications of a small number of targeted people. They also copied some information tied to court-ordered law enforcement requests. The agencies have not said publicly how the intruders reached that information.
 
 ## MITRE ATT&CK Mapping
 
-T1190 - Exploit Public-Facing Application: Salt Typhoon exploited vulnerabilities in telecommunications network edge devices and routers to gain initial footholds in targeted provider environments, as documented in advisory AA24-335a.
+**T1078 - Valid Accounts (Initial Access)**: Cisco Talos found that the intruders got into Cisco devices with legitimate stolen logins in every incident it investigated but one.
 
-T1078 - Valid Accounts: The actors used compromised credentials to maintain persistent access across targeted telecommunications provider networks over an extended period.
+**T1190 - Exploit Public-Facing Application (Initial Access)**: Talos judged that CVE-2018-0171 in Cisco Smart Install was likely abused in one case. The August 2025 joint advisory lists more known flaws for the wider, overlapping activity.
 
-T1557 - Adversary-in-the-Middle: Salt Typhoon accessed lawful intercept systems and telecommunications backbone infrastructure, enabling interception of call metadata for multiple customer bases and communications content for a targeted subset of individuals.
+**T1040 - Network Sniffing (Credential Access)**: Talos and the joint advisory describe the capture of login traffic, including TACACS+ and RADIUS, on network devices.
 
-T1071 - Application Layer Protocol: Command and control activity used standard application layer protocols to blend with normal network communications within targeted provider environments.
+**T1602.002 - Network Device Configuration Dump (Collection)**: Talos describes device configurations being copied, often over TFTP or FTP, for the passwords and network details in them.
+
+**T1572 - Protocol Tunneling (Command and Control)**: The joint advisory describes GRE and IPsec tunnels set up on compromised devices.
 
 ## Timeline
 
-### 2024-01 — Campaign Activity Period Begins
+### 2021 — Earliest Activity in the Joint Advisory
 
-Advisory AA24-335a and accompanying FBI and CISA statements confirm that the intrusion campaign was active in 2024. The exact start of the initial compromises was not publicly confirmed in available source material.
+The August 2025 advisory dates the wider activity to at least 2021. No official start date for the U.S. telecommunications intrusions has been published. The Treasury says Salt Typhoon itself has been active since at least 2019.
 
-### 2024-10-09 — Microsoft Publishes Research
+### 2024-10-25 — FBI and CISA Confirm an Investigation
 
-Microsoft Security published research identifying Salt Typhoon activity targeting telecommunications companies, providing the first public attribution of the activity to a named threat cluster.
+The agencies said they were investigating unauthorized access to commercial telecommunications infrastructure. News reports the same day said the hackers had gone after phones used by Donald Trump and JD Vance, and people tied to the Harris campaign.
 
-### 2024-10-25 — FBI and CISA Issue Joint Statement
+### 2024-11-13 — Scope Described
 
-The FBI and CISA released a joint statement confirming that PRC-affiliated actors had compromised commercial telecommunications infrastructure and were actively investigating the intrusions.
+A second FBI and CISA statement described the stolen call records, private communications, and law enforcement request data.
 
-### 2024-11-30 — CISA Publishes Advisory AA24-335a
+### 2024-12-03 — Hardening Guidance
 
-CISA, in coordination with the FBI and NSA, published advisory AA24-335a, documenting the intrusion methods, confirming access to lawful intercept systems, and providing hardening guidance for telecommunications network defenders.
+Agencies from the United States, Australia, Canada, and New Zealand published advice for communications companies.
 
-### 2024-12-18 — CISA Releases Mobile Communications Guidance
+### 2024-12-27 — Ninth Victim
 
-CISA released guidance on mobile communications best practices for high-risk individuals, including recommendations on encrypted messaging applications, hardware authentication keys, and the risks of SMS-based authentication in the context of carrier-level interception.
+The White House said a ninth U.S. telecommunications company had been hit.
+
+### 2025-01-17 — Sanctions
+
+The Treasury sanctioned Sichuan Juxinhe and said China's Ministry of State Security keeps strong ties with several hacking companies, including this one.
+
+### 2025-08-27 — Joint Advisory
+
+U.S. and foreign agencies published detailed techniques and patching priorities.
+
+### 2025-11 — FCC Drops Security Rules
+
+The Federal Communications Commission voted along party lines to rescind telecommunications security rules adopted after the intrusions.
+
+### 2026-02-03 — Senate Demand
+
+Cantwell, the senior Democrat on the Senate Commerce Committee, asked the committee's chairman to call the chief executives of AT&T and Verizon to a hearing. Cantwell said the companies had blocked the release of security assessments done by Mandiant.
 
 ## Remediation & Mitigation
 
-Advisory AA24-335a provided hardening guidance for telecommunications network operators. Defenders should apply available patches for vulnerabilities in network edge devices and telecommunications equipment on a priority basis, as exploitation of such devices was the documented initial access method. Network segmentation should isolate lawful intercept systems from general-purpose internal networks to limit the lateral movement paths available to actors who gain a foothold in provider environments.
+For network operators, the joint guidance and Talos recommend these steps:
 
-Logging and monitoring of configuration changes and administrative access to network devices supports detection of unauthorized activity. Multi-factor authentication should be enforced on all administrative interfaces for telecommunications management systems, and account access rights for systems that process lawful intercept requests and subscriber data should be audited regularly.
+- Patch internet-facing devices, starting with flaws known to be exploited.
+- Turn off Cisco Smart Install, Telnet, and unencrypted web management. Turn off Guest Shell where it isn't needed.
+- Manage devices from a separate network, with SSHv2 and SNMPv3 only.
+- Require phishing-resistant multifactor authentication for administrators.
+- Store Cisco passwords as Type 8, not Type 5 or Type 7.
+- Keep approved configurations on a central server, not on the devices, and alert on any change that no one approved.
+- Send logs off the device, and look for packet captures, tunnels, and local accounts that no one can explain.
 
-For individuals assessed as high-risk targets, CISA's December 2024 mobile communications guidance recommended using end-to-end encrypted communications applications, adopting hardware security keys for authentication, and avoiding SMS-based two-factor authentication, which is vulnerable to interception through carrier infrastructure.
+If you find an intruder, work out the full extent before removing anything. The joint advisory warns that a partial response can tip the intruders off.
+
+On December 24, 2026, claims of zero-day use and adversary-in-the-middle interception, and a CISA advisory number (AA24-335A), were removed from this page. The sources checked don't support the claims, and the advisory could not be found.
 
 ## Sources & References
 
-- [CISA: Advisory AA24-335A — PRC State-Sponsored Cyber Actor Salt Typhoon Compromises U.S. Telecommunications Providers](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-335a) — CISA, 2024-11-30
-- [FBI: FBI and CISA Release Joint Statement on PRC Targeting of Commercial Telecommunications Infrastructure](https://www.fbi.gov/news/press-releases/fbi-and-cisa-release-joint-statement-on-peoples-republic-of-china-targeting-of-commercial-telecommunications-infrastructure) — FBI, 2024-10-25
-- [CISA: Guidance on Mobile Communications Best Practices](https://www.cisa.gov/sites/default/files/2024-12/guidance-on-mobile-communications-best-practices.pdf) — CISA, 2024-12-18
-- [Microsoft Security: Salt Typhoon Targets Telecommunications Companies Worldwide](https://www.microsoft.com/en-us/security/blog/2024/10/09/salt-typhoon-targets-telecommunications-companies-worldwide) — Microsoft Security, 2024-10-09
+- [CISA: Joint Statement from FBI and CISA on the People's Republic of China (PRC) Targeting of Commercial Telecommunications Infrastructure](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/3c1b400) — CISA, 2024-11-13
+- [FBI: Enhanced Visibility and Hardening Guidance for Communications Infrastructure](https://www.ic3.gov/CSA/2024/241203.pdf) — FBI, 2024-12-03
+- [FBI: Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide to Feed Global Espionage System](https://www.ic3.gov/CSA/2025/250827.pdf) — FBI, 2025-08-27
+- [U.S. Department of the Treasury: Treasury Sanctions Company Associated with Salt Typhoon and Hacker Associated with Treasury Compromise](https://home.treasury.gov/news/press-releases/jy2792) — U.S. Department of the Treasury, 2025-01-17
+- [U.S. Senate Commerce Committee: Cantwell Demands AT&T, Verizon CEOs Come Clean on Salt Typhoon Hacks, Ongoing Network Security Risks](https://www.commerce.senate.gov/2026/2/cantwell-demands-at-t-verizon-ceos-come-clean-on-salt-typhoon-hacks-ongoing-network-security-risks) — U.S. Senate Commerce Committee, 2026-02-03
+- [CyberScoop: Cantwell claims telecoms blocked release of Salt Typhoon report](https://cyberscoop.com/cantwell-claims-telecoms-blocked-release-of-salt-typhoon-report/) — CyberScoop, 2026-02-03
+- [Cisco Talos: Weathering the storm: In the midst of a Typhoon](https://blog.talosintelligence.com/salt-typhoon-analysis/) — Cisco Talos, 2025-02-20
+- [PBS News: Chinese hacking campaign hit a 9th U.S. telecom firm, White House says](https://www.pbs.org/newshour/world/chinese-hacking-campaign-hit-a-9th-u-s-telecom-firm-white-house-says) — PBS News, 2024-12-27
+- [Voice of America: Chinese hackers breach parts of US telecom system, target Trump, Harris campaigns](https://www.voanews.com/a/chinese-hackers-access-us-telecommunications-system-/7839636.html) — Voice of America, 2024-10-25

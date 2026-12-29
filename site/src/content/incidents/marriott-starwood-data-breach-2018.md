@@ -6,14 +6,15 @@ attackType: Data Breach
 severity: critical
 sector: Hospitality
 geography: Global
-threatActor: "China-linked espionage operators"
-attributionConfidence: A2
+threatActor: "China-linked operators"
+attributionConfidence: A1
 reviewStatus: under_review
 confidenceGrade: C
 generatedBy: dangermouse-bot
 generatedDate: 2026-04-16
 cves: []
-relatedSlugs: []
+relatedSlugs:
+  - "equifax-data-breach-2017"
 tags:
   - data-breach
   - hospitality
@@ -24,158 +25,258 @@ tags:
   - espionage
   - acquisition
 sources:
-  - url: "https://www.ftc.gov/legal-library/browse/cases-proceedings/marriott-international-inc-starwood-hotels-resorts-worldwide-llc"
+  - url: "https://nsarchive.gwu.edu/media/20195/ocr"
+    publisher: "Marriott International"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-03-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.govinfo.gov/content/pkg/CHRG-116shrg36304/html/CHRG-116shrg36304.htm"
+    publisher: "U.S. Government Publishing Office"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2019-03-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-announces-starwood-guest-reservation-database-security"
+    publisher: "Marriott International"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2018-11-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://marriott.gcs-web.com/node/28411"
+    publisher: "Marriott International"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-01-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.csoonline.com/article/2096365/marriott-admits-it-falsely-claimed-for-five-years-it-was-using-encryption-during-2018-breach.html"
+    publisher: "CSO Online"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-04-29"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.ftc.gov/node/86484"
     publisher: "Federal Trade Commission"
     publisherType: government
     reliability: R1
-    publicationDate: "2020-10-01"
-    accessDate: "2026-04-16"
+    publicationDate: "2024-10-09"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking"
+  - url: "https://ftc.gov/news-events/news/press-releases/2024/12/ftc-finalizes-order-marriott-starwood-requiring-them-implement-robust-data-security-program-address"
+    publisher: "Federal Trade Commission"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-12-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.wired-gov.net/wg/news.nsf/print/ICO+fines+Marriott+International+Inc+18.4million+for+failing+to+keep+customers+personal+data+secure+02112020091000"
+    publisher: "WiredGov"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2020-10-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/archives/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military"
     publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2020-02-10"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2020/10/ico-fines-marriott-international-inc-184million-for-failing-to-keep-customers-personal-data-secure/"
-    publisher: "UK Information Commissioner's Office"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2020-10-30"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.nytimes.com/2018/11/30/business/marriott-data-breach.html"
-    publisher: "The New York Times"
+  - url: "https://www.securityweek.com/us-believes-chinese-intelligence-behind-marriott-hack"
+    publisher: "SecurityWeek"
     publisherType: media
     reliability: R2
-    publicationDate: "2018-11-30"
-    accessDate: "2026-04-16"
+    publicationDate: "2018-12-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.alstonprivacy.com/suite-victory-marriott-finally-checks-out-of-court/"
+    publisher: "Alston & Bird"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2025-06-09"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: T1078
-    techniqueName: "Valid Accounts"
-    tactic: "Initial Access"
-    notes: "Attackers used compromised administrator credentials to access the Starwood reservation database."
-  - techniqueId: T1005
-    techniqueName: "Data from Local System"
+  - techniqueId: "T1505.003"
+    techniqueName: "Web Shell"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The UK Information Commissioner's Office says the attacker installed a web shell on a device in the Starwood system in 2014."
+  - techniqueId: "T1003"
+    techniqueName: "OS Credential Dumping"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Marriott's chief executive testified that investigators found Mimikatz, a tool that searches device memory for usernames and passwords."
+  - techniqueId: "T1213.006"
+    techniqueName: "Databases"
     tactic: "Collection"
-    notes: "Guest reservation data including personal information and payment cards was collected from the Starwood database."
-  - techniqueId: T1560
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "The UK Information Commissioner's Office says harvested credentials were used to access and export the Starwood reservation database."
+  - techniqueId: "T1560"
     techniqueName: "Archive Collected Data"
     tactic: "Collection"
-    notes: "Attackers compressed and encrypted stolen data before exfiltration."
-  - techniqueId: T1071
-    techniqueName: "Application Layer Protocol"
-    tactic: "Command and Control"
-    notes: "Remote access trojan communicated using web-based protocols to blend with normal traffic."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Marriott's chief executive testified that investigators recovered two deleted files that had been compressed and encrypted."
 ---
 
-## Executive Summary
+## Summary
 
-On November 30, 2018, Marriott International disclosed that the Starwood guest reservation database had been subject to unauthorized access since 2014, affecting up to 500 million guest records. The initial compromise predated Marriott's $13.6 billion acquisition of Starwood Hotels & Resorts in September 2016, meaning the attackers were embedded in Starwood's systems for approximately two years before the merger and continued operating within the combined entity for an additional two years.
+On November 30, 2018, Marriott International announced that an intruder had been in the network of its Starwood hotel business since 2014 and had reached the Starwood guest reservation database. Marriott bought Starwood in September 2016, so the intrusion began before the purchase and went on for almost two years after it.
 
-The compromised data included guest names, mailing addresses, phone numbers, email addresses, passport numbers, dates of birth, arrival and departure information, and communication preferences. For a subset of approximately 383 million records, encrypted payment card numbers and expiration dates were also exposed. Marriott acknowledged that the encryption keys may have been compromised as well, potentially rendering the encryption ineffective.
+Marriott first said up to about 500 million guests could be affected. It later set an upper limit of about 383 million guest records. U.S. and UK regulators use 339 million. The data included about 5.25 million unencrypted passport numbers.
 
-The breach resulted in regulatory fines totaling approximately $52 million, including a 18.4 million GBP penalty from the UK Information Commissioner's Office under the General Data Protection Regulation. Multiple media reports and U.S. intelligence assessments linked the intrusion to Chinese state-sponsored intelligence gathering, though Marriott itself did not publicly confirm this attribution.
+Senior U.S. officials have blamed China. Marriott's chief executive told the U.S. Senate in March 2019 that the company did not know who was behind it.
+
+In April 2024, Marriott corrected a long-standing claim: card numbers and some passport numbers that it had described as encrypted had been protected only with SHA-1, a hashing method.
 
 ## Technical Analysis
 
-The intrusion into Starwood's reservation system began in 2014, well before the Marriott acquisition. The attackers gained access to the Starwood guest reservation database using compromised administrator credentials. Once inside, they deployed a remote access trojan (RAT) and a web shell to maintain persistent access to the network.
+The UK Information Commissioner's Office (ICO) says the attacker placed a web shell on a device in the Starwood system in 2014. That gave remote access, which was used to install malware and reach other devices with high privileges. More tools collected login details for other users. The attacker then used those details to open and export the reservation database.
 
-The attackers used Mimikatz and similar credential harvesting tools to extract additional credentials from the Starwood network, enabling them to access database servers containing guest reservation records. The Starwood reservation system operated on a legacy infrastructure that had not been fully integrated into Marriott's security monitoring environment following the 2016 acquisition.
+Marriott's testimony to the Senate describes how it was found:
 
-An internal security tool detected suspicious database queries on September 8, 2018. Marriott's investigation, conducted with assistance from third-party forensic investigators, revealed that the unauthorized access had persisted since 2014. The investigation found that the attackers had been querying the reservation database and exfiltrating data over an extended period, using encryption to conceal the contents of exfiltrated files.
+- On September 7, 2018, IBM Guardium, a database monitoring tool, raised an alert. An administrator's account had asked for the number of rows in a table, and the person who owned the account had not run the query. Accenture, which managed the database, told Marriott the next day.
+- On September 17, investigators found a remote access trojan.
+- In early October, they found Mimikatz, which searches a device's memory for usernames and passwords.
+- On November 13, they found traces of two deleted files that had been compressed and encrypted. They decrypted them on November 19 and confirmed that the files held guest data.
 
-The attackers encrypted and compressed stolen data before exfiltration, which complicated forensic analysis and made it difficult to determine the precise scope of data accessed. Marriott engaged forensic investigators who were able to partially decrypt and analyze files left on compromised systems.
+Marriott said there was evidence that the two files may have been taken out of the Starwood network.
 
 ## Attack Chain
 
-### Stage 1: Initial Access to Starwood Systems
+### Stage 1: Web Shell
 
-Attackers compromised administrator credentials for the Starwood reservation system in 2014. The specific method of initial credential compromise has not been publicly disclosed.
+The attacker put a web shell on a Starwood device. Marriott found evidence of the intruder on the network from July 2014. The sources cited here do not say how the attacker first got in.
 
-### Stage 2: Persistence Establishment
+### Stage 2: Malware and Remote Access
 
-Remote access tools and web shells were deployed on Starwood servers to maintain ongoing access. The tools were configured to blend with normal system operations and avoid detection.
+Malware, including a remote access trojan, gave the attacker privileged access to more devices.
 
-### Stage 3: Credential Harvesting
+### Stage 3: Credential Theft
 
-The attackers used credential dumping tools to extract additional usernames and passwords from the Starwood network, including database administrator credentials for the reservation system.
+Tools such as Mimikatz collected usernames and passwords.
 
-### Stage 4: Database Access and Querying
+### Stage 4: Database Export
 
-With database administrator access, the attackers queried the Starwood guest reservation database, extracting guest personal information, passport numbers, and payment card data over an extended period.
+The attacker used stolen credentials to reach the reservation database and export guest data.
 
-### Stage 5: Data Encryption and Exfiltration
+### Stage 5: Packaging and Possible Removal
 
-Stolen data was compressed and encrypted on compromised servers before being transferred out of the network. The use of encryption for exfiltrated files indicated operational security awareness by the threat actors.
-
-### Stage 6: Continued Operation Post-Acquisition
-
-The attackers continued operating within the Starwood reservation infrastructure after the Marriott acquisition in September 2016. The reservation system was not immediately integrated into Marriott's security monitoring, allowing the intrusion to persist.
+Data was placed in compressed, encrypted files that were later deleted. Marriott said they had potentially been removed from the network.
 
 ## Impact Assessment
 
-The breach affected up to 500 million guest records, later revised to approximately 383 million unique records after deduplication. The compromised data encompassed a wide range of personal information collected from hotel guests over a multi-year period.
+Marriott said some guests had more than one record, so the number of people is lower than the number of records. Its January 2019 update gave these figures:
 
-Among the compromised records, approximately 5.25 million unencrypted passport numbers were exposed. The theft of passport data represented a particular intelligence value, as passport numbers can be used for tracking individuals' international movements and establishing patterns of life.
+- about 5.25 million unencrypted passport numbers
+- about 20.3 million passport numbers it called encrypted
+- about 8.6 million payment cards it called encrypted, of which about 354,000 had not expired as of September 2018
 
-Financial consequences for Marriott included regulatory fines in multiple jurisdictions. The UK ICO imposed a fine of 18.4 million GBP (reduced from an initially proposed 99 million GBP) under GDPR. The FTC entered a consent order requiring Marriott to implement a comprehensive information security program. Marriott also faced class-action lawsuits from affected guests and incurred costs for breach notification, identity monitoring services, and security improvements.
+In March 2019, its chief executive put the card figure at about 9.1 million, plus possibly several thousand unencrypted numbers. Other data included names, contact details, and arrival and departure information.
 
-The breach highlighted acquisition-related cybersecurity risk. Marriott inherited the compromised Starwood infrastructure as part of the acquisition without conducting sufficient cybersecurity due diligence to detect the ongoing intrusion prior to completing the transaction.
+**The encryption claim was wrong.** Marriott had said that AES-128 encryption protected the card numbers. CSO Online reported that its lawyers told a U.S. court on April 10, 2024 that AES-128 had not been in use. Marriott then updated its 2018 and 2019 notices to say that the card numbers and some passport numbers had been protected with SHA-1. Card and passport numbers follow known patterns, so hashes of them can be much easier to reverse than properly encrypted data.
 
-## Historical Context
+Penalties and court cases:
 
-Attribution for the Marriott breach has been linked to Chinese state-sponsored intelligence gathering by multiple sources, though with varying degrees of specificity. The New York Times reported in December 2018, citing U.S. intelligence officials, that the breach was part of a Chinese intelligence-gathering effort to compile data on U.S. government officials and intelligence officers who traveled internationally.
+- **United Kingdom.** The ICO fined Marriott £18.4 million on October 30, 2020. The fine covers only the period from May 25, 2018, when the General Data Protection Regulation took effect.
+- **U.S. states.** In October 2024, Marriott agreed to pay $52 million to 49 states and the District of Columbia.
+- **Federal Trade Commission (FTC).** An order made final on December 20, 2024 requires a full security program and limits on how long data is kept. It covers three breaches, not only this one, and carries no FTC fine.
+- **Class action.** On June 3, 2025, a U.S. appeals court threw out class certification for the second time. It said guests had agreed to waive class actions.
 
-The DOJ indictment of four Chinese military personnel (PLA) in February 2020 for the Equifax breach included language about a broader campaign of Chinese state-sponsored intrusions targeting large datasets of personal information, though the indictment did not specifically charge individuals for the Marriott breach.
+## Attribution
 
-The tools and techniques observed in the intrusion, including the use of specific RAT variants and credential harvesting methods, were consistent with those used by Chinese state-sponsored groups in other operations targeting the hospitality sector. The extended dwell time and focus on passport data suggested an intelligence collection operation rather than a financially motivated criminal enterprise.
+Secretary of State Mike Pompeo said in December 2018 that the U.S. government believed China was behind the theft. AFP reported that the hackers were thought to work for China's Ministry of State Security. In February 2020, Attorney General William Barr listed the Marriott intrusion among thefts of Americans' data that he attributed to China. He was announcing charges over the [2017 Equifax breach](/incidents/equifax-data-breach-2017/), and those charges do not cover Marriott.
+
+The officials named a country but no group, so the attribution rating on this page covers the country only. The sources cited here show no charges for the Marriott breach. Marriott's chief executive said the company did not know who was responsible, and the ICO called the attacker unknown.
 
 ## Timeline
 
-### 2014-07-01 — Initial Compromise of Starwood Systems
+### 2014-07 — Intruder on the Starwood Network
 
-Attackers first gained unauthorized access to the Starwood guest reservation database. The specific date has been approximated to mid-2014 based on forensic evidence.
+Marriott's investigation later finds evidence of access from this month.
 
-### 2016-09-23 — Marriott Acquires Starwood
+### 2016-09-23 — Marriott Buys Starwood
 
-Marriott International completed its $13.6 billion acquisition of Starwood Hotels & Resorts. The compromised reservation system was inherited as part of the acquisition.
+The purchase closes with the intruder still in the network.
 
-### 2018-09-08 — Suspicious Activity Detected
+### 2018-09-07 — Alert Raised
 
-Marriott's internal security tool flagged an anomalous database query on the Starwood reservation system, triggering an investigation.
+A monitoring tool flags an unusual database query. Marriott is told the next day.
 
-### 2018-11-19 — Scope Determined
+### 2018-10-29 — FBI Contacted
 
-Marriott's forensic investigation determined that unauthorized access to the Starwood reservation database had been ongoing since 2014 and affected up to 500 million guest records.
+Marriott gives the FBI information about the attacker's tools.
 
-### 2018-11-30 — Public Disclosure
+### 2018-11-19 — Guest Data Confirmed
 
-Marriott publicly disclosed the breach, notifying affected guests and offering free enrollment in a web monitoring service.
+Investigators decrypt the two recovered files.
 
-### 2020-10-30 — UK ICO Fine
+### 2018-11-30 — Breach Announced
 
-The UK Information Commissioner's Office fined Marriott 18.4 million GBP for GDPR violations related to the breach.
+Marriott gives a first estimate of up to about 500 million guests.
 
-### 2020-10-01 — FTC Consent Order
+### 2018-12-18 — Database Retired
 
-The Federal Trade Commission entered a consent order requiring Marriott to implement a comprehensive information security program.
+Marriott stops using the Starwood database for business operations.
+
+### 2019-01-04 — Figures Revised
+
+The upper limit falls to about 383 million records.
+
+### 2020-10-30 — UK Fine
+
+The ICO fines Marriott £18.4 million.
+
+### 2024-04-17 — Encryption Claim Corrected
+
+Marriott adds the SHA-1 correction to its earlier notices.
+
+### 2024-10-09 — U.S. Settlements Announced
+
+The FTC and the states announce their settlements.
+
+### 2024-12-20 — FTC Order Final
+
+The FTC finalizes its order.
+
+### 2025-06-03 — Class Certification Reversed
+
+The appeals court rules for Marriott.
 
 ## Remediation & Mitigation
 
-Marriott undertook a multi-year effort to integrate and upgrade the Starwood reservation infrastructure following the breach. The company phased out legacy Starwood systems, migrated guest data to Marriott's platform, and implemented enhanced security monitoring across the combined estate.
+Marriott offered guests a year of free web monitoring. Under the FTC order, U.S. customers must also have a link to ask for their data to be deleted, and Marriott must review loyalty accounts on request and restore stolen points. Guests who stayed at a Starwood hotel on a reservation made on or before September 10, 2018 should treat their card and passport details from that time as exposed, whatever the earlier notices said about encryption.
 
-The breach demonstrated the critical importance of cybersecurity due diligence during mergers and acquisitions. Organizations acquiring companies with significant digital assets should conduct thorough security assessments of inherited infrastructure, including compromise assessments to detect existing intrusions before completing integration.
+General steps for organizations:
 
-Key defensive measures include implementing database activity monitoring to detect unusual query patterns, deploying data loss prevention controls on database systems containing sensitive records, enforcing multi-factor authentication on all administrative accounts, encrypting sensitive data at rest with properly managed encryption keys, and maintaining comprehensive audit logs of database access.
+- Look for existing intruders before and soon after buying a company, not only for missing controls.
+- Monitor database queries by administrator accounts, and confirm unusual ones with the account owner.
+- Require multifactor authentication for privileged accounts, and separate reservation systems from the rest of the network.
+- Check in the live system that sensitive fields are encrypted as claimed. A plain hash is not a substitute.
+- Delete passport and card data when it is no longer needed.
 
-Organizations in the hospitality sector should minimize data retention periods for guest information, particularly for sensitive data elements such as passport numbers, and should evaluate whether all collected data elements are necessary for business operations.
+A correction made on 2026-12-24 removed an FTC order dated 2020 and a statement that card numbers were encrypted, because the sources show both to be wrong.
 
 ## Sources & References
 
-- [FTC: Marriott International / Starwood Hotels Case](https://www.ftc.gov/legal-library/browse/cases-proceedings/marriott-international-inc-starwood-hotels-resorts-worldwide-llc) — Federal Trade Commission, 2020-10-01
-- [DOJ: Chinese Military Personnel Charged](https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking) — U.S. Department of Justice, 2020-02-10
-- [UK ICO: Marriott Fine](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2020/10/ico-fines-marriott-international-inc-184million-for-failing-to-keep-customers-personal-data-secure/) — UK Information Commissioner's Office, 2020-10-30
-- [NYT: Marriott Data Breach](https://www.nytimes.com/2018/11/30/business/marriott-data-breach.html) — The New York Times, 2018-11-30
+- [Marriott International: Testimony of Arne Sorenson Before the Senate Permanent Subcommittee on Investigations](https://nsarchive.gwu.edu/media/20195/ocr) — Marriott International, 2019-03-07
+- [U.S. Government Publishing Office: Examining Private Sector Data Breaches (Senate Hearing 116-40)](https://www.govinfo.gov/content/pkg/CHRG-116shrg36304/html/CHRG-116shrg36304.htm) — U.S. Government Publishing Office, 2019-03-07
+- [Marriott International: Marriott Announces Starwood Guest Reservation Database Security Incident](https://marriott.gcs-web.com/news-releases/news-release-details/marriott-announces-starwood-guest-reservation-database-security) — Marriott International, 2018-11-30
+- [Marriott International: Marriott Provides Update on Starwood Database Security Incident](https://marriott.gcs-web.com/node/28411) — Marriott International, 2019-01-04
+- [CSO Online: Marriott admits it falsely claimed for five years it was using encryption during 2018 breach](https://www.csoonline.com/article/2096365/marriott-admits-it-falsely-claimed-for-five-years-it-was-using-encryption-during-2018-breach.html) — CSO Online, 2024-04-29
+- [Federal Trade Commission: FTC Takes Action Against Marriott and Starwood Over Multiple Data Breaches](https://www.ftc.gov/node/86484) — Federal Trade Commission, 2024-10-09
+- [Federal Trade Commission: FTC Finalizes Order with Marriott and Starwood Requiring Them to Implement a Robust Data Security Program to Address Security Failures](https://ftc.gov/news-events/news/press-releases/2024/12/ftc-finalizes-order-marriott-starwood-requiring-them-implement-robust-data-security-program-address) — Federal Trade Commission, 2024-12-20
+- [WiredGov: ICO fines Marriott International Inc £18.4million for failing to keep customers' personal data secure](https://www.wired-gov.net/wg/news.nsf/print/ICO+fines+Marriott+International+Inc+18.4million+for+failing+to+keep+customers+personal+data+secure+02112020091000) — WiredGov, 2020-10-30
+- [U.S. Department of Justice: Attorney General William P. Barr Announces Indictment of Four Members of China's Military for Hacking into Equifax](https://www.justice.gov/archives/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military) — U.S. Department of Justice, 2020-02-10
+- [SecurityWeek: U.S. Believes Chinese Intelligence Behind Marriott Hack](https://www.securityweek.com/us-believes-chinese-intelligence-behind-marriott-hack) — SecurityWeek, 2018-12-13
+- [Alston & Bird: Suite Victory: Marriott Finally Checks Out of Court](https://www.alstonprivacy.com/suite-victory-marriott-finally-checks-out-of-court/) — Alston & Bird, 2025-06-09

@@ -3,85 +3,101 @@ name: "APT35 / Charming Kitten"
 aliases:
   - "APT35"
   - "Charming Kitten"
+  - "Magic Hound"
   - "Phosphorus"
   - "Newscaster"
   - "TA453"
   - "Mint Sandstorm"
-  - "Yellow Garuda"
+  - "COBALT ILLUSION"
   - "ITG18"
-  - "Dev-0343"
-affiliation: "Iran (assessed)"
+affiliation: "Iran (IRGC-linked)"
 motivation: "Espionage"
 status: active
 country: "Iran"
-firstSeen: "2014"
+firstSeen: "2013"
+lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Defense"
   - "Media"
   - "Academia"
   - "Civil Society"
-  - "Technology"
+  - "Critical Infrastructure"
 targetGeographies:
   - "United States"
+  - "Israel"
   - "Middle East"
   - "Europe"
-  - "Israel"
 tools:
   - "HYPERSCRAPE"
-  - "POWERSTAR"
+  - "POWERSTAR (CharmPower)"
+  - "PowerLess"
+  - "NICECURL"
+  - "TAMECAT"
 mitreMappings:
-  - techniqueId: "T1566.002"
-    techniqueName: "Spearphishing Link"
-    tactic: "Initial Access"
-    attack-version: "v19"
-    confidence: "confirmed"
-    evidence: "MITRE ATT&CK documents APT35 using spearphishing links delivering credential-harvesting pages as a primary initial access technique."
-    notes: "Phishing links pointing to attacker-controlled credential-harvesting infrastructure are a documented core technique per MITRE G0059."
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
-    tactic: "Defense Evasion"
-    attack-version: "v19"
-    confidence: "confirmed"
-    evidence: "MITRE ATT&CK documents APT35 using compromised credentials following successful phishing to access target accounts and services."
-    notes: "Use of harvested credentials to access victim email and cloud accounts is documented by MITRE for APT35."
-  - techniqueId: "T1114.002"
-    techniqueName: "Remote Email Collection"
-    tactic: "Collection"
-    attack-version: "v19"
-    confidence: "confirmed"
-    evidence: "MITRE ATT&CK documents APT35 collecting email from remote email servers using compromised credentials and purpose-built tooling including HYPERSCRAPE."
-    notes: "Remote email collection using stolen credentials and HYPERSCRAPE is documented by MITRE as a core APT35 collection capability."
-  - techniqueId: "T1071.001"
-    techniqueName: "Web Protocols"
-    tactic: "Command and Control"
-    attack-version: "v19"
-    confidence: "probable"
-    evidence: "MITRE ATT&CK documents APT35 using HTTP-based channels for command-and-control in post-compromise operations."
-    notes: "HTTP/HTTPS-based C2 is documented by MITRE for APT35 malware families."
   - techniqueId: "T1583.001"
     techniqueName: "Domains"
     tactic: "Resource Development"
     attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK documents APT35 registering domains to support phishing infrastructure and credential-harvesting operations."
-    notes: "Domain acquisition for phishing and credential harvesting infrastructure is a documented APT35 resource development technique per MITRE."
-  - techniqueId: "T1110.003"
-    techniqueName: "Password Spraying"
-    tactic: "Credential Access"
+    evidence: "MITRE ATT&CK records fraudulent domains registered to phish targets, and Check Point found more than 100 phishing domains in 2025."
+  - techniqueId: "T1585.001"
+    techniqueName: "Social Media Accounts"
+    tactic: "Resource Development"
     attack-version: "v19"
     confidence: "confirmed"
-    evidence: "Microsoft documented password-spray attacks against Office 365 environments attributed to Dev-0343, an actor Microsoft later associated with the Phosphorus/Mint Sandstorm cluster."
-    notes: "Password spraying against cloud-hosted email platforms is documented by Microsoft for the 2021 defense-sector campaign attributed to this cluster."
-atlasMappings: []
-attributionConfidence: A3
-attributionRationale: "MITRE ATT&CK (G0059) assesses APT35 as an Iranian threat group. Microsoft tracks overlapping activity as Phosphorus and Mint Sandstorm; Google TAG has documented related credential-phishing consistent with Iranian state interests. No formal indictment naming APT35 has been issued. Alias diversity reflects independent vendor tracking of overlapping activity sets, not confirmation of a single bounded organizational unit."
+    evidence: "MITRE ATT&CK records fake LinkedIn and other social media accounts used to contact targets."
+  - techniqueId: "T1566.002"
+    techniqueName: "Spearphishing Link"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records malicious links sent to victims by email."
+  - techniqueId: "T1190"
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records exploitation of Log4j, on-premises Microsoft Exchange, and Fortinet SSL VPN flaws."
+  - techniqueId: "T1078.004"
+    techniqueName: "Cloud Accounts"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Mandiant describes stolen logins used to enter victims' Microsoft 365 environments."
+  - techniqueId: "T1059.001"
+    techniqueName: "PowerShell"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records PowerShell use, and Volexity describes POWERSTAR as a PowerShell backdoor."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records mailboxes exported from Exchange servers, and Google describes HYPERSCRAPE downloading webmail."
+  - techniqueId: "T1071.001"
+    techniqueName: "Web Protocols"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records HTTP used for command and control."
+  - techniqueId: "T1486"
+    techniqueName: "Data Encrypted for Impact"
+    tactic: "Impact"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records BitLocker and DiskCryptor used to encrypt workstations."
+attributionConfidence: A2
+attributionRationale: "The U.S. Treasury sanctioned IRGC-affiliated actors in September 2022 and said some of their activity is partly attributable to sets named APT 35 and Charming Kitten. Microsoft ties Mint Sandstorm to an intelligence arm of the IRGC, and Mandiant assesses that the overlapping group APT42 works for the IRGC Intelligence Organization. Vendor names overlap but do not match one to one."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
 tags:
   - "nation-state"
   - "iran"
+  - "irgc"
   - "espionage"
   - "apt35"
   - "charming-kitten"
@@ -93,83 +109,169 @@ sources:
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2024-04-19"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.microsoft.com/en-us/security/blog/2021/10/11/iran-linked-dev-0343-targeting-defense-gis-and-maritime-sectors/"
+  - url: "https://home.treasury.gov/news/press-releases/jy0948"
+    publisher: "U.S. Department of the Treasury"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2022-09-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/unified-secops/microsoft-threat-actor-naming"
     publisher: "Microsoft"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2021-10-11"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-11-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2023/04/18/nation-state-threat-actor-mint-sandstorm-refines-tradecraft-to-attack-high-value-targets/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-04-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blogs.microsoft.com/on-the-issues/2019/03/27/new-steps-to-protect-customers-from-hacking/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-03-27"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://blog.google/threat-analysis-group/how-were-tackling-evolving-online-threats/"
     publisher: "Google"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2021-10-07"
-    accessDate: "2026-05-13"
+    publicationDate: "2020-10-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors"
-    publisher: "CISA"
-    publisherType: government
+  - url: "https://blog.google/threat-analysis-group/new-iranian-apt-data-extraction-tool/"
+    publisher: "Google"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2026-05-13"
-    accessDate: "2026-05-13"
+    publicationDate: "2022-08-23"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations"
+    publisher: "Mandiant"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-05-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.volexity.com/blog/2023/06/28/charming-kitten-updates-powerstar-with-an-interplanetary-twist/"
+    publisher: "Volexity"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-06-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.checkpoint.com/security/educated-manticore-reemerges-iranian-spear-phishing-campaign-targeting-high-profile-figures/"
+    publisher: "Check Point"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-06-25"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://dti.domaintools.com/threat-intelligence-report-apt35-internal-leak-of-hacking-campaigns-against-lebanon-kuwait-turkey-saudi-arabia-korea-and-domestic-iranian-targets/"
+    publisher: "DomainTools"
+    publisherType: vendor
+    reliability: R2
+    publicationDate: "2025-11-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.proofpoint.com/us/blog/threat-insight/iran-conflict-drives-heightened-espionage-activity-against-middle-east-targets"
+    publisher: "Proofpoint"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-03-11"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT35, widely tracked as Charming Kitten, is an Iranian threat group that MITRE ATT&CK (G0059) assesses as conducting espionage operations consistent with Iranian government intelligence collection priorities. The group is known for sustained credential-phishing campaigns targeting journalists, academics, human rights advocates, government officials, and defense-sector personnel. Microsoft has tracked overlapping activity under the Phosphorus and Mint Sandstorm designations; Google's Threat Analysis Group has separately tracked related campaigns.
+APT35, also called Charming Kitten, is an Iranian espionage group best known for patient phishing. Its operators pose as journalists, researchers, or conference hosts, build trust first, and then steal the target's email login. Targets include academics, journalists, activists, policy experts, and government and defense staff. MITRE ATT&CK lists the group as Magic Hound (G0059), and Microsoft calls it Mint Sandstorm.
 
-The group's primary operational method is tailored social-engineering and phishing operations designed to harvest credentials, gain access to email accounts, and collect intelligence on targets of interest to the Iranian state. MITRE ATT&CK places the group's known activity beginning at least as early as 2014.
+Phishing is only part of the picture. Microsoft and the U.S. Treasury also describe related teams that break into unpatched servers, and some of that activity ended with files locked for ransom.
+
+The U.S. Treasury and Microsoft link the group to Iran's Islamic Revolutionary Guard Corps (IRGC). It was still active in 2026: Proofpoint reported a phishing attempt against a U.S. think tank in March.
 
 ## Notable Campaigns
 
-### 2021 — Defense, GIS, and Maritime Sector Targeting
+### 2019 — Microsoft Seizes 99 Websites
 
-Microsoft documented a campaign attributed to the actor it tracked as Dev-0343 (later associated with the Phosphorus/Mint Sandstorm cluster) targeting organizations in the defense, geographic information system, and maritime sectors. The campaign used password-spray techniques against Office 365 accounts to gain unauthorized access to target organizations. Microsoft observed targeting consistent with Iranian government collection interests in defense contracting and maritime operations.
+In March 2019, Microsoft used a court order to take control of 99 websites that the group used for hacking. Microsoft said it had tracked the group since 2013.
 
-### Ongoing — Journalist, Academic, and Civil Society Targeting
+### 2020 — U.S. Presidential Campaign
 
-MITRE ATT&CK documents sustained APT35 operations targeting media professionals, academics, and civil society members with connections to Iran policy and regional affairs. The group uses credential-harvesting infrastructure, social-engineering lures impersonating journalists or conference organizers, and purpose-built email collection tooling to gain long-term access to target accounts. Google's Threat Analysis Group has documented the group's persistence in targeting high-value individuals through multi-phase social engineering.
+Google said in October 2020 that APT35 had sent credential phishing to the personal email accounts of Trump campaign staff. Google saw no evidence that the attempts worked.
+
+### 2021-2022 — Server Break-ins and Critical Infrastructure
+
+Microsoft said one subgroup moved in late 2021 to direct targeting of U.S. seaports, energy companies, and transit systems, and continued until mid-2022.
+
+In September 2022, the Treasury sanctioned a set of IRGC-affiliated people and two companies, Najee Technology and Afkar System. It said they had used Fortinet and Microsoft Exchange flaws and had locked victims' computers with BitLocker for ransom. The Treasury also said they reached control systems tied to a U.S. children's hospital and the network of a rural electric utility. It said the sanctioned people do not match one named group, but that some of their activity is partly attributable to sets that security companies call APT 35, Charming Kitten, Nemesis Kitten, Phosphorus, and Tunnel Vision.
+
+### 2025 — Israeli Academics and Security Researchers
+
+Check Point reported in June 2025 that the group had approached Israeli computer scientists, security researchers, and journalists by email and WhatsApp. Fake Google sign-in pages and meeting invitations captured passwords and two-factor codes. Check Point found more than 100 phishing domains.
+
+### October 2025 — Leaked Internal Files
+
+Files said to be the group's internal records appeared on GitHub in October 2025. DomainTools assessed that they came from part of the IRGC Intelligence Organization and showed operations against organizations in Lebanon, Kuwait, Türkiye, Saudi Arabia, South Korea, and Iran itself. It inferred the unit structure from the files and rated that part at medium to high confidence.
+
+### February-March 2026 — U.S. Think Tank
+
+Proofpoint said the group, posing as a researcher at a British think tank, invited a U.S. think tank expert to a roundtable on Middle East air defense. The first messages were harmless. A later one led to a fake OneDrive login page.
 
 ## Technical Capabilities
 
-APT35 is primarily a credential-phishing and collection actor. The group's documented technical approach centers on acquisition of valid credentials through phishing infrastructure, followed by account access and email collection using those credentials.
+**Login theft.** Mandiant describes lookalike domains, fake Google, Microsoft, and Yahoo pages, fake Duo pages, and push prompts that victims approved. In at least one case, the intruders created a Microsoft app password to keep their access.
 
-**HYPERSCRAPE** is a purpose-built email exfiltration tool documented by MITRE that allows the group to download email content from victim accounts, including content from Gmail, Yahoo, and Microsoft Outlook environments. The tool is designed for operational use against accounts where credentials have already been compromised.
+**HYPERSCRAPE**, found by Google in December 2021, runs on the attacker's own computer. It needs a stolen session or password. It downloads mail from Gmail, Yahoo, and Outlook accounts, marks messages unread again, and deletes Google security alerts. Google knew of fewer than two dozen affected accounts, all in Iran.
 
-**POWERSTAR** (also documented in MITRE's APT35 profile) is a PowerShell-based backdoor used for post-compromise access in cases where the group has achieved code execution beyond credential collection.
+**POWERSTAR**, also called CharmPower, is a PowerShell backdoor. In the 2023 case that Volexity described, it arrived as a shortcut file in a password-protected archive. **NICECURL** and **TAMECAT** are backdoors that Mandiant ties to the overlapping group APT42.
 
-The group registers attacker-controlled domains to support credential-harvesting pages that impersonate legitimate services. Password-spray attacks against cloud-hosted email platforms — including Office 365 — are documented by Microsoft as part of the group's targeting methodology against defense-sector organizations.
+**Server flaws.** MITRE ATT&CK records exploitation of Log4j (CVE-2021-44228), Exchange (ProxyShell), and Fortinet SSL VPN (CVE-2018-13379). Microsoft saw a subgroup exploit Zoho ManageEngine (CVE-2022-47966) on the day exploit code became public in January 2023.
+
+**Defense.** Microsoft advises patching any flaw with public exploit code, however old, hardening internet-facing systems, and keeping macros blocked in files from the internet. People at risk should confirm unexpected interview or event invitations through a separate channel. Phishing-resistant sign-in, such as a hardware security key, protects against pages that collect passwords and codes.
 
 ## Attribution
 
-MITRE ATT&CK categorizes APT35 as G0059 and assesses it as an Iranian threat group. Microsoft has tracked overlapping activity under Phosphorus (legacy designation) and Mint Sandstorm (current Microsoft designation), assessing the cluster as Iran-linked and consistent with Iranian government intelligence interests. Google's Threat Analysis Group has documented related credential-targeting campaigns targeting high-profile individuals.
+The Treasury's 2022 sanctions name the IRGC. Microsoft assesses that Mint Sandstorm is associated with an intelligence arm of the IRGC and says the name covers several subgroups. Mandiant assesses that APT42 works for the IRGC Intelligence Organization.
 
-The alias cluster associated with this actor — Charming Kitten, APT35, Phosphorus, Mint Sandstorm, Newscaster, TA453, Yellow Garuda, ITG18, Dev-0343 — reflects independent vendor discovery and tracking of overlapping intrusion activity sets. Different vendors may scope this cluster differently; attribution claims specific to one vendor track should not be generalized across all aliases unless the relevant source explicitly connects them.
+The names overlap without matching exactly. Microsoft says Mint Sandstorm overlaps with APT35, APT42, Charming Kitten, and TA453. Mandiant says APT42 overlaps with Charming Kitten, Mint Sandstorm, TA453, Yellow Garuda, and ITG18.
 
-CISA's nation-state cyber actor overview provides broader government context for Iranian-linked cyber operations. Public vendor and government reporting supports an Iran-linked assessment but does not identify a specific government unit for APT35. The Iran-linked assessment rests on convergent private-sector analysis and targeting alignment corroborated by the general government record on Iranian state cyber activity.
+**Correction, December 24, 2026.** Earlier versions of this page listed DEV-0343 as an alias and credited this group with a 2021 password-spraying campaign against defense and maritime companies. Microsoft tracks DEV-0343 as a separate Iranian actor, Gray Sandstorm. The alias, the campaign, and the password-spraying entry were removed.
 
 ## MITRE ATT&CK Profile
 
-APT35 employs techniques documented across MITRE ATT&CK v19, with a focus on initial access through social engineering and credential theft.
+**Resource Development**: Lookalike domains (T1583.001) and fake social media profiles (T1585.001).
 
-**Resource Development**: The group registers attacker-controlled domains (T1583.001) to host credential-harvesting infrastructure, impersonating legitimate email providers and organizational login pages.
+**Initial Access**: Phishing links (T1566.002), flaws in internet-facing servers (T1190), and stolen cloud logins (T1078.004).
 
-**Initial Access**: Spearphishing links (T1566.002) delivered via email are the primary documented entry vector, directing targets to attacker-controlled credential-harvesting pages. Microsoft documented password-spray attacks (T1110.003) against Office 365 environments as an additional access technique in the defense-sector campaign.
+**Execution**: PowerShell backdoors and scripts (T1059.001).
 
-**Defense Evasion and Persistence**: Compromised valid accounts (T1078) are used for ongoing access following successful credential theft, allowing the group to operate within legitimate account sessions and blend with authorized activity.
+**Collection**: Mail taken from webmail accounts and Exchange servers (T1114.002).
 
-**Collection**: Remote email collection (T1114.002) using HYPERSCRAPE and compromised credentials is documented as a core APT35 collection capability per MITRE, enabling bulk exfiltration of target email content.
+**Command and Control**: HTTP (T1071.001).
 
-**Command and Control**: Post-compromise implants including POWERSTAR use HTTP-based channels (T1071.001) for operator communication.
+**Impact**: Workstations encrypted with BitLocker and DiskCryptor (T1486).
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT35 (G0059)](https://attack.mitre.org/groups/G0059/) — MITRE ATT&CK, 2024-04-19
-- [Microsoft: Iran-linked DEV-0343 Targeting Defense, GIS, and Maritime Sectors](https://www.microsoft.com/en-us/security/blog/2021/10/11/iran-linked-dev-0343-targeting-defense-gis-and-maritime-sectors/) — Microsoft, 2021-10-11
-- [Google: How We're Tackling Evolving Online Threats](https://blog.google/threat-analysis-group/how-were-tackling-evolving-online-threats/) — Google, 2021-10-07
-- [CISA: Nation-State Cyber Actors](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors) — CISA, 2026-05-13
+- [MITRE ATT&CK: Magic Hound](https://attack.mitre.org/groups/G0059/) — MITRE ATT&CK, 2026-07-31
+- [U.S. Department of the Treasury: Treasury Sanctions IRGC-Affiliated Cyber Actors for Roles in Ransomware Activity](https://home.treasury.gov/news/press-releases/jy0948) — U.S. Department of the Treasury, 2022-09-14
+- [Microsoft: How Microsoft names threat actors](https://learn.microsoft.com/unified-secops/microsoft-threat-actor-naming) — Microsoft, 2026-11-12
+- [Microsoft: Nation-state threat actor Mint Sandstorm refines tradecraft to attack high-value targets](https://www.microsoft.com/en-us/security/blog/2023/04/18/nation-state-threat-actor-mint-sandstorm-refines-tradecraft-to-attack-high-value-targets/) — Microsoft, 2023-04-18
+- [Microsoft: New steps to protect customers from hacking](https://blogs.microsoft.com/on-the-issues/2019/03/27/new-steps-to-protect-customers-from-hacking/) — Microsoft, 2019-03-27
+- [Google: How we're tackling evolving online threats](https://blog.google/threat-analysis-group/how-were-tackling-evolving-online-threats/) — Google, 2020-10-16
+- [Google: New Iranian APT data extraction tool](https://blog.google/threat-analysis-group/new-iranian-apt-data-extraction-tool/) — Google, 2022-08-23
+- [Mandiant: Uncharmed: Untangling Iran's APT42 Operations](https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations) — Mandiant, 2024-05-01
+- [Volexity: Charming Kitten Updates POWERSTAR with an InterPlanetary Twist](https://www.volexity.com/blog/2023/06/28/charming-kitten-updates-powerstar-with-an-interplanetary-twist/) — Volexity, 2023-06-28
+- [Check Point: Educated Manticore Reemerges: Iranian Spear-Phishing Campaign Targeting High-Profile Figures](https://blog.checkpoint.com/security/educated-manticore-reemerges-iranian-spear-phishing-campaign-targeting-high-profile-figures/) — Check Point, 2025-06-25
+- [DomainTools: Threat Intelligence Report: APT35 Internal Leak of Hacking Campaigns Against Lebanon, Kuwait, Turkey, Saudi Arabia, Korea, and Domestic Iranian Targets](https://dti.domaintools.com/threat-intelligence-report-apt35-internal-leak-of-hacking-campaigns-against-lebanon-kuwait-turkey-saudi-arabia-korea-and-domestic-iranian-targets/) — DomainTools, 2025-11-21
+- [Proofpoint: Iran conflict drives heightened espionage activity against Middle East targets](https://www.proofpoint.com/us/blog/threat-insight/iran-conflict-drives-heightened-espionage-activity-against-middle-east-targets) — Proofpoint, 2026-03-11

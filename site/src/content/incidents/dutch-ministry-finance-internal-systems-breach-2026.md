@@ -7,9 +7,9 @@ severity: medium
 sector: "Government / Public Administration"
 geography: "Netherlands"
 threatActor: "Unknown"
-attributionConfidence: A4
+attributionConfidence: A6
 reviewStatus: "draft_ai"
-confidenceGrade: C
+confidenceGrade: B
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
 cves: []
@@ -19,132 +19,141 @@ tags:
   - government
   - unauthorized-access
   - finance-ministry
+  - zero-day
   - incident-response
 sources:
+  - url: "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13633&did=2026D30704"
+    publisher: "Tweede Kamer"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.rijksoverheid.nl/actueel/nieuws/2026/06/18/terugblik-cyberincident"
+    publisher: "Rijksoverheid"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-06-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://zoek.officielebekendmakingen.nl/kst-26643-1498.html"
+    publisher: "Tweede Kamer"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-04-01"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://www.rijksoverheid.nl/actueel/nieuws/2026/03/23/ministerie-van-financien-onderzoekt-ongeautoriseerde-toegang-tot-systemen"
     publisher: "Rijksoverheid"
     publisherType: government
     reliability: R1
-    publicationDate: "2026-04-22"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-03-23"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.tweedekamer.nl/downloads/document?id=2026D14828"
-    publisher: "Tweede Kamer"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-03-30"
-    accessDate: "2026-05-13"
-    archived: false
-  - url: "https://nltimes.nl/2026/03/24/hack-discovered-ministry-finance-unclear-data-accessed"
-    publisher: "NL Times"
+  - url: "https://www.techzine.nl/nieuws/security/579337/ministerie-van-financien-gehackt-via-zero-day-in-toegangsportal/"
+    publisher: "Techzine"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-03-24"
-    accessDate: "2026-05-13"
-    archived: false
-  - url: "https://news.risky.biz/risky-bulletin-the-intellexa-ceo-is-pissed/"
-    publisher: "Risky Bulletin"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-03-25"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-06-18"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: "T1070"
-    techniqueName: "Indicator Removal"
-    tactic: "Defense Evasion"
+  - techniqueId: "T1190"
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: "Initial Access"
     attack-version: "v19"
-    confidence: "confirmed"
-    evidence: "The Dutch government's 22 April 2026 update stated that the party that gained access spared no effort to avoid leaving traces, which complicated the forensic investigation."
+    confidence: "probable"
+    evidence: "The minister told parliament that the intruder exploited a previously unknown flaw in supplier-run software that controls access to the ministry's digital workplace. Whether it faced the internet was not stated."
 atlasMappings: []
 framework-mappings: []
 ---
 
 ## Summary
 
-On 19 March 2026, the Ministry of Finance of the Netherlands detected unauthorized access to systems supporting several primary processes at its policy department. The ministry's ICT security identified the intrusion and launched an immediate investigation. On 23 March, following new insights and consultation with security experts, several systems were taken offline as a precaution; the resulting disruption affected the work of part of the ministry's staff.
+On March 19, 2026, the Dutch Ministry of Finance found that someone had gained access to part of its network. The intruder had exploited a flaw that was unknown at the time in software that controls access to the ministry's digital workplace. An outside supplier runs that software for the ministry.
 
-Citizen and business services delivered by implementing organizations — including Belastingdienst (Tax Authority), Douane (Customs), and Toeslagen (Benefits) — were not affected, and government funds could continue to be spent and received throughout the incident. Public web portals remained operational.
+The ministry took systems of its policy department offline on March 23. Among them was the treasury banking portal, which about 1,600 public institutions use. The tax, customs, and benefits agencies were not affected.
 
-On 30 March, the minister shared a formal letter on the incident with the Tweede Kamer (Dutch parliament). By 22 April, Treasury Banking systems supporting public services had been restored, resolving the operational disruption. Remaining systems were still being brought back online at that point. A forensic investigation conducted jointly with the National Cyber Security Centre (NCSC), the police High Tech Crime Team, and internal Privacy Officers was ongoing as of the 22 April government update.
-
-That same update confirmed that information from the network had been obtained, but the type of information involved was not yet known.
+In a letter to parliament on June 18, the finance minister said all systems were back online. Data was probably stolen, but investigators cannot tell which files. The intruder has not been identified.
 
 ## Technical Analysis
 
-Public information about the technical specifics of this intrusion is limited. The Dutch government's contemporaneous reporting identifies the affected environment as systems for several primary processes at the ministry's policy department, without naming specific platforms or applications.
+The ministry's security operations center noticed unusual user behavior on the network on March 19. The investigation led to the access software, and the supplier took steps the same day. No security update existed for the flaw at that time.
 
-The Tweede Kamer letter confirms that unauthorized access was established on 19 March 2026 and that initial investigation and containment measures began immediately. On 23 March, after consultation with external security experts and new analytical findings, several systems were switched off as a precautionary step.
+The ministry has not named the supplier, the product, or the flaw, and has published no CVE number. It said the supplier told all its customers on March 27, and that the National Cyber Security Centre (NCSC) passed on information to Dutch and foreign partners without naming the ministry. A reader therefore cannot tell from the public record whether their own software is affected.
 
-The primary technical indicator in the public record is the government's 22 April statement that the actor spared no effort to avoid leaving traces, making the forensic investigation more difficult. This is consistent with deliberate anti-forensic activity during or after the intrusion. No specific initial access vector, malware family, or exploited vulnerability has been publicly confirmed.
+The letter does not say how long the intruder had been inside before March 19.
 
 ## Attack Chain
 
-### Stage 1: Unauthorized Access Established
+### Stage 1: Entry Through Access Software
 
-On 19 March 2026, an unknown party gained unauthorized access to systems supporting primary processes at the Ministry of Finance policy department. The method of initial access has not been publicly disclosed.
+The intruder used a zero-day flaw in software that controls access to the workplace environment.
 
-### Stage 2: Detection by Ministry ICT Security
+### Stage 2: Activity in the Policy Department Network
 
-The ministry's ICT security function identified the unauthorized access on 19 March and initiated an immediate investigation.
+The intruder's activity showed up as unusual user behavior. The ministry has not described the steps taken inside the network.
 
-### Stage 3: Precautionary System Shutdown
+### Stage 3: Probable Data Theft
 
-On 23 March, following new insights from the investigation and consultation with external experts, the ministry switched off several affected systems as a precautionary measure. This action blocked further unauthorized access and caused operational disruption for a portion of the workforce.
-
-### Stage 4: Information Obtained; Anti-Forensic Activity Identified
-
-The 22 April government update stated that information from the network had been obtained, while acknowledging that the type of information was not yet known. The update also noted that the actor had taken deliberate steps to avoid leaving traces, complicating the forensic investigation.
+The minister considers data theft likely. The forensic evidence does not show which files were taken. Techzine reported that employee data was probably among it.
 
 ## Impact Assessment
 
-The intrusion directly affected systems for several primary processes at the ministry's policy department. Some ministry employees were unable to log in to affected systems following the 23 March shutdown. The disruption led the minister to notify parliament and required separate restoration work for Treasury Banking systems, which was completed by 22 April. Remaining systems were still being restored as of that date.
+**Treasury banking.** While the portal was offline, about 1,600 public institutions could not see their balances online. They also could not request loans, deposits, or credit there, change their intraday limit, or run reports. They kept full access to their money, and payments went through regular banks.
 
-Implementing organizations serving citizens and businesses — Belastingdienst, Douane, and Toeslagen — were not affected, and the ability to spend and receive government funds was maintained throughout.
+**Staff.** Part of the policy department's staff lost access to systems they needed. Key work, including decisions on the spring budget, continued.
 
-The 22 April update from the Dutch government confirmed that information from the network had been obtained, but stated that the type of information involved was not yet known. No further characterization of the obtained information has been publicly confirmed.
+**Public services.** Services of the tax administration (Belastingdienst), customs (Douane), and benefits office (Toeslagen) were not touched.
+
+The ministry said the intrusion did not damage its systems.
 
 ## Attribution
 
-No actor has been identified or publicly claimed responsibility for this intrusion. The government's 22 April update noted that deliberate anti-forensic activity by the intruder complicated the investigation, which may extend the time required to reach any attribution conclusion. The forensic investigation was ongoing as of the latest public reporting.
+Nobody has been named. The minister told parliament that the actor cannot be identified from the forensic evidence, and that this is rarely possible with an advanced intrusion. The ministry has not blamed a state or a criminal group.
 
 ## Timeline
 
-### 2026-03-19 — Unauthorized Access Detected
+### 2026-03-19 — Intrusion Detected
 
-Ministry ICT security detects unauthorized access to systems for primary processes at the policy department. Investigation and initial response begin immediately.
+The ministry's security operations center detects the activity. The supplier takes mitigating steps the same day.
 
 ### 2026-03-23 — Systems Taken Offline
 
-Following new insights and consultation with security experts, several affected systems are switched off as a precaution. Access to those systems is blocked. Partial operational disruption begins for ministry staff.
+After new findings, the ministry blocks access to several systems and makes the incident public.
 
-### 2026-03-24 — NL Times Reports Incident
+### 2026-03-27 — Supplier Warns Customers
 
-NL Times reports the breach, noting that government funds remained accessible and implementing organizations were unaffected.
+The supplier informs all its customers about the flaw.
 
-### 2026-03-25 — Risky Bulletin Covers Breach
+### 2026-03-30 — First Letter to Parliament
 
-Risky Bulletin reports that internal servers of the Dutch Ministry of Finance were breached, that employee work was affected, and that public web portals were unaffected.
+The minister reports the outage of the treasury banking portal.
 
-### 2026-03-30 — Minister Informs Tweede Kamer
+### 2026-06-18 — Second Letter to Parliament
 
-The minister shares a formal letter with the Tweede Kamer covering the unauthorized access, the response measures, and the precautionary system shutdowns of 23 March.
+The minister says that all restrictions have been lifted, that the entry point was a zero-day flaw, and that data theft is likely.
 
-### 2026-04-22 — Government Publishes Update
-
-Rijksoverheid publishes an update stating that Treasury Banking systems for public services are back online, that the operational disruption has been resolved, that remaining systems are still being restored, and that information from the network had been obtained but its type is not yet known. The update also confirms that forensic investigation with NCSC, the High Tech Crime Team, and Privacy Officers is ongoing, and notes the actor's deliberate efforts to avoid leaving traces.
+As of December 24, 2026, searches found no later official account naming the product or the intruder.
 
 ## Remediation & Mitigation
 
-The ministry responded by launching an immediate investigation on 19 March, taking affected systems offline on 23 March as a precautionary measure, and engaging external experts for guidance. Forensic investigation was conducted in collaboration with the NCSC, the police High Tech Crime Team, and internal Privacy Officers.
+The ministry closed connections to some applications and restored them after forensic review and integrity checks. It reset the passwords of all policy department staff as a precaution. It notified the Dutch data protection authority within 72 hours and filed a criminal complaint with the police's High Tech Crime Team.
 
-By 22 April, Treasury Banking systems supporting public services had been restored, resolving the operational disruption. The ministry indicated that remaining systems were continuing to be brought back online.
+The ministry says it will strengthen its monitoring team and hold regular penetration tests, crisis exercises, and vulnerability assessments.
 
-For organizations operating government policy systems, this incident reinforces the importance of internal monitoring capable of detecting unauthorized lateral movement, maintaining operational separation between policy systems and citizen-facing service platforms, and having pre-established forensic partnerships with national cybersecurity authorities. The confirmed anti-forensic activity also highlights the value of immutable audit logging and out-of-band log collection that is resistant to tampering by an actor with access to primary systems.
+For other organizations, the general lessons are:
+
+- ask suppliers that run login or remote workplace software how fast they report a flaw under attack
+- watch user behavior after login, since that is what exposed this intrusion
+- keep manual procedures ready for services that others depend on
+
+**Correction, December 24, 2026.** An earlier version said that no entry point had been confirmed and that systems were still being restored. The June letter replaces both statements. A line that said the intruder had tried to leave no traces was removed because the copy of the government page checked does not carry it.
 
 ## Sources & References
 
-- [Rijksoverheid: Ministerie van Financiën onderzoekt ongeautoriseerde toegang tot systemen](https://www.rijksoverheid.nl/actueel/nieuws/2026/03/23/ministerie-van-financien-onderzoekt-ongeautoriseerde-toegang-tot-systemen) — Rijksoverheid, 2026-04-22
-- [Tweede Kamer: Kamerbrief inzake ongeautoriseerde toegang systemen Ministerie van Financiën](https://www.tweedekamer.nl/downloads/document?id=2026D14828) — Tweede Kamer, 2026-03-30
-- [NL Times: Hack discovered at Ministry of Finance; unclear if data accessed](https://nltimes.nl/2026/03/24/hack-discovered-ministry-finance-unclear-data-accessed) — NL Times, 2026-03-24
-- [Risky Bulletin: The Intellexa CEO Is Pissed](https://news.risky.biz/risky-bulletin-the-intellexa-ceo-is-pissed/) — Risky Bulletin, 2026-03-25
+- [Tweede Kamer: Update cyberbeveiligingsincident](https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z13633&did=2026D30704) — Tweede Kamer, 2026-06-18
+- [Rijksoverheid: Terugblik cyberincident](https://www.rijksoverheid.nl/actueel/nieuws/2026/06/18/terugblik-cyberincident) — Rijksoverheid, 2026-06-18
+- [Tweede Kamer: Cyberbeveiligingsincident ministerie van Financiën (Kamerstuk 26643, nr. 1498)](https://zoek.officielebekendmakingen.nl/kst-26643-1498.html) — Tweede Kamer, 2026-04-01
+- [Rijksoverheid: Ministerie van Financiën onderzoekt ongeautoriseerde toegang tot systemen](https://www.rijksoverheid.nl/actueel/nieuws/2026/03/23/ministerie-van-financien-onderzoekt-ongeautoriseerde-toegang-tot-systemen) — Rijksoverheid, 2026-03-23
+- [Techzine: Ministerie van Financiën gehackt via zero-day in toegangsportal](https://www.techzine.nl/nieuws/security/579337/ministerie-van-financien-gehackt-via-zero-day-in-toegangsportal/) — Techzine, 2026-06-18

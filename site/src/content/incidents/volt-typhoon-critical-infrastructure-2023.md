@@ -12,8 +12,10 @@ reviewStatus: "draft_human"
 confidenceGrade: A
 generatedBy: "kernel-k"
 generatedDate: 2026-04-17
-cves: []
-relatedSlugs: []
+cves:
+  - "CVE-2022-42475"
+relatedSlugs:
+  - "volt-typhoon"
 tags:
   - "volt-typhoon"
   - "china"
@@ -22,138 +24,189 @@ tags:
   - "pre-positioning"
   - "lotl"
 sources:
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a"
-    publisher: "CISA"
+  - url: "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure"
+    publisher: "Australian Signals Directorate"
     publisherType: government
     reliability: R1
     publicationDate: "2024-02-07"
-    accessDate: "2026-04-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.nsa.gov/press-room/press-releases-statements/press-release-view/article/3669141/nsa-and-partners-spotlight-peoples-republic-of-china-targeting-of-us-critical-i"
+    publisher: "National Security Agency"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-02-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-01-31"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/"
     publisher: "Microsoft Security"
     publisherType: vendor
     reliability: R1
     publicationDate: "2023-05-24"
-    accessDate: "2026-04-17"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.fbi.gov/news/press-releases/fbi-partners-dismantle-botnet-used-by-peoples-republic-of-china-state-sponsored-hackers"
-    publisher: "FBI"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2024-01-31"
-    accessDate: "2026-04-17"
+  - url: "https://www.securityweek.com/chinas-volt-typhoon-hackers-dwelled-in-us-electric-grid-for-300-days/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2025-03-12"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a"
-    publisher: "CISA"
-    publisherType: government
+  - url: "https://www.theregister.com/2026/02/17/volt_typhoon_dragos/"
+    publisher: "The Register"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.lumen.com/blog/en-us/silent-train-volt-typhoon-operational-framework"
+    publisher: "Lumen"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2023-05-24"
-    accessDate: "2026-04-17"
+    publicationDate: "2026-10-28"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: "T1190"
     techniqueName: "Exploit Public-Facing Application"
     tactic: "Initial Access"
-    notes: "Initial access activity has been tied to exploitation of internet-facing appliances and related edge infrastructure."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The February 2024 joint advisory says the group exploits internet-facing routers, VPNs, and firewalls, and gives CVE-2022-42475 as an example."
   - techniqueId: "T1003.003"
-    techniqueName: "OS Credential Dumping: NTDS"
+    techniqueName: "NTDS"
     tactic: "Credential Access"
-    notes: "CISA and Microsoft documented repeated NTDS extraction activity to retain valid credentials over time."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and the joint advisory describe the group copying the Active Directory database from domain controllers."
+  - techniqueId: "T1003.001"
+    techniqueName: "LSASS Memory"
+    tactic: "Credential Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft observed attempts to take credentials from LSASS memory."
   - techniqueId: "T1090.002"
-    techniqueName: "Proxy: External Proxy"
+    techniqueName: "External Proxy"
     tactic: "Command and Control"
-    notes: "Volt Typhoon routed activity through compromised SOHO routers and other edge devices."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and the Justice Department say the group routed traffic through compromised home and small-office routers."
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Persistence"
-    notes: "The campaign relies heavily on stolen legitimate credentials rather than broad malware deployment."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and the joint advisory describe use of stolen legitimate credentials."
 ---
 
-## Executive Summary
+## Summary
 
-Volt Typhoon is a long-running China-linked campaign focused on maintaining covert access inside U.S. critical infrastructure environments. Microsoft publicly described the activity in May 2023 and assessed with moderate confidence that the campaign was building disruptive options for a future crisis, while later U.S. government advisories described the broader objective as maintaining persistent footholds in critical infrastructure organizations. The campaign spans communications, energy, transportation, water, government, and other sectors important to national resilience.
+[Volt Typhoon](/threat-actors/volt-typhoon/) is the name for Chinese state-sponsored hackers who break into critical infrastructure in the United States and stay there quietly. U.S. agencies and their partners assess with high confidence that the aim is to be ready to disrupt physical systems, such as power and water, during a crisis or conflict.
 
-The most important analytical distinction is that Volt Typhoon is not just another espionage cluster using stealthy tradecraft. Its value lies in pre-positioning: maintaining access, revalidating credentials, and understanding the environment well enough to support later operational disruption if geopolitical conditions change. That is why the campaign matters even when public reporting shows relatively little immediate data theft.
+Microsoft made the activity public on May 24, 2023, and said the group had been active since mid-2021. A joint advisory on February 7, 2024, said the group had kept access to some victims for at least five years. Confirmed victims were mainly in communications, energy, transportation, and water, in the continental United States and in territories including Guam.
+
+The activity did not stop there. In February 2026, security company Dragos said a group it calls Voltzite, which it says is highly correlated with Volt Typhoon, had continued to embed itself in U.S. utilities during 2025. In October 2026, Lumen's Black Lotus Labs described a newer relay network that it says the group has used since late 2023, including for attacks on flaws that vendors did not yet know about.
 
 ## Technical Analysis
 
-Microsoft's public reporting places the campaign in motion by mid-2021. Initial access has been associated with internet-facing network appliances and related edge infrastructure, after which the operators pivot into victim environments using stolen legitimate credentials. Once inside, Volt Typhoon favors living-off-the-land activity over heavy malware deployment, minimizing the number of artifacts that normal endpoint tooling can catch.
+The group uses little malware. Once inside, it works with tools already built into Windows and with stolen passwords, so its actions look like normal administration. This is often called living off the land.
 
-Credential retention is central to the campaign. Both Microsoft and CISA documented repeated efforts to dump or copy credential material, including NTDS data from domain controllers, so access could be re-established over long periods. This behavior aligns with a pre-positioning objective: the operators are not simply stealing a password once, they are maintaining a renewable access mechanism inside strategically important networks.
+**Passwords.** The attackers copy the Active Directory database, `NTDS.dit`, from domain controllers. It holds the usernames and password hashes for the whole network, which they can crack offline. Microsoft also saw attempts to read passwords from memory.
 
-The command-and-control model is similarly built for stealth. Rather than relying primarily on obvious bespoke implants, Volt Typhoon proxies traffic through compromised SOHO routers and edge devices, blending malicious activity into ordinary network noise and making attribution and blocking harder at scale. In some instances the operators also used custom or modified open-source tooling, but the campaign's operational signature remains low-visibility access through valid accounts, native utilities, and relayed infrastructure.
+**Hidden traffic.** The attackers send their traffic through hacked home and small-office routers, so it blends in with ordinary traffic. Microsoft named devices from ASUS, Cisco, D-Link, NETGEAR, and Zyxel as makes that can expose their management pages to the internet. In a few cases the group used modified versions of two open-source tools, Impacket and Fast Reverse Proxy.
+
+**A replacement network.** Black Lotus Labs calls the newer network Silent Train. It is made up of more than 27 kinds of hacked devices. The researchers followed it from November 2023 and say sessions through it were short. They link it to confirmed zero-day attacks on four products used to manage networks and computers: Versa Director, N-able N-central (CVE-2025-8875 and CVE-2025-8876), Cisco Catalyst SD-WAN (CVE-2026-20127), and VeloCloud Orchestrator (CVE-2026-16812). A fifth, against Quest KACE, is assessed with moderate confidence. Lumen says it has notified hundreds of victims.
 
 ## Attack Chain
 
-### Stage 1: Initial Appliance Access
+### Stage 1: Entry Through Network Devices
 
-Operators gain entry through exposed or weakly protected edge infrastructure, including public-facing network appliances and related internet-facing services.
+The group exploits internet-facing routers, VPNs, and firewalls. The joint advisory names products from Fortinet, Ivanti, NETGEAR, Citrix, and Cisco. In one case, the likely entry point was an unpatched FortiGate firewall with the flaw CVE-2022-42475.
 
-### Stage 2: Credential Acquisition
+### Stage 2: Credential Theft
 
-From the initial foothold, the campaign focuses on collecting credential material that can support durable re-entry and lateral access.
+The attackers take passwords stored on or used by the device and then aim for the domain controllers.
 
-### Stage 3: Silent Internal Discovery
+### Stage 3: Long-Term Access
 
-Volt Typhoon performs system, identity, and network discovery using native administrative tools rather than noisy malware-heavy playbooks.
+They return over months or years, using valid accounts, and copy the Active Directory database again to keep passwords current. The joint advisory describes one victim where this happened twice in nine months.
 
-### Stage 4: Proxy-Based Access Maintenance
+### Stage 4: Reaching Physical Systems
 
-The operators route activity through compromised SOHO infrastructure and reuse valid accounts to keep sessions low-profile and resilient.
+The joint advisory says the group had the ability to reach operational technology at some victims, using stolen passwords. In one confirmed case it moved into a control system and was positioned to move to a second.
 
-### Stage 5: Long-Dwell Pre-positioning
+## Impact Assessment
 
-The campaign prioritizes persistence, environmental understanding, and the ability to revisit critical infrastructure targets over time.
+No source reviewed reports that Volt Typhoon has caused an outage. The concern is what the access could be used for.
 
-## MITRE ATT&CK Mapping
+One victim is known by name. Littleton Electric Light and Water Departments in Massachusetts was compromised for more than 300 days in 2023. Dragos chief executive Robert Lee said in 2026 that what the group collected from utilities had no value as trade secrets and was useful only for disruption or destruction.
 
-### Initial Access
+## Attribution
 
-T1190 - Exploit Public-Facing Application: Public reporting tied Volt Typhoon's initial access to internet-facing network appliances and edge systems.
+The February 2024 advisory calls the group state-sponsored actors of the People's Republic of China. It was issued by CISA, the NSA, and the FBI with other U.S. agencies and with Australia, Canada, New Zealand, and the United Kingdom.
 
-### Credential Access
-
-T1003.003 - OS Credential Dumping: NTDS: The campaign repeatedly targeted NTDS data to preserve valid credential access.
-
-### Command and Control
-
-T1090.002 - Proxy: External Proxy: Traffic was relayed through compromised SOHO routers and similar devices to hide operator origin.
-
-### Persistence
-
-T1078 - Valid Accounts: Volt Typhoon's durability depends on stolen legitimate credentials more than widespread malware persistence.
+In 2023, Microsoft assessed with moderate confidence that the group was building the ability to disrupt communications between the United States and Asia in a future crisis.
 
 ## Timeline
 
-### 2021-06-01 - Earliest Publicly Referenced Campaign Activity
+### 2021 — Earliest Activity Seen by Microsoft
 
-Microsoft later assessed that the campaign had been active since mid-2021 against U.S. and Guam-linked critical infrastructure targets.
+Microsoft says the group was active from mid-2021. The later joint advisory points to access at some victims from about 2019 or earlier.
 
-### 2023-05-24 - Microsoft Publicly Identifies Volt Typhoon Activity
+### 2023-05-24 — Public Disclosure
 
-Microsoft published detailed reporting describing the campaign's living-off-the-land tradecraft and pre-positioning concern.
+Microsoft publishes its report.
 
-### 2023-05-24 - Joint Advisory AA23-144A Released
+### 2023-12 — Router Botnet Disrupted
 
-CISA, NSA, FBI, and partners published early technical guidance on the activity cluster associated with Volt Typhoon.
+In a court-authorized operation, the U.S. government deletes the KV Botnet malware from hundreds of routers in the United States. Most were Cisco and NETGEAR models that no longer received security updates. The Justice Department announces it on January 31, 2024.
 
-### 2024-01-31 - FBI Disrupts KV Botnet Infrastructure
+### 2024-02-07 — Joint Advisory
 
-The FBI announced court-authorized disruption of router infrastructure that had been used to relay Volt Typhoon traffic.
+U.S. and allied agencies publish their findings on Volt Typhoon.
 
-### 2024-02-07 - Advisory AA24-038A Expands the Government Picture
+### 2025-03 — Massachusetts Utility Case Published
 
-CISA and partners documented repeated credential extraction, long-term access patterns, and signs that some footholds had been maintained for years.
+Dragos describes the intrusion at the Littleton utility.
+
+### 2026-02-17 — Continued Activity Reported
+
+The Register reports Dragos's findings on 2025. They include the use of compromised Sierra Wireless AirLink devices to reach the control networks of U.S. pipeline operators.
+
+### 2026-10-28 — Silent Train Described
+
+Black Lotus Labs publishes its report on the newer relay network.
 
 ## Remediation & Mitigation
 
-Volt Typhoon is a strong argument for treating identity and edge infrastructure as inseparable parts of critical infrastructure defense. Organizations should reduce exposed management surfaces, harden network appliances, aggressively rotate and monitor privileged credentials, and assume that appliance compromise can become a domain or enterprise compromise if credential material is stored or reused poorly.
+The joint advisory recommends:
 
-Detection needs to focus on behavior that looks administrative but appears in the wrong place or at the wrong time: unusual appliance logins, repeated NTDS collection, long-term use of valid accounts from abnormal source infrastructure, and command-line discovery from systems that should not behave like jump hosts. Resilience planning matters just as much as hunting. If a campaign is designed for pre-positioning, defenders should be prepared to rebuild trust boundaries and credential hierarchies, not just evict a single host.
+- patching internet-facing devices first, especially for flaws known to be exploited;
+- requiring phishing-resistant multifactor authentication;
+- not storing passwords on edge devices;
+- collecting logs in one central place, so that attackers cannot easily erase them.
+
+Lumen adds that systems used to manage networks and computers need special care: patch them first, keep their administration pages off the internet, and review who can use them.
+
+If a compromise is found, the agencies advise cutting the business network off from the internet where possible, resetting passwords for all accounts that may be exposed, resetting the `krbtgt` account twice, and checking network devices for unauthorized changes.
+
+Replace home and small-office routers that no longer receive updates. The FBI's cleanup in December 2023 did not fix them permanently: restarting a router undid the protection and left it open to reinfection.
+
+Because the group uses legitimate tools and accounts, look for unusual behavior rather than malware, such as copies of `NTDS.dit`, use of `ntdsutil`, and administrator logins at odd times or from unexpected places.
 
 ## Sources & References
 
-1. [CISA: AA24-038A - PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a) - CISA, 2024-02-07
-2. [Microsoft Security: Volt Typhoon Targets US Critical Infrastructure With Living-off-the-Land Techniques](https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/) - Microsoft Security, 2023-05-24
-3. [FBI: FBI Partners Dismantle Botnet Used by People's Republic of China State-Sponsored Hackers](https://www.fbi.gov/news/press-releases/fbi-partners-dismantle-botnet-used-by-peoples-republic-of-china-state-sponsored-hackers) - FBI, 2024-01-31
-4. [CISA: AA23-144A - People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a) - CISA, 2023-05-24
+- [Australian Signals Directorate: PRC state-sponsored actors compromise and maintain persistent access to U.S. critical infrastructure](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure) — Australian Signals Directorate, 2024-02-07
+- [National Security Agency: NSA and Partners Spotlight People's Republic of China Targeting of U.S. Critical Infrastructure](https://www.nsa.gov/press-room/press-releases-statements/press-release-view/article/3669141/nsa-and-partners-spotlight-peoples-republic-of-china-targeting-of-us-critical-i) — National Security Agency, 2024-02-07
+- [U.S. Department of Justice: U.S. Government Disrupts Botnet People's Republic of China Used to Conceal Hacking of Critical Infrastructure](https://justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical) — U.S. Department of Justice, 2024-01-31
+- [Microsoft Security: Volt Typhoon targets US critical infrastructure with living-off-the-land techniques](https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/) — Microsoft Security, 2023-05-24
+- [SecurityWeek: China's Volt Typhoon Hackers Dwelled in US Electric Grid for 300 Days](https://www.securityweek.com/chinas-volt-typhoon-hackers-dwelled-in-us-electric-grid-for-300-days/) — SecurityWeek, 2025-03-12
+- [The Register: China remains embedded in US energy networks 'for the purpose of taking it down'](https://www.theregister.com/2026/02/17/volt_typhoon_dragos/) — The Register, 2026-02-17
+- [Lumen: Silent Train: uncovering Volt Typhoon's operational framework for zero-day exploitation and strategic access](https://www.lumen.com/blog/en-us/silent-train-volt-typhoon-operational-framework) — Lumen, 2026-10-28

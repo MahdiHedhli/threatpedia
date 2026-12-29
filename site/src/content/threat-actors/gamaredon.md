@@ -2,16 +2,16 @@
 name: "Gamaredon"
 aliases:
   - "Primitive Bear"
-  - "ACTINIUM"
   - "Aqua Blizzard"
+  - "ACTINIUM"
+  - "DEV-0157"
   - "Armageddon"
   - "Trident Ursa"
   - "Shuckworm"
-  - "BlueAlpha"
   - "UAC-0010"
-  - "DEV-0157"
   - "IRON TILDEN"
-affiliation: "Russia (FSB-linked state-sponsored)"
+  - "NastyShrew"
+affiliation: "Russia (FSB Center 18)"
 motivation: "Espionage"
 status: active
 country: "Russia"
@@ -20,74 +20,120 @@ lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Military"
-  - "Defense"
   - "Law Enforcement"
   - "Judiciary"
   - "Non-Governmental Organizations"
-  - "Non-Profit"
   - "Critical Infrastructure"
 targetGeographies:
   - "Ukraine"
-  - "Crimea"
-  - "European Union"
   - "NATO Member States"
 tools:
-  - "Pterodo"
-  - "Pteranodon"
+  - "Pterodo (Pteranodon)"
   - "GammaLoad"
   - "GammaSteel"
+  - "GammaWorm"
+  - "PteroPSDoor"
+  - "PteroVDoor"
+  - "PteroBox"
+  - "PteroLNK"
+  - "PteroPaste"
+  - "PteroOdd"
   - "PowerPunch"
   - "QuietSieve"
-  - "ObfuBerry"
-  - "ObfuMerry"
-  - "DinoTrain"
-  - "DesertDown"
   - "UltraVNC"
-  - "AnyDesk"
-  - "USB propagation malware"
 mitreMappings:
   - techniqueId: "T1566.001"
     techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    notes: "Uses malicious email attachments, archives, HTM/HTA files, LNK files, and remote-template documents as primary initial access vectors."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "ESET counted 35 phishing campaigns in 2025, and MITRE ATT&CK records malicious attachments."
+  - techniqueId: "T1091"
+    techniqueName: "Replication Through Removable Media"
+    tactic: "Lateral Movement"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Symantec and ESET describe malware that copies itself to USB drives."
+  - techniqueId: "T1204.002"
+    techniqueName: "Malicious File"
+    tactic: "Execution"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records Office attachments with macros that the victim has to open."
   - techniqueId: "T1059.001"
     techniqueName: "PowerShell"
     tactic: "Execution"
-    notes: "Uses PowerShell for staging, command execution, document theft, cookie theft, and USB propagation workflows."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Symantec describes a PowerShell version of GammaSteel."
   - techniqueId: "T1059.005"
     techniqueName: "Visual Basic"
     tactic: "Execution"
-    notes: "Relies heavily on VBScript and VBA payloads, including Outlook and Office macro abuse."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft and MITRE ATT&CK describe VBScript stages and macros."
+  - techniqueId: "T1218.005"
+    techniqueName: "Mshta"
+    tactic: "Stealth"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records malicious files run with mshta.exe."
   - techniqueId: "T1053.005"
     techniqueName: "Scheduled Task"
     tactic: "Persistence"
-    notes: "Creates scheduled tasks to repeatedly execute scripts and downloaded components."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group often relies on scheduled tasks to stay on a machine."
+  - techniqueId: "T1547.001"
+    techniqueName: "Registry Run Keys / Startup Folder"
+    tactic: "Persistence"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "ESET describes Run keys and a downloader placed in the Startup folder through a WinRAR flaw."
   - techniqueId: "T1137"
     techniqueName: "Office Application Startup"
     tactic: "Persistence"
-    notes: "Injects malicious macros or remote-template references into Office documents and abuses Outlook VBA projects."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records macros reloaded through Outlook."
   - techniqueId: "T1027.010"
     techniqueName: "Command Obfuscation"
-    tactic: "Defense Evasion"
-    notes: "Frequently changes obfuscated PowerShell, VBScript, and lightweight payload variants to avoid static detection."
+    tactic: "Stealth"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records obfuscated or encrypted scripts."
   - techniqueId: "T1005"
     techniqueName: "Data from Local System"
     tactic: "Collection"
-    notes: "Uses file stealers such as GammaSteel, QuietSieve, and Pterodo-related components to collect documents and screenshots."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records files collected from infected computers."
   - techniqueId: "T1025"
     techniqueName: "Data from Removable Media"
     tactic: "Collection"
-    notes: "Copies malware to removable media and steals documents from attached USB drives."
-  - techniqueId: "T1041"
-    techniqueName: "Exfiltration Over C2 Channel"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records data taken from newly attached USB drives."
+  - techniqueId: "T1567.002"
+    techniqueName: "Exfiltration to Cloud Storage"
     tactic: "Exfiltration"
-    notes: "Uploads collected documents and host data to actor-controlled infrastructure."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "ESET says cloud storage became the main route for stolen files in 2025."
   - techniqueId: "T1568.001"
     techniqueName: "Fast Flux DNS"
     tactic: "Command and Control"
-    notes: "Uses frequently changing DNS, third-party DNS resolvers, Telegram, Telegraph, and short-lived infrastructure for C2 resilience."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Unit 42 says the group used fast flux DNS."
+  - techniqueId: "T1102.003"
+    techniqueName: "One-Way Communication"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Unit 42 and MITRE ATT&CK describe Telegram content that gives the current control address."
 attributionConfidence: A1
-attributionRationale: "CERT-UA reports UAC-0010/Armageddon activity by former Crimea SBU officers serving Russia's FSB, and Microsoft, Unit 42, Symantec, and MITRE consistently describe Gamaredon as an FSB-linked Russian espionage actor focused on Ukraine."
+attributionRationale: "On November 4, 2021, the Security Service of Ukraine (SSU) said the group's members were officers of the FSB in occupied Crimea, coordinated by the FSB's 18th Center in Moscow. A Ukrainian court later convicted two members in absentia. MITRE ATT&CK records the same attribution and says independent researchers have supported it."
 reviewStatus: draft_ai
 generatedBy: dangermouse-bot
 generatedDate: 2026-06-20
@@ -107,113 +153,181 @@ tags:
   - "armageddon"
   - "uac-0010"
 sources:
-  - url: "https://cert.gov.ua/article/5160737"
-    publisher: "CERT-UA"
+  - url: "https://ssu.gov.ua/en/novyny/sbu-vstanovyla-khakeriv-fsb-yaki-zdiisnyly-ponad-5-tys-kiberatak-na-derzhavni-orhany-ukrainy"
+    publisher: "Security Service of Ukraine"
     publisherType: government
     reliability: R1
-    publicationDate: "2023-07-13"
-    accessDate: "2026-06-20"
+    publicationDate: "2021-11-04"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.microsoft.com/en-us/security/blog/2022/02/04/actinium-targets-ukrainian-organizations/"
-    publisher: "Microsoft Security"
+  - url: "https://ssu.gov.ua/en/novyny/za-materialamy-sbu-zaochni-tiuremni-vyroky-otrymaly-khakery-fsb-yaki-zdiisnyly-ponad-5-tys-kiberatak-na-derzhavni-orhany-ukrainy"
+    publisher: "Security Service of Ukraine"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2024-10-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/groups/G0047/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-10-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf"
+    publisher: "ESET"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2022-02-04"
-    accessDate: "2026-06-20"
+    publicationDate: "2026-10-28"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://unit42.paloaltonetworks.com/trident-ursa/"
-    publisher: "Unit 42"
+  - url: "https://web-assets.esetstatic.com/wls/en/papers/white-papers/gamaredon-in-2025.pdf"
+    publisher: "ESET"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2022-12-20"
-    accessDate: "2026-06-20"
+    publicationDate: "2026-06-25"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/"
-    publisher: "ESET Research"
+  - url: "https://www.eset.com/us/about/newsroom/research/eset-research-gamaredon-and-turla-target-high-profile-ukrainian-entities/"
+    publisher: "ESET"
     publisherType: vendor
     reliability: R1
-    publicationDate: "2020-06-11"
-    accessDate: "2026-06-20"
+    publicationDate: "2025-09-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://symantec-enterprise-blogs.security.com/blog-post/shuckworm-ukraine-gammasteel"
+    publisher: "Symantec"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-04-10"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.security.com/threat-intelligence/shuckworm-russia-ukraine-military"
     publisher: "Symantec"
     publisherType: vendor
     reliability: R1
     publicationDate: "2023-06-15"
-    accessDate: "2026-06-20"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://attack.mitre.org/groups/G0047/"
-    publisher: "MITRE ATT&CK"
-    publisherType: research
+  - url: "https://unit42.paloaltonetworks.com/trident-ursa/"
+    publisher: "Unit 42"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2026-05-12"
-    accessDate: "2026-06-20"
+    publicationDate: "2022-12-20"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2022/02/04/actinium-targets-ukrainian-organizations/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2022-02-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://thehackernews.com/2026/06/gamaredon-exploits-winrar-to-deliver.html?m=0"
+    publisher: "The Hacker News"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-06-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.cybersecurity-help.cz/blog/5105.html"
+    publisher: "Cybersecurity Help"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2025-12-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/six-russian-hackers-sanctioned-european-council-eu-ukraine"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-06-24"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.infosecurity-magazine.com/news/ukraine-exposes-gamaredons-data/"
+    publisher: "Infosecurity Magazine"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2023-07-13"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Gamaredon, also tracked as Primitive Bear, ACTINIUM, Aqua Blizzard, Armageddon, Trident Ursa, Shuckworm, BlueAlpha, and UAC-0010, is a Russian state-sponsored cyber-espionage group focused overwhelmingly on Ukraine. Ukrainian government reporting and major security vendors describe the actor as linked to Russia's Federal Security Service (FSB), with CERT-UA identifying UAC-0010 as activity conducted by former Crimea-based Ukrainian security officers who began serving the FSB after Russia's 2014 occupation of Crimea.
+Gamaredon is a Russian espionage group that attacks Ukraine almost exclusively. It is also known as Aqua Blizzard, Armageddon, Primitive Bear, and Shuckworm. Ukraine's security service, the SSU, says its members are officers of the FSB who work from occupied Crimea. MITRE ATT&CK dates its activity to at least 2013.
 
-The group has been active since at least 2013 or 2014 and is notable less for elite stealth than for persistence, volume, and rapid operational iteration. Microsoft observed ACTINIUM pursuing access to Ukrainian government, military, NGO, judiciary, law enforcement, and non-profit organizations for intelligence collection, persistence, and movement into related organizations. CERT-UA described UAC-0010 as one of Ukraine's most persistent cyber threats, with infections concentrated in Ukrainian government information systems and a primary mission of cyber espionage against security and defense forces.
+The group wants documents, mainly from the Ukrainian government and military. It relies less on hiding than on volume. It sends phishing email constantly, changes its tools and servers often, and spreads through USB drives.
 
-Gamaredon's tradecraft centers on phishing, malicious documents, HTM/HTA droppers, LNK files, PowerShell, VBScript, Office macro and template abuse, scheduled tasks, and document-stealing malware. Its operations are often noisy and repetitive, but the actor compensates with high tempo, large numbers of infrastructure changes, short-lived payload variants, and aggressive re-compromise patterns.
+It was still active in 2026, although ESET saw a sharp drop from mid-May to September. ESET suspects that Ukrainian attacks on Crimea may be one reason.
 
 ## Notable Campaigns
 
-### 2014-2021 -- Persistent Ukrainian Government and Security Targeting
+### 2014-2021: Ukrainian Government
 
-Ukrainian and ESET reporting describe Gamaredon as active against Ukrainian institutions over many years, with a focus on state bodies, security and defense organizations, law enforcement, and related personnel. The group used spearphishing lures tied to armed conflict, criminal proceedings, international cooperation, and official correspondence, then deployed tools such as Pterodo/Pteranodon, UltraVNC, droppers, scripts, and file stealers.
+The SSU says the group carried out more than 5,000 cyberattacks on Ukrainian government agencies and critical infrastructure after 2014. The foreign ministry and the economy ministry were hit most often.
 
-ESET documented post-compromise tooling that spread through Outlook contacts, injected malicious macros or remote-template references into Office documents, enumerated files on local, removable, and mapped drives, and uploaded documents to command-and-control servers. This tooling shows the actor's emphasis on document collection, internal propagation, and repeated infection rather than quiet long-term stealth.
+### 2022: Full-Scale Invasion
 
-### 2022 -- Wartime Phishing and UAC-0010 GammaLoad/GammaSteel Activity
+In February 2022, Microsoft reported attacks since October 2021 on government, military, police, courts, and nonprofit groups in Ukraine, along with organizations that coordinate aid and emergency response. Unit 42 later counted more than 500 new domains used by the group in ten months. It also described a failed attempt on August 30, 2022 to break into a large oil refining company in a NATO country.
 
-After Russia's full-scale invasion of Ukraine, Gamaredon continued high-volume operations under the UAC-0010/Armageddon tracking cluster. CERT-UA reported multiple 2022 campaigns using HTM droppers, RAR archives, LNK files, and PowerShell chains to deliver GammaLoad and GammaSteel against Ukrainian targets. Microsoft separately reported ACTINIUM targeting Ukrainian organizations and entities related to Ukrainian affairs, including organizations involved in emergency response, territorial security, and humanitarian aid coordination.
+### 2023: Military Information
 
-Unit 42 observed Trident Ursa activity continuing through the conflict, including more than 500 new domains and 200 samples over a ten-month period in 2022. The same reporting described attempts to broaden collection against Ukraine's allies, including an unsuccessful attempt to compromise a petroleum refining company in a NATO member state.
+Symantec described attacks on Ukrainian security services, military, and government organizations, some lasting up to three months. The attackers looked for reports on deaths of service members, combat, air strikes, weapons stocks, and training. In July 2023, Ukraine's response team, CERT-UA, said the group could steal files within 30 to 50 minutes of infection.
 
-### 2023 -- Military and Security Intelligence Collection
+### 2025: Western Military Mission and Work With Turla
 
-CERT-UA's July 2023 summary described UAC-0010 as a continuing high-volume threat against Ukrainian security and defense forces, with file theft often occurring within 30 to 50 minutes of initial compromise when the actor is interested in the host. CERT-UA also described infected systems accumulating 80 to 120 or more malicious or infected files over roughly a week, a pattern that makes cleanup difficult if even one infected file or document remains.
+In February and March 2025, the group attacked the military mission of a Western country based in Ukraine, probably starting from an infected USB drive. Also from February, ESET saw its tools start or install malware belonging to [Turla](/threat-actors/turla/), another FSB group. ESET has high confidence that the two cooperate.
 
-Symantec reported Shuckworm intrusions in 2023 against Ukrainian military, security, research, and government organizations. The actor sought reports and documents related to military deaths, engagements, air strikes, arsenal inventories, training, and personnel information, indicating intelligence collection intended to support Russia's wartime objectives.
+ESET counted 35 phishing campaigns in 2025, most in the second half of the year. All were aimed at Ukrainian government and military institutions. From September 26, some used a flaw in WinRAR, CVE-2025-8088, to place a downloader in the Windows Startup folder.
+
+### Late 2025: Reported Wiper
+
+The security company ClearSky reported a data-destroying program called GamaWiper. It called this the first destructive operation it had seen from Gamaredon and linked it to the group with moderate confidence. MITRE ATT&CK also records that the group has deleted files and folders on victims' machines.
+
+### 2026: WinRAR and a Worm
+
+In January 2026, Sekoia saw the group still using WinRAR archives, now to deliver a worm called GammaWorm and the file stealer GammaSteel. ESET says that in March, April, and June, Gamaredon again installed a Turla tool, a script that checks a computer before Turla's Kazuar backdoor is added.
 
 ## Technical Capabilities
 
-Gamaredon relies on simple but frequently refreshed tooling. Initial access commonly uses spearphishing emails, messenger messages, compromised accounts, malicious archives, HTM/HTA files, LNK files, remote-template Office documents, and macro-enabled payloads. The actor frequently stages execution through PowerShell, VBScript, Windows Script Host, mshta.exe, Office macros, and scheduled tasks.
+- **Phishing.** Emails carry archives, HTML and HTA files, shortcuts, or Office documents. The group also sends files through messaging apps from stolen accounts.
+- **Scripts.** Most of its tools are written in PowerShell and VBScript, and they change often.
+- **Spreading.** Some tools replace folders on USB and network drives with malicious shortcuts.
+- **Theft.** File stealers search for documents and take screenshots. In 2025 they mostly sent files to commercial cloud storage, with the group's own servers as a fallback.
+- **Finding its servers.** Malware reads the current server address from places such as Telegram channels, which makes blocking single domains less useful.
 
-The group's malware and scripts support document theft, screenshots, host profiling, payload download, command execution, persistence, and propagation through removable media or shared Office documents. Publicly documented tools and families include Pterodo/Pteranodon, GammaLoad, GammaSteel, PowerPunch, QuietSieve, ObfuBerry, ObfuMerry, DinoTrain, DesertDown, USB propagation scripts, UltraVNC, and AnyDesk. ESET and Microsoft describe a pattern of lightweight stagers and rapidly changing variants that may be easier to replace than to protect with deep stealth.
-
-For persistence, Gamaredon commonly creates scheduled tasks, Run keys, Startup folder entries, Office macro or template modifications, and Outlook VBA projects. For collection, it searches for office documents, archives, images, scripts, databases, and other files on local disks, network shares, and removable drives. CERT-UA reported GammaSteel use for rapid file theft, while Symantec reported USB propagation and the use of Giddome-like infostealer activity in 2023 operations.
-
-Gamaredon's infrastructure is resilient and disposable. Microsoft observed frequent domain and IP changes, randomized subdomains, and a preference for large pools of operational infrastructure. Unit 42 and CERT-UA described DNS workarounds and C2 discovery through third-party DNS services, Telegram, and Telegraph. Symantec observed short-lived infrastructure and repeated tooling refreshes, including many PowerShell script variants in early 2023.
+CERT-UA warned that one infected computer may hold 80 to 120 malicious files after about a week, and that it can be infected again if any of them is missed.
 
 ## Attribution
 
-Attribution to Russia's FSB is supported by Ukrainian government reporting and consistent vendor assessments. CERT-UA described UAC-0010/Armageddon as activity conducted by former Crimea SBU officers who betrayed their oath in 2014 and began serving Russia's FSB. Microsoft reported that the Ukrainian government publicly attributed ACTINIUM/Gamaredon to the FSB and assessed that ACTINIUM operated out of Crimea with cyber-espionage objectives.
+On November 4, 2021, the SSU said it had identified members of the group as officers of the FSB in Crimea, including Ukrainians who changed sides in 2014. It said the FSB's 18th Center in Moscow coordinates the work, and it notified five people that they were suspected of treason.
 
-Unit 42 described Trident Ursa/Gamaredon/UAC-0010/Primitive Bear/Shuckworm as attributed by Ukraine's Security Service to Russia's FSB and as one of the most pervasive APTs targeting Ukraine. Symantec described Shuckworm/Gamaredon/Armageddon as a Russia-linked group almost exclusively focused on Ukraine since 2014, and noted Ukrainian public statements that the group operates on behalf of the FSB. MITRE ATT&CK tracks the group as G0047 and records Gamaredon as a suspected Russian cyber-espionage group targeting Ukrainian military, law enforcement, judiciary, non-profit, and NGO organizations since at least 2013.
+In June 2024, the European Union sanctioned Oleksandr Sklianko and Mykola Chernykh, whom Ukraine had linked to the group. On October 8, 2024, the SSU announced that a Ukrainian court had sentenced two members to 15 years in prison in their absence. The announcement does not name them, and the sentences start only if they are caught.
+
+Security companies use different names for the group. Microsoft, Symantec, and Unit 42 each say that their name for it means Gamaredon. IRON TILDEN and NastyShrew come from the MITRE ATT&CK list of names for the group.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: Spearphishing attachments (T1566.001), malicious archives, HTM/HTA droppers, LNK files, remote-template Office documents, compromised email or messenger accounts, and lures impersonating Ukrainian government or military topics.
-
-**Execution**: PowerShell (T1059.001), Visual Basic and VBA (T1059.005), Windows Script Host, mshta.exe, command shell scripts, Office macros, and downloaded payload execution.
-
-**Persistence**: Scheduled tasks (T1053.005), Run keys and Startup folder entries, Office Application Startup (T1137), modified Office templates, Outlook VBA projects, and repeated reinfection through infected files or removable media.
-
-**Defense Evasion**: Obfuscated scripts and command lines (T1027.010), frequent payload variation, Base64-encoded content, randomized names, short-lived infrastructure, geofenced payload retrieval, and abuse of legitimate services for C2 discovery.
-
-**Collection and Exfiltration**: Data from local systems (T1005), network shares (T1039), and removable media (T1025), followed by exfiltration over C2 channels (T1041). Collection often prioritizes Ukrainian government, defense, military, law-enforcement, personnel, and operational documents.
-
-**Command and Control**: HTTP/HTTPS, dynamic DNS, fast-flux behavior (T1568.001), randomized subdomains, third-party DNS resolvers, Telegram, Telegraph, and short-lived VPS or registrar-backed infrastructure.
+- **Getting in and spreading:** phishing attachments (T1566.001) that the victim opens (T1204.002), and infected USB drives (T1091).
+- **Running code:** PowerShell (T1059.001), VBScript (T1059.005), and mshta (T1218.005), with obfuscated commands (T1027.010).
+- **Staying in:** scheduled tasks (T1053.005), Run keys and the Startup folder (T1547.001), and Office startup macros (T1137).
+- **Theft:** files from local disks (T1005) and USB drives (T1025), sent to cloud storage (T1567.002).
+- **Control:** fast flux DNS (T1568.001) and addresses posted on Telegram (T1102.003).
 
 ## Sources & References
 
-- [CERT-UA: Зведена інформація щодо діяльності угрупування UAC-0010 станом на липень 2023 року](https://cert.gov.ua/article/5160737) — CERT-UA, 2023-07-13
-- [Microsoft Security: ACTINIUM targets Ukrainian organizations](https://www.microsoft.com/en-us/security/blog/2022/02/04/actinium-targets-ukrainian-organizations/) — Microsoft Security, 2022-02-04
-- [Unit 42: Russia's Trident Ursa Cyber Conflict Operations Unwavering Since Invasion of Ukraine](https://unit42.paloaltonetworks.com/trident-ursa/) — Unit 42, 2022-12-20
-- [ESET Research: Gamaredon group grows its game](https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/) — ESET Research, 2020-06-11
+- [Security Service of Ukraine: SSU Identifies FSB Hackers Responsible for Over 5,000 Cyber Attacks Against Ukraine](https://ssu.gov.ua/en/novyny/sbu-vstanovyla-khakeriv-fsb-yaki-zdiisnyly-ponad-5-tys-kiberatak-na-derzhavni-orhany-ukrainy) — Security Service of Ukraine, 2021-11-04
+- [Security Service of Ukraine: Following SSU Investigation, FSB Hackers Sentenced in Absentia for Over 5,000 Cyberattacks on Ukrainian Authorities](https://ssu.gov.ua/en/novyny/za-materialamy-sbu-zaochni-tiuremni-vyroky-otrymaly-khakery-fsb-yaki-zdiisnyly-ponad-5-tys-kiberatak-na-derzhavni-orhany-ukrainy) — Security Service of Ukraine, 2024-10-08
+- [MITRE ATT&CK: Gamaredon Group (G0047)](https://attack.mitre.org/groups/G0047/) — MITRE ATT&CK, 2026-10-01
+- [ESET: APT Activity Report Q2 2026-Q3 2026](https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2026-q3-2026.pdf) — ESET, 2026-10-28
+- [ESET: Gamaredon in 2025: Leveraging Tunnels, Workers, Dead Drops, and New Alliances](https://web-assets.esetstatic.com/wls/en/papers/white-papers/gamaredon-in-2025.pdf) — ESET, 2026-06-25
+- [ESET: ESET Research: Russian FSB-linked Gamaredon and Turla Team Up to Target High-Profile Ukrainian Entities](https://www.eset.com/us/about/newsroom/research/eset-research-gamaredon-and-turla-target-high-profile-ukrainian-entities/) — ESET, 2025-09-19
+- [Symantec: Shuckworm Targets Foreign Military Mission Based in Ukraine](https://symantec-enterprise-blogs.security.com/blog-post/shuckworm-ukraine-gammasteel) — Symantec, 2025-04-10
 - [Symantec: Shuckworm: Inside Russia's Relentless Cyber Campaign Against Ukraine](https://www.security.com/threat-intelligence/shuckworm-russia-ukraine-military) — Symantec, 2023-06-15
-- [MITRE ATT&CK: Gamaredon Group](https://attack.mitre.org/groups/G0047/) — MITRE ATT&CK, 2026-05-12
+- [Unit 42: Russia's Trident Ursa (aka Gamaredon APT) Cyber Conflict Operations Unwavering Since Invasion of Ukraine](https://unit42.paloaltonetworks.com/trident-ursa/) — Unit 42, 2022-12-20
+- [Microsoft: ACTINIUM Targets Ukrainian Organizations](https://www.microsoft.com/en-us/security/blog/2022/02/04/actinium-targets-ukrainian-organizations/) — Microsoft, 2022-02-04
+- [The Hacker News: Gamaredon Exploits WinRAR to Deliver GammaWorm and GammaSteel Against Ukraine](https://thehackernews.com/2026/06/gamaredon-exploits-winrar-to-deliver.html?m=0) — The Hacker News, 2026-06-02
+- [Cybersecurity Help: Russia-linked Gamaredon Targets Ukraine with New GamaWiper Malware](https://www.cybersecurity-help.cz/blog/5105.html) — Cybersecurity Help, 2025-12-02
+- [The Record: Russian Hackers Sanctioned by European Council for Attacks on EU and Ukraine](https://therecord.media/six-russian-hackers-sanctioned-european-council-eu-ukraine) — The Record, 2024-06-24
+- [Infosecurity Magazine: Ukraine's CERT-UA Exposes Gamaredon's Rapid Data Theft Methods](https://www.infosecurity-magazine.com/news/ukraine-exposes-gamaredons-data/) — Infosecurity Magazine, 2023-07-13

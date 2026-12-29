@@ -26,116 +26,241 @@ tags:
   - "ofac"
   - "bridge-exploit"
 sources:
+  - url: "https://ofac.treasury.gov/recent-actions/20220414"
+    publisher: "U.S. Department of the Treasury"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2022-04-14"
+    accessDate: "2026-12-24"
+    archived: false
   - url: "https://home.treasury.gov/news/press-releases/jy0768"
     publisher: "U.S. Department of the Treasury"
     publisherType: government
     reliability: R1
-    publicationDate: "2022-04-14"
-    accessDate: "2026-05-08"
+    publicationDate: "2022-05-06"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://ofac.treasury.gov/recent-actions/04142022"
+  - url: "https://home.treasury.gov/news/press-releases/jy0916"
     publisher: "U.S. Department of the Treasury"
     publisherType: government
     reliability: R1
-    publicationDate: "2022-04-14"
-    accessDate: "2026-05-08"
+    publicationDate: "2022-08-08"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.justice.gov/opa/pr/justice-department-announces-charges-and-sanctions-against-north-korean-cryptocurrency"
-    publisher: "U.S. Department of Justice"
+  - url: "https://content.govdelivery.com/accounts/USTREAS/bulletins/3d80cdc"
+    publisher: "U.S. Department of the Treasury"
     publisherType: government
     reliability: R1
-    publicationDate: "2022-04-14"
-    accessDate: "2026-05-08"
+    publicationDate: "2025-03-21"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.fbi.gov/news/press-releases/fbi-confirms-north-korean-lazarus-group-responsible-for-harmony-horizon-bridge-theft"
-    publisher: "Federal Bureau of Investigation"
-    publisherType: government
+  - url: "https://roninchain.com/blog/posts/back-to-building-ronin-security-breach-6513cc78a5edc1001b03c364"
+    publisher: "Ronin"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2022-06-23"
-    accessDate: "2026-05-08"
+    publicationDate: "2022-04-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blockworks.com/news/fbi-says-north-korea-behind-625m-ronin-hack"
+    publisher: "Blockworks"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-04-18"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://techcrunch.com/2022/04/15/us-officials-link-north-korean-lazarus-hackers-to-625m-axie-infinity-crypto-theft"
+    publisher: "TechCrunch"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-04-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.theblock.co/post/154590/axie-infinitys-ronin-ethereum-bridge-officially-reopens-following-hack"
+    publisher: "The Block"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-06-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.theblock.co/post/156038/how-a-fake-job-offer-took-down-the-worlds-most-popular-crypto-game"
+    publisher: "The Block"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-07-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.theblock.co/amp/post/299087/norwegian-government-freezes-returns-5-7-million-usd-connected-to-600-million-usd-ronin-hack"
+    publisher: "The Block"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2024-06-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.theblock.co/post/400732/from-hack-to-op-stack-ronin-to-migrate-from-gaming-sidechain-to-ethereum-layer-2-four-years-after-lazarus-attack"
+    publisher: "The Block"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-05-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://therecord.media/binance-freezes-stolen-axie-infinity-crypto-after-north-korean-hackers-move-funds/"
+    publisher: "The Record"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2022-04-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://crypto.news/ronin-l2-hard-fork-completes-as-gaming-chain-returns/"
+    publisher: "crypto.news"
+    publisherType: media
+    reliability: R3
+    publicationDate: "2026-05-12"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
-  - techniqueId: "T1078"
-    techniqueName: "Valid Accounts"
+  - techniqueId: "T1566"
+    techniqueName: "Phishing"
     tactic: "Initial Access"
-    notes: "The threat actor obtained private keys controlling five of the nine Ronin Network validator nodes, which was the threshold required to authorize bridge withdrawal transactions. These keys constituted valid credentials under the bridge multi-signature scheme, enabling the threat actor to authorize fraudulent withdrawals without exploiting a code vulnerability in the bridge smart contract."
+    attackVersion: "v19"
+    confidence: probable
+    evidence: "Sky Mavis says its staff faced constant spear-phishing and that one employee was compromised. The Block reported, from unnamed sources, that the lure was a fake job offer in a PDF file."
+  - techniqueId: "T1552.004"
+    techniqueName: "Private Keys"
+    tactic: "Credential Access"
+    attackVersion: "v19"
+    confidence: probable
+    evidence: "Sky Mavis says the attacker gained control of five of the nine validator private keys. It does not describe how the keys were taken."
   - techniqueId: "T1657"
     techniqueName: "Financial Theft"
     tactic: "Impact"
-    notes: "Using the compromised validator key authority, the threat actor submitted two fraudulent withdrawal transactions that drained approximately 173,600 ETH and 25.5 million USDC from the Ronin Bridge, totaling approximately $625 million at the time of the theft. U.S. Treasury OFAC designated the primary receiving address and attributed the theft to the Lazarus Group in April 2022."
+    attackVersion: "v19"
+    confidence: confirmed
+    evidence: "Sky Mavis says 173,600 ETH and 25.5 million USDC were drained from the bridge in two transactions."
 ---
 
 ## Executive Summary
 
-The Ronin Network bridge, a cross-chain bridge developed by Sky Mavis for the Axie Infinity blockchain game, was exploited on 2022-03-23 when a threat actor obtained private keys controlling five of the nine Ronin validator nodes and used them to authorize two fraudulent withdrawal transactions. The transactions drained approximately 173,600 ETH and 25.5 million USDC from the bridge, totaling approximately $625 million at the time of the theft. Sky Mavis did not detect the breach until 2022-03-29, when a user reported an inability to withdraw funds.
+On March 23, 2022, attackers stole 173,600 ETH and 25.5 million USDC from the Ronin bridge, which moved funds between Ethereum and the network behind the game Axie Infinity. The U.S. Treasury valued the theft at almost $620 million and called it the largest virtual currency heist up to that point. Media reports use $625 million.
 
-On 2022-04-14, the U.S. Department of the Treasury Office of Foreign Assets Control designated the Ethereum address associated with the stolen funds and publicly attributed the attack to the Lazarus Group, a threat actor assessed to operate on behalf of the North Korean government. The designation was coordinated with the U.S. Department of Justice. The U.S. government separately attributed the June 2022 Harmony Horizon Bridge cryptocurrency theft to the same threat actor, consistent with the Lazarus Group's documented pattern of targeting cross-chain bridge infrastructure during 2022.
+The attackers controlled five of the nine validators that approve withdrawals. Sky Mavis, which makes the game and built Ronin, says they got in by compromising one of its employees. The company noticed only six days later.
+
+The FBI and the Treasury attributed the theft to North Korea's Lazarus Group in April 2022. The bridge reopened that June, and the operators said all users had been made whole. Only a small part of the stolen funds is publicly known to have been recovered.
 
 ## Technical Analysis
 
-The Ronin Network operated a sidechain for the Axie Infinity game ecosystem, connected to the Ethereum mainnet through a multi-party bridge controlled by nine validator nodes. Withdrawals from the bridge required authorization from at least five of the nine validator nodes. The security model depended on the assumption that no single entity could obtain a majority of validator private keys without detection.
+Any five of Ronin's nine validators could approve a withdrawal. Sky Mavis ran four of them, so one breach of its systems gave the attackers four of the five approvals they needed.
 
-The threat actor obtained private keys for five of the nine validator nodes, reaching the authorization threshold required for the bridge multi-signature withdrawal scheme. The mechanism by which the private keys were obtained has not been confirmed in detail by the U.S. government attribution sources cited here. The OFAC designation and associated DOJ announcements confirm the theft and Lazarus Group attribution without detailing the key acquisition method.
+The fifth came from an old permission. In November 2021, the Axie DAO, a separate validator, let Sky Mavis sign transactions on its behalf. The arrangement ended in December 2021, but the access was never removed. The attackers used it to obtain the Axie DAO signature.
 
-After obtaining the necessary validator key material, the threat actor submitted two withdrawal transactions on 2022-03-23: one for 173,600 ETH and one for 25.5 million USDC. These transactions were signed with the compromised validator keys and executed at the smart contract level, transferring the funds to addresses under the threat actor's control. The transactions did not trigger any automated monitoring alert at the time of execution.
+Sky Mavis says its employees face constant spear-phishing and that one of them, who has since left, was compromised. The Block later reported a more detailed account from two unnamed people. They said a senior engineer had been approached with a job at a company that did not exist, and that opening the offer, a PDF file, let spyware into Ronin's systems. Sky Mavis's own report does not mention a job offer.
 
-The stolen funds were subsequently moved through intermediate addresses. OFAC designated the primary receiving Ethereum address under existing North Korea sanctions authorities, blocking U.S. persons from transacting with it and placing virtual asset service providers on notice to screen for and block associated transactions.
+With five signatures, the withdrawals looked valid to the bridge. Sky Mavis says it had no proper system for tracking large outflows, which is why the theft went unnoticed.
 
 ## Attack Chain
 
-### Stage 1: Validator Key Compromise
+### Stage 1: Employee Compromise
 
-The threat actor obtained private keys for five of the nine Ronin Network validator nodes. The Ronin Bridge withdrawal scheme required a minimum of five validator signatures to authorize a withdrawal. Acquisition of five keys was sufficient to authorize arbitrary withdrawals without triggering a threshold failure. The key compromise occurred prior to 2022-03-23 and was not detected before the execution of the fraudulent transactions.
+The attackers compromised a Sky Mavis employee and used that access to reach the company's IT systems and its validators.
 
-### Stage 2: Fraudulent Withdrawal Transaction Submission
+### Stage 2: Five Validators
 
-On 2022-03-23, the threat actor used the five compromised validator keys to sign and submit two withdrawal transactions from the Ronin Bridge smart contract: 173,600 ETH and 25.5 million USDC. The transactions were signed with valid validator credentials and executed successfully without triggering automated monitoring or alerting at the time of execution.
+They took control of Sky Mavis's four validators. They gained the fifth, the Axie DAO's, through access that should have been revoked months earlier.
 
-### Stage 3: Fund Transfer to Threat Actor Addresses
+### Stage 3: Two Withdrawals
 
-The withdrawn assets were transferred to Ethereum addresses under the threat actor's control. OFAC designated the primary receiving address in its 2022-04-14 action. The total value of assets transferred was approximately $625 million at the time of the theft.
+On March 23, 2022, they withdrew the ETH and the USDC in two transactions.
 
-### Stage 4: Post-Theft Asset Movement
+### Stage 4: Laundering
 
-Following the theft, the threat actor moved stolen assets through additional addresses. OFAC designation of the primary receiving address on 2022-04-14 placed virtual asset service providers under notice to block transactions with the designated address. Asset movement methodology following the designation is addressed in OFAC and DOJ statements rather than detailed in the attribution documents cited here.
+The Treasury says the Blender.io mixer processed over $20.5 million of the proceeds, and that Tornado Cash was used to launder more than $455 million that Lazarus Group stole in what it called the largest known virtual currency heist.
 
 ## MITRE ATT&CK Mapping
 
-T1078 - Valid Accounts: The threat actor obtained private keys controlling five of the nine Ronin Network validator nodes. These keys constituted valid authorization credentials for the bridge 5-of-9 multi-signature withdrawal scheme. Possession of five keys was sufficient to authorize any withdrawal transaction, enabling the threat actor to act as legitimate validator nodes and drain the bridge without exploiting a vulnerability in the smart contract code itself.
+### Initial Access
 
-T1657 - Financial Theft: Using the compromised validator keys, the threat actor submitted fraudulent withdrawal transactions that drained approximately 173,600 ETH and 25.5 million USDC from the Ronin Bridge. U.S. Treasury OFAC designated the primary receiving address on 2022-04-14 and attributed the theft to the Lazarus Group in coordination with the U.S. Department of Justice. The approximately $625 million value at the time of theft represented the largest publicly confirmed state-sponsored cryptocurrency theft at that time.
+T1566 - Phishing: Sky Mavis says its staff faced constant spear-phishing and that one employee was compromised. The Block reported, from unnamed sources, that the lure was a fake job offer in a PDF file.
+
+### Credential Access
+
+T1552.004 - Private Keys: Sky Mavis says the attacker gained control of five of the nine validator private keys. It does not describe how the keys were taken.
+
+### Impact
+
+T1657 - Financial Theft: Sky Mavis says 173,600 ETH and 25.5 million USDC were drained from the bridge in two transactions.
 
 ## Timeline
 
-### 2022-03-23 — Ronin Bridge Compromised
+### 2021-11 — Temporary Signing Permission
 
-The threat actor submitted two fraudulent withdrawal transactions from the Ronin Bridge, draining approximately 173,600 ETH and 25.5 million USDC. The total value of stolen assets was approximately $625 million at the time of the theft. No automated monitoring alert was triggered at the time of execution.
+The Axie DAO let Sky Mavis sign on its behalf. The arrangement ended in December 2021, but the access stayed in place.
 
-### 2022-03-29 — Breach Discovered
+### 2022-03-23 — Theft
 
-Sky Mavis discovered the unauthorized withdrawals after a user reported an inability to withdraw 5,000 ETH from the Ronin Bridge. Sky Mavis suspended the bridge and began incident response. Approximately six days elapsed between the execution of the fraudulent transactions and the discovery of the breach.
+The attackers drained the bridge.
 
-### 2022-04-14 — U.S. Government Attribution and OFAC Designation
+### 2022-03-29 — Discovery
 
-The U.S. Department of the Treasury OFAC designated the Ethereum address associated with the Ronin Bridge theft, attributing the attack to the Lazarus Group under existing North Korea sanctions authorities. The designation blocked U.S. persons from transacting with the designated address and placed virtual asset service providers on notice. The U.S. Department of Justice made coordinated announcements regarding North Korean cryptocurrency theft and sanctions on the same date.
+Sky Mavis found the theft.
 
-### 2022-06-23 — FBI Confirms Lazarus Group Attribution for Harmony Horizon Bridge Theft
+### 2022-04-14 — U.S. Attribution
 
-The Federal Bureau of Investigation confirmed that the Lazarus Group was responsible for a separate cryptocurrency theft from the Harmony Horizon Bridge in June 2022. While distinct from the Ronin heist, the FBI attribution for this second major bridge exploit during 2022 corroborates the pattern of Lazarus Group targeting of cross-chain bridge infrastructure as documented by U.S. government agencies.
+The Treasury added an Ethereum address to its sanctions entry for Lazarus Group. The FBI named the group as responsible for the theft.
+
+### 2022-04-22 — More Addresses and a Partial Freeze
+
+The Treasury added three more Ethereum addresses to the Lazarus Group entry. Binance's chief executive said the exchange had recovered $5.8 million of the stolen funds, spread over more than 86 accounts.
+
+### 2022-05-06 — Blender.io Sanctioned
+
+The Treasury sanctioned the mixer and listed four more addresses that Lazarus Group had used to launder the proceeds.
+
+### 2022-06-28 — Bridge Reopens
+
+The bridge returned after two external audits and one internal audit. A new safeguard stops suspiciously large withdrawals.
+
+### 2022-08-08 — Tornado Cash Sanctioned
+
+The Treasury sanctioned Tornado Cash. It lifted those sanctions on March 21, 2025.
+
+### 2022-09 — U.S. Recovery
+
+U.S. law enforcement and the analysis firm Chainalysis recovered $30 million.
+
+### 2024-06-07 — Norway Returns Funds
+
+The Block reported that Norway's economic crime authority, Økokrim, had returned $5.7 million to Sky Mavis. Law enforcement had frozen about $40 million more, with no date for its return.
+
+### 2026-05-12 — Ronin Changes Its Design
+
+Ronin stopped running as an independent sidechain and became an Ethereum Layer 2 network.
 
 ## Remediation & Mitigation
 
-Organizations operating cross-chain bridge infrastructure should implement multi-party key management with hardware-backed key storage and strict physical and logical separation of validator key material. The Ronin Network 5-of-9 threshold proved insufficient when the threat actor obtained keys for five nodes. Threshold security depends on the robustness of key custody practices for each participating node, not only the threshold count. Hardware security modules and geographically distributed key custody reduce the risk of bulk key compromise.
+After the theft, Sky Mavis raised the number of validators from nine to 11, with plans for more. It also set a goal of trusting no user or system by default and offered rewards of up to $1 million for reported flaws.
 
-Implement continuous monitoring and anomaly detection for bridge withdrawal activity. The Ronin Bridge breach went undetected for approximately six days because no automated monitoring flagged the fraudulent transactions at execution time. Monitoring thresholds should be calibrated to alert on large transactions, unusual withdrawal patterns, or off-hours activity that deviates from established operational baselines.
+For anyone who runs a bridge or another system that needs several approvals:
 
-Virtual asset service providers must maintain updated OFAC Specially Designated Nationals List screening and comply with OFAC guidance on sanctions compliance for virtual currency businesses. OFAC designation of the primary receiving address on 2022-04-14 required regulated entities to block transactions with the designated address. Organizations should ensure wallet screening and transaction monitoring capabilities are calibrated to detect and block transactions involving newly designated addresses promptly.
+- Spread the keys among independent parties. A five-of-nine rule offers little protection if one company holds four.
+- Remove temporary permissions when their purpose ends, and review them regularly.
+- Alert on large withdrawals, and delay or stop those over a set limit.
+- Keep signing keys away from the computers staff use for email and job offers.
 
-Organizations in the decentralized finance and cryptocurrency sectors should review OFAC published guidance on virtual currency sanctions compliance. Regular review of OFAC recent actions provides notice of new designations relevant to cryptocurrency operations.
+Exchanges and other crypto businesses should screen against the current U.S. sanctions list. The address added on April 14, 2022, is `0x098B716B8Aaf21512996dC57EB0615e2383E2f96`; others followed on April 22 and May 6. Do not rely on old lists: Tornado Cash has since been removed.
+
+Correction, 2026-12-24: until this date the page said that the method used to obtain the keys was not known, although Sky Mavis had published its account in April 2022. It also cited a Justice Department announcement that could not be found. That claim has been removed.
 
 ## Sources & References
 
-- [U.S. Department of the Treasury: Treasury Designates Lazarus Group Cryptocurrency Theft Addresses — Ronin Network Attribution](https://home.treasury.gov/news/press-releases/jy0768) — U.S. Department of the Treasury, 2022-04-14
-- [U.S. Department of the Treasury: OFAC Recent Actions April 14 2022](https://ofac.treasury.gov/recent-actions/04142022) — U.S. Department of the Treasury, 2022-04-14
-- [U.S. Department of Justice: Justice Department Announces Charges and Sanctions Against North Korean Cryptocurrency](https://www.justice.gov/opa/pr/justice-department-announces-charges-and-sanctions-against-north-korean-cryptocurrency) — U.S. Department of Justice, 2022-04-14
-- [Federal Bureau of Investigation: FBI Confirms North Korean Lazarus Group Responsible for Harmony Horizon Bridge Theft](https://www.fbi.gov/news/press-releases/fbi-confirms-north-korean-lazarus-group-responsible-for-harmony-horizon-bridge-theft) — Federal Bureau of Investigation, 2022-06-23
+- [U.S. Department of the Treasury: North Korea Designation Update](https://ofac.treasury.gov/recent-actions/20220414) — U.S. Department of the Treasury, 2022-04-14
+- [U.S. Department of the Treasury: U.S. Treasury Issues First-Ever Sanctions on a Virtual Currency Mixer, Targets DPRK Cyber Threats](https://home.treasury.gov/news/press-releases/jy0768) — U.S. Department of the Treasury, 2022-05-06
+- [U.S. Department of the Treasury: U.S. Treasury Sanctions Notorious Virtual Currency Mixer Tornado Cash](https://home.treasury.gov/news/press-releases/jy0916) — U.S. Department of the Treasury, 2022-08-08
+- [U.S. Department of the Treasury: Tornado Cash Delisting](https://content.govdelivery.com/accounts/USTREAS/bulletins/3d80cdc) — U.S. Department of the Treasury, 2025-03-21
+- [Ronin: Back to Building: Ronin Security Breach Postmortem](https://roninchain.com/blog/posts/back-to-building-ronin-security-breach-6513cc78a5edc1001b03c364) — Ronin, 2022-04-27
+- [Blockworks: North Korean Hackers Responsible for Last Month's Ronin Theft, FBI Confirms](https://blockworks.com/news/fbi-says-north-korea-behind-625m-ronin-hack) — Blockworks, 2022-04-18
+- [TechCrunch: US officials link North Korean Lazarus hackers to $625M Axie Infinity crypto theft](https://techcrunch.com/2022/04/15/us-officials-link-north-korean-lazarus-hackers-to-625m-axie-infinity-crypto-theft) — TechCrunch, 2022-04-15
+- [The Block: Axie Infinity's Ronin Ethereum bridge officially reopens following hack](https://www.theblock.co/post/154590/axie-infinitys-ronin-ethereum-bridge-officially-reopens-following-hack) — The Block, 2022-06-28
+- [The Block: How a fake job offer took down the world’s most popular crypto game](https://www.theblock.co/post/156038/how-a-fake-job-offer-took-down-the-worlds-most-popular-crypto-game) — The Block, 2022-07-06
+- [The Block: Norwegian government freezes and returns $5.7 million connected to Ronin hack](https://www.theblock.co/amp/post/299087/norwegian-government-freezes-returns-5-7-million-usd-connected-to-600-million-usd-ronin-hack) — The Block, 2024-06-07
+- [The Block: From hack to OP Stack: Ronin to migrate from gaming sidechain to Ethereum Layer 2 four years after Lazarus attack](https://www.theblock.co/post/400732/from-hack-to-op-stack-ronin-to-migrate-from-gaming-sidechain-to-ethereum-layer-2-four-years-after-lazarus-attack) — The Block, 2026-05-11
+- [The Record: Binance freezes stolen Axie Infinity crypto after North Korean hackers move funds](https://therecord.media/binance-freezes-stolen-axie-infinity-crypto-after-north-korean-hackers-move-funds/) — The Record, 2022-04-22
+- [crypto.news: Ronin L2 hard fork completes as gaming chain returns](https://crypto.news/ronin-l2-hard-fork-completes-as-gaming-chain-returns/) — crypto.news, 2026-05-12

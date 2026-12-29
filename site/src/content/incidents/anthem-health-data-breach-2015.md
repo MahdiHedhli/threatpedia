@@ -1,13 +1,13 @@
 ---
 eventId: TP-2015-0001
 title: "Anthem Health Insurance Data Breach"
-date: 2015-01-29
+date: 2015-01-27
 attackType: Data Breach
 severity: critical
 sector: Healthcare
 geography: United States
-threatActor: "Black Vine / China-linked espionage operators"
-attributionConfidence: A2
+threatActor: "Black Vine"
+attributionConfidence: A3
 reviewStatus: "under_review"
 confidenceGrade: B
 generatedBy: dangermouse-bot
@@ -23,144 +23,217 @@ tags:
   - hipaa
   - insurance
 sources:
-  - url: https://www.fbi.gov/news/press-releases/chinese-member-of-sophisticated-hacking-group-indicted-for-series-of-computer-intrusions-including-2015-data-breach-of-health-insurer-anthem
-    publisher: FBI
-    publisherType: government
-    reliability: R1
-    publicationDate: "2019-05-09"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.hhs.gov/about/news/2018/10/15/anthem-pays-ocr-16-million-in-record-hipaa-settlement-following-largest-us-health-data-breach.html
-    publisher: U.S. Department of Health and Human Services
-    publisherType: government
-    reliability: R1
-    publicationDate: "2018-10-15"
-    accessDate: "2026-04-16"
-    archived: false
   - url: https://www.justice.gov/opa/pr/member-sophisticated-china-based-hacking-group-indicted-series-computer-intrusions-including
     publisher: U.S. Department of Justice
     publisherType: government
     reliability: R1
     publicationDate: "2019-05-09"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: https://www.symantec.com/connect/blogs/black-vine-formidable-cyberespionage-group-targeted-aerospace-and-healthcare
+  - url: https://www.commerce.alaska.gov/web/Portals/11/Pub/Companies/Exams/MCE16-09.pdf
+    publisher: Alaska Division of Insurance
+    publisherType: government
+    reliability: R1
+    publicationDate: "2016-12-01"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://portal.ct.gov/ag/press-releases/2020-press-releases/connecticut-leads-multistate-settlement-over-2014-anthem-data-breach
+    publisher: Connecticut Attorney General
+    publisherType: government
+    reliability: R1
+    publicationDate: "2020-09-30"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.hunton.com/privacy-and-cybersecurity-law-blog/ocr-enters-record-settlement-anthem
+    publisher: Hunton
+    publisherType: research
+    reliability: R2
+    publicationDate: "2018-10-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.security.com/threat-intelligence/black-vine-cyberespionage-aerospace-healthcare
     publisher: Symantec
     publisherType: vendor
     reliability: R2
-    publicationDate: "2015-07-29"
-    accessDate: "2026-04-16"
+    publicationDate: "2015-07-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.csoonline.com/article/2880352/anthem-confirms-data-breach-but-full-extent-remains-unknown.html
+    publisher: CSO
+    publisherType: media
+    reliability: R2
+    publicationDate: "2015-02-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://techcrunch.com/2015/02/04/health-insurance-provider-anthem-reports-massive-data-breach
+    publisher: TechCrunch
+    publisherType: media
+    reliability: R2
+    publicationDate: "2015-02-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: https://www.justice.gov/archives/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military
+    publisher: U.S. Department of Justice
+    publisherType: government
+    reliability: R1
+    publicationDate: "2020-02-10"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1566.002
-    techniqueName: "Phishing: Spearphishing Link"
+    techniqueName: Spearphishing Link
     tactic: Initial Access
-    notes: Attackers sent spearphishing emails containing links to malicious domains that impersonated legitimate Anthem and healthcare-related websites.
-  - techniqueId: T1071
-    techniqueName: Application Layer Protocol
-    tactic: Command and Control
-    notes: The custom backdoor used HTTP/HTTPS for C2 communications, blending with legitimate web traffic to avoid detection.
-  - techniqueId: T1041
-    techniqueName: Exfiltration Over C2 Channel
-    tactic: Exfiltration
-    notes: The attackers exfiltrated 78.8 million records through the same C2 channel used for command and control, compressing data before transfer.
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The Department of Justice described tailored spearphishing emails with embedded links. State insurance examiners traced the breach to a phishing email opened at an Anthem subsidiary on February 18, 2014.
+  - techniqueId: T1078
+    techniqueName: Valid Accounts
+    tactic: Privilege Escalation
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The examiners counted at least 50 accounts used by the attacker, and an Anthem memo described a database query run with an administrator's logon information.
+  - techniqueId: T1213.006
+    techniqueName: Databases
+    tactic: Collection
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The examiners said queries to Anthem's data warehouse led to the exfiltration of about 78.8 million unique user records.
+  - techniqueId: T1560
+    techniqueName: Archive Collected Data
+    tactic: Collection
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The U.S. indictment, as summarized by the Department of Justice, says stolen data was placed in encrypted archive files.
+  - techniqueId: T1070.004
+    techniqueName: File Deletion
+    tactic: Stealth
+    attackVersion: v19.0
+    confidence: confirmed
+    evidence: The Department of Justice said the defendants deleted certain archive files containing personal data in late January 2015.
 ---
 
-## Executive Summary
+## Summary
 
-On January 29, 2015, Anthem Inc. (formerly WellPoint Inc.), the second-largest health insurance company in the United States, discovered that attackers had gained unauthorized access to its IT systems and exfiltrated personal data belonging to approximately 78.8 million current and former members, employees, and their dependents. The breach was the largest healthcare data breach in U.S. history at the time.
+Anthem, a large U.S. health insurer, disclosed in February 2015 that attackers had taken personal data from its systems. State insurance examiners later put the number of consumers at about 78.8 million and dated the first compromise to February 18, 2014, almost a year before the company noticed.
 
-The compromised data included names, dates of birth, Social Security numbers, healthcare ID numbers, home addresses, email addresses, and employment information. Medical records, claims data, and financial information were not accessed. The data was stored in Anthem's Enterprise Data Warehouse, a centralized database used for analytics and reporting.
+The stolen data included names, dates of birth, Social Security numbers, health care identification numbers, addresses, email addresses, and employment information. Anthem said at the time that it had no evidence that medical or credit card information was targeted or compromised.
 
-The breach was attributed to a Chinese state-sponsored group tracked by Symantec as "Black Vine" and by other vendors under various designations. In May 2019, the U.S. Department of Justice indicted Fujie Wang, a Chinese national, for his role in the Anthem breach and related intrusions targeting other U.S. companies.
+In May 2019 the U.S. Department of Justice announced charges against Fujie Wang, a Chinese national, and a second person charged as John Doe. It described them as members of a hacking group operating in China. The charges are allegations.
 
 ## Technical Analysis
 
-The attackers initiated the campaign through spearphishing emails sent to Anthem employees. The emails contained links to domains that mimicked legitimate healthcare and Anthem-related websites. When employees clicked the links, their systems were compromised with a custom backdoor that established persistent remote access.
+The most detailed public account of the intrusion is a multistate examination report by insurance regulators, dated December 1, 2016. It says a user at Amerigroup, an Anthem subsidiary, opened a phishing email, which allowed malicious files to be downloaded to that user's computer. The attacker went on to use at least 50 accounts and compromise at least 90 systems, and reached the company's data warehouse. Queries there produced the 78.8 million records that were taken.
 
-The primary malware used in the intrusion was a custom backdoor that Symantec tracked as "Mivast." The malware communicated with command-and-control servers using HTTP/HTTPS protocols, making the C2 traffic difficult to distinguish from legitimate web browsing. The backdoor provided the attackers with remote shell access, file upload and download capabilities, and the ability to execute arbitrary commands.
+The Justice Department's account agrees on the outline: tailored spearphishing emails with embedded links, a backdoor that gave remote access, reconnaissance of the enterprise data warehouse in October and November 2014, and stolen data moved to China in encrypted archive files in January 2015. It adds that the defendants deleted some of those archives in late January 2015.
 
-After establishing persistent access, the attackers moved laterally through Anthem's network, escalating privileges until they obtained database administrator credentials for the Enterprise Data Warehouse. The attackers queried the warehouse over a period of several weeks, extracting records for approximately 78.8 million individuals.
+Symantec linked the breach to a group it calls Black Vine. It listed three custom malware families used by the group, Hurix, Sakurel, and Mivast, but its summary did not say how Anthem itself was entered.
 
-Anthem's information security team detected the breach on January 29, 2015, after a database administrator noticed that a query was running under his credentials that he had not initiated. The administrator reported the suspicious activity, triggering an investigation that uncovered the full scope of the compromise. This internal detection — rather than a tip from law enforcement or a third party — was characteristic of a relatively mature security operations capability.
+The examiners judged Anthem's security before the breach to be in line with or better than what is typical for an organization of its size and type, while finding that the attacker had exploited certain gaps.
 
 ## Attack Chain
 
-### Stage 1: Spearphishing
+### Stage 1: Phishing
 
-Attackers sent targeted phishing emails to Anthem employees with links to attacker-controlled domains masquerading as legitimate healthcare websites. The phishing infrastructure was prepared in advance with domain names designed to pass cursory inspection.
+A user at Amerigroup opened a phishing email on February 18, 2014, and malicious files were downloaded.
 
-### Stage 2: Backdoor Installation
+### Stage 2: Remote Access and Spread
 
-Employees who clicked the phishing links had the Mivast backdoor installed on their workstations. The malware established persistent access and began C2 communications over HTTPS.
+A backdoor gave the intruders remote access. They used at least 50 accounts and compromised at least 90 systems.
 
-### Stage 3: Lateral Movement and Privilege Escalation
+### Stage 3: Data Warehouse Queries
 
-The attackers navigated from initially compromised workstations to systems with access to the Enterprise Data Warehouse. They obtained database administrator credentials through credential harvesting techniques.
+The intruders studied the enterprise data warehouse and ran queries against it. An Anthem memo reported by CSO dated the earliest known abnormal queries to December 10, 2014.
 
-### Stage 4: Data Exfiltration
+### Stage 4: Theft and Cleanup
 
-Using the stolen DBA credentials, the attackers queried the Enterprise Data Warehouse and exfiltrated 78.8 million records containing PII. The data was compressed and transferred through the established C2 channel.
+Encrypted archives of personal data were transferred to China, according to the Justice Department. Some of the archives were then deleted from the victims' networks.
 
 ## Impact Assessment
 
-The breach exposed personal information for 78.8 million individuals, making it the largest healthcare data breach in U.S. history at the time. The compromised data included Social Security numbers for the majority of affected individuals, creating long-term identity theft risk.
+About 78.8 million people were affected. The examiners' settlement estimated that at least 12 million of them were minors.
 
-Anthem agreed to a record $16 million settlement with the U.S. Department of Health and Human Services Office for Civil Rights (OCR) for potential HIPAA Privacy and Security Rule violations. This was the largest HIPAA settlement at the time. Anthem also reached a $115 million class-action settlement with affected individuals and paid additional fines to state attorneys general.
+According to the regulators' settlement agreement, Anthem's costs included $115 million for security improvements, $112 million for credit protection, $31 million for notification, and $2.5 million for consultants, about $260 million in total. It also committed to at least $30 million in further security work.
 
-The total cost of the breach was estimated at over $260 million, including the regulatory settlements, legal fees, credit monitoring services, IT remediation, and business disruption. Anthem implemented a comprehensive cybersecurity improvement program, including the deployment of multi-factor authentication, enhanced network segmentation, and advanced threat detection capabilities.
+Three later settlements followed:
 
-## Historical Context
+- **Class action:** a $115 million fund for credit monitoring, cash payments, and out-of-pocket losses.
+- **Federal health privacy regulator:** $16 million to the HHS Office for Civil Rights in October 2018, over potential HIPAA violations.
+- **States:** $39.5 million with a 43-state coalition and California, announced on September 30, 2020.
 
-In May 2019, the U.S. Department of Justice indicted Fujie Wang, a member of a hacking group operating in China, for his role in the Anthem breach and intrusions targeting three other U.S. companies. The indictment described Wang as a member of an "extremely sophisticated hacking group" that conducted campaigns against U.S. businesses in the technology, healthcare, and other sectors.
+## Attribution
 
-Symantec tracked the group responsible for the Anthem breach under the designation "Black Vine" and documented connections between the Anthem intrusion and campaigns targeting defense contractors, energy companies, and technology firms. The group's toolset, infrastructure, and targeting patterns were consistent with Chinese state-sponsored espionage objectives.
+U.S. officials and Symantec point to China. The 2019 charges do not say that the Chinese government directed the operation, although the U.S. Attorney General later linked it to China in a speech.
 
-The FBI attributed the breach to Chinese state-sponsored actors in its 2019 press release. The combination of the DOJ indictment, FBI attribution, and vendor analysis provides a strong basis for the China attribution.
+- **Department of Justice (2019):** charged members of a group operating in China. Its announcement does not say that the Chinese government was behind the breach.
+- **U.S. Attorney General (2020):** William Barr, announcing charges in the Equifax case on February 10, 2020, listed the Anthem intrusion among examples of China's appetite for Americans' personal data. He did not name a group or give evidence for it.
+- **State insurance examiners (2016):** reported that CrowdStrike had identified the attacker with high confidence and had concluded with medium confidence that it was acting for a foreign government. The report did not name the country.
+- **Symantec (2015):** attributed the breach to Black Vine, a cyberespionage group active since 2012 against aerospace, health care, energy, and other sectors.
 
-Attribution confidence is assessed as A2 (probably true, from a reliable source) based on the DOJ indictment of a Chinese national and consistent vendor analysis.
+The 2019 indictment also covers intrusions at three other U.S. businesses, which are not named.
 
 ## Timeline
 
-### 2014-02-01 — Initial Compromise
+### 2014-02-18 — First Compromise
 
-Attackers began the spearphishing campaign targeting Anthem employees, establishing initial backdoor access to the company's network.
+A phishing email was opened at Amerigroup, according to the state examiners.
 
-### 2014-05-01 — Enterprise Data Warehouse Accessed
+### 2014-12-10 — Earliest Known Abnormal Queries
 
-The attackers escalated privileges and gained access to Anthem's Enterprise Data Warehouse containing member and employee records.
+An Anthem memo gave this date for the first unusual database activity.
 
-### 2015-01-29 — Breach Discovered
+### 2015-01-27 — Breach Discovered
 
-An Anthem database administrator detected a query running under his credentials that he had not initiated, triggering an internal investigation.
+A database administrator saw a query running under their own logon information, stopped it, and alerted the security team.
+
+### 2015-01-29 — Attack Confirmed
+
+Anthem concluded that it had been attacked, according to the memo reported by CSO. The memo dated the report to federal law enforcement to this day. The examiners said the FBI was told immediately after discovery.
 
 ### 2015-02-04 — Public Disclosure
 
-Anthem publicly disclosed the data breach, reporting that approximately 80 million records had been compromised.
+Anthem announced the breach. Early press reports said that up to 80 million customers could be affected.
 
-### 2015-03-13 — Scope Confirmed
+### 2015-07-28 — Symantec Names Black Vine
 
-Anthem confirmed the final count of 78.8 million affected individuals and the specific data elements compromised.
+Symantec published its report on the group.
 
-### 2018-10-15 — HHS Settlement
+### 2016-12-01 — Regulators' Examination Report
 
-Anthem agreed to pay $16 million to settle potential HIPAA violations with the HHS Office for Civil Rights, the largest HIPAA settlement at the time.
+State insurance regulators completed their multistate examination.
 
-### 2019-05-09 — DOJ Indictment
+### 2018-10 — Federal Settlement
 
-The U.S. Department of Justice indicted Fujie Wang in connection with the Anthem breach and related computer intrusions.
+Anthem agreed to pay $16 million and carry out a corrective action plan.
+
+### 2019-05-09 — Charges Announced
+
+The Justice Department announced the indictment of Wang and John Doe.
+
+### 2020-02-10 — Attorney General Cites Anthem
+
+The U.S. Attorney General listed the breach among thefts of data by China.
+
+### 2020-09-30 — Multistate Settlement
+
+State attorneys general announced the $39.5 million settlement.
 
 ## Remediation & Mitigation
 
-Anthem implemented a corrective action plan as part of its HHS settlement, including enterprise-wide risk analysis, access controls review, security configuration management, and enhanced audit logging. The company deployed multi-factor authentication for remote and privileged access, enhanced network segmentation, and implemented data loss prevention (DLP) tools.
+The examiners said Anthem removed the attacker's access within three days of finding the breach. The company introduced two-factor authentication on all remote access tools, a privileged account management system, more logging, and extra monitoring of critical databases. It also reset the passwords of all privileged users.
 
-Healthcare organizations should implement robust phishing defenses including email filtering, URL analysis, and security awareness training focused on recognizing targeted spearphishing. Database access should require multi-factor authentication, and database query activity should be monitored for anomalous patterns. Large centralized data warehouses containing PII should be segmented from the general corporate network and subject to enhanced access controls.
+The federal regulator alleged failures in risk analysis, review of system activity, incident response, and access controls. The 2020 state settlement required a security program built on zero trust principles, with network segmentation, multi-factor authentication, encryption, and three years of outside assessments.
 
-The Anthem breach highlighted the need for healthcare organizations to encrypt sensitive data at rest within databases, implement database activity monitoring, and establish anomaly detection for unusual query patterns. Organizations should ensure that database administrator credentials are managed through privileged access management systems with just-in-time provisioning.
+For other holders of large personal data sets, the case supports a few plain measures: require strong authentication for administrators and remote access, alert on unusual database queries, limit which accounts can read a whole data warehouse, and include subsidiaries in security monitoring.
+
+An earlier version dated the data warehouse access to May 2014, described lookalike domains and HTTPS command traffic, and said the FBI had blamed the Chinese state in 2019. Those statements were removed on 2026-12-24 because no source that could be opened supports them.
 
 ## Sources & References
 
-- [FBI: Chinese Member of Hacking Group Indicted for Anthem Breach](https://www.fbi.gov/news/press-releases/chinese-member-of-sophisticated-hacking-group-indicted-for-series-of-computer-intrusions-including-2015-data-breach-of-health-insurer-anthem) — FBI, 2019-05-09
-- [U.S. Department of Health and Human Services: Anthem Pays OCR $16 Million in Record HIPAA Settlement](https://www.hhs.gov/about/news/2018/10/15/anthem-pays-ocr-16-million-in-record-hipaa-settlement-following-largest-us-health-data-breach.html) — HHS, 2018-10-15
-- [U.S. Department of Justice: Member of China-Based Hacking Group Indicted](https://www.justice.gov/opa/pr/member-sophisticated-china-based-hacking-group-indicted-series-computer-intrusions-including) — U.S. Department of Justice, 2019-05-09
-- [Symantec: Black Vine Cyberespionage Group](https://www.symantec.com/connect/blogs/black-vine-formidable-cyberespionage-group-targeted-aerospace-and-healthcare) — Symantec, 2015-07-29
+- [U.S. Department of Justice: Member of Sophisticated China-Based Hacking Group Indicted for Series of Computer Intrusions, Including 2015 Data Breach of Health Insurer Anthem Inc. Affecting Over 78 Million People](https://www.justice.gov/opa/pr/member-sophisticated-china-based-hacking-group-indicted-series-computer-intrusions-including) — U.S. Department of Justice, 2019-05-09
+- [Alaska Division of Insurance: Report of the Multistate Targeted Market Conduct and Financial Examination of Anthem Insurance Companies, Inc. and its Affiliates](https://www.commerce.alaska.gov/web/Portals/11/Pub/Companies/Exams/MCE16-09.pdf) — Alaska Division of Insurance, 2016-12-01
+- [Connecticut Attorney General: Connecticut Leads $39.5 Million Multistate Settlement Over 2014 Anthem Data Breach](https://portal.ct.gov/ag/press-releases/2020-press-releases/connecticut-leads-multistate-settlement-over-2014-anthem-data-breach) — Connecticut Attorney General, 2020-09-30
+- [Hunton: OCR Enters into Record Settlement with Anthem](https://www.hunton.com/privacy-and-cybersecurity-law-blog/ocr-enters-record-settlement-anthem) — Hunton, 2018-10-22
+- [Symantec: Black Vine: Formidable cyberespionage group targeted aerospace, healthcare since 2012](https://www.security.com/threat-intelligence/black-vine-cyberespionage-aerospace-healthcare) — Symantec, 2015-07-28
+- [CSO: Anthem confirms data breach, but full extent remains unknown](https://www.csoonline.com/article/2880352/anthem-confirms-data-breach-but-full-extent-remains-unknown.html) — CSO, 2015-02-05
+- [TechCrunch: Health Insurance Provider Anthem Reports Massive Data Breach](https://techcrunch.com/2015/02/04/health-insurance-provider-anthem-reports-massive-data-breach) — TechCrunch, 2015-02-04
+- [U.S. Department of Justice: Attorney General William P. Barr Announces Indictment of Four Members of China's Military for Hacking into Equifax](https://www.justice.gov/archives/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military) — U.S. Department of Justice, 2020-02-10

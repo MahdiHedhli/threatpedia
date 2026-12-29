@@ -3,52 +3,103 @@ name: "Turla"
 aliases:
   - "Snake"
   - "Venomous Bear"
-  - "IRON HUNTER"
-  - "Waterbug"
-  - "Krypton"
   - "Secret Blizzard"
+  - "Krypton"
+  - "Waterbug"
+  - "IRON HUNTER"
   - "Group 88"
+  - "BELUGASTURGEON"
 affiliation: "Russia (FSB Center 16)"
 motivation: "Espionage"
 status: active
 country: "Russia"
 firstSeen: "2004"
-lastSeen: "2025"
+lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Diplomatic"
   - "Military"
-  - "Research"
-  - "Media"
+  - "Defense"
+  - "Education and Research"
+  - "Pharmaceutical"
 targetGeographies:
   - "Europe"
-  - "Middle East"
+  - "Ukraine"
   - "Central Asia"
-  - "United States"
-  - "Global"
+  - "Middle East"
+  - "Russia"
 tools:
-  - "Snake"
-  - "ComRAT"
+  - "Snake (Uroburos)"
   - "Kazuar"
+  - "Cereal"
+  - "FrostyStash (STOCKSTAY)"
+  - "ShadowWraith"
+  - "ApolloShadow"
+  - "LightNeuron"
+  - "ComRAT"
   - "Carbon"
   - "Gazer"
-  - "LightNeuron"
+  - "Crutch"
   - "TinyTurla"
+  - "LunarWeb"
+  - "LunarMail"
 mitreMappings:
-  - techniqueId: "T1071.004"
-    techniqueName: "Application Layer Protocol: DNS"
-    tactic: "Command and Control"
-    notes: "ComRAT uses Gmail and DNS tunneling for covert C2 communications."
-  - techniqueId: "T1027"
-    techniqueName: "Obfuscated Files or Information"
-    tactic: "Defense Evasion"
-    notes: "Snake malware uses custom encryption and a peer-to-peer network for stealth."
-  - techniqueId: "T1505.003"
-    techniqueName: "Server Software Component: Web Shell"
+  - techniqueId: "T1189"
+    techniqueName: "Drive-by Compromise"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records infections through compromised websites that the targets visit."
+  - techniqueId: "T1566.002"
+    techniqueName: "Spearphishing Link"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records phishing emails with malicious links."
+  - techniqueId: "T1557"
+    techniqueName: "Adversary-in-the-Middle"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says the group intercepted embassy traffic at internet provider level in Moscow."
+  - techniqueId: "T1505.002"
+    techniqueName: "Transport Agent"
     tactic: "Persistence"
-    notes: "LightNeuron backdoors Microsoft Exchange servers for persistent email interception."
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "ESET says LightNeuron runs as a Microsoft Exchange transport agent."
+  - techniqueId: "T1114.002"
+    techniqueName: "Remote Email Collection"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "ESET says Cereal copies selected messages as they pass through a victim's Exchange server."
+  - techniqueId: "T1584.003"
+    techniqueName: "Virtual Private Server"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records use of servers that belonged to compromised Iranian attackers."
+  - techniqueId: "T1584.006"
+    techniqueName: "Web Services"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records compromised WordPress sites used for control traffic."
+  - techniqueId: "T1102.002"
+    techniqueName: "Bidirectional Communication"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records a JavaScript backdoor controlled through Google Apps Script."
+  - techniqueId: "T1090.001"
+    techniqueName: "Internal Proxy"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Microsoft says one elected Kazuar computer talks to the outside for all the others in the network."
 attributionConfidence: A1
-attributionRationale: "Attributed to FSB Center 16 by a May 2023 joint advisory from CISA, FBI, NSA, and Five Eyes partners. The DOJ announced the disruption of the Snake malware network (Operation MEDUSA)."
+attributionRationale: "In May 2023 the U.S. Justice Department attributed the Snake malware to a unit within Center 16 of Russia's Federal Security Service (FSB), referred to in court documents as Turla. Microsoft cites the same attribution by CISA for the actor it calls Secret Blizzard, and ESET cites the UK's NCSC for the link to Center 16."
 reviewStatus: "under_review"
 generatedBy: "penfold-bot"
 generatedDate: 2026-04-16
@@ -62,71 +113,137 @@ tags:
 sources:
   - url: "https://attack.mitre.org/groups/G0010/"
     publisher: "MITRE ATT&CK"
-    publicationDate: "2025-10-17"
     publisherType: research
     reliability: R1
-    accessDate: "2026-04-16"
-    archived: false
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-129a"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2023-05-09"
-    accessDate: "2026-04-16"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://www.justice.gov/opa/pr/justice-department-announces-court-authorized-disruption-snake-malware-network-controlled"
-    publisher: "US Department of Justice"
+    publisher: "U.S. Department of Justice"
     publisherType: government
     reliability: R1
     publicationDate: "2023-05-09"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://ncsc.gov.uk/files/Turla%20advisory%20UK%20FINAL.pdf"
+    publisher: "UK NCSC"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2019-10-21"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/us/about/newsroom/research/eset-research-turla-cereal-exchange-email-espionage/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-11-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-05-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/us/about/newsroom/research/eset-research-gamaredon-and-turla-target-high-profile-ukrainian-entities/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-09-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2025-07-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/blog/en/research/turla-lightneuron-email-too-far/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2019-05-07"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Turla, also known as Snake and Venomous Bear, is a Russian state-sponsored cyber-espionage group attributed to **FSB Center 16** (the Federal Security Service's signals intelligence directorate). Active since at least 2004, Turla is one of the most technically advanced and persistent threat actors. The group conducts strategic intelligence collection against government, diplomatic, and military targets, with a primary focus on European and NATO countries.
+Turla is a Russian espionage group, also known as Snake, Venomous Bear, and Secret Blizzard. The United States attributes its best-known malware, Snake, to a unit within Center 16 of the FSB, Russia's Federal Security Service. MITRE ATT&CK dates the group's activity to at least 2004 and records victims in more than 50 countries.
 
-In May 2023, the U.S. DOJ announced Operation MEDUSA, the court-authorized disruption of the Snake malware network, which had operated for nearly 20 years as Turla's primary espionage platform. The joint CISA/FBI/NSA advisory (AA23-129A) attributed Snake to FSB Center 16 and provided technical details of the malware's peer-to-peer C2 architecture.
+Turla mainly goes after governments, foreign ministries, embassies, and militaries. It is patient, and it often stays in a network for a long time to read email and documents.
+
+The FBI disabled the Snake network in the United States in May 2023, but the group carried on with other tools. Reports from 2025 and 2026 describe it spying on embassies in Moscow, working with another FSB group in Ukraine, and collecting email from government servers in Kazakhstan and Romania.
 
 ## Notable Campaigns
 
-### 2004-2023 -- Snake Malware Network
+### Until 2023: Snake
 
-Turla operated the Snake malware platform for nearly two decades, maintaining a peer-to-peer network of infected systems across 50+ countries. Snake provided full remote access capabilities with custom encryption and covert C2 designed to evade detection by blending with normal network traffic.
+The Justice Department says Turla used versions of Snake for nearly 20 years against computers in at least 50 countries. Infected machines formed a hidden network that passed stolen data along. In May 2023, in an operation called MEDUSA, the FBI used a tool of its own to make Snake shut itself down on U.S. computers. The department warned that this did not patch any flaw or remove other malware, and that passwords stolen earlier could still be used.
 
-### 2019-2020 -- Hijacking Iranian APT Infrastructure
+### 2014-2019: LightNeuron on Exchange Servers
 
-Turla was observed hijacking the C2 infrastructure of an Iranian threat group (OilRig/APT34), using their access to deploy Turla's own tools against OilRig's victims. This operation-on-an-operation demonstrated advanced counter-intelligence capabilities.
+ESET reported in May 2019 that Turla had used a backdoor called LightNeuron on Microsoft Exchange mail servers since at least 2014. It could read, change, send, and block any email passing through the server. Commands were hidden in PDF and JPG attachments. ESET found at least three victims, including a foreign ministry and a regional diplomatic organization.
 
-### 2020-2022 -- LightNeuron Exchange Server Targeting
+### 2019: Using an Iranian Group's Access
 
-Turla deployed LightNeuron, a custom backdoor for Microsoft Exchange servers, enabling persistent email interception and exfiltration of communications from diplomatic and government targets.
+In October 2019, British and U.S. agencies said Turla had taken over the tools and servers of an Iranian hacking group. It used them to reach victims of its own, mostly in the Middle East. The Iranian operators were almost certainly unaware. The advisory cites Symantec research that ties one of the control panels to the group known as OilRig or APT34.
+
+### 2024-2025: Embassies in Moscow
+
+Microsoft says Turla targeted foreign embassies in Moscow from at least 2024. It worked from inside Russian internet providers, sending diplomats' devices to a page that offered malware called ApolloShadow, disguised as a Kaspersky installer. The malware made the devices trust websites that the attackers controlled.
+
+### 2025: Joint Work With Gamaredon in Ukraine
+
+In February 2025, ESET saw tools belonging to [Gamaredon](/threat-actors/gamaredon/), another FSB group, restart Turla's Kazuar backdoor on a computer in Ukraine. More cases followed in April and June. ESET has high confidence that the two groups cooperate and that Gamaredon probably supplies the first access.
+
+### 2025-2026: Kazuar Rebuilt, Cereal, and New Backdoors
+
+In May 2026, Microsoft described a new form of Kazuar. It is split into three modules, and infected computers form their own network. Only one of them contacts the outside, which makes the traffic harder to notice.
+
+In November 2026, ESET described a toolset it calls Cereal, which it attributes to Turla with high confidence. It ran on the Exchange servers of government organizations in Kazakhstan and Romania in late 2025 and copied chosen messages. In Romania it was set to collect mail involving NATO and EU addresses. ESET found no outside control server, because the victim's own mail server did that job.
+
+In December 2026, Microsoft described two more tools. FrostyStash, also called STOCKSTAY, is used by the part of the group that runs Kazuar, mainly in Europe, Asia, and South America. ShadowWraith is a backdoor that compiles and runs the operators' code in memory. It belongs to Storm-2453, which Microsoft assesses with moderate confidence to be a sub-cluster of the group. Microsoft says both clusters target networks in Ukraine.
 
 ## Technical Capabilities
 
-Turla demonstrates exceptional technical sophistication. **Snake** (the group's signature implant) featured a custom peer-to-peer network for C2 relay, proprietary encryption, and kernel-level rootkit components. **ComRAT** (Agent.BTZ successor) uses Gmail's web interface for C2 communications, making detection through network monitoring difficult.
-
-**LightNeuron** backdoors Exchange Transport Agents to intercept, modify, and block emails at the server level. **Kazuar** provides modular backdoor capabilities with strong anti-forensics features. **TinyTurla** serves as a lightweight backup backdoor installed alongside more capable implants.
-
-The group's ability to hijack other threat actors' infrastructure (the Iranian APT34 operation) demonstrates advanced counter-intelligence and technical collection capabilities beyond typical espionage groups.
+- **Mail servers.** LightNeuron and Cereal both sit inside Exchange and work on mail as it passes through.
+- **Hidden control traffic.** The group uses networks of infected computers, hacked websites, and ordinary services such as Dropbox, GitHub, and Google Apps Script.
+- **Other groups' access.** It has used the footholds of an Iranian group and of Gamaredon.
+- **Interception inside Russia.** Microsoft thinks Russia's lawful-intercept system, SORM, probably helped the group reach embassy traffic.
+- **Many tools of its own.** MITRE ATT&CK lists more than a dozen, including ComRAT, Carbon, Gazer, Crutch, and TinyTurla.
 
 ## Attribution
 
-CISA advisory AA23-129A and the DOJ's Operation MEDUSA announcement attributed Turla/Snake to FSB Center 16 with high confidence. The attribution was supported by infrastructure analysis linking Snake's development to FSB-operated facilities, operational patterns consistent with Russian intelligence collection priorities, and cooperation between NSA, GCHQ, and European intelligence agencies.
+The link to the FSB is official. In May 2023, the Justice Department attributed Snake to a unit within Center 16 of the FSB and said court documents refer to it as Turla. Microsoft says CISA attributes Secret Blizzard to the same center. ESET cites the UK's NCSC for the same link.
+
+Most names for the group come from security companies. Microsoft lists Venomous Bear, Uroburos, Snake, Blue Python, Turla, Wraith, and ATG26 as names for the same or overlapping activity. MITRE ATT&CK says Waterbug appears to be the same group. It also lists WhiteBear, but notes that Kaspersky saw that activity as overlapping with a separate focus, so WhiteBear is not listed as an alias here.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: Watering hole attacks (T1189), spearphishing (T1566), and exploitation of public-facing applications (T1190).
+- **Getting in:** compromised websites (T1189), phishing links (T1566.002), and interception at internet providers (T1557).
+- **Staying in and collecting:** Exchange transport agents (T1505.002) and email taken from servers (T1114.002).
+- **Infrastructure and control:** servers taken from Iranian attackers (T1584.003), hacked WordPress sites (T1584.006), web services (T1102.002), and relays inside the victim's network (T1090.001).
 
-**Persistence**: LightNeuron Exchange backdoors (T1505.003), kernel rootkits, service installation (T1543.003), and backup implants (TinyTurla).
-
-**Command and Control**: DNS tunneling (T1071.004), Gmail-based C2 (ComRAT), peer-to-peer relay networks (Snake), and satellite-based C2 interception.
-
-**Defense Evasion**: Custom encryption, rootkit deployment (T1014), and extensive anti-forensics capabilities.
+For travelers and offices in Russia, Microsoft recommends sending all traffic through an encrypted tunnel to a trusted network, or using a VPN provider that outside parties do not control.
 
 ## Sources & References
 
-- [MITRE ATT&CK: Turla](https://attack.mitre.org/groups/G0010/) -- MITRE ATT&CK
-- [CISA: Advisory AA23-129A - Snake Malware](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-129a) -- CISA, 2023-05-09
-- [US DOJ: Operation MEDUSA - Snake Network Disrupted](https://www.justice.gov/opa/pr/justice-department-announces-court-authorized-disruption-snake-malware-network-controlled) -- US Department of Justice, 2023-05-09
+- [MITRE ATT&CK: Turla (G0010)](https://attack.mitre.org/groups/G0010/) — MITRE ATT&CK, 2026-07-31
+- [U.S. Department of Justice: Justice Department Announces Court-Authorized Disruption of Snake Malware Network Controlled by Russia's Federal Security Service](https://www.justice.gov/opa/pr/justice-department-announces-court-authorized-disruption-snake-malware-network-controlled) — U.S. Department of Justice, 2023-05-09
+- [UK NCSC: Advisory: Turla Group Exploits Iranian APT to Expand Coverage of Victims](https://ncsc.gov.uk/files/Turla%20advisory%20UK%20FINAL.pdf) — UK NCSC, 2019-10-21
+- [Microsoft: ShadowWraith & FrostyMorph: Reverse Engineering Secret Blizzard's .NET Arsenal](https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/) — Microsoft, 2026-12-11
+- [ESET: ESET Research: Russia-aligned Turla Group Uses Novel Exchange Tool to Spy on EU, NATO Emails](https://www.eset.com/us/about/newsroom/research/eset-research-turla-cereal-exchange-email-espionage/) — ESET, 2026-11-10
+- [Microsoft: Kazuar: Anatomy of a Nation-State Botnet](https://microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet) — Microsoft, 2026-05-14
+- [ESET: ESET Research: Russian FSB-linked Gamaredon and Turla Team Up to Target High-Profile Ukrainian Entities](https://www.eset.com/us/about/newsroom/research/eset-research-gamaredon-and-turla-target-high-profile-ukrainian-entities/) — ESET, 2025-09-19
+- [Microsoft: Frozen in Transit: Secret Blizzard's AiTM Campaign Against Diplomats](https://microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats) — Microsoft, 2025-07-31
+- [ESET: Turla LightNeuron: An Email Too Far](https://www.eset.com/blog/en/research/turla-lightneuron-email-too-far/) — ESET, 2019-05-07

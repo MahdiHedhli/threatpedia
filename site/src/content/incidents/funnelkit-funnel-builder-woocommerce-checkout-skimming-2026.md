@@ -7,7 +7,7 @@ severity: high
 sector: E-commerce / WordPress and WooCommerce
 geography: Global
 threatActor: Unknown
-attributionConfidence: A5
+attributionConfidence: A6
 reviewStatus: draft_ai
 confidenceGrade: C
 generatedBy: dangermouse-bot
@@ -29,126 +29,150 @@ tags:
   - web-skimming
   - magecart
 sources:
-  - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-47100"
-    publisher: "National Vulnerability Database"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2026-05-14"
-    accessDate: "2026-05-28"
-    archived: false
   - url: "https://sansec.io/research/funnelkit-woocommerce-vulnerability-exploited"
     publisher: "Sansec"
     publisherType: research
     reliability: R1
     publicationDate: "2026-05-14"
-    accessDate: "2026-05-28"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-47100"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-07-24"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://thehackernews.com/2026/05/funnel-builder-flaw-under-active.html"
     publisher: "The Hacker News"
     publisherType: media
     reliability: R2
-    publicationDate: "2026-05-15"
-    accessDate: "2026-05-28"
+    publicationDate: "2026-05-16"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.scworld.com/brief/wordpress-funnel-builder-vulnerability-exploited-to-steal-payment-data"
-    publisher: "SC Media"
-    publisherType: media
-    reliability: R2
-    publicationDate: "2026-05-15"
-    accessDate: "2026-05-28"
-    archived: false
-  - url: "https://wpscan.com/vulnerability/d553cff4-074a-44e7-aebe-e61c86ab8042"
+  - url: "https://wpscan.com/plugin/funnel-builder/"
     publisher: "WPScan"
     publisherType: research
     reliability: R2
-    publicationDate: "2026-05-14"
-    accessDate: "2026-05-28"
+    publicationDate: "2026-12-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://nvd.nist.gov/vuln/detail/CVE-2026-107746"
+    publisher: "National Vulnerability Database"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-10-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://wordpress.org/plugins/funnel-builder/"
+    publisher: "WordPress.org"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-12-19"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
+  - techniqueId: "T1190"
+    techniqueName: "Exploit Public-Facing Application"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Sansec says attackers used a public checkout address in the plugin, without signing in, to change its global settings."
   - techniqueId: "T1059.007"
     techniqueName: "JavaScript"
     tactic: "Execution"
+    attack-version: "v19"
     confidence: confirmed
-    evidence: Public reporting states attacker-injected JavaScript was executed on WooCommerce checkout pages.
-  - techniqueId: "T1185"
-    techniqueName: "Browser Session Hijacking"
-    tactic: "Credential Access"
-    confidence: possible
-    evidence: Sources describe theft of payment and customer checkout data through browser-side skimming scripts.
+    evidence: "Sansec found that the injected JavaScript ran on every Funnel Builder checkout page."
+  - techniqueId: "T1071.001"
+    techniqueName: "Web Protocols"
+    tactic: "Command and Control"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Sansec found that the injected loader opened a WebSocket connection to an attacker server, which delivered the skimmer."
 atlasMappings: []
 framework-mappings: []
 ---
 
 ## Summary
 
-In May 2026, multiple security reports described active exploitation of a FunnelKit Funnel Builder vulnerability affecting WooCommerce environments. The reported abuse path allowed attackers to inject JavaScript into checkout pages, where malicious code could harvest payment and customer-entered data.
+Funnel Builder by FunnelKit is a WordPress plugin that adds custom checkout pages to WooCommerce stores. In May 2026, attackers used a flaw in it to add code to checkout pages that steals shoppers' payment card details. Security company Sansec reported the attacks on May 14 and put the number of stores using the plugin at more than 40,000.
 
-Sansec described observed skimmer activity and linked the exploitation to attacker-controlled script delivery infrastructure. Follow-on reporting by The Hacker News and SC Media amplified the same incident pattern and patch guidance.
+The flaw, CVE-2026-47100, affects versions before 3.15.0.3 and can be used without an account. FunnelKit says it released the fix within 36 hours of the first report and had it installed automatically on many sites. It says it found signs of compromise on three of more than 1,300 sites it monitored.
 
-FunnelKit released a patched version (`3.15.0.3`) and advised customers to update and review checkout script settings.
+**Version 3.15.0.3 is no longer enough.** WPScan lists five more flaws, fixed in later versions, that can be used without signing in. The latest were fixed in 3.20.0. The current version on December 21, 2026 was 3.20.0.1.
 
 ## Technical Analysis
 
-Public reporting describes a vulnerable checkout-related endpoint in older Funnel Builder versions that could be reached without adequate permission checks. Attackers reportedly used this path to write malicious script references into plugin-controlled checkout script settings.
+The plugin has a public address that handles checkout requests. In older versions, a visitor could tell it which internal function to run, and it did not check whether the visitor was allowed to do so. One of those functions writes to the plugin's global settings.
 
-Once injected, the malicious JavaScript executed in shopper browser sessions during WooCommerce checkout. Reported payload behavior included remote script loading and exfiltration of payment-card fields and billing details.
+Attackers used this to change the "External Scripts" setting. Anything placed there is added to every checkout page that the plugin creates.
 
-Observed tradecraft reportedly included disguising malicious script fragments as routine analytics or tag-manager style snippets.
+The added code looked like Google Tag Manager, a common marketing tool, and sat next to the store's real tags. It loaded a second script, which opened a live connection to the attackers' server. The server then sent a card skimmer built for that store.
+
+The National Vulnerability Database (NVD) lists the flaw as missing authorization, with scores of 8.7 under CVSS 4.0 and 7.5 under CVSS 3.1. Both are High. As of its last change on July 24, 2026, the record showed no entry in CISA's Known Exploited Vulnerabilities catalog.
 
 ## Attack Chain
 
-### Stage 1: Unauthenticated Request Path Abuse
+### Stage 1: Change the Plugin's Settings
 
-Attackers send crafted requests to vulnerable Funnel Builder functionality in versions prior to `3.15.0.3`.
+The attacker sends a request to the store's public checkout address. No account is needed.
 
-### Stage 2: Script Setting Injection
+### Stage 2: Load the Skimmer
 
-The vulnerable flow allows attacker-controlled content to be written into checkout-related external script settings.
+When a shopper opens the checkout, the added code contacts the attackers' server and receives the skimmer.
 
-### Stage 3: Checkout-Side JavaScript Execution
+### Stage 3: Steal Payment Details
 
-Injected script executes in customer checkout sessions and retrieves additional skimmer logic from attacker infrastructure.
-
-### Stage 4: Payment Data Collection
-
-Skimmer logic captures payment-related and billing data entered at checkout and sends it to attacker-controlled endpoints.
+The skimmer copies card numbers, security codes, billing addresses, and other details that the shopper types in.
 
 ## Impact Assessment
 
-Reported impact is concentrated on WooCommerce stores running vulnerable Funnel Builder versions. Successful compromise can affect confidentiality of shopper payment details and personal data entered during checkout.
+The theft happens in the shopper's browser, so the store and the payment company may see nothing unusual.
 
-Because exploitation occurs in browser-facing checkout workflows, business impact may include fraud exposure, incident response costs, customer-notification obligations, and trust erosion.
+The real number of affected stores and shoppers is not known. The figure of 40,000 is the number of stores that use the plugin, not the number attacked. FunnelKit's figure of three covers only the sites it monitored over nine days. On May 31, The Hacker News added to its report that the flaw was no longer being actively exploited.
 
 ## Attribution
 
-Current public reporting does not provide sufficient evidence to attribute activity to a named threat actor cluster. Attribution is best recorded as `Unknown` pending stronger technical or intelligence linkage.
+No one has been identified. Neither Sansec nor FunnelKit named a group.
 
 ## Timeline
 
-### 2026-05-14 — Primary disclosure and exploitation report
+### 2026-05-14 — Attacks Reported
 
-Sansec publishes active exploitation reporting for Funnel Builder and details skimmer injection behavior and patch guidance.
+Sansec publishes its findings. By then, version 3.15.0.3 is available.
 
-### 2026-05-15 — Secondary security media amplification
+### 2026-05-19 — CVE Published
 
-The Hacker News and SC Media publish follow-on coverage summarizing exploitation risk and defensive actions for affected WooCommerce operators.
+NVD publishes CVE-2026-47100.
 
-### 2026-05-14 onward — Vulnerability cataloging and patch tracking
+### 2026-05-31 — FunnelKit's Account Added
 
-WPScan lists technical tracking details and vulnerable/fixed version context for the issue.
+The Hacker News updates its report with FunnelKit's statement and its figures.
+
+### 2026-10-15 — Order Data Flaw
+
+CVE-2026-107746 becomes public. In versions through 3.16.0.6, it can expose customers' billing details on stores that use certain thank-you page elements.
+
+### 2026-12-12 — Further Flaw Fixed in 3.20.0
+
+WPScan lists a flaw that lets visitors run WordPress shortcodes without signing in, and on December 15 a smaller data exposure. Both are fixed in 3.20.0.
 
 ## Remediation & Mitigation
 
-1. Update Funnel Builder/FunnelKit to `3.15.0.3` or newer.
-2. Review checkout external script configuration for unauthorized entries and remove suspicious code.
-3. Inspect web and application logs for suspicious unauthenticated requests against vulnerable plugin paths.
-4. Rotate potentially exposed payment workflow credentials or API keys where applicable.
-5. Add file-integrity and JavaScript monitoring controls for checkout templates and plugin-managed script settings.
+- Update to the newest version, 3.20.0.1 or later. This page recommended 3.15.0.3 until 2026-12-24.
+- Open Settings > Checkout > External Scripts and remove any script that you did not add. Updating closes the flaw but may not remove code that is already there.
+- Compare every Google Tag Manager entry with your own account ID. The malicious code was made to look like one.
+- Search the site and its database for `analytics-reports[.]com` and `protect-wss[.]com`, the two addresses that Sansec published.
+- If you find malicious code, keep a copy as evidence and scan the whole site for other changes. Work out when the code was added, then tell your payment provider, because cards used since that date may be stolen.
+
+The link to a WPScan entry was removed on 2026-12-24, because that entry describes a different and older flaw, CVE-2025-2203.
 
 ## Sources & References
 
 - [Sansec: Critical FunnelKit vulnerability threatens 40,000+ WooCommerce checkouts](https://sansec.io/research/funnelkit-woocommerce-vulnerability-exploited) — Sansec, 2026-05-14
-- [National Vulnerability Database: CVE-2026-47100](https://nvd.nist.gov/vuln/detail/CVE-2026-47100) — National Vulnerability Database, 2026-05-14
-- [The Hacker News: Funnel Builder Flaw Under Active Exploitation Enables WooCommerce Checkout Skimming](https://thehackernews.com/2026/05/funnel-builder-flaw-under-active.html) — The Hacker News, 2026-05-15
-- [SC Media: WordPress Funnel Builder vulnerability exploited to steal payment data](https://www.scworld.com/brief/wordpress-funnel-builder-vulnerability-exploited-to-steal-payment-data) — SC Media, 2026-05-15
-- [WPScan: Funnel Builder vulnerability entry](https://wpscan.com/vulnerability/d553cff4-074a-44e7-aebe-e61c86ab8042) — WPScan, 2026-05-14
+- [National Vulnerability Database: CVE-2026-47100 Detail](https://nvd.nist.gov/vuln/detail/CVE-2026-47100) — National Vulnerability Database, 2026-07-24
+- [The Hacker News: Funnel Builder Flaw Under Active Exploitation Enables WooCommerce Checkout Skimming](https://thehackernews.com/2026/05/funnel-builder-flaw-under-active.html) — The Hacker News, 2026-05-16
+- [WPScan: FunnelKit plugin vulnerabilities](https://wpscan.com/plugin/funnel-builder/) — WPScan, 2026-12-15
+- [National Vulnerability Database: CVE-2026-107746 Detail](https://nvd.nist.gov/vuln/detail/CVE-2026-107746) — National Vulnerability Database, 2026-10-16
+- [WordPress.org: FunnelKit: Funnel Builder plugin page](https://wordpress.org/plugins/funnel-builder/) — WordPress.org, 2026-12-19

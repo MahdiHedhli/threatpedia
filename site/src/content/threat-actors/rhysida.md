@@ -6,7 +6,7 @@ motivation: "Financial"
 status: active
 country: "Unknown"
 firstSeen: "2023"
-lastSeen: "2025"
+lastSeen: "2026-11"
 targetSectors:
   - "Healthcare"
   - "Education"
@@ -14,98 +14,84 @@ targetSectors:
   - "Information Technology"
   - "Government"
 targetGeographies:
-  - "United States"
   - "Global"
+  - "United States"
+  - "Europe"
 tools:
-  - "AZCopy"
+  - "Rhysida ransomware"
+  - "Oyster"
+  - "Gootloader"
+  - "PortStarter"
   - "AnyDesk"
   - "PsExec"
+  - "PuTTY"
   - "ntdsutil"
   - "secretsdump"
-  - "wevtutil"
-  - "PuTTY"
-  - "ipconfig"
-  - "whoami"
-  - "nltest"
-  - "net"
-  - "Gootloader"
-  - "ADRecon"
+  - "AzCopy"
   - "Azure Storage Explorer"
 mitreMappings:
   - techniqueId: "T1078"
     techniqueName: "Valid Accounts"
     tactic: "Initial Access"
-    notes: "Rhysida actors authenticate to internal VPN access points using compromised valid credentials for initial access and persistence."
-  - techniqueId: "T1016"
-    techniqueName: "System Network Configuration Discovery"
-    tactic: "Discovery"
-    notes: "Actors use ipconfig to enumerate network configuration on compromised hosts."
-  - techniqueId: "T1033"
-    techniqueName: "System Owner/User Discovery"
-    tactic: "Discovery"
-    notes: "Actors use whoami to identify the current user context on compromised systems."
-  - techniqueId: "T1482"
-    techniqueName: "Domain Trust Discovery"
-    tactic: "Discovery"
-    notes: "Actors use nltest to enumerate domain trusts and ADRecon for Active Directory reconnaissance."
-  - techniqueId: "T1069.002"
-    techniqueName: "Domain Groups"
-    tactic: "Discovery"
-    notes: "Actors use net commands to enumerate domain groups and user accounts on compromised hosts."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory says attackers commonly signed in to VPN access points with stolen credentials."
+  - techniqueId: "T1583.008"
+    techniqueName: "Malvertising"
+    tactic: "Resource Development"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft says Vanilla Tempest bought advertisements that led people searching for Microsoft Teams to fake installers."
+  - techniqueId: "T1553.002"
+    techniqueName: "Code Signing"
+    tactic: "Defense Impairment"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft says the fake Teams installers were signed through the Fox Tempest service."
   - techniqueId: "T1021.001"
     techniqueName: "Remote Desktop Protocol"
     tactic: "Lateral Movement"
-    notes: "Rhysida actors create RDP connections to move laterally through victim networks after establishing initial access."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory lists Remote Desktop connections between computers."
   - techniqueId: "T1021.004"
     techniqueName: "SSH"
     tactic: "Lateral Movement"
-    notes: "Actors use PuTTY for SSH tunneling to facilitate lateral movement within victim environments."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory lists PuTTY for SSH connections."
   - techniqueId: "T1003.003"
     techniqueName: "NTDS"
     tactic: "Credential Access"
-    notes: "Rhysida actors dump the NTDS.dit database from domain controllers using ntdsutil to extract Active Directory credential hashes."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory describes ntdsutil being used to copy the Active Directory database."
   - techniqueId: "T1219"
     techniqueName: "Remote Access Tools"
     tactic: "Command and Control"
-    notes: "AnyDesk is deployed on compromised systems to provide persistent remote access for actors."
-  - techniqueId: "T1567.002"
-    techniqueName: "Exfiltration to Cloud Storage"
-    tactic: "Exfiltration"
-    notes: "Actors use AZCopy and Azure Storage Explorer to transfer collected data to actor-controlled Azure cloud storage prior to ransomware deployment."
-  - techniqueId: "T1070"
-    techniqueName: "Indicator Removal"
-    tactic: "Defense Evasion"
-    notes: "Rhysida actors clear Windows event logs using wevtutil to hinder forensic investigation prior to ransomware deployment."
-  - techniqueId: "T1070.004"
-    techniqueName: "File Deletion"
-    tactic: "Defense Evasion"
-    notes: "The Rhysida ransomware binary deletes itself via PowerShell from a hidden command window following encryption."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory lists AnyDesk."
+  - techniqueId: "T1685.001"
+    techniqueName: "Disable or Modify Windows Event Log"
+    tactic: "Defense Impairment"
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory says attackers cleared Windows event logs with wevtutil."
   - techniqueId: "T1486"
     techniqueName: "Data Encrypted for Impact"
     tactic: "Impact"
-    notes: "Rhysida ransomware encrypts victim data using a 4096-bit RSA key with ChaCha20 algorithm, appending a .rhysida extension to encrypted files."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "The joint advisory describes encryption with a 4096-bit RSA key and ChaCha20."
   - techniqueId: "T1657"
     techniqueName: "Financial Theft"
     tactic: "Impact"
-    notes: "Rhysida operates a double-extortion model, demanding Bitcoin ransom payments and threatening publication of exfiltrated data on a Tor-based leak site."
-  - techniqueId: "T1566"
-    techniqueName: "Phishing"
-    tactic: "Initial Access"
-    notes: "Gootloader malware delivers initial access via phishing in a subset of documented Rhysida intrusions."
-  - techniqueId: "T1569.002"
-    techniqueName: "Service Execution"
-    tactic: "Execution"
-    notes: "Actors use PsExec for remote execution across compromised hosts during lateral movement."
-  - techniqueId: "T1074"
-    techniqueName: "Data Staged"
-    tactic: "Collection"
-    notes: "Data staged for exfiltration is placed into designated 'in' and 'out' directories on the C:\\ drive prior to transfer via AZCopy and Azure Storage Explorer."
-  - techniqueId: "T1055"
-    techniqueName: "Process Injection"
-    tactic: "Defense Evasion"
-    notes: "The Rhysida ransomware binary injects into running processes before encrypting files."
-attributionConfidence: A3
-attributionRationale: "Documented through FBI and CISA joint investigations with published IOCs and TTPs. No specific country attribution or individual indictments in public government reporting."
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Victims are pressed to pay in Bitcoin under threat of publication, and stolen data is offered for sale."
+attributionConfidence: A2
+attributionRationale: "The FBI, CISA, and MS-ISAC document Rhysida as ransomware used by affiliates and note similarities with Vice Society. Microsoft links Rhysida attacks to Vanilla Tempest, its name for the group also known as Vice Society. No operator or home country has been established in the sources reviewed."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-09
@@ -114,85 +100,183 @@ tags:
   - "cybercriminal"
   - "double-extortion"
   - "healthcare"
+  - "government"
   - "rhysida"
 sources:
-  - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a"
-    publisher: "CISA"
-    publisherType: government
-    reliability: R1
+  - url: "https://www.cisa.gov/sites/default/files/2025-04/aa23-319a-stopransomware-rhysida-ransomware_2.pdf"
+    publisher: "FBI, CISA, and MS-ISAC"
+    publisherType: "government"
+    reliability: "R1"
     publicationDate: "2025-04-30"
-    accessDate: "2026-05-08"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.hhs.gov/sites/default/files/rhysida-ransomware-sector-alert-tlpclear.pdf"
-    publisher: "HHS"
-    publisherType: government
-    reliability: R1
-    publicationDate: "2023-11-15"
-    accessDate: "2026-05-08"
+  - url: "https://www.datenschutz-berlin.de/datenschutz/hinweise-zum-hackerangriff-auf-berlin/"
+    publisher: "Berliner Beauftragte für Datenschutz und Informationsfreiheit"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2026-09-11"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.sentinelone.com/anthology/rhysida/"
-    publisher: "SentinelOne"
-    publisherType: vendor
-    reliability: R1
-    publicationDate: "2023-05-23"
-    accessDate: "2026-05-08"
+  - url: "https://research.hisolutions.com/2026/09/cyberangriff-auf-das-berliner-landesnetz/"
+    publisher: "HiSolutions"
+    publisherType: "vendor"
+    reliability: "R1"
+    publicationDate: "2026-09-10"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/security/berlin-confirms-data-theft-after-rhysida-ransomware-attack-claims/"
+    publisher: "BleepingComputer"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-08-31"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/05/19/exposing-fox-tempest-a-malware-signing-service-operation/"
+    publisher: "Microsoft"
+    publisherType: "vendor"
+    reliability: "R1"
+    publicationDate: "2026-05-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/microsoft-revokes-over-200-certificates-to-disrupt-ransomware-campaign/"
+    publisher: "SecurityWeek"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2025-10-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.bleepingcomputer.com/news/security/port-of-seattle-says-ransomware-breach-impacts-90-000-people/"
+    publisher: "BleepingComputer"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2025-04-04"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.bl.uk/stories/blogs/posts/learning-lessons-from-the-cyber-attack"
+    publisher: "British Library"
+    publisherType: "government"
+    reliability: "R1"
+    publicationDate: "2024-03-08"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://comparitech.com/news/ransomware-roundup-november-2026"
+    publisher: "Comparitech"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-12-02"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.berlin.de/aktuelles/10700588-958090-nach-hackerangriff-akute-gefaehrdung-fue.html"
+    publisher: "Berlin.de"
+    publisherType: "media"
+    reliability: "R2"
+    publicationDate: "2026-10-16"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-Rhysida is a financially motivated ransomware operation that emerged in May 2023. The group operates as a ransomware-as-a-service (RaaS) affiliate model and pursues "targets of opportunity" across the education, healthcare, manufacturing, information technology, and government sectors. A November 2023 joint advisory from the FBI, CISA, and the Multi-State Information Sharing and Analysis Center (MS-ISAC) disseminated Rhysida's known indicators of compromise (IOCs) and tactics, techniques, and procedures (TTPs).
+Rhysida is a ransomware group that has been active since May 2023. It steals data, encrypts systems, and threatens to publish or sell what it took. Its victims include governments, hospitals, schools, manufacturers, and technology companies.
 
-Open-source reporting has documented behavioral and infrastructure similarities between Rhysida operators and Vice Society (DEV-0832) actors. While these similarities have been noted in multiple vendor reports, they do not constitute confirmed group identity, and the available public evidence does not support treating Rhysida and Vice Society as interchangeable labels. Rhysida actors employ a double-extortion model: they encrypt victim data and simultaneously threaten to publish exfiltrated files on a Tor-based leak site unless a Bitcoin ransom is paid.
+The group was still active in the second half of 2026. In September it published data stolen from the city government of Berlin, which had refused to pay. In November Comparitech recorded new claims by the group that had not been confirmed.
+
+Rhysida is closely tied to Vice Society, an older group known for attacks on schools and hospitals. Microsoft calls that group Vanilla Tempest and says that it now deploys Rhysida.
 
 ## Notable Campaigns
 
-### 2023–Present — Healthcare and Education Targeting
+### 2026 -- Berlin City Government
 
-Rhysida has been observed targeting the healthcare and public health sector, prompting a specific sector alert from the U.S. Department of Health and Human Services (HHS). The group's healthcare targeting has drawn government attention due to patient safety implications. CISA, FBI, and MS-ISAC investigations through December 2024 document a continuing operational pattern against healthcare organizations, with actors compromising VPN infrastructure and moving laterally before deploying the ransomware payload.
+Attackers copied data from Berlin's government network between August 7 and 12, 2026. Two departments were affected: the one for urban development, building, and housing, and the one for mobility, transport, climate protection, and the environment. They were cut off from the network on August 14.
 
-The education sector has also been a target, with Rhysida actors compromising universities and school districts using the same VPN-and-RDP lateral movement pattern documented in healthcare incidents. Government organizations and manufacturing firms have also been targeted.
+Rhysida claimed the attack on August 28. It said it had 5.79 TB of data and about 1.44 million files, and asked for at least 30 Bitcoin. The mayor said the city would not pay. The group published a first set of files on September 4 and more on September 6.
 
-### 2024–2025 — Continued Operations with Updated TTPs
+Berlin's data protection authority says the files may include names, addresses, dates of birth, bank details, and copies of documents of staff, residents, and companies. As of September 11, the authority described the full extent as unclear. On October 16 the Senate Chancellery said that the acute danger was over and that no further attacks had been seen since August 13. Work on the stolen data continued.
 
-CISA updated the Rhysida advisory in April 2025 to reflect new IOCs and TTPs employed by Rhysida associates, indicating the group remained operationally active through at least late 2024. Updated techniques include expanded use of AZCopy and Azure Storage Explorer for cloud-based data exfiltration, reflecting adaptation to cloud-based enterprise environments.
+### 2025-2026 -- Fake Microsoft Teams Installers
+
+From June 2025 Vanilla Tempest used advertisements to lead people looking for Microsoft Teams to fake download pages. The installer there carried Oyster, a backdoor, and in some cases Rhysida followed. The files looked genuine because they had been signed through a criminal service that Microsoft calls Fox Tempest. Microsoft revoked more than 200 certificates in October 2025 and [disrupted the signing service](/incidents/fox-tempest-malware-signing-service-disruption-2026/) in May 2026.
+
+### 2024 -- Port of Seattle
+
+The Port of Seattle, which runs the city's airport, was attacked in August 2024 and later named Rhysida as the attacker. It refused to pay. In April 2025 it sent about 90,000 letters to people whose data was affected.
+
+### 2023 -- British Library
+
+The British Library was attacked in October 2023 and named Rhysida as the group responsible. Some personal data was lost. The library published a paper on what it learned.
 
 ## Technical Capabilities
 
-Rhysida actors gain initial access primarily by authenticating to external-facing VPN services with compromised valid credentials. In some cases, `Gootloader` malware has been used for initial access. Once inside, actors conduct Active Directory reconnaissance using `ADRecon` and native tools including `ipconfig`, `whoami`, `nltest`, and `net` commands to enumerate domain structure and user accounts.
+**Getting in.** The joint FBI, CISA, and MS-ISAC advisory says attackers commonly used stolen credentials to sign in to VPNs. They sometimes used the Gootloader malware. For the Berlin attack, HiSolutions says that Germany's cybersecurity agency named a campaign with fake captcha pages, which trick people into running commands, as the suspected way in. That has not been confirmed as the full story.
 
-Lateral movement relies on RDP connections, `PuTTY` SSH tunneling, and `PsExec` for remote execution (T1569.002). Credential harvesting targets the `NTDS.dit` database, which is extracted via `ntdsutil` or `secretsdump`-style tooling, allowing actors to compromise domain-wide accounts. `AnyDesk` is deployed for persistent remote access.
+**Inside the network.** Attackers mostly use ordinary administration tools. They move between computers with Remote Desktop, PuTTY, and PsExec, and copy the Active Directory database with `ntdsutil` to obtain passwords. AnyDesk gives them remote access. They clear Windows event logs with `wevtutil`. The advisory also lists AzCopy and Azure Storage Explorer, two tools for moving data to and from Microsoft's cloud storage.
 
-Data staged for exfiltration is placed into designated `in` and `out` folders created on the `C:\\ drive`. Exfiltration leverages `AZCopy` and `Azure Storage Explorer` to transfer collected data to actor-controlled cloud storage. Prior to deploying the ransomware payload, actors clear Windows event logs using `wevtutil` to hinder forensic investigation.
+**Encryption and extortion.** The ransomware uses a 4096-bit RSA key with the ChaCha20 algorithm and adds the `.rhysida` extension to files. It leaves a PDF ransom note named `CriticalBreachDetected`. Payment is asked for in Bitcoin.
 
-The Rhysida ransomware binary is a 64-bit Windows PE compiled with `MinGW`/`GCC`. It injects into running processes before encrypting files with a 4096-bit RSA key combined with a ChaCha20 algorithm, appending a `.rhysida` extension to encrypted files. A PDF ransom note is dropped on the compromised system. Following encryption, the binary deletes itself via `PowerShell` from a hidden command window. Ransom payments are demanded in Bitcoin to actor-provided wallet addresses.
+### Defensive priorities
+
+The first four steps come from the joint advisory. The last two are general advice based on the attacks above.
+
+- Require phishing-resistant multifactor authentication, especially for webmail, VPN, and accounts that reach critical systems.
+- Limit command-line and scripting tools to people who need them, and restrict PowerShell.
+- Limit Remote Desktop to known accounts.
+- Log command lines and process activity.
+- Give staff one trusted place to download software, and block installers from search advertisements.
+- Teach staff that no captcha page should ask them to run a command.
 
 ## Attribution
 
-Rhysida is documented through joint FBI, CISA, and MS-ISAC investigations with published IOCs and TTPs. No specific country attribution appears in available public government reporting, and no individual Rhysida operators have been publicly indicted as of the most recent advisory update. Vendor reporting has noted behavioral similarities with Vice Society but public evidence does not support confirmed group identity between the two.
+The joint advisory describes Rhysida as a service: the malware is leased to affiliates, and the ransom is shared. It also notes similarities between Vice Society and the attackers seen deploying Rhysida.
 
-Multiple independent government and vendor sources document this as a distinct operational cluster with consistent TTPs, but without a legal attribution or government country-level assignment.
+Microsoft goes further. It describes Vanilla Tempest as a group that has used several kinds of ransomware, including BlackCat, Quantum Locker, and Zeppelin, and that recently has mainly used Rhysida. Vice Society and Vanilla Tempest are therefore names for one group that uses Rhysida. They are not listed here as aliases, because other affiliates may use the same ransomware.
+
+No operator has been named or charged in the sources reviewed, and the home country is not established.
 
 ## MITRE ATT&CK Profile
 
-**Initial Access**: Compromised valid credentials used to authenticate to VPN services (T1078); `Gootloader` malware for phishing-based initial access in some cases (T1566).
+### Resource Development
 
-**Discovery**: Domain and network enumeration via `ipconfig` (T1016), `whoami` (T1033), `nltest` (T1482), and `net` commands (T1069.002); `ADRecon` for Active Directory reconnaissance.
+T1583.008 - Acquire Infrastructure: Malvertising: Advertisements led to fake installers.
 
-**Lateral Movement**: Remote Desktop Protocol connections (T1021.001); `PuTTY` SSH tunneling (T1021.004); `PsExec` for remote execution (T1569.002).
+### Initial Access
 
-**Credential Access**: `NTDS.dit` database dumping via `ntdsutil` (T1003.003) to extract domain-wide credential hashes.
+T1078 - Valid Accounts: Stolen credentials were used to enter through VPNs.
 
-**Exfiltration**: Data staged in local directories (T1074) before exfiltration via `AZCopy` and `Azure Storage Explorer` to actor-controlled cloud storage (T1567.002).
+### Defense Impairment
 
-**Command and Control**: `AnyDesk` remote access tool (T1219) for persistent access.
+T1553.002 - Subvert Trust Controls: Code Signing: Fake installers carried fraudulent signatures.
 
-**Defense Evasion**: Windows event log clearing via `wevtutil` (T1070); self-deletion of ransomware binary post-encryption (T1070.004); process injection prior to file encryption (T1055).
+T1685.001 - Disable or Modify Tools: Disable or Modify Windows Event Log: Event logs were cleared.
 
-**Impact**: RSA-4096 + ChaCha20 data encryption (T1486); double extortion with threatened publication of exfiltrated data (T1657).
+### Credential Access
+
+T1003.003 - OS Credential Dumping: NTDS: The Active Directory database was copied.
+
+### Lateral Movement
+
+T1021.001 - Remote Services: Remote Desktop Protocol: Remote Desktop was used between computers.
+
+T1021.004 - Remote Services: SSH: PuTTY was used for SSH connections.
+
+### Command and Control
+
+T1219 - Remote Access Tools: AnyDesk provided remote access.
+
+### Impact
+
+T1486 - Data Encrypted for Impact: Files were encrypted.
+
+T1657 - Financial Theft: Victims were threatened with publication, and data was offered for sale.
 
 ## Sources & References
 
-- [CISA: #StopRansomware: Rhysida Ransomware](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a) — CISA, 2025-04-30
-- [HHS: Rhysida Ransomware Sector Alert](https://www.hhs.gov/sites/default/files/rhysida-ransomware-sector-alert-tlpclear.pdf) — HHS, 2023-11-15
-- [SentinelOne: Rhysida Ransomware Analysis](https://www.sentinelone.com/anthology/rhysida/) — SentinelOne, 2023-05-23
+- [FBI, CISA, and MS-ISAC: #StopRansomware: Rhysida Ransomware](https://www.cisa.gov/sites/default/files/2025-04/aa23-319a-stopransomware-rhysida-ransomware_2.pdf) — FBI, CISA, and MS-ISAC, 2025-04-30
+- [Berliner Beauftragte für Datenschutz und Informationsfreiheit: Cyberangriff auf das Landesnetz Berlin](https://www.datenschutz-berlin.de/datenschutz/hinweise-zum-hackerangriff-auf-berlin/) — Berliner Beauftragte für Datenschutz und Informationsfreiheit, 2026-09-11
+- [HiSolutions: Cyberangriff auf das Berliner Landesnetz](https://research.hisolutions.com/2026/09/cyberangriff-auf-das-berliner-landesnetz/) — HiSolutions, 2026-09-10
+- [BleepingComputer: Berlin confirms data theft after Rhysida ransomware attack claims](https://www.bleepingcomputer.com/news/security/berlin-confirms-data-theft-after-rhysida-ransomware-attack-claims/) — BleepingComputer, 2026-08-31
+- [Microsoft: Exposing Fox Tempest: A malware-signing service operation](https://www.microsoft.com/en-us/security/blog/2026/05/19/exposing-fox-tempest-a-malware-signing-service-operation/) — Microsoft, 2026-05-19
+- [SecurityWeek: Microsoft Revokes Over 200 Certificates to Disrupt Ransomware Campaign](https://www.securityweek.com/microsoft-revokes-over-200-certificates-to-disrupt-ransomware-campaign/) — SecurityWeek, 2025-10-16
+- [BleepingComputer: Port of Seattle says ransomware breach impacts 90,000 people](https://www.bleepingcomputer.com/news/security/port-of-seattle-says-ransomware-breach-impacts-90-000-people/) — BleepingComputer, 2025-04-04
+- [British Library: Learning lessons from the cyber-attack](https://www.bl.uk/stories/blogs/posts/learning-lessons-from-the-cyber-attack) — British Library, 2024-03-08
+- [Comparitech: Ransomware roundup: November 2026](https://comparitech.com/news/ransomware-roundup-november-2026) — Comparitech, 2026-12-02
+- [Berlin.de: Nach Hackerangriff: Akute Gefährdung für Verwaltung gebannt](https://www.berlin.de/aktuelles/10700588-958090-nach-hackerangriff-akute-gefaehrdung-fue.html) — Berlin.de, 2026-10-16

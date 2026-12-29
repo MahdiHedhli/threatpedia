@@ -8,11 +8,14 @@ aliases:
   - "Group123"
   - "TEMP.Reaper"
   - "Ricochet Chollima"
+  - "RedEyes"
+  - "TA-RedAnt"
 affiliation: "North Korea (assessed)"
 motivation: "Espionage"
 status: active
 country: "North Korea"
 firstSeen: "2012"
+lastSeen: "2026"
 targetSectors:
   - "Government"
   - "Defense"
@@ -22,6 +25,8 @@ targetSectors:
   - "Aerospace"
   - "Automotive"
   - "Healthcare"
+  - "Media"
+  - "Civil Society"
 targetGeographies:
   - "South Korea"
   - "Japan"
@@ -34,85 +39,92 @@ targetGeographies:
   - "Kuwait"
   - "Middle East"
 tools:
-  - "Bluetooth device harvester"
+  - "ROKRAT"
+  - "BLUELIGHT"
   - "DOGCALL"
-  - "RUHAPPY"
   - "SHUTTERSPEED"
-  - "wiper malware"
+  - "DOLPHIN"
+  - "BirdCall"
+  - "NarwhalRAT"
+  - "RESTLEAF"
+  - "THUMBSBD"
+  - "VIRUSTASK"
+  - "FOOTWINE"
 mitreMappings:
   - techniqueId: "T1566.001"
     techniqueName: "Spearphishing Attachment"
     tactic: "Initial Access"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 using spearphishing attachments, including malicious HWP documents, as a primary initial access technique."
-    notes: "Mandiant (FireEye) corroborates tailored spearphishing using HWP lures aligned to Korean-language targets."
+    evidence: "MITRE ATT&CK records emails with malicious HWP attachments. Genians describes a ZIP attachment holding a malicious shortcut file in 2026."
   - techniqueId: "T1189"
     techniqueName: "Drive-by Compromise"
     tactic: "Initial Access"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 using drive-by compromise. Google Cloud / Mandiant describes strategic web compromises and torrent file-sharing sites as additional infection vectors."
-    notes: "Strategic web compromises extend the group's reach beyond direct spearphishing targets."
+    evidence: "MITRE ATT&CK records attacks through hacked websites, especially South Korean ones, and torrent sites."
+  - techniqueId: "T1195.002"
+    techniqueName: "Compromise Software Supply Chain"
+    tactic: "Initial Access"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "ESET describes a malicious update for a gaming platform's Windows client and altered Android games on its website."
+  - techniqueId: "T1091"
+    techniqueName: "Replication Through Removable Media"
+    tactic: "Lateral Movement"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "Zscaler describes VIRUSTASK replacing files on removable drives with malicious shortcuts to reach air-gapped computers."
   - techniqueId: "T1203"
     techniqueName: "Exploitation for Client Execution"
     tactic: "Execution"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 exploiting vulnerabilities in client applications. Google Cloud / Mandiant reported exploitation of HWP and Adobe Flash vulnerabilities, including zero-day Flash vulnerabilities."
-    notes: "Zero-day Flash exploitation and HWP document exploitation are both documented for this group."
-  - techniqueId: "T1059.003"
-    techniqueName: "Windows Command Shell"
+    evidence: "Google attributes exploitation of the Internet Explorer flaw CVE-2022-41128 to APT37."
+  - techniqueId: "T1204.002"
+    techniqueName: "Malicious File"
     tactic: "Execution"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 using the Windows Command Shell for post-exploitation command execution."
-    notes: "Windows Command Shell use is documented by MITRE as part of APT37's post-compromise execution capability."
-  - techniqueId: "T1005"
-    techniqueName: "Data from Local System"
-    tactic: "Collection"
-    attackVersion: "v19"
+    evidence: "Zscaler describes victims opening Windows shortcut files that start the infection."
+  - techniqueId: "T1053.005"
+    techniqueName: "Scheduled Task"
+    tactic: "Persistence"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 collecting data from local systems on compromised hosts."
-    notes: "Local data collection is consistent with the group's intelligence-gathering mission profile."
+    evidence: "Genians describes a scheduled task that runs NarwhalRAT every minute."
   - techniqueId: "T1123"
     techniqueName: "Audio Capture"
     tactic: "Collection"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 capturing audio from compromised hosts."
-    notes: "Audio capture capability reflects a persistent collection posture targeting sensitive communications."
+    evidence: "MITRE ATT&CK records the SOUNDWAVE tool capturing microphone input."
+  - techniqueId: "T1005"
+    techniqueName: "Data from Local System"
+    tactic: "Collection"
+    attack-version: "v19"
+    confidence: "confirmed"
+    evidence: "MITRE ATT&CK records data collected from victims' local systems."
   - techniqueId: "T1120"
     techniqueName: "Peripheral Device Discovery"
     tactic: "Discovery"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 performing peripheral device discovery. Kaspersky documented a Bluetooth device harvester attributed to the ScarCruft cluster capable of enumerating paired Bluetooth devices."
-    notes: "The Kaspersky-documented Bluetooth harvester extends peripheral discovery to wireless device enumeration."
-  - techniqueId: "T1071.001"
-    techniqueName: "Web Protocols"
-    tactic: "Command and Control"
-    attackVersion: "v19"
-    confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 using HTTP-based web protocols for command-and-control communications."
-    notes: "HTTP-based C2 is a documented core command-and-control technique for this group."
+    evidence: "Kaspersky describes malware that lists Bluetooth devices connected to an infected computer."
   - techniqueId: "T1102.002"
     techniqueName: "Bidirectional Communication"
     tactic: "Command and Control"
-    attackVersion: "v19"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 using bidirectional communication via web services for operator interaction."
-    notes: "Use of web services for two-way C2 interaction is documented by MITRE for this group."
-  - techniqueId: "T1105"
-    techniqueName: "Ingress Tool Transfer"
-    tactic: "Command and Control"
-    attackVersion: "v19"
+    evidence: "ESET and Zscaler describe backdoors that use Zoho WorkDrive and other cloud storage for commands and stolen data."
+  - techniqueId: "T1561.002"
+    techniqueName: "Disk Structure Wipe"
+    tactic: "Impact"
+    attack-version: "v19"
     confidence: "confirmed"
-    evidence: "MITRE ATT&CK (G0067) documents APT37 transferring tools and payloads to compromised hosts over established C2 channels."
-    notes: "Ingress tool transfer supports staged payload delivery following initial compromise."
-atlasMappings: []
+    evidence: "MITRE ATT&CK records access to malware that overwrites the Master Boot Record."
 attributionConfidence: A2
-attributionRationale: "MITRE ATT&CK (G0067) documents APT37 as a North Korean state-sponsored group active since at least 2012. Google Cloud / Mandiant assessed with high confidence that activity is conducted on behalf of the North Korean government. APT37 is a distinct cluster from Lazarus (G0032) and APT38 (G0082); alias diversity reflects independent vendor tracking. No public indictment specifically names APT37 operators."
+attributionRationale: "Google's Threat Analysis Group calls APT37 a group of North Korean government-backed actors. FireEye, now part of Google Cloud, assessed with high confidence in 2018 that it works on behalf of the North Korean government. ESET says it is suspected of being a North Korean espionage group."
 reviewStatus: "draft_ai"
 generatedBy: "dangermouse-bot"
 generatedDate: 2026-05-13
@@ -132,89 +144,161 @@ sources:
     publisher: "MITRE ATT&CK"
     publisherType: research
     reliability: R1
-    publicationDate: "2024-11-17"
-    accessDate: "2026-05-13"
+    publicationDate: "2026-07-31"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://cloud.google.com/blog/topics/threat-intelligence/apt37-overlooked-north-korean-actor/"
     publisher: "Google Cloud"
     publisherType: vendor
     reliability: R1
     publicationDate: "2018-02-20"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
   - url: "https://securelist.com/scarcruft-continues-to-evolve-introduces-bluetooth-harvester/90729/"
     publisher: "Kaspersky"
     publisherType: vendor
     reliability: R1
     publicationDate: "2019-05-13"
-    accessDate: "2026-05-13"
+    accessDate: "2026-12-24"
     archived: false
-  - url: "https://www.cisa.gov/news-events/alerts/2019/05/09/north-korean-malicious-cyber-activity"
-    publisher: "CISA"
-    publisherType: government
+  - url: "https://blog.google/threat-analysis-group/internet-explorer-0-day-exploited-by-north-korean-actor-apt37/"
+    publisher: "Google Threat Analysis Group"
+    publisherType: vendor
     reliability: R1
-    publicationDate: "2019-05-09"
-    accessDate: "2026-05-13"
+    publicationDate: "2022-12-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://sentinelone.com/labs/comrades-in-arms-north-korea-compromises-sanctioned-russian-missile-engineering-company/"
+    publisher: "SentinelOne"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2023-08-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://asec.ahnlab.com/en/83877/"
+    publisher: "AhnLab"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2024-10-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.zscaler.com/blogs/security-research/apt37-adds-new-capabilities-air-gapped-networks"
+    publisher: "Zscaler"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-02-26"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.eset.com/blog/en/research/rigged-game-scarcruft-compromises-gaming-platform-supply-chain-attack/"
+    publisher: "ESET"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-05-05"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.genians.co.kr/en/blog/threat_intelligence/narwhalrat"
+    publisher: "Genians"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2026-06-15"
+    accessDate: "2026-12-24"
     archived: false
 ---
 
 ## Executive Summary
 
-APT37, tracked under aliases including Reaper, ScarCruft, InkySquid, Group123, TEMP.Reaper, and Ricochet Chollima, is a North Korean state-sponsored cyber espionage group that MITRE ATT&CK (G0067) documents as active since at least 2012. Google Cloud / Mandiant (formerly FireEye) assessed with high confidence that the group's operations are conducted on behalf of the North Korean government.
+APT37, also known as Reaper or ScarCruft, is a North Korean cyber-espionage group active since at least 2012. It mainly targets South Korea. MITRE ATT&CK also lists victims in Japan, Vietnam, Russia, Nepal, China, India, Romania, Kuwait, and other parts of the Middle East.
 
-South Korea is the group's primary target, with documented targeting extending to Japan, Vietnam, Russia, Nepal, China, India, Romania, Kuwait, and other Middle East locations. Sector focus spans chemicals, electronics, manufacturing, aerospace, automotive, and healthcare, alongside government and defense entities. APT37 employs tailored social engineering, strategic web compromises, and exploitation of application vulnerabilities — including HWP (Hangul Word Processor) and Adobe Flash vulnerabilities — as its principal intrusion methods. Google Cloud / Mandiant reported that the group has obtained and deployed zero-day exploits and wiper malware, indicating capabilities beyond standard espionage tooling.
+The group goes after governments, militaries, and companies in industries that interest North Korea. It also spies on individuals, including North Korean defectors, journalists, and human rights activists.
 
-APT37 is a distinct tracked cluster from Lazarus Group (G0032) and APT38 (G0082). MITRE notes that some researchers use "Lazarus Group" as a blanket label for all North Korean state-sponsored activity, which can obscure distinctions between operationally separate groups; APT37 should not be conflated with those clusters.
+APT37 was active in 2026. Zscaler described tools that carry data to and from computers with no internet connection. ESET described a hacked gaming platform used by ethnic Koreans in China. Genians described fake Microsoft security emails sent to Korean users.
 
 ## Notable Campaigns
 
-### South Korean Espionage Operations (2012–present)
+### 2018 — Adobe Flash Zero-Day
 
-MITRE ATT&CK documents APT37 targeting South Korean entities as a sustained operational focus beginning at least as early as 2012. Google Cloud / Mandiant identified a pattern of operations against South Korean government, defense, and civilian sector targets using Korean-language lure documents — particularly HWP files exploiting Hangul Word Processor vulnerabilities — delivered through tailored spearphishing. The consistency of South Korean targeting over more than a decade reflects the group's alignment with North Korean state intelligence priorities toward the Korean peninsula.
+In February 2018, FireEye, now part of Google Cloud, linked the group to attacks on a then-unknown Adobe Flash flaw, CVE-2018-4878. It reported targets in South Korea, Japan, Vietnam, and the Middle East, in chemicals, electronics, manufacturing, aerospace, automotive, and healthcare.
 
-### Strategic Web Compromises and Torrent-Based Delivery
+### 2019 — Bluetooth Device Collection
 
-Google Cloud / Mandiant documented APT37 using strategic web compromises (watering hole attacks) and torrent file-sharing sites as infection vectors, supplementing direct spearphishing. These methods extended the group's reach to South Korean users researching North Korean affairs and regional topics who might not otherwise be reachable by targeted spearphishing, broadening potential victim populations without requiring individualized targeting.
+Kaspersky found ScarCruft malware that lists the Bluetooth devices connected to an infected computer. It saw victims at investment and trading companies in Vietnam and Russia, and at diplomatic agencies in Hong Kong and North Korea.
 
-### Expanded Geographic and Sector Targeting
+### 2022 — Russian Missile Company
 
-Google Cloud / Mandiant reported APT37 activity beyond South Korea targeting Japan, Vietnam, and the Middle East, spanning chemicals, electronics, manufacturing, aerospace, automotive, and healthcare sectors. These campaigns included exploitation of Adobe Flash zero-day vulnerabilities alongside continued HWP exploitation. The group's demonstrated access to zero-day vulnerabilities during this period indicated a level of resourcing and operational sophistication beyond an opportunistic actor.
+SentinelOne attributed a compromise of an email server at NPO Mashinostroyeniya, a sanctioned Russian missile engineering company, to ScarCruft. A backdoor linked to [Lazarus Group](/threat-actors/lazarus-group/) was also found in the company's network. SentinelOne could not tell how the two groups' activity was related.
+
+### 2022 — Internet Explorer Zero-Day
+
+In late October 2022, Google found the group using a then-unknown Internet Explorer flaw, CVE-2022-41128, in documents aimed at users in South Korea. Microsoft patched it on November 8, 2022.
+
+### 2024 — Zero-Day in Pop-Up Ads
+
+AhnLab and South Korea's National Cyber Security Center said the group hacked a Korean online advertising agency and used it to attack a program that shows pop-up "toast" ads. The program relied on Internet Explorer code with an unknown flaw, CVE-2024-38178. Victims did not have to click anything. Microsoft released a patch on August 13, 2024.
+
+### 2024-2026 — Yanbian Gaming Platform
+
+ESET says the group compromised a gaming website used by ethnic Koreans in China's Yanbian region, probably from late 2024. A malicious update for the Windows client installed RokRAT, which then installed a second backdoor, BirdCall. Two Android games on the site carried an Android version of BirdCall. ESET thinks the aim was to collect information on people of interest to North Korea, most likely refugees or defectors. When ESET published its findings on May 5, 2026, the Android files were still on the site, and the operator had not answered its warning.
+
+### 2025-2026 — Ruby Jumper
+
+In December 2025, Zscaler found a campaign that begins with a Windows shortcut file and ends with malware for air-gapped networks. VIRUSTASK infects USB drives. THUMBSBD uses the drives to pass commands and stolen data between connected and isolated computers. Zscaler attributes the campaign to APT37 with high confidence.
+
+### 2026 — NarwhalRAT
+
+On June 15, 2026, Genians described emails that posed as Microsoft account alerts and carried a ZIP file with a malicious shortcut. The shortcut installed NarwhalRAT, a Python tool that records keystrokes, screens, and microphone audio, and copies data from USB devices. Genians links it to APT37 because it resembles an earlier case, and gives no confidence level.
 
 ## Technical Capabilities
 
-APT37 employs a multi-method initial access strategy combining spearphishing attachments, strategic web compromises, and exploitation of client-side application vulnerabilities. Google Cloud / Mandiant reported that the group weaponized HWP (Hangul Word Processor) vulnerabilities in tailored documents targeting Korean-language audiences, and separately exploited Adobe Flash vulnerabilities — including zero-day vulnerabilities — during expanded targeting campaigns.
+**Getting in.** The group sends tailored emails, hacks websites that its targets visit, and has spread malware on torrent sites. It often used flaws in Hangul Word Processor, a Korean document program. Recent campaigns favor Windows shortcut (LNK) files.
 
-Post-compromise collection focuses on intelligence gathering from local systems and audio capture from compromised hosts. Kaspersky documented a Bluetooth device harvester attributed to the ScarCruft cluster — one of the alias designations overlapping with APT37 — capable of enumerating Bluetooth devices paired with compromised Windows hosts. This capability extends peripheral reconnaissance beyond standard host-based discovery.
+**Cloud services for control.** Its backdoors take commands and send stolen files through ordinary cloud storage. Kaspersky saw Box, Dropbox, pCloud, and Yandex. The 2026 campaigns used Zoho WorkDrive and pCloud. This traffic can look like normal business use.
 
-Google Cloud / Mandiant noted the group's possession of wiper malware in its toolkit, establishing a destructive capability alongside its primary espionage mission. Post-exploitation command-and-control uses HTTP-based web protocols and bidirectional web service communication. Tool delivery to compromised hosts relies on ingress tool transfer over established C2 channels.
+**Collection.** Its tools take documents, screenshots, keystrokes, and audio.
 
-The alias diversity associated with this group — including ScarCruft (used by Kaspersky) and InkySquid (used by Volexity) — reflects independent vendor tracking and does not necessarily indicate distinct organizational units. Operational overlaps between these designations are documented; attribution claims specific to one vendor's alias scope should not be assumed to extend uniformly across all designations.
+**Destruction.** FireEye said the group has access to malware that wipes disks.
+
+**Defense.** These steps answer the methods described above:
+
+- Block or quarantine shortcut files that arrive by email or inside archives.
+- Keep Windows and Office patched. Internet Explorer code still runs inside other programs.
+- Review connections to cloud storage services that the organization does not use.
+- Limit and scan removable drives, above all near isolated networks.
+- Install Android apps only from official stores.
 
 ## Attribution
 
-MITRE ATT&CK categorizes APT37 as G0067 and documents it as a North Korean state-sponsored cyber espionage group active since at least 2012. Google Cloud / Mandiant assessed with high confidence that APT37 activity is conducted on behalf of the North Korean government, grounding that assessment in targeting patterns aligned with North Korean state intelligence interests, infrastructure analysis, and operational tradecraft.
+FireEye assessed with high confidence in 2018 that the group works on behalf of the North Korean government. It based this on traces left in the malware and on targets that match North Korean interests. Google's Threat Analysis Group also describes APT37 as backed by the North Korean government.
 
-CISA and DHS/FBI use the designation HIDDEN COBRA to refer to North Korean government malicious cyber activity generally. That designation is not a specific attribution to APT37 as a bounded cluster and should not be read as government confirmation of APT37's operational identity.
+FireEye said its APT37 was aligned with the activity known as ScarCruft and Group123. MITRE ATT&CK lists InkySquid, a Volexity name, and Ricochet Chollima, a CrowdStrike name, for the same group. AhnLab uses TA-RedAnt and RedEyes. Vendors do not always draw the same boundaries. Zscaler, for example, gives Velvet Chollima as an APT37 name, while MITRE ATT&CK lists it under [Kimsuky](/threat-actors/kimsuky-apt43/).
 
-APT37 is tracked as distinct from Lazarus Group (G0032) and APT38 (G0082). MITRE explicitly notes that some researchers apply the Lazarus Group label to all North Korean state-sponsored cyber activity; doing so collapses distinct groups. APT37 activity and tooling are tracked separately in MITRE ATT&CK from both Lazarus and APT38 profiles.
-
-The alias cluster — APT37, Reaper, ScarCruft, InkySquid, Group123, TEMP.Reaper, Ricochet Chollima — reflects independent vendor discovery and naming conventions applied to overlapping observed intrusion sets. No public indictment has specifically named APT37 operators, and the government attribution record supports a North Korean state nexus without identifying a specific unit or command structure.
+MITRE ATT&CK tracks APT37 separately from Lazarus Group and [APT38](/threat-actors/apt38/). It notes that some researchers put all North Korean state hacking under the Lazarus name.
 
 ## MITRE ATT&CK Profile
 
-APT37 employs techniques documented across MITRE ATT&CK v19, spanning initial access, execution, collection, discovery, and command and control.
+**Initial Access**: Phishing attachments (T1566.001), hacked websites (T1189), and tampered software (T1195.002).
 
-**Initial Access**: Spearphishing Attachment (T1566.001) delivers malicious HWP documents and other lure files to targeted individuals. Drive-by Compromise (T1189) via strategic web compromises and torrent file-sharing sites provides population-level access supplementing direct spearphishing.
+**Execution**: Exploits for documents and browsers (T1203), and malicious files that victims open (T1204.002).
 
-**Execution**: Exploitation for Client Execution (T1203) weaponizes HWP and Adobe Flash vulnerabilities — including documented zero-days — to achieve code execution on victim hosts following delivery of malicious content. Windows Command Shell (T1059.003) supports post-exploitation command execution.
+**Persistence**: Scheduled tasks (T1053.005).
 
-**Collection**: Data from Local System (T1005) supports intelligence gathering from compromised hosts. Audio Capture (T1123) records audio from victim systems, indicating a persistent collection posture targeting sensitive communications. Peripheral Device Discovery (T1120) is documented via the Kaspersky-described Bluetooth device harvester attributed to the ScarCruft cluster, enabling enumeration of Bluetooth devices paired with compromised hosts.
+**Lateral Movement**: Infected removable drives (T1091).
 
-**Command and Control**: Web Protocols (T1071.001) underpin HTTP-based C2 communications. Bidirectional Communication (T1102.002) reflects the use of web services for two-way operator interaction. Ingress Tool Transfer (T1105) delivers additional tooling and payloads to compromised hosts over established C2 channels.
+**Discovery**: Lists of Bluetooth devices (T1120).
+
+**Collection**: Local files (T1005) and microphone audio (T1123).
+
+**Command and Control**: Cloud services that carry commands and data both ways (T1102.002).
+
+**Impact**: Disk structure wipe (T1561.002).
 
 ## Sources & References
 
-- [MITRE ATT&CK: APT37 (G0067)](https://attack.mitre.org/groups/G0067/) — MITRE ATT&CK, 2024-11-17
-- [Google Cloud: APT37 — An Overlooked North Korean Actor](https://cloud.google.com/blog/topics/threat-intelligence/apt37-overlooked-north-korean-actor/) — Google Cloud, 2018-02-20
-- [Kaspersky: ScarCruft Continues to Evolve, Introduces Bluetooth Harvester](https://securelist.com/scarcruft-continues-to-evolve-introduces-bluetooth-harvester/90729/) — Kaspersky, 2019-05-13
-- [CISA: North Korean Malicious Cyber Activity](https://www.cisa.gov/news-events/alerts/2019/05/09/north-korean-malicious-cyber-activity) — CISA, 2019-05-09
+- [MITRE ATT&CK: APT37 (G0067)](https://attack.mitre.org/groups/G0067/) — MITRE ATT&CK, 2026-07-31
+- [Google Cloud: APT37 (Reaper): The Overlooked North Korean Actor](https://cloud.google.com/blog/topics/threat-intelligence/apt37-overlooked-north-korean-actor/) — Google Cloud, 2018-02-20
+- [Kaspersky: ScarCruft continues to evolve, introduces Bluetooth harvester](https://securelist.com/scarcruft-continues-to-evolve-introduces-bluetooth-harvester/90729/) — Kaspersky, 2019-05-13
+- [Google Threat Analysis Group: Internet Explorer 0-day exploited by North Korean actor APT37](https://blog.google/threat-analysis-group/internet-explorer-0-day-exploited-by-north-korean-actor-apt37/) — Google Threat Analysis Group, 2022-12-07
+- [SentinelOne: Comrades in Arms? | North Korea Compromises Sanctioned Russian Missile Engineering Company](https://sentinelone.com/labs/comrades-in-arms-north-korea-compromises-sanctioned-russian-missile-engineering-company/) — SentinelOne, 2023-08-07
+- [AhnLab: AhnLab and NCSC Release Joint Report on Microsoft Zero-Day Browser Vulnerability (CVE-2024-38178)](https://asec.ahnlab.com/en/83877/) — AhnLab, 2024-10-16
+- [Zscaler: APT37 Adds New Capabilities for Air-Gapped Networks](https://www.zscaler.com/blogs/security-research/apt37-adds-new-capabilities-air-gapped-networks) — Zscaler, 2026-02-26
+- [ESET: A rigged game: ScarCruft compromises gaming platform in a supply-chain attack](https://www.eset.com/blog/en/research/rigged-game-scarcruft-compromises-gaming-platform-supply-chain-attack/) — ESET, 2026-05-05
+- [Genians: Analysis of APT37 NarwhalRAT Leveraging MS-Themed Phishing and Dead-drop C2](https://www.genians.co.kr/en/blog/threat_intelligence/narwhalrat) — Genians, 2026-06-15

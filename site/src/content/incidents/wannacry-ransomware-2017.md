@@ -4,7 +4,7 @@ title: WannaCry Ransomware Global Outbreak
 date: 2017-05-12
 attackType: Ransomware
 severity: critical
-sector: Healthcare
+sector: Cross-Sector
 geography: Global
 threatActor: Lazarus Group
 attributionConfidence: A1
@@ -17,6 +17,9 @@ cves:
   - CVE-2017-0145
 relatedSlugs:
   - eternalblue-ms17-010-cve-2017-0144
+  - lazarus-group
+  - wannacry-ransomware-campaign-2017
+  - notpetya-wiper-attack-2017
 tags:
   - ransomware
   - wannacry
@@ -28,162 +31,288 @@ tags:
   - worm
   - cve-2017-0144
 sources:
-  - url: https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware
-    publisher: CISA
-    publisherType: government
-    reliability: R1
-    publicationDate: "2017-05-12"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.ncsc.gov.uk/news/uk-and-key-allies-say-north-korea-behind-wannacry-attack
-    publisher: UK NCSC
-    publisherType: government
-    reliability: R1
-    publicationDate: "2017-12-19"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
-    publisher: U.S. Department of Justice
-    publisherType: government
-    reliability: R1
-    publicationDate: "2018-09-06"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://attack.mitre.org/software/S0366/
-    publisher: MITRE
-    publisherType: research
-    reliability: R1
-    publicationDate: "2019-01-16"
-    accessDate: "2026-04-16"
-    archived: false
-  - url: https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/
-    publisher: Microsoft
+  - url: "https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/"
+    publisher: "Microsoft Security Blog"
     publisherType: vendor
     reliability: R1
     publicationDate: "2017-05-12"
-    accessDate: "2026-04-16"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+    publisher: "Microsoft Security Response Center"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010"
+    publisher: "Microsoft"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-03-14"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.microsoft.com/en-us/msrc/blog/2017/04/protecting-customers-and-evaluating-risk"
+    publisher: "Microsoft Security Response Center"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-04-15"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://blog.talosintelligence.com/wannacry"
+    publisher: "Cisco Talos"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-05-12"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.sophos.com/en-us/research/wcry-ransomware-analysis"
+    publisher: "Secureworks Counter Threat Unit"
+    publisherType: vendor
+    reliability: R1
+    publicationDate: "2017-05-22"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://malwaretech.com/2017/05/how-to-accidentally-stop-a-global-cyber-attacks.html"
+    publisher: "MalwareTech"
+    publisherType: research
+    reliability: R2
+    publicationDate: "2017-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://attack.mitre.org/software/S0366/"
+    publisher: "MITRE ATT&CK"
+    publisherType: research
+    reliability: R1
+    publicationDate: "2026-10-07"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"
+    publisher: "UK National Audit Office"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2017-10-27"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917"
+    publisher: "The White House"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2017-12-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks"
+    publisher: "UK Foreign and Commonwealth Office"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2017-12-19"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2018-09-06"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and"
+    publisher: "U.S. Department of Justice"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2021-02-17"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://fortune.com/2017/05/13/ransomware-cyber-attack-wannacry/"
+    publisher: "Reuters via Fortune"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2017-05-13"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.itpro.com/wannacry/32103/wannacry-cost-the-nhs-92-million-report-estimates"
+    publisher: "ITPro"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2018-10-11"
+    accessDate: "2026-12-24"
+    archived: false
+  - url: "https://www.securityweek.com/fedex-profit-takes-300-million-hit-after-malware-attack/"
+    publisher: "SecurityWeek"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2017-09-20"
+    accessDate: "2026-12-24"
     archived: false
 mitreMappings:
   - techniqueId: T1210
     techniqueName: "Exploitation of Remote Services"
     tactic: Lateral Movement
-    notes: WannaCry exploited SMBv1 via EternalBlue to spread across networks
-  - techniqueId: T1486
-    techniqueName: "Data Encrypted for Impact"
-    tactic: Impact
-    notes: Encrypted user files and demanded Bitcoin ransom
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE and Cisco Talos describe WannaCry exploiting an SMBv1 flaw with EternalBlue to spread to other systems."
   - techniqueId: T1570
     techniqueName: "Lateral Tool Transfer"
     tactic: Lateral Movement
-    notes: Self-propagating worm component spread payloads to adjacent hosts
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "MITRE says WannaCry copies itself to remote computers after gaining access through an SMB exploit."
+  - techniqueId: T1543.003
+    techniqueName: "Windows Service"
+    tactic: Persistence
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft and Secureworks report that the worm creates a service named mssecsvc2.0."
+  - techniqueId: T1486
+    techniqueName: "Data Encrypted for Impact"
+    tactic: Impact
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft reports that WannaCry encrypts files, adds the .WNCRY extension, and demands payment in Bitcoin."
+  - techniqueId: T1490
+    techniqueName: "Inhibit System Recovery"
+    tactic: Impact
+    attack-version: "v19"
+    confidence: confirmed
+    evidence: "Microsoft reports that WannaCry deletes shadow copies and changes boot settings with vssadmin, wmic, bcdedit, and wbadmin."
 ---
 
-## Executive Summary
+## Summary
 
-On 12 May 2017, the WannaCry ransomware worm began propagating across global networks, infecting an estimated 230,000 computers in over 150 countries within the first 24 hours. The malware exploited CVE-2017-0144 (EternalBlue), a vulnerability in the Microsoft Server Message Block version 1 (SMBv1) protocol, to achieve remote code execution on unpatched Windows systems. Once inside a network, WannaCry moved laterally without user interaction, encrypting files and displaying a ransom demand of $300-$600 in Bitcoin.
+WannaCry is ransomware that spread by itself from computer to computer. The outbreak began on May 12, 2017, and reached hundreds of thousands of computers in more than 150 countries. It used EternalBlue, an exploit that the Shadow Brokers group had published a month earlier. Microsoft had released a fix two months before the outbreak.
 
-The outbreak caused widespread disruption across multiple sectors. The United Kingdom's National Health Service (NHS) was among the hardest-hit organizations: 80 of 236 NHS trusts in England were affected, leading to cancelled appointments, diverted ambulances, and disrupted patient care. Telefonica in Spain, Deutsche Bahn in Germany, FedEx in the United States, and Renault-Nissan's manufacturing plants were also affected. The attack persisted until security researcher Marcus Hutchins discovered and activated a kill switch domain hardcoded in the malware, which halted further propagation of the initial variant.
+England's National Health Service (NHS) was among the worst affected, with at least 81 of 236 trusts disrupted. Renault stopped production at several sites, and Deutsche Bahn, FedEx, and Telefónica were also hit.
 
-The U.S. government, the UK National Cyber Security Centre (NCSC), and multiple allied nations formally attributed WannaCry to the Lazarus Group, a threat actor linked to North Korea's Reconnaissance General Bureau. In September 2018, the U.S. Department of Justice indicted North Korean programmer Park Jin Hyok for his role in the operation.
+The spread slowed the same day, after security researcher Marcus Hutchins registered a web address that the malware checked before running. The United States, the United Kingdom, and other governments later blamed North Korea. U.S. prosecutors have charged three North Koreans.
 
 ## Technical Analysis
 
-WannaCry combined a ransomware payload with a worm propagation mechanism. The worm component used the EternalBlue exploit (CVE-2017-0144) — a tool originally developed by the U.S. National Security Agency and leaked by the Shadow Brokers group in April 2017 — to target the SMBv1 service on TCP port 445. The exploit triggered a buffer overflow in the Windows SMB server, allowing arbitrary code execution at the kernel level.
+WannaCry had two parts: a worm that spread it and a ransomware program that encrypted files.
 
-Upon successful exploitation, WannaCry installed the DoublePulsar backdoor (if not already present) to inject the ransomware DLL into the LSASS process. The ransomware component then encrypted files matching 176 file extensions using AES-128-CBC encryption, with per-file AES keys encrypted using a 2048-bit RSA public key. The private key was held by the attackers, making decryption without payment infeasible.
+**The worm.** It attacked the Windows file-sharing service, SMBv1, on TCP port 445 with [EternalBlue](/zero-days/eternalblue-ms17-010-cve-2017-0144/). The flaw is generally tracked as CVE-2017-0144. Microsoft's analysis of WannaCry names CVE-2017-0145, a related flaw fixed by the same bulletin. Microsoft said the exploit worked only on unpatched Windows 7, Windows Server 2008, and older systems.
 
-The malware generated random IP addresses and attempted SMB connections on port 445 to spread to other systems. It also scanned the local subnet for additional targets. Before encrypting, WannaCry attempted to contact the domain `iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com`. If the domain resolved, the malware halted execution — a kill switch mechanism that Marcus Hutchins later exploited by registering the domain on 12 May 2017.
+**The kill switch.** Before doing anything else, the worm tried to reach a fixed web address. If it got an answer, it stopped. Hutchins believed this was a poorly designed way to detect analysis tools, not a deliberate off switch.
 
-Microsoft had released security bulletin MS17-010 on 14 March 2017, patching the underlying SMBv1 vulnerability two months before the outbreak. Systems that had applied the patch were immune to the worm propagation mechanism.
+**The ransomware.** It encrypted each file with its own AES-128 key and protected those keys with RSA-2048. It added `.WNCRY` to file names, then deleted shadow copies and changed boot settings to make recovery harder.
 
 ## Attack Chain
 
-### Stage 1: Initial Access via EternalBlue
+### Stage 1: Find Targets
 
-WannaCry scanned for internet-facing systems with SMBv1 (TCP port 445) exposed. The EternalBlue exploit sent crafted SMB transaction packets to trigger a heap overflow in the srv.sys driver, achieving kernel-level code execution on unpatched Windows systems ranging from XP through Server 2008 R2.
+Each infected computer scanned its local network and random internet addresses for SMB on port 445. Microsoft and Secureworks could not establish how the first computers were infected.
 
-### Stage 2: DoublePulsar Backdoor Installation
+### Stage 2: Exploit
 
-After exploitation, the worm installed the DoublePulsar implant, a kernel-mode backdoor that hooked the SMB transaction dispatch table. This implant provided a covert channel for injecting the ransomware payload into user-mode processes.
+EternalBlue ran code on unpatched systems. If the DoublePulsar backdoor was already present, the worm used it. If not, it installed it.
 
-### Stage 3: Kill Switch Check
+### Stage 3: Check the Kill Switch
 
-Before proceeding with encryption, the malware issued an HTTP request to a hardcoded domain. If the domain resolved (indicating analysis or sinkholing), the malware terminated. This mechanism was likely intended as an anti-sandbox technique.
+The worm requested the fixed address and stopped if the request succeeded.
 
-### Stage 4: File Encryption
+### Stage 4: Install and Spread
 
-The ransomware enumerated local and mapped network drives, encrypting files matching target extensions. Each file was encrypted with a unique AES-128-CBC key, and the AES keys were encrypted with an embedded RSA-2048 public key. Encrypted files received a `.WNCRY` extension.
+It created a service named `mssecsvc2.0`, dropped the ransomware as `tasksche.exe`, and began scanning for more targets.
 
-### Stage 5: Lateral Movement
+### Stage 5: Encrypt and Demand Payment
 
-Simultaneously with encryption, WannaCry's worm module scanned the local subnet and generated random external IP addresses, attempting EternalBlue exploitation against each reachable host on port 445. This dual scanning strategy enabled rapid propagation within networks and across the internet.
-
-### Stage 6: Ransom Demand
-
-A ransom note was displayed via a custom GUI application (`@WanaDecryptor@.exe`), demanding $300 in Bitcoin with a threat to double the amount after three days and permanently delete files after seven days. Three Bitcoin wallet addresses were hardcoded into the malware.
+Files were encrypted, and a window demanded $300 or $600 in Bitcoin, depending on the variant. A timer set a deadline after which the price rose, and a second one, after seven days, for losing the files for good.
 
 ## Impact Assessment
 
-WannaCry infected approximately 230,000 systems across more than 150 countries. Financial damage estimates range from $4 billion to $8 billion globally.
+**Scale.** The White House put the total at hundreds of thousands of computers in more than 150 countries.
 
-The UK NHS experienced the most visible impact: 80 NHS trusts and 595 GP practices in England were disrupted. Approximately 19,000 appointments were cancelled, and five hospitals diverted ambulances during the peak of the outbreak. The Department of Health and Social Care estimated the cost to the NHS at GBP 92 million.
+**NHS in England.** The National Audit Office (NAO) reported these effects:
 
-Renault-Nissan halted production at five manufacturing plants across Europe. FedEx subsidiary TNT Express sustained an estimated $300 million in losses due to operational disruption. Deutsche Bahn experienced failures in passenger information displays and ticketing systems across Germany. China National Petroleum Corporation disconnected 20,000 gas station payment systems as a precaution.
+- At least 81 of 236 trusts were affected, and 37 of them were infected and locked out of devices.
+- 595 GP practices were infected.
+- 6,912 appointments were confirmed as canceled, and NHS England estimated more than 19,000 in total.
+- Five hospital emergency departments had to divert patients.
+- No NHS organization paid the ransom, according to the health department, NHS England, and the National Crime Agency.
 
-Despite infecting hundreds of thousands of systems, the WannaCry operators collected only approximately $140,000 in Bitcoin ransom payments — a fraction of the total damage caused. The low ransom yield was attributed to the kill switch activation, rapid public awareness, and law enforcement advisories against payment.
+In October 2018, the health department estimated the cost at £92 million, most of it for restoring systems afterward.
 
-## Historical Context
+**Companies.** Renault halted production at sites in France and Romania to stop the spread. Nissan's plant in Sunderland, England, was affected without major impact. Deutsche Bahn's station displays showed the ransom message. FedEx said some of its Windows computers were affected.
 
-The United States, the United Kingdom, Australia, Canada, Japan, and New Zealand jointly attributed WannaCry to North Korea in December 2017. The UK NCSC assessed with high confidence that the Lazarus Group, operating under the Reconnaissance General Bureau of North Korea, was responsible for the attack.
+**Ransom.** A White House official doubted that the attackers raised much money. Payments reportedly stopped once victims learned that paying did not unlock their files.
 
-In September 2018, the U.S. Department of Justice unsealed an indictment charging North Korean citizen Park Jin Hyok with conspiracy to conduct the WannaCry attack, the 2014 Sony Pictures hack, and the 2016 Bangladesh Bank heist. The indictment detailed Park's employment at Chosun Expo Joint Venture, a North Korean government front company, and provided technical evidence linking the WannaCry code to other Lazarus Group operations.
+## Attribution
 
-Code analysis revealed shared code libraries, encryption implementations, and network infrastructure between WannaCry and earlier Lazarus Group tools, including the Destover wiper used against Sony Pictures and the malware used in the SWIFT banking attacks.
+Several governments have attributed WannaCry to North Korea.
+
+- **United States.** The White House publicly blamed North Korea on December 19, 2017. It said the UK, Australia, Canada, New Zealand, and Japan joined it in denouncing the attack.
+- **United Kingdom.** The government said the same day that the National Cyber Security Centre considered it "highly likely" that the [Lazarus Group](/threat-actors/lazarus-group/) was responsible.
+- **U.S. charges.** A criminal complaint against Park Jin Hyok was unsealed on September 6, 2018. It charges him with conspiracy to commit computer fraud and wire fraud, and alleges that he worked for Chosun Expo Joint Venture, which prosecutors call a North Korean government front company. An indictment unsealed in February 2021 added Jon Chang Hyok and Kim Il, and lists the creation of WannaCry among the alleged schemes. It alleges that all three belonged to units of the Reconnaissance General Bureau, a military intelligence agency.
+
+The complaint ties WannaCry to other attacks blamed on the group through shared malware code and shared infrastructure, among other evidence. The charges also cover other attacks, and the defendants are presumed innocent unless proven guilty.
 
 ## Timeline
 
-### 2017-03-14 — Microsoft Releases MS17-010
+### 2017-03-14 — Fix Released
 
-Microsoft published security bulletin MS17-010, patching the SMBv1 vulnerability CVE-2017-0144 across supported Windows versions.
+Microsoft publishes MS17-010.
 
-### 2017-04-14 — Shadow Brokers Leak EternalBlue
+### 2017-05-12 — Outbreak Begins
 
-The Shadow Brokers group publicly released a collection of NSA exploitation tools, including EternalBlue and DoublePulsar.
+Cisco Talos sees a rise in scanning shortly before 09:00 UTC. Hutchins registers the kill switch address the same day.
 
-### 2017-05-12 — WannaCry Outbreak Begins
+### 2017-05-13 — Updates for Older Windows
 
-The WannaCry worm began propagating globally, rapidly infecting systems with exposed SMBv1 services. The UK NHS, Telefonica, and other major organizations reported disruptions within hours.
+Microsoft makes updates available to everyone for Windows XP, Windows 8, and Windows Server 2003.
 
-### 2017-05-12 — Kill Switch Activated
+### 2017-10-27 — NAO Report
 
-Security researcher Marcus Hutchins registered the kill switch domain, halting propagation of the primary WannaCry variant.
+The NAO publishes its findings on the NHS.
 
-### 2017-05-13 — Microsoft Issues Emergency Patch for XP
+### 2017-12-19 — Governments Blame North Korea
 
-Microsoft released an emergency patch for Windows XP, Server 2003, and Windows 8 — operating systems that had reached end-of-life and were not covered by the original MS17-010 bulletin.
+The United States and the UK make public statements.
 
-### 2017-12-19 — Joint Government Attribution to North Korea
+### 2018-09-06 — First Charges
 
-The U.S., UK, Australia, Canada, Japan, and New Zealand publicly attributed WannaCry to the North Korean government.
+The U.S. Department of Justice unseals the complaint against Park.
 
-### 2018-09-06 — DOJ Indictment of Park Jin Hyok
+### 2021-02-17 — Further Charges
 
-The U.S. Department of Justice unsealed charges against North Korean programmer Park Jin Hyok for his role in WannaCry, the Sony Pictures attack, and the Bangladesh Bank heist.
+The indictment of Park, Jon, and Kim is announced.
 
 ## Remediation & Mitigation
 
-Organizations should apply Microsoft security bulletin MS17-010, which patches CVE-2017-0144 and related SMBv1 vulnerabilities across all supported Windows versions. Microsoft also released emergency patches for end-of-life systems including Windows XP and Server 2003.
+- **Install MS17-010** or a later update on every Windows system. Isolate any that cannot be updated.
+- **Turn off SMBv1** and block TCP ports 139 and 445 from the internet.
+- **Do not block the kill switch addresses.** Microsoft warns against it, because the worm keeps running when it cannot reach them. It does not use proxy settings, so networks that rely on a proxy may need a local DNS record.
+- **Keep offline backups** and test that they can be restored.
 
-Disabling SMBv1 is recommended for environments that do not require it. Microsoft has provided guidance on disabling SMBv1 via Group Policy, PowerShell, and registry modifications. Network segmentation and firewall rules should block SMB traffic (TCP port 445) from traversing between network segments and from reaching the internet.
+### Published indicators
 
-Maintaining offline backups protects against ransomware encryption. Organizations should test backup restoration procedures and ensure backup systems are isolated from production networks to prevent concurrent encryption of backup media.
+| Indicator | Meaning |
+|---|---|
+| `iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com` | Kill switch address; do not block |
+| `ifferfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com` | Second kill switch address; do not block |
+| `51e4307093f8ca8854359c0ac882ddca427a813c` | SHA-1 of a sample analyzed by Microsoft |
+| `e889544aff85ffaf8b0d0da705105dee7c97fe26` | SHA-1 of a sample analyzed by Microsoft |
+| `mssecsvc2.0` | Service created by the worm |
+| `C:\Windows\mssecsvc.exe` | Worm |
+| `C:\Windows\tasksche.exe` | Ransomware program |
+| `@WanaDecryptor@.exe` | Ransom window |
 
-Endpoint detection and response (EDR) solutions should be configured to detect EternalBlue exploitation attempts, DoublePulsar implant installation, and mass file encryption behavior. Network intrusion detection systems can identify SMB exploitation traffic using signatures published by Snort, Suricata, and vendor-specific rulesets.
+Check any computer that contacts either address for infection.
+
+Correction, 2026-12-24: until this date the page counted FedEx's $300 million loss at TNT Express as WannaCry damage. That loss came from [NotPetya](/incidents/notpetya-wiper-attack-2017/) in June 2017. Global damage and ransom totals and a claim about Chinese gas stations were removed because no source reviewed supports them.
 
 ## Sources & References
 
-- [CISA: Indicators Associated with WannaCry Ransomware](https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware) — CISA, 2017-05-12
-- [UK NCSC: North Korea Behind WannaCry Attack](https://www.ncsc.gov.uk/news/uk-and-key-allies-say-north-korea-behind-wannacry-attack) — UK NCSC, 2017-12-19
-- [DOJ: North Korean Regime-Backed Programmer Charged](https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and) — U.S. Department of Justice, 2018-09-06
-- [MITRE ATT&CK: WannaCry (S0366)](https://attack.mitre.org/software/S0366/) — MITRE, 2019-01-16
-- [Microsoft: WannaCrypt Ransomware Worm Targets Out-of-Date Systems](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/) — Microsoft, 2017-05-12
+- [Microsoft Security Blog: WannaCrypt ransomware worm targets out-of-date systems](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/) — Microsoft Security Blog, 2017-05-12
+- [Microsoft Security Response Center: Customer Guidance for WannaCrypt attacks](https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks) — Microsoft Security Response Center, 2017-05-13
+- [Microsoft: Microsoft Security Bulletin MS17-010 - Critical](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010) — Microsoft, 2017-03-14
+- [Microsoft Security Response Center: Protecting customers and evaluating risk](https://www.microsoft.com/en-us/msrc/blog/2017/04/protecting-customers-and-evaluating-risk) — Microsoft Security Response Center, 2017-04-15
+- [Cisco Talos: Player 3 Has Entered the Game: Say Hello to 'WannaCry'](https://blog.talosintelligence.com/wannacry) — Cisco Talos, 2017-05-12
+- [Secureworks Counter Threat Unit: WCry (WannaCry) Ransomware Analysis](https://www.sophos.com/en-us/research/wcry-ransomware-analysis) — Secureworks Counter Threat Unit, 2017-05-22
+- [MalwareTech: How to Accidentally Stop a Global Cyber Attacks](https://malwaretech.com/2017/05/how-to-accidentally-stop-a-global-cyber-attacks.html) — MalwareTech, 2017-05-13
+- [MITRE ATT&CK: WannaCry, Software S0366](https://attack.mitre.org/software/S0366/) — MITRE ATT&CK, 2026-10-07
+- [UK National Audit Office: Investigation: WannaCry cyber attack and the NHS](https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/) — UK National Audit Office, 2017-10-27
+- [The White House: Press Briefing on the Attribution of the WannaCry Malware Attack to North Korea](https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917) — The White House, 2017-12-19
+- [UK Foreign and Commonwealth Office: Foreign Office Minister condemns North Korean actor for WannaCry attacks](https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks) — UK Foreign and Commonwealth Office, 2017-12-19
+- [U.S. Department of Justice: North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions](https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and) — U.S. Department of Justice, 2018-09-06
+- [U.S. Department of Justice: Three North Korean Military Hackers Indicted in Wide-Ranging Scheme to Commit Cyberattacks and Financial Crimes Across the Globe](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and) — U.S. Department of Justice, 2021-02-17
+- [Reuters via Fortune: Global Cyber Attack Slows But Experts See Risk of Fresh Strikes](https://fortune.com/2017/05/13/ransomware-cyber-attack-wannacry/) — Reuters via Fortune, 2017-05-13
+- [ITPro: WannaCry cost the NHS £92 million, report estimates](https://www.itpro.com/wannacry/32103/wannacry-cost-the-nhs-92-million-report-estimates) — ITPro, 2018-10-11
+- [SecurityWeek: FedEx Profit Takes $300 Million Hit After Malware Attack](https://www.securityweek.com/fedex-profit-takes-300-million-hit-after-malware-attack/) — SecurityWeek, 2017-09-20
