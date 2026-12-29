@@ -28,6 +28,21 @@ const supplyChainEnv =
     : import.meta.env.ENABLE_SUPPLY_CHAIN_PAGES;
 const enableSupplyChainPages = String(supplyChainEnv || '').toLowerCase() === 'true';
 const plausibleScriptSrc = 'https://plausible.io/js/pa-JU90GDszdzYfdcQawYHNo.js';
+// Page scripts live in bundled files or in public/js; scripts/check-built-site.mjs
+// checks that. Inline styles stay allowed because templates use style attributes.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' https://plausible.io",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self' https://plausible.io",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join('; ');
 const canonicalUrl = canonicalPath ? new URL(canonicalPath, Astro.site ?? 'https://threatpedia.wiki').toString() : null;
 const hasOpenGraph = Boolean(ogTitle || ogDescription || canonicalUrl);
 const openGraphTitle = ogTitle || `${title} — Threatpedia`;
@@ -125,6 +140,7 @@ try {
         {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       </>
     )}
+    <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />
     <meta name="theme-color" content="#080b10" />
     <link rel="icon" type="image/svg+xml" href="/tp-favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -132,11 +148,8 @@ try {
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
     {enablePlausibleAnalytics && (
       <>
+        <script is:inline src="/js/analytics-init.js"></script>
         <script async src={plausibleScriptSrc}></script>
-        <script is:inline>
-          window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-          plausible.init()
-        </script>
       </>
     )}
     {serializedJsonLd && <script type="application/ld+json" set:html={serializedJsonLd} />}
@@ -301,10 +314,26 @@ try {
         return searchIndex;
       }
 
-      function escapeHtml(t) {
-        const d = document.createElement('div');
-        d.textContent = t;
-        return d.innerHTML;
+      // Build every element with this helper.
+      function make(tag, props, ...children) {
+        const node = document.createElement(tag);
+        for (const [name, value] of Object.entries(props || {})) {
+          if (name === 'href') {
+            const href = safeHref(value);
+            if (href) node.setAttribute('href', href);
+          } else {
+            node.setAttribute(name, value);
+          }
+        }
+        node.append(...children.filter((child) => child !== null && child !== undefined && child !== ''));
+        return node;
+      }
+
+      function safeHref(value) {
+        try {
+          const url = new URL(value, window.location.origin);
+          return url.protocol === 'https:' || url.protocol === 'http:' ? String(value) : '';
+        } catch { return ''; }
       }
 
       function doSearch(query) {
@@ -344,24 +373,27 @@ try {
         if (matches.length === 0) { resultsEl.style.display = 'none'; return; }
 
         const severityColor = { critical: '#ff4444', high: '#ffa500', medium: '#e8a020', low: '#51cf66' };
-        let html = '';
+        const rows = [];
         let lastType = '';
         for (const m of matches) {
           if (m.type !== lastType) {
             lastType = m.type;
             const label = m.type === 'incident' ? 'INCIDENTS' : m.type === 'campaign' ? 'CAMPAIGNS' : m.type === 'threat-actor' ? 'THREAT ACTORS' : 'ZERO-DAYS';
-            html += `<div class="sr-category">${label}</div>`;
+            rows.push(make('div', { class: 'sr-category' }, label));
           }
-          const title = escapeHtml(m.title || m.name || '');
-          const sev = m.severity ? `<span class="sr-severity" style="color:${severityColor[m.severity] || '#e8a020'}">${escapeHtml(m.severity)}</span>` : '';
-          const sub = m.type === 'threat-actor'
-            ? `${escapeHtml(m.affiliation || '')} &middot; ${escapeHtml(m.motivation || '')}`
+          const sev = m.severity
+            ? make('span', { class: 'sr-severity', style: `color:${severityColor[m.severity] || '#e8a020'}` }, m.severity)
+            : null;
+          const [left, right] = m.type === 'threat-actor'
+            ? [m.affiliation, m.motivation]
             : m.type === 'incident'
-            ? `${escapeHtml(m.sector || '')} &middot; ${escapeHtml(m.attackType || '')}`
-            : `${escapeHtml(m.cve || '')} &middot; ${escapeHtml(m.platform || '')}`;
-          html += `<a class="sr-item" href="${m.url}"><div class="sr-title">${title}${sev}</div><div class="sr-sub">${sub}</div></a>`;
+            ? [m.sector, m.attackType]
+            : [m.cve, m.platform];
+          rows.push(make('a', { class: 'sr-item', href: m.url },
+            make('div', { class: 'sr-title' }, m.title || m.name || '', sev),
+            make('div', { class: 'sr-sub' }, `${left || ''} \u00b7 ${right || ''}`)));
         }
-        resultsEl.innerHTML = html;
+        resultsEl.replaceChildren(...rows);
         resultsEl.style.display = 'block';
       }
 
@@ -403,6 +435,7 @@ try {
         document.documentElement.dataset.threatpediaSearchBound = 'true';
       }
 
+      const tooltipContent = new WeakMap();
       let tooltipEl = null;
       let tooltipHideTimeout;
 
@@ -418,10 +451,10 @@ try {
 
       function showTooltip(anchor) {
         clearTimeout(tooltipHideTimeout);
-        const html = anchor.getAttribute('data-tp-tooltip');
-        if (!html) return;
+        const parts = tooltipContent.get(anchor);
+        if (!parts) return;
         const tooltip = getTooltipElement();
-        tooltip.innerHTML = html;
+        tooltip.replaceChildren(...parts);
         tooltip.style.display = 'block';
 
         const rect = anchor.getBoundingClientRect();
@@ -601,7 +634,7 @@ try {
                 if (stageNL) {
                   if (currentStage) stages.push(currentStage);
                   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-                  currentStage = { num: stageNL[1], title: lines[1] || '', content: lines.slice(2).length ? [lines.slice(2).join(' ')] : [] };
+                  currentStage = { num: stageNL[1], title: lines[1] || '', content: lines.slice(2).length ? [make('p', {}, lines.slice(2).join(' '))] : [] };
                   continue;
                 }
                 // Format 3: Just "Stage N" alone
@@ -616,7 +649,9 @@ try {
                   if (!currentStage.title && text.length < 80) {
                     currentStage.title = text;
                   } else if (text) {
-                    currentStage.content.push(sib.innerHTML || text);
+                    // Lists and blocks move as they are; anything else becomes a paragraph.
+                    const isBlock = ['UL', 'OL', 'PRE', 'TABLE', 'BLOCKQUOTE'].includes(sib.tagName);
+                    currentStage.content.push(isBlock ? sib : make('p', {}, ...sib.childNodes));
                   }
                 }
               }
@@ -630,10 +665,9 @@ try {
                 const flow = document.createElement('div');
                 flow.className = 'attack-flow';
                 stages.forEach(s => {
-                  const stage = document.createElement('div');
-                  stage.className = 'attack-stage';
-                  stage.innerHTML = `<div class="attack-stage-title">STAGE ${s.num}: ${s.title}</div><div class="attack-stage-content">${s.content.map(c => `<p>${c}</p>`).join('')}</div>`;
-                  flow.appendChild(stage);
+                  flow.appendChild(make('div', { class: 'attack-stage' },
+                    make('div', { class: 'attack-stage-title' }, `STAGE ${s.num}: ${s.title}`),
+                    make('div', { class: 'attack-stage-content' }, ...s.content)));
                 });
                 h2.after(flow);
               }
@@ -682,20 +716,19 @@ try {
               if (techniques.length > 0) {
                 siblings.forEach(s => s.remove());
 
-                let html = '';
+                const grid = make('div', { class: 'mitre-grid' }, ...techniques.map(t =>
+                  make('a', {
+                    class: 'mitre-technique',
+                    href: `https://attack.mitre.org/techniques/${t.id.replace('.', '/')}/`,
+                    target: '_blank',
+                    rel: 'noopener',
+                  }, make('span', { class: 'mitre-tid' }, t.id), make('span', { class: 'mitre-name' }, t.name))));
+                h2.after(grid);
                 if (frameworkLabel) {
-                  html += `<p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px;">${frameworkLabel}</p>`;
+                  h2.after(make('p', {
+                    style: 'font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px;',
+                  }, frameworkLabel));
                 }
-                html += '<div class="mitre-grid">';
-                techniques.forEach(t => {
-                  const attackUrl = `https://attack.mitre.org/techniques/${t.id.replace('.', '/')}/`;
-                  html += `<a class="mitre-technique" href="${attackUrl}" target="_blank" rel="noopener"><span class="mitre-tid">${t.id}</span><span class="mitre-name">${t.name}</span></a>`;
-                });
-                html += '</div>';
-
-                const wrapper = document.createElement('div');
-                wrapper.innerHTML = html;
-                while (wrapper.firstChild) h2.after(wrapper.lastChild);
               }
             }
 
@@ -728,10 +761,10 @@ try {
                 const timeline = document.createElement('div');
                 timeline.className = 'timeline-flow';
                 entries.forEach(e => {
-                  const entry = document.createElement('div');
-                  entry.className = 'timeline-entry';
-                  entry.innerHTML = `<div class="timeline-date">${e.date}</div><div class="timeline-title">${e.title}</div>${e.desc ? `<div class="timeline-desc">${e.desc}</div>` : ''}`;
-                  timeline.appendChild(entry);
+                  timeline.appendChild(make('div', { class: 'timeline-entry' },
+                    make('div', { class: 'timeline-date' }, e.date),
+                    make('div', { class: 'timeline-title' }, e.title),
+                    e.desc ? make('div', { class: 'timeline-desc' }, e.desc) : null));
                 });
                 h2.after(timeline);
               }
@@ -791,7 +824,9 @@ try {
                   if (isIOCSources) {
                     const parts = line.split(/\s*[—–]\s*/);
                     if (parts.length >= 2) {
-                      item.innerHTML = `<span class="ioc-source-name">${parts[0]}</span><span class="ioc-source-desc">${parts.slice(1).join(' — ')}</span>`;
+                      item.append(
+                        make('span', { class: 'ioc-source-name' }, parts[0]),
+                        make('span', { class: 'ioc-source-desc' }, parts.slice(1).join(' — ')));
                     } else {
                       item.textContent = line;
                     }
@@ -847,13 +882,14 @@ try {
               const list = document.createElement('div');
               list.className = 'sources-list';
               refs.forEach(r => {
-                const item = document.createElement('div');
-                item.className = 'source-item';
-                let html = `<span class="source-num">${r.num}.</span><div class="source-content"><div class="source-title">${r.title}</div>`;
-                if (r.url) html += `<a href="${r.url}" class="source-url" target="_blank" rel="noopener">${new URL(r.url).hostname}${new URL(r.url).pathname.substring(0, 50)}${new URL(r.url).pathname.length > 50 ? '...' : ''}</a>`;
-                html += '</div>';
-                item.innerHTML = html;
-                list.appendChild(item);
+                const href = r.url ? safeHref(r.url) : '';
+                const url = href ? new URL(href) : null;
+                list.appendChild(make('div', { class: 'source-item' },
+                  make('span', { class: 'source-num' }, `${r.num}.`),
+                  make('div', { class: 'source-content' },
+                    make('div', { class: 'source-title' }, r.title),
+                    url ? make('a', { href, class: 'source-url', target: '_blank', rel: 'noopener' },
+                      `${url.hostname}${url.pathname.substring(0, 50)}${url.pathname.length > 50 ? '...' : ''}`) : null)));
               });
               h2.after(list);
             }
@@ -949,46 +985,48 @@ try {
               if (g.a && g.a.length >= 5 && !GLOSSARY_STOP.has(g.a.toLowerCase())) glossaryMap.set(g.a.toLowerCase(), g);
             }
 
-            // ── Tooltip HTML builder ─────────────────────────────────────────
-            function buildTooltipHTML(termKey, termData) {
+            // ── Tooltip builder ──────────────────────────────────────────────
+            const truncate = (text, max) => (text.length > max ? text.substring(0, max - 3) + '...' : text);
+            function buildTooltip(termKey, termData) {
               const parts = [];
               const entry = crossRef[termKey.toLowerCase()];
 
               if (entry) {
                 // Tier 1 or 2: cross-reference tooltip
-                parts.push(`<div class="tp-tooltip-label">${entry.label}</div>`);
+                parts.push(make('div', { class: 'tp-tooltip-label' }, entry.label));
 
                 if (entry.external) {
                   const domain = new URL(entry.external).hostname.replace('www.', '');
-                  parts.push(`<a href="${entry.external}" target="_blank" rel="noopener" class="tp-tooltip-link tp-tooltip-external">${domain} ↗</a>`);
+                  parts.push(make('a', { href: entry.external, target: '_blank', rel: 'noopener', class: 'tp-tooltip-link tp-tooltip-external' }, `${domain} ↗`));
                 }
 
                 if (entry.primary) {
-                  parts.push(`<a href="${entry.primary}" class="tp-tooltip-link tp-tooltip-primary">View article →</a>`);
+                  parts.push(make('a', { href: entry.primary, class: 'tp-tooltip-link tp-tooltip-primary' }, 'View article →'));
                 }
 
                 const articles = entry.articles.slice(0, 3);
                 if (articles.length > 0) {
-                  parts.push(`<div class="tp-tooltip-divider"></div>`);
-                  parts.push(`<div class="tp-tooltip-section">Referenced in:</div>`);
+                  parts.push(make('div', { class: 'tp-tooltip-divider' }));
+                  parts.push(make('div', { class: 'tp-tooltip-section' }, 'Referenced in:'));
                   for (const a of articles) {
                     const badge = a.type.replace('-', ' ');
-                    parts.push(`<a href="${a.url}" class="tp-tooltip-link tp-tooltip-ref"><span class="tp-tooltip-badge">${badge}</span>${a.title.length > 50 ? a.title.substring(0, 47) + '...' : a.title}</a>`);
+                    parts.push(make('a', { href: a.url, class: 'tp-tooltip-link tp-tooltip-ref' },
+                      make('span', { class: 'tp-tooltip-badge' }, badge), truncate(a.title, 50)));
                   }
                   if (entry.articles.length > 3) {
-                    parts.push(`<a href="/glossary.html?q=${encodeURIComponent(entry.label)}" class="tp-tooltip-link tp-tooltip-more">Search all ${entry.articles.length} references →</a>`);
+                    parts.push(make('a', { href: `/glossary.html?q=${encodeURIComponent(entry.label)}`, class: 'tp-tooltip-link tp-tooltip-more' }, `Search all ${entry.articles.length} references →`));
                   }
                 }
               }
 
               if (termData) {
                 // Tier 3: glossary tooltip
-                if (parts.length > 0) parts.push(`<div class="tp-tooltip-divider"></div>`);
-                parts.push(`<div class="tp-tooltip-def">${termData.d.length > 160 ? termData.d.substring(0, 157) + '...' : termData.d}</div>`);
-                parts.push(`<a href="/glossary/#${termData.s}" class="tp-tooltip-link tp-tooltip-glossary">View in glossary →</a>`);
+                if (parts.length > 0) parts.push(make('div', { class: 'tp-tooltip-divider' }));
+                parts.push(make('div', { class: 'tp-tooltip-def' }, truncate(termData.d, 160)));
+                parts.push(make('a', { href: `/glossary/#${termData.s}`, class: 'tp-tooltip-link tp-tooltip-glossary' }, 'View in glossary →'));
               }
 
-              return parts.join('');
+              return parts;
             }
 
             // ── Walk text nodes and apply linking ────────────────────────────
@@ -1094,10 +1132,10 @@ try {
                 // Determine tooltip content
                 const crEntry = rep.key.startsWith('g:') ? null : crossRef[rep.key];
                 const gEntry = rep.glossary || (rep.key.startsWith('g:') ? null : glossaryMap.get(rep.key));
-                const tooltipHTML = buildTooltipHTML(rep.key.replace(/^g:/, ''), gEntry);
+                const tooltipParts = buildTooltip(rep.key.replace(/^g:/, ''), gEntry);
 
-                if (tooltipHTML) {
-                  span.setAttribute('data-tp-tooltip', tooltipHTML);
+                if (tooltipParts.length > 0) {
+                  tooltipContent.set(span, tooltipParts);
                   span.setAttribute('tabindex', '0');
 
                   // Add tier-specific styling class

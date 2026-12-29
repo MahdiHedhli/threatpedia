@@ -91,17 +91,27 @@ const mitreTactic = z.enum([
 
 const mappingConfidence = z.enum(['confirmed', 'probable', 'possible']);
 
+/** The file name alone decides an article's address, so no two articles can share one. */
+const articles = (base: string) => glob({
+  pattern: '*.md',
+  base,
+  generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+});
+
+/** zod's url() also accepts schemes such as javascript:, so allow web links only. */
+const webUrl = z.string().url().regex(/^https?:\/\//i, 'must be an http or https URL');
+
 /** Source citation schema per SOURCE-SPEC v1.0 */
 const sourceSchema = z.object({
   id: z.string().min(1).optional(),
-  url: z.string().url(),
+  url: webUrl,
   publisher: z.string(),
   publisherType: z.enum(['government', 'vendor', 'media', 'research', 'community']),
   reliability: sourceReliability,
   publicationDate: z.string(),  // Required — for living resources (MITRE ATT&CK, NVD), use last-modified or access date
   accessDate: z.string().optional(),
   archived: z.boolean().default(false),
-  archiveUrl: z.string().url().optional(),
+  archiveUrl: webUrl.optional(),
 });
 
 /** MITRE ATT&CK mapping schema */
@@ -216,7 +226,7 @@ const adversaryRevision = z.object({
  * Maps to incidents/manifest.json entries.
  */
 const incidents = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/incidents' }),
+  loader: articles('./src/content/incidents'),
   schema: z.object({
     // Identity
     eventId: z.string().regex(/^TP-\d{4}-\d{4}$/),
@@ -260,7 +270,7 @@ const incidents = defineCollection({
  * Maps to campaigns/manifest.json entries.
  */
 const campaigns = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/campaigns' }),
+  loader: articles('./src/content/campaigns'),
   schema: z.object({
     // Identity
     campaignId: z.string().regex(/^TP-CAMP-\d{4}-\d{4}$/),
@@ -338,7 +348,7 @@ const campaigns = defineCollection({
  * Maps to threat-actor-index.json canonical entries.
  */
 const threatActors = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/threat-actors' }),
+  loader: articles('./src/content/threat-actors'),
   schema: z.object({
     name: z.string(),
     logo: z.string().optional(),
@@ -405,7 +415,7 @@ const threatActors = defineCollection({
  * Maps to zero-days/manifest.json entries.
  */
 const zeroDays = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/zero-days' }),
+  loader: articles('./src/content/zero-days'),
   schema: z.object({
     exploitId: z.string().regex(/^TP-EXP-\d{4}-\d{4}$/).optional(),
     title: z.string(),

@@ -17,9 +17,6 @@ const canonical = new URL(destination, Astro.site ?? 'https://threatpedia.wiki')
     <meta http-equiv="refresh" content={`0;url=${destination}`} />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonical} />
-    <script is:inline define:vars={{ destination }}>
-      window.location.replace(destination);
-    </script>
   </head>
   <body>
     <main>
