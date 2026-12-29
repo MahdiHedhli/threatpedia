@@ -122,6 +122,20 @@ sources:
     publicationDate: "2026-07-13"
     accessDate: "2026-12-24"
     archived: false
+  - url: "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions"
+    publisher: "UK Government"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-07-13"
+    accessDate: "2026-12-25"
+    archived: false
+  - url: "https://www.gov.pl/web/diplomacy/mfa-statement-on-russias-hostile-cyber-activity"
+    publisher: "Polish Ministry of Foreign Affairs"
+    publisherType: government
+    reliability: R1
+    publicationDate: "2026-12-14"
+    accessDate: "2026-12-25"
+    archived: false
   - url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-110a"
     publisher: "CISA"
     publisherType: government
@@ -266,7 +280,9 @@ ESET reported Sandworm attacks on Ukrainian grain, energy, logistics, and govern
 
 ### December 2025 — Poland's Energy Sector (Disputed)
 
-On December 29, 2025, attackers hit more than 30 Polish wind and solar farms, a heat and power plant, and a manufacturer. Electricity and heat kept flowing. ESET attributes the DynoWiper malware to Sandworm with medium confidence. Poland's CERT Polska instead linked the attack to Static Tundra, a group it ties to Russia's FSB.
+On December 29, 2025, attackers hit more than 30 Polish wind and solar farms, a heat and power plant, and a manufacturer. Electricity and heat kept flowing. In January 2026, ESET attributed the DynoWiper malware to Sandworm with medium confidence, while Poland's CERT Polska linked the attack to Static Tundra, a group it ties to Russia's FSB.
+
+Governments have since blamed the FSB, not the GRU. The UK, together with EU member states, attributed the attack to the FSB's Center 16 on July 13, 2026. Poland's foreign ministry did the same on December 14, 2026, with "a very high degree of confidence." Details are in [the attacks on Polish energy sites](/incidents/poland-energy-grid-cyberattack-2025/).
 
 ### 2026 — Fake Recruiters
 
@@ -315,6 +331,8 @@ On December 24, 2026, this page stopped listing IsaacWiper as a Sandworm tool, b
 
 - [U.S. Department of Justice: Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware](https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and) — U.S. Department of Justice, 2020-10-19
 - [UK Government: Profile: GRU cyber and hybrid threat operations](https://www.gov.uk/government/publications/profile-gru-cyber-and-hybrid-threat-operations/profile-gru-cyber-and-hybrid-threat-operations) — UK Government, 2026-07-13
+- [UK Government: UK and EU strike Russian cyber networks with new sanctions](https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions) — UK Government, 2026-07-13
+- [Polish Ministry of Foreign Affairs: MFA Statement on Russia's hostile cyber activity](https://www.gov.pl/web/diplomacy/mfa-statement-on-russias-hostile-cyber-activity) — Polish Ministry of Foreign Affairs, 2026-12-14
 - [CISA: Russian State-Sponsored and Criminal Cyber Threats to Critical Infrastructure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-110a) — CISA, 2022-05-09
 - [FBI: New Sandworm Malware Cyclops Blink Replaces VPNFilter](https://www.ic3.gov/CSA/2022/220223.pdf) — FBI, 2022-02-23
 - [UK Government: Russia behind cyber-attack with Europe-wide impact an hour before Ukraine invasion](https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion) — UK Government, 2022-05-10
