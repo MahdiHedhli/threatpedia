@@ -290,10 +290,10 @@ The five U.S. defendants were charged in November 2024 over a scheme that ran fr
 
 ### Pending cases
 
-These are allegations, and both defendants are presumed innocent of the U.S. charges.
+These are allegations, and both defendants are presumed innocent.
 
-- **Peter Stokes**, a U.S. and Estonian citizen, was arrested in Finland in April 2026 and extradited to Chicago in late June. The complaint alleges membership in Scattered Spider and charges conspiracy, computer intrusion, and fraud. It credits the group with more than 100 intrusions and over $100 million in ransom payments.
-- **Thalha Jubair** also faces charges in New Jersey, announced in September 2025. Prosecutors allege a part in about 120 intrusions affecting at least 47 U.S. organizations, with more than $115 million paid. They also allege access to the networks of the U.S. Courts. No report of an extradition was found as of 2026-12-24.
+- **Illinois.** A U.S. and Estonian citizen was arrested in Finland in April 2026 and extradited to the United States in late June to face charges in Chicago. The complaint alleges membership in Scattered Spider and charges conspiracy, computer intrusion, and fraud. In announcing the case, the Justice Department credited the group as a whole with more than 100 intrusions and over $100 million in ransom payments.
+- **New Jersey.** Charges against a British national were announced in September 2025. Prosecutors allege a part in about 120 intrusions affecting at least 47 U.S. organizations, with more than $115 million paid. They also allege access to the networks of the U.S. Courts. No report of an extradition was found as of 2026-12-29.
 
 The last-seen year above reflects the latest activity that prosecutors describe, in September 2025. DiMaggio says people kept using the name into early 2026.
 
