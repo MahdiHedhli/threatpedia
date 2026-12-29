@@ -69,6 +69,11 @@ export const DEFAULTS = Object.freeze({
     stall_minutes_by_priority: {
       P0: 60,
     },
+    assigned_stall_minutes: 4320,
+  },
+  supervision: {
+    discovery_quiet_days: 7,
+    repo_inactivity_warn_days: 45,
   },
   validation: {
     min_sources: 3,

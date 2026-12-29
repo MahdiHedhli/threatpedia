@@ -375,7 +375,8 @@ same queue/validation path as discovery-generated tasks.
 | Review readiness gate | `pipeline-review-gate.yml` + `pipeline-review-gate.mjs` | Current-head validation for content PRs, current-head AI second review from Gemini Code Assist, CodeRabbit, `dangermouse-bot`, or `ernestpenfold-bot`, and zero unresolved current AI review threads from configured reviewer logins. Automated review findings are triaged by severity for remediation priority, but any unresolved current AI review thread keeps the live gate red until fixed, answered, or resolved. Automatic PR-review runs are limited to configured AI reviewer logins; issue-comment runs require `/review-gate` or `/pipeline review-gate` | Live GitHub state |
 | Editorial queue backpressure (hysteresis) | `pipeline-dispatcher.yml` (via `scripts/pipeline-config.mjs`); state tracked via labeled GitHub Issue (`pipeline/backpressure`) | Pause at 100 pending · stay paused until queue < 80 (auto-resume + Issue auto-close) | `config.yml` (`queues.editorial.max_pending` / `backpressure_resume`) |
 | Stale-lock timeout | `pipeline-dispatcher.yml` (via `scripts/pipeline-config.mjs`) | 30 minutes | `config.yml` (`scheduling.stale_lock_minutes`) |
-| Ready-Issue stall alert | `pipeline-dispatcher.yml` | Warn after 60 minutes; alert after 180 minutes, or 60 minutes for P0 | `config.yml` (`ready_issue.*`) |
+| Ready-Issue stall alert | `pipeline-dispatcher.yml` | Warn after 60 minutes; alert after 180 minutes, or 60 minutes for P0; assigned Issues alert after 3 days, or at the normal threshold when the task branch already holds an article | `config.yml` (`ready_issue.*`) |
+| Pipeline heartbeat | `pipeline-dispatcher.yml`; one Issue labeled `pipeline/heartbeat` | No new task for 7 days, a discovery workflow that is not active, or no push for 45 days | `config.yml` (`supervision.*`) |
 | Circuit breaker | `pipeline-dispatcher.yml` (via `scripts/pipeline-config.mjs`) | 3 failures in 120min → Issue + halt; 60min cooldown | `config.yml` (`circuit_breaker.*`) |
 | Dependency blocking | `pipeline-dispatcher.yml` | Per-task `depends_on[]` | Task file |
 | Validation gates | `pipeline-run-task.mjs --validate` | See `config.yml` `validation.*` | `config.yml` |
@@ -445,10 +446,50 @@ it closes orphaned issues, closes issues covered by an open task PR, closes
 issues for tasks no longer in `pending`/`draft`, and deduplicates duplicate
 ready Issues. If the remaining valid ready Issue has no assignee, no covering
 PR, and no recent activity, the dispatcher opens or refreshes a
-`pipeline/alert` + `pipeline/stalled-ready-issue` Issue. Assigned ready Issues
-emit a warning but are treated as actively owned. This is a detective control:
+`pipeline/alert` + `pipeline/stalled-ready-issue` Issue. An assigned ready Issue
+only emits a warning, with two exceptions that alert under the same labels:
+
+- **Orphaned draft:** the Issue is past its stall threshold and the task branch
+  (`output.branch`) holds a file under `site/src/content/` that `main` lacks, but
+  no PR is open. The alert names the article and gives the `--open-pr` command.
+- **Assigned but no PR:** the Issue has had no activity for
+  `ready_issue.assigned_stall_minutes` (default 4320, 3 days; `0` disables).
+
+Assigning the Issue does not close these two alerts. Every stalled-ready alert
+closes when an open PR covers the task or the task leaves `pending`/`draft`, even
+if the ready Issue is already closed, as it is after `--open-pr`. While the ready
+Issue is assigned, an orphaned-draft alert also closes once the branch is deleted
+or its article is on `main`; a failed branch lookup leaves it open. This is a
+detective control:
 it makes a silent worker-consumption stall visible, but it does not draft
 content, auto-assign workers, or bypass review policy.
+
+**Pipeline heartbeat:** every dispatcher run, including one that the circuit
+breaker halts, checks whether the pipeline has gone quiet and keeps one
+`pipeline/heartbeat` Issue open while any of these is true:
+
+- the newest task is older than `supervision.discovery_quiet_days` (default 7)
+- `pipeline-discovery.yml` or `supply-chain-live-discovery.yml` is not active;
+  one that was turned off by hand is reported as paused, not as a failure
+- the last push is older than `supervision.repo_inactivity_warn_days`
+  (default 45); GitHub disables scheduled workflows in public repositories after
+  60 days without repository activity, and the Issue says how many days are left
+
+The Issue is rewritten only when these facts change and closes on its own when
+none applies. Closing it by hand while one still applies opens a new one on the
+next run; to silence it, set the limit to `0` (`discovery_quiet_days: 0` turns
+off both discovery checks). If the workflow token may not read workflow states,
+that check is logged and skipped. If GitHub refuses only for now (a rate limit),
+an open heartbeat stays as it is until the next run that can read them. The
+`supervision` keys and `assigned_stall_minutes` have defaults in
+`scripts/pipeline-config.mjs` and can be overridden in `config.yml`.
+
+**What this cannot catch:** all of these alerts come from the dispatcher. Once
+the dispatcher workflow itself is disabled, by hand or by GitHub's 60-day rule,
+nothing in this repository can raise an alert. Restarting the pipeline then means
+re-enabling `Pipeline: Dispatcher` by hand from the Actions tab (or with
+`gh workflow enable pipeline-dispatcher.yml`), along with any discovery workflow
+that should run again.
 
 ---
 
