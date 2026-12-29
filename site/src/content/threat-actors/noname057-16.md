@@ -173,6 +173,27 @@ sources:
     publicationDate: "2026-11-09"
     accessDate: "2026-12-25"
     archived: false
+  - url: "https://kyivindependent.com/how-russian-spies-revived-local-hacker-gangs-to-attack-ukraine-and-the-west/"
+    publisher: "The Kyiv Independent"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-02-03"
+    accessDate: "2026-12-25"
+    archived: false
+  - url: "https://cyberscoop.com/spain-arrests-alleged-cyber-army-of-russia-reborn-member/"
+    publisher: "CyberScoop"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-07-07"
+    accessDate: "2026-12-25"
+    archived: false
+  - url: "https://meduza.io/en/feature/2026/10/28/russia-linked-hackers-are-exploiting-poorly-secured-industrial-systems-to-sabotage-factories-utilities-and-food-production-across-the-west-bloomberg-reports"
+    publisher: "Meduza"
+    publisherType: media
+    reliability: R2
+    publicationDate: "2026-10-28"
+    accessDate: "2026-12-25"
+    archived: false
 ---
 
 ## Executive Summary
@@ -267,7 +288,13 @@ Denmark's Defence Intelligence Service assesses that the group has links to the 
 
 **Operation Eastwood.** Authorities coordinated by Europol and Eurojust acted between July 14 and 17, 2025. According to Eurojust, 12 countries took part, more than 100 servers were disrupted and seven arrest warrants were issued, six of them by Germany. Two of the suspects are alleged to be the main instigators. Help Net Security's summary of the announcement lists 24 searches, one preliminary arrest in France and one arrest in Spain. Counts of the people warned about criminal liability differ: about 1,100 supporters and 17 administrators in Eurojust's text, and more than 1,000 supporters, including 15 administrators, in Help Net Security's.
 
-**US criminal case.** On December 9, 2025, the Justice Department announced an indictment charging Victoria Eduardovna Dubranova, a Ukrainian national, with one count of conspiracy to damage protected computers over alleged support for NoName057(16). She is charged separately over CARR. She pleaded not guilty in both cases. The release gave trial dates of February 3, 2026, for the NoName case and April 7, 2026, for the CARR case. No public record of an outcome was found as of December 25, 2026. An indictment is an allegation, not a conviction. Prosecutors in Los Angeles also say the group's main account on X was suspended. The State Department offered up to $10 million for information about people associated with the group.
+**US criminal case.** On December 9, 2025, the Justice Department announced an indictment charging Victoria Eduardovna Dubranova, a Ukrainian national, with one count of conspiracy to damage protected computers over alleged support for NoName057(16). She is charged separately over [CARR](/threat-actors/cyber-army-of-russia-reborn/). An indictment is an allegation, not a conviction.
+
+**What is known about her plea.** The Justice Department's December 2025 announcement says she pleaded not guilty in both cases. It gave trial dates of February 3, 2026, for the NoName057(16) case and April 7, 2026, for the CARR case. No later department statement that changes the plea was found, and the court docket could not be reviewed.
+
+Press accounts disagree. The Kyiv Independent on February 3 and CyberScoop on July 7 each said in one sentence that she had pleaded guilty in both cases, without naming a source. The Kyiv Independent's article also described both prosecutions as still to begin. On October 28, Meduza, summarizing a Bloomberg investigation, said she was in custody and denied the charges. A guilty plea is therefore not established. No report of a trial, verdict, or sentence was found as of December 25, 2026.
+
+Prosecutors in Los Angeles also say the group's main account on X was suspended. The State Department offered up to $10 million for information about people associated with the group.
 
 **EU sanctions.** The Council listed NoName057(16) under its cyber sanctions regime on November 16, 2026, citing the use of DDoSia against government portals, military intelligence services, political parties, energy and transport infrastructure, banks and postal services. Listing freezes assets in the EU and bars EU citizens and companies from making funds available to the group.
 
@@ -310,3 +337,6 @@ T1499.002 - Endpoint Denial of Service: Service Exhaustion Flood: Large volumes 
 - [Help Net Security: Global crackdown hits pro-Russian cybercrime, 100+ systems taken down worldwide](https://www.helpnetsecurity.com/2025/07/16/pro-russian-cybercrime-crackdown-noname05716/) — Help Net Security, 2025-07-16
 - [The Moscow Times: Pro-Russian Hacker Group Gamifies Cyberattacks on Europe With Crypto Rewards – Investigation](https://www.themoscowtimes.com/2026/04/29/pro-russian-hacker-group-gamifies-cyberattacks-on-europe-with-crypto-rewards-investigation-a92634) — The Moscow Times, 2026-04-29
 - [The Record: Pro-Russian hackers target European officials, offer rewards for personal information](https://therecord.media/hackers-russia-italy-noname) — The Record, 2026-11-09
+- [The Kyiv Independent: How the Kremlin drafted Russia's hackers to attack the West](https://kyivindependent.com/how-russian-spies-revived-local-hacker-gangs-to-attack-ukraine-and-the-west/) — The Kyiv Independent, 2026-02-03
+- [CyberScoop: Spain arrests suspected hacker linked to Russian hacktivist campaign](https://cyberscoop.com/spain-arrests-alleged-cyber-army-of-russia-reborn-member/) — CyberScoop, 2026-07-07
+- [Meduza: Russia-linked hackers are exploiting poorly secured industrial systems to sabotage factories, utilities, and food production across the West, Bloomberg reports](https://meduza.io/en/feature/2026/10/28/russia-linked-hackers-are-exploiting-poorly-secured-industrial-systems-to-sabotage-factories-utilities-and-food-production-across-the-west-bloomberg-reports) — Meduza, 2026-10-28
