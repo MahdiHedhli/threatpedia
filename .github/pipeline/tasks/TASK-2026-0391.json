@@ -3,9 +3,9 @@
   "stage": "draft",
   "type": "zero-day",
   "priority": "P0",
-  "status": "pending",
+  "status": "complete",
   "created": "2026-07-01T19:44:31.239Z",
-  "updated": "2026-12-23T23:12:38.000Z",
+  "updated": "2026-12-23T23:44:16.688Z",
   "source": "auto_discovery",
   "submitted_by": "pipeline-discovery",
   "locked_by": null,
@@ -93,6 +93,16 @@
       "to": "pending",
       "agent": "kernel-k",
       "note": "Draft from pipeline/TASK-2026-0391 re-verified to 2026-12-23 and moved to a batch branch."
+    },
+    {
+      "timestamp": "2026-12-23T23:44:16.688Z",
+      "action": "merged",
+      "from": "pending",
+      "to": "complete",
+      "agent": "pipeline-task-state",
+      "note": "PR #1449 merged (d67a095)."
     }
-  ]
+  ],
+  "pr_number": 1449,
+  "merged_at": "2026-12-23T23:44:16.688Z"
 }
